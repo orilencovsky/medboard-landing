@@ -567,6 +567,9 @@
     opacity: 0; translate: 0 4px; scale: .97; transform-origin: 0 100%;
     transition: opacity .12s ease-out, translate .12s ease-out, scale .12s ease-out; }
   [dir="rtl"] .track-icon::after, [dir="rtl"] .hero-track::after { transform-origin: 100% 100%; }
+  /* Card tooltip opens BELOW the icon so it never covers the card's top edge. Hero chips keep opening upward. */
+  .track-icon::after { bottom: auto; top: calc(100% + 8px); translate: 0 -4px; transform-origin: 0 0; }
+  [dir="rtl"] .track-icon::after { transform-origin: 100% 0; }
   .hero-track { position: relative; }
   @media (hover: hover) and (pointer: fine) {
     .track:hover { z-index: 2; }
