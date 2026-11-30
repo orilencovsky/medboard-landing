@@ -39,8 +39,9 @@ nephrology.html          /nephrology — the live nephrology sub-specialty (part
 cardiology.html          /cardiology — the live cardiology sub-specialty page, with an app CTA
                          (`התחילו ללמוד — חינם`, `pl=cardio_hero|cardio_closing`); linked from the homepage's
                          #tracks card. No launch-price copy anywhere
-family-medicine.html     /family-medicine — "coming soon" page for family medicine Stage A, with a consented
-                         email sign-up (waitlist, source 'landing_fm'); linked from the homepage's #tracks card
+family-medicine.html     /family-medicine — the live family medicine Stage A page (open since 2026-11-30), with an app CTA
+                         (`התחילו ללמוד — חינם`, `pl=fm_hero|fm_closing`); linked from the homepage's #tracks card.
+                         No launch-price copy; its old waitlist form (source 'landing_fm') is gone
 pediatrics.html          /pediatrics — the same "coming soon" page for pediatrics Stage A (waitlist source
                          'landing_peds', interest 'pediatrics'); linked from the homepage's #tracks card
 geriatrics.html, psychiatry.html, anesthesia.html, obgyn.html
@@ -176,7 +177,7 @@ The template, the page data and `docs/` are not meant to be served: `.verceligno
 | Track id | Analytics prefix | Waitlist source / interest | App module |
 |---|---|---|---|
 | `nephrology` | `nephro` | — (live: app button) | `nephrology` |
-| `family-medicine` | `fm` | `landing_fm` / `family_medicine` | `family` |
+| `family-medicine` | `fm` | — (live: app button) | `family` |
 | `pediatrics` | `peds` | `landing_peds` / `pediatrics` | `peds` |
 | `cardiology` | `cardio` | — (live: app button) | `cardio` |
 | `geriatrics` | `geri` | `landing_geri` / `geriatrics` | `geriatrics` |
@@ -438,7 +439,7 @@ policy's `with_check` to keep allowing it — an unknown column makes PostgREST 
 
 ### Specialty-page sign-ups
 
-The "coming soon" pages (`/family-medicine`, `/pediatrics`, `/geriatrics`, `/psychiatry`, `/anesthesia`,
+The "coming soon" pages (`/geriatrics`, `/psychiatry`, `/anesthesia`,
 `/obgyn`) do collect an address, with
 the consent checkbox and the § 11 notice at the point of collection. They call the product's
 `waitlist_add_interest` RPC (`p_email`, `p_interest`), and the page's `signup.interest` is the mark

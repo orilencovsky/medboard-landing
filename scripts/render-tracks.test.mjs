@@ -47,13 +47,14 @@ test('cards: live spans, soon gets the notify link, nephrology links to its own 
   assert.doesNotMatch(out, /data-cta=/);
   assert.match(out, /<article class="track track--live" id="track-pediatrics">/);
   assert.match(out, /href="\/pediatrics" data-track="pediatrics" data-track-via="card" aria-describedby="track-pediatrics-name"/);
-  assert.match(out, /<article class="track track--soon" id="track-family-medicine">/);
+  assert.match(out, /<article class="track track--live" id="track-family-medicine">/);
+  assert.match(out, /<article class="track track--soon" id="track-geriatrics">/);
 });
 
 test('/en marks Hebrew destination pages, in the pill and in the link description', () => {
   const out = render(real, page(ALL), 'en', 'x');
-  assert.match(out, /<span class="track-pill" id="track-family-medicine-lang">Hebrew content<\/span>/);
-  assert.match(out, /hreflang="he" aria-describedby="track-family-medicine-name track-family-medicine-lang"/);
+  assert.match(out, /<span class="track-pill" id="track-geriatrics-lang">Hebrew content<\/span>/);
+  assert.match(out, /hreflang="he" aria-describedby="track-geriatrics-name track-geriatrics-lang"/);
 });
 
 test('/en sends the nephrology card straight to the app, not to the Hebrew-only page', () => {
@@ -70,8 +71,9 @@ test('Hebrew page never shows the language pill', () => {
 
 test('announce and closing name every soon track, with Hebrew prefixes', () => {
   const out = render(real, page(ALL), 'he', 'x');
-  assert.match(out, /הכנה לשלב א׳ ברפואת משפחה/);
-  assert.match(out, /מתכוננים לבחינה ברפואת משפחה, בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
+  // family medicine is live now: no soon track carries the launch offer, so the bar is empty
+  assert.doesNotMatch(out, /class="announce"/);
+  assert.match(out, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
 });
 
 test('a new soon entry is one list item: it reaches cards, chips, announce and closing', () => {
@@ -82,8 +84,10 @@ test('a new soon entry is one list item: it reaches cards, chips, announce and c
   const out = render(d, page(ALL), 'he', 'x');
   assert.match(out, /id="track-internal"/);
   assert.match(out, /href="#track-internal"/);
-  assert.match(out, /ברפואת משפחה ובפנימית/);
   assert.match(out, /באורתופדיה או בפנימית/);
+  // the entry carries the launch offer, so the bar names it
+  assert.match(out, /class="announce"/);
+  assert.match(out, /ב<\/?[^>]*>?פנימית|בפנימית/);
 });
 
 test('no soon tracks: announce and closing render empty, markers kept', () => {
@@ -116,8 +120,9 @@ test('shipped pages are in sync with tracks.json', () => {
 
 test('coming-soon chips carry a non-colour marker (clock + words), live chips do not', () => {
   const out = render(real, page(ALL), 'he', 'x');
-  assert.match(out, /data-track="family-medicine" data-track-via="chip" data-pack="[^"]*"><svg class="hero-track-icon"[^]*?<\/svg>רפואת משפחה<svg class="hero-track-clock"[^]*?<\/svg><span class="hero-track-soon">· בקרוב<\/span><\/a>/);
+  assert.match(out, /data-track="geriatrics" data-track-via="chip" data-pack="[^"]*"><svg class="hero-track-icon"[^]*?<\/svg>גריאטריה<svg class="hero-track-clock"[^]*?<\/svg><span class="hero-track-soon">· בקרוב<\/span><\/a>/);
   assert.doesNotMatch(out, /data-track="nephrology" data-track-via="chip"[^]*?<\/svg>נפרולוגיה<svg/);
+  assert.doesNotMatch(out, /data-track="family-medicine" data-track-via="chip"[^]*?<\/svg>רפואת משפחה<svg/);
   assert.doesNotMatch(out, /data-track="pediatrics" data-track-via="chip"[^]*?<\/svg>רפואת ילדים<svg/);
 });
 
@@ -172,10 +177,10 @@ test('cardiology is live: a live card, out of the launch-price bar and the closi
   assert.match(html, /<article class="track track--live" id="track-cardiology">/);
   assert.match(html, /class="hero-track hero-track--live" href="#track-cardiology"/);
   assert.match(html, /href="\/nephrology"/);
-  // announce bar keeps today's text: launch price, FM only
-  assert.match(html, /הכנה לשלב א׳ ברפואת משפחה · מחיר השקה/);
+  // no soon track carries the launch offer any more (FM is live): no bar
+  assert.doesNotMatch(html, /class="announce"/);
   // the closing line names soon tracks only
-  assert.match(html, /מתכוננים לבחינה ברפואת משפחה, בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
+  assert.match(html, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
   assert.doesNotMatch(html, /בקרדיולוגיה\? <a href="#tracks">/);
 });
 
