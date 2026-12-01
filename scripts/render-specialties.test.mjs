@@ -18,7 +18,7 @@ const page = (id) => JSON.parse(read(`specialties/${id}.json`));
 // Every specialties/*.json page, so a new track is covered the day it is added.
 const PAGES = readdirSync(new URL('../specialties/', import.meta.url))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
-const SOON = ['family-medicine'];
+const SOON = ['geriatrics'];
 const render = (id, edit = (p, t) => {}) => {
   const p = page(id), t = track(id);
   edit(p, t);
@@ -30,12 +30,16 @@ const render = (id, edit = (p, t) => {}) => {
 const served = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
 const scripts = (html) => [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
 
-test('FM and peds regenerate with their own source, interest and events', () => {
+test('FM and peds regenerate with their own app links and events', () => {
   const fm = render('family-medicine');
-  assert.ok(fm.includes("source: 'landing_fm'"));
-  assert.ok(fm.includes("p_interest: 'family_medicine'"));
-  assert.ok(fm.includes('fm_signup'));
+  assert.ok(fm.includes('fm_hero'));
+  assert.ok(fm.includes('fm_closing'));
+  assert.ok(!fm.includes('landing_fm'));
   assert.ok(fm.includes('<link rel="canonical" href="https://meduxa.ai/family-medicine" />'));
+  // A page still waiting for its launch keeps the waitlist form, with its own source and interest.
+  const geri = render('geriatrics');
+  assert.ok(geri.includes("source: 'landing_geri'"));
+  assert.ok(geri.includes("p_interest: 'geriatrics'"));
   const peds = render('pediatrics');
   assert.ok(peds.includes('peds_hero'));
   assert.ok(peds.includes('peds_closing'));
@@ -168,14 +172,14 @@ test('sources are escaped and LTR-isolated', () => {
 });
 
 test('sources speak in the future tense on a page with no questions yet', () => {
-  const built = render('family-medicine');
+  const built = render('geriatrics');
   assert.ok(built.includes('על מה מבוססים ההסברים') && built.includes('שמהם לקוחים'));
-  const empty = render('family-medicine', (p) => { p.questions = []; delete p.examBased; });
+  const empty = render('geriatrics', (p) => { p.questions = []; delete p.examBased; });
   assert.ok(empty.includes('על מה יתבססו ההסברים') && empty.includes('שמהם יילקחו'));
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('family-medicine').signup; delete p.app; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; delete p.app; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -235,16 +239,19 @@ test('no placeholder survives', () => {
 
 test('validatePage rejects a soon page without signup and a live page without app links', () => {
   for (const id of PAGES) assert.doesNotThrow(() => validatePage(page(id), track(id)));
-  const soon = page('family-medicine'); delete soon.signup;
-  assert.throws(() => validatePage(soon, track('family-medicine')), /signup/);
-  const live = page('family-medicine'); live.mode = 'live'; delete live.signup;
-  assert.throws(() => validatePage(live, track('family-medicine')), /app/);
+  const soon = page('geriatrics'); delete soon.signup;
+  assert.throws(() => validatePage(soon, track('geriatrics')), /signup/);
+  const live = page('geriatrics'); live.mode = 'live'; delete live.signup;
+  assert.throws(() => validatePage(live, track('geriatrics')), /app/);
   live.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero' };
-  assert.throws(() => validatePage(live, track('family-medicine')), /hrefClosing/);
+  assert.throws(() => validatePage(live, track('geriatrics')), /hrefClosing/);
 });
 
-test('existing FM launch-price perk is kept', () => {
-  assert.ok(render('family-medicine').includes('מחיר השקה מיוחד'));
+test('FM is live: no launch-price copy and no waitlist form', () => {
+  const fm = render('family-medicine');
+  assert.ok(!fm.includes('מחיר השקה'));
+  assert.ok(!fm.includes('p_interest'));
+  assert.ok(fm.includes('פתוח עכשיו'));
 });
 
 // Beyond the brief: the cases the template rules and the review focus lean on.
@@ -278,7 +285,7 @@ test('a wrong option without a tutor line carries its reason, escaped', () => {
 });
 
 test('page text with markup characters is escaped, and the JS success line stays one string', () => {
-  const out = render('family-medicine', (p) => {
+  const out = render('geriatrics', (p) => {
     p.chip = 'a < b';
     p.signup.successText = "it's \\ </script>";
   });

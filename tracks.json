@@ -197,24 +197,25 @@
     },
     {
       "id": "family-medicine",
-      "status": "soon",
+      "status": "live",
       "icon": "family-medicine",
-      "launchOffer": true,
       "href": "/family-medicine",
       "pageLang": "he",
       "he": {
         "name": "רפואת משפחה",
         "inline": "רפואת משפחה",
         "stage": "שלב א׳",
-        "blurb": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ומחיר השקה לנרשמים מראש.",
-        "action": "הרשמה לעדכון"
+        "blurb": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
+        "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Family medicine",
         "inline": "family medicine",
         "stage": "Stage A",
-        "blurb": "Exam-style questions, answers explained with a quote from the source, and launch pricing for early sign-ups.",
-        "action": "Get notified"
+        "blurb": "Exam-style questions, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-14",
