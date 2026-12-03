@@ -37,3 +37,15 @@ test('Academy preserves shared consent, accessibility and catalog integration',(
   assert.match(read('scripts/check-live-discovery.mjs'),/['"]\/academy\/study-plan['"]/);
   assert.match(read('academy.css'),/prefers-reduced-motion/);
 });
+test('expanded learning and wellbeing guides remain discoverable and source-backed',()=>{
+  const guide=read('academy/study-plan.html'), wellbeing=read('academy/wellbeing.html'), hub=read('academy.html');
+  for(const text of ['מעדיפים לקרוא','ממוקד שאלות','מאוזן','High Yield','שליפה','חזרה']) assert.ok(guide.includes(text), text);
+  assert.ok(hub.includes('href="/academy/wellbeing"'));
+  assert.ok(guide.includes('href="/academy/wellbeing"'));
+  for(const url of ['https://www.who.int/europe/news-room/fact-sheets/item/physical-activity','https://www.cdc.gov/sleep/about/']) assert.ok(wellbeing.includes(url),url);
+  for (const range of ['18–60','150–300','75–150']) assert.ok(wellbeing.includes(`<bdi dir="ltr">${range}</bdi>`),range);
+  for(const text of ['פעילות גופנית','שינה','תורנות']) assert.ok(wellbeing.includes(text),text);
+  for(const value of ['lang="he"','dir="rtl"','src="/consent.js"','src="/attribution.js"','href="/accessibility"','href="https://meduxa.ai/academy/wellbeing"']) assert.ok(wellbeing.includes(value),value);
+  assert.ok(read('sitemap.xml').includes('<loc>https://meduxa.ai/academy/wellbeing</loc>'));
+  assert.ok(read('scripts/check-live-discovery.mjs').includes("'/academy/wellbeing'"));
+});
