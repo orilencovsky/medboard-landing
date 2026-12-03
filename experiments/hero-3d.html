@@ -324,6 +324,11 @@
   @media (prefers-reduced-transparency: reduce) {
     .fcard, .nav-pill { background: #0B1D38; backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
+  /* concept-only A/B switch for comparing on a phone */
+  .ab-switch { position: fixed; inset-inline-start: 12px; bottom: 12px; z-index: 50; display: flex; gap: 2px; padding: 3px;
+    border-radius: 999px; background: rgba(6, 14, 30, .82); border: 1px solid rgba(125, 211, 252, .2); font: 600 12px/1 system-ui, sans-serif; }
+  .ab-switch a { color: #9FB3C8; text-decoration: none; padding: 7px 12px; border-radius: 999px; }
+  .ab-switch a[aria-current] { background: #E6F2FF; color: #0B1A32; }
 </style>
 </head>
 <body>
@@ -717,6 +722,9 @@
    Tier comes from the head script: off = never downloaded. */
 const tier = window.__gfx || 'lite';
 const lite = tier !== 'full';
+// A/B: ?v=b = calm "studio" variant (brand X + glass card deck), default = original playful set
+const V = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
+document.querySelector(`.ab-switch a[data-v="${V}"]`)?.setAttribute('aria-current', 'page');
 const canvas = document.getElementById('stage');
 const hero = document.querySelector('.hero');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -766,10 +774,18 @@ async function boot() {
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
   camera.position.set(0, 0, 14);
 
-  scene.add(new THREE.AmbientLight(0x6B4CF0, .4));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 6); scene.add(key);
-  const rimC = new THREE.PointLight(0x22D3EE, 60, 30); rimC.position.set(6, -2, 4); scene.add(rimC);
-  const rimV = new THREE.PointLight(0x8B5CF6, 70, 30); rimV.position.set(-7, 3, 2); scene.add(rimV);
+  if (V === 'a') {
+    scene.add(new THREE.AmbientLight(0x6B4CF0, .4));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 6); scene.add(key);
+    const rimC = new THREE.PointLight(0x22D3EE, 60, 30); rimC.position.set(6, -2, 4); scene.add(rimC);
+    const rimV = new THREE.PointLight(0x8B5CF6, 70, 30); rimV.position.set(-7, 3, 2); scene.add(rimV);
+  } else {
+    // studio: one soft key, one cool rim from behind, no coloured fill
+    renderer.toneMappingExposure = .95;
+    scene.add(new THREE.AmbientLight(0xBFD4EA, .25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(-5, 7, 8); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x9FDcFF, 1.4); rim.position.set(6, 2, -6); scene.add(rim);
+  }
 
   /* ---------- materials ---------- */
   // full: MeshPhysicalMaterial (clearcoat = a second specular lobe per light, iridescence, transmission).
@@ -871,10 +887,71 @@ async function boot() {
   const L = -3.2;
   const world = new THREE.Group(); scene.add(world); // rotated by the pointer; lights stay put
   const items = [];
-  function add(obj, d, m, { spin = [.1, .2, 0], bob = .25, speed = 1, depth = 1 } = {}) {
-    obj.userData = { d, m, base: new THREE.Vector3(), spin, bob, speed, depth, phase: Math.random() * Math.PI * 2 };
+  // turn: absolute y-rotation driven by scroll (radians per viewport) instead of idle spin
+  function add(obj, d, m, { spin = [.1, .2, 0], bob = .25, speed = 1, depth = 1, turn = null } = {}) {
+    obj.userData = { d, m, base: new THREE.Vector3(), spin, bob, speed, depth, turn, rot0: obj.rotation.clone(), phase: Math.random() * Math.PI * 2 };
     world.add(obj); items.push(obj); return obj;
   }
+  if (V === 'b') {
+    /* Variant B: three objects' worth of meaning, one material family.
+       The real HTML question card is the top of a deck; two frosted plates fan
+       out behind it, and the brand X sits large off its upper corner. */
+    const satin = (color, extra = {}) => lite
+      ? new THREE.MeshStandardMaterial({ color, roughness: .38, metalness: .55, ...extra })
+      : new THREE.MeshPhysicalMaterial({ color, roughness: .34, metalness: .6, clearcoat: .35, clearcoatRoughness: .3, ...extra });
+    // smoked navy glass: the canvas is transparent, so real transmission has
+    // nothing behind it to refract and reads as a grey slab
+    const mFrost = lite
+      ? new THREE.MeshStandardMaterial({ color: 0x14294A, roughness: .3, metalness: .3, transparent: true, opacity: .7 })
+      : new THREE.MeshPhysicalMaterial({ color: 0x14294A, roughness: .28, metalness: .25, clearcoat: 1, clearcoatRoughness: .15, transparent: true, opacity: .72 });
+    const mEdge = new THREE.MeshBasicMaterial({ color: 0x7DD3FC, transparent: true, opacity: .28 });
+    const mInk  = new THREE.MeshBasicMaterial({ color: 0xBFD9F2, transparent: true, opacity: .1 });
+    const mAccent = new THREE.MeshStandardMaterial({ color: 0x22D3EE, emissive: 0x22D3EE, emissiveIntensity: .55, roughness: .3 });
+
+    function plate(w, h) {
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(new RoundedBoxGeometry(w, h, .07, lite ? 3 : 5, .14), mFrost));
+      // hairline rim so the plate reads on the dark ground without glow
+      const rim = new THREE.Mesh(new RoundedBoxGeometry(w + .03, h + .03, .02, 3, .15), mEdge);
+      rim.position.z = -.05; g.add(rim);
+      // faint "question" lines: a heading bar and four option rows
+      const bar = (bw, y, bh = .08) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mInk); m.position.set(w / 2 - .3 - bw / 2, y, .045); g.add(m); };
+      bar(w * .62, h / 2 - .45, .1); bar(w * .4, h / 2 - .7);
+      for (let i = 0; i < 4; i++) bar(w - .6, h / 2 - 1.2 - i * .42, .26);
+      return g;
+    }
+    function markB() {
+      const g = new THREE.Group(), k = 1 / 30;
+      const P = (x, y, z = 0) => new THREE.Vector3((x - 48) * k, (48 - y) * k, z);
+      const stroke = (pts, z) => {
+        const path = new THREE.CurvePath();
+        path.add(new THREE.CubicBezierCurve3(P(...pts[0], z), P(...pts[1]), P(...pts[2]), P(48, 48)));
+        path.add(new THREE.CubicBezierCurve3(P(48, 48), P(...pts[3]), P(...pts[4]), P(...pts[5], -z)));
+        return path;
+      };
+      const tube = (path, r, mat) => {
+        const m = new THREE.Mesh(new THREE.TubeGeometry(path, lite ? 80 : 140, r, lite ? 14 : 24), mat);
+        const capG = new THREE.SphereGeometry(r, lite ? 16 : 24, lite ? 12 : 16);
+        const a = new THREE.Mesh(capG, mat), b = new THREE.Mesh(capG, mat);
+        a.position.copy(path.getPoint(0)); b.position.copy(path.getPoint(1));
+        m.add(a, b); return m;
+      };
+      g.add(tube(stroke([[18, 22], [30, 26], [40, 36], [56, 60], [66, 70], [78, 74]], -.12), .1, satin(0x2B4F78)));
+      g.add(tube(stroke([[18, 74], [30, 70], [40, 60], [56, 36], [66, 26], [78, 22]], .12), .11, satin(0xD6E6F5, { metalness: .75, roughness: .28 })));
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 16), mAccent));
+      return g;
+    }
+    const calm = { spin: [0, 0, 0], bob: .07, speed: .35 };
+    // plates are a touch larger than the real card and fanned up-and-left,
+    // so their edges peek out from behind it like the rest of a deck
+    const p1 = plate(5.0, 5.0); p1.rotation.set(.04, .12, .09);
+    const p2 = plate(5.0, 5.0); p2.rotation.set(.06, .18, .19);
+    add(p1, [L - .3, .65, -1.4, 1],  [ 0, .5, -1.6, .9], { ...calm, depth: .5 });
+    add(p2, [L - .75, 1.15, -2.8, 1], [ -.15, 1.4, -3.0, .9], { ...calm, depth: .35, speed: .3 });
+    // the brand X tucks under the card's lower outer corner
+    const x = markB(); x.rotation.set(.12, -.35, 0);
+    add(x, [-4.75, -2.3, .4, 1.15], [-1.0, -4.3, .6, .85], { ...calm, bob: .1, depth: 1.0, turn: .9 });
+  } else {
   add(helix(),          [L - 1.6,  .4, -1.5, 1],    [-1.3, -2.2, -1.5, .62],  { spin: [0, .35, 0], bob: .2, depth: .6 });
   // pill: lifted from behind the question text (the real card is ~480px wide
   // now) so it peeks over the card's top corner nearest the copy instead
@@ -891,6 +968,7 @@ async function boot() {
   add(orb(mGlass, .55), [L + 2.6, -3.6, -1.5, 1],   [ 0.1, -5.2, -1.0, .8],   { bob: .4, depth: 1.0, speed: .8 });
   add(orb(mIri, .22),   [0.3,     3.8, -2.5, 1],    [ 1.6, -4.4, -2.0, .8],   { bob: .5, depth: .7, speed: 1.5 });
   add(pill(),           [9.5,    -4.2, -5.0, .55],  null,                     { spin: [.2, .3, .2], bob: .25, depth: .4 });
+  }
 
   let stacked = null;
   function layout() {
@@ -955,7 +1033,10 @@ async function boot() {
     for (const o of items) {
       if (!o.visible) continue;
       const u = o.userData;
-      if (!reduce) {
+      if (u.turn !== null) {
+        // scroll turns it; a slow sway keeps it alive at rest
+        o.rotation.y = u.rot0.y + (reduce ? 0 : sp * u.turn + Math.sin(t * .3 + u.phase) * .08);
+      } else if (!reduce) {
         o.rotation.x += u.spin[0] * .6 * dt; o.rotation.y += u.spin[1] * .6 * dt; o.rotation.z += u.spin[2] * .6 * dt;
       }
       o.position.x = u.base.x + mouse.x * u.depth * 1.1;
@@ -1066,5 +1147,6 @@ async function boot() {
   }
 }
 </script>
+<div class="ab-switch" role="group" aria-label="גרסת סצנה"><a href="?v=a" data-v="a">A</a><a href="?v=b" data-v="b">B</a></div>
 </body>
 </html>
