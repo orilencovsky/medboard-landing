@@ -64,3 +64,12 @@ test('study guide gives concrete specialty topics and distinct preparation phase
  for(const term of ['רפואה פנימית','נפרולוגיה','אי־ספיקת לב','סוכרת','פגיעה כלייתית חריפה','הפרעות נתרן','דיאליזה','כמה חודשים לפני','חודש לפני','שבוע לפני','יום לפני']) assert.ok(text.includes(term),term);
  for(const href of ['https://www.ima.org.il/Internship/Syllabus.aspx?SpId=1','https://www.ima.org.il/Internship/Syllabus.aspx?SpId=3']) assert.ok(text.includes(`href="${href}"`),href);
 });
+test('personal study method preserves the author’s stated sequence',()=>{
+ const text=read('academy/study-plan.html');
+ const block=text.match(/<section class="personal-method"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(block);
+ const steps=['קרדיולוגיה','זיהומיות','קריאה מעמיקה','שאלות כבר מההתחלה','מעבר שני','סיכומים','נקודות החלשות','סימולציות מלאות'];
+ let previous=-1;
+ for(const part of steps) { const current=block.indexOf(part); assert.ok(current>previous,part); previous=current; }
+ assert.ok(text.includes('href="#personal-method"'));
+});

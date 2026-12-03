@@ -30,3 +30,4 @@
 .brand .brand-name{color:#fff}
 .skip:focus{z-index:30}#main{scroll-margin-top:68px}
 @media(max-width:700px){#main{scroll-margin-top:60px}}
+.personal-method{margin:64px 0;padding:24px 28px;background:#0b2545;border:1px solid #1e4a6e;border-radius:16px}.article .personal-method h2{margin:0 0 16px}.personal-method p:last-child{margin-bottom:0}@media(max-width:700px){.personal-method{margin:48px 0;padding:20px}}
