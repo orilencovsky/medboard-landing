@@ -28,3 +28,5 @@
 @media(max-width:700px){.top .wrap{width:calc(100% - 32px);min-height:60px;flex-direction:row;align-items:center;padding:0}.brand svg{width:32px;height:32px}.brand-name,.brand-name span{font-size:18px}.nav{gap:8px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{font-size:14px;padding:8px 14px}.hero{padding:60px 0 56px}.article-toc{padding:20px}.article-toc ul{grid-template-columns:1fr}.article h2{scroll-margin-top:78px}}
 @media(forced-colors:active){.nav .nav-cta,.button{border:1px solid ButtonText}a:focus-visible{outline:2px solid Highlight}}
 .brand .brand-name{color:#fff}
+.skip:focus{z-index:30}#main{scroll-margin-top:68px}
+@media(max-width:700px){#main{scroll-margin-top:60px}}
