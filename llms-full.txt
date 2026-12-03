@@ -1,0 +1,36 @@
+# MeduXa.ai — Full Reference for AI Search & Assistants
+
+> MeduXa.ai (מדוקסה) is a medical education platform built by physicians for Israeli medical residents preparing for Stage A specialty board exams (בחינות התמחות שלב א׳) and sub-specialty board exams (בחינות על).
+
+## What Problem MeduXa Solves
+Traditional medical board question banks provide static questions and short explanations without personalized guidance. General-purpose AI chatbots can hallucinate medical facts or lack the exact exam context and authoritative textbook passages. MeduXa.ai combines both: a curated board-style question bank and a Socratic AI tutor constrained to verified primary medical sources.
+
+## Key Features
+1. **Exam-Style Question Bank (בנק שאלות):** Multiple-choice questions modeled on Israeli board exams, supporting both untimed practice mode (with hints) and full timed exam simulation.
+2. **Verbatim Source Citations (ציטוט מהמקור):** Every answer and explanation cites exact passages, chapters, and pages from official reference textbooks and clinical guidelines.
+3. **Socratic AI Tutor (מורה AI סוקרטי):** Available on every question; sees the question stem, the resident's selected option, and the underlying source passage to guide clinical reasoning step by step.
+4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
+5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents with an active study pack can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
+
+## Study Tracks & Sources
+
+### Live Tracks (Open Now)
+1. **Nephrology — Sub-specialty, Part A (נפרולוגיה):** https://meduxa.ai/nephrology | Sources: https://meduxa.ai/nephrology/sources (Brenner & Rector's The Kidney 11e, Johnson Comprehensive Clinical Nephrology 7e, Daugirdas Handbook of Dialysis 6e, Rose & Post, Danovitch, KDIGO, KDOQI, ISPD, UpToDate).
+2. **Pediatrics — Stage A (רפואת ילדים):** https://meduxa.ai/pediatrics | Sources: https://meduxa.ai/pediatrics/sources (Nelson Textbook of Pediatrics 22e, Israeli clinical guidelines, Ministry of Health immunization guide).
+3. **Cardiology — Sub-specialty, Parts A & B (קרדיולוגיה):** https://meduxa.ai/cardiology | Sources: https://meduxa.ai/cardiology/sources (Braunwald's Heart Disease 13e, ESC Guidelines, peer-reviewed journals).
+4. **Family Medicine — Stage A (רפואת משפחה):** https://meduxa.ai/family-medicine | Sources: https://meduxa.ai/family-medicine/sources (Goroll Primary Care Medicine 9e, Nelson 22e, AFP, IMA guidelines, GINA, GOLD, ADA 2026).
+
+### Upcoming Tracks (Waitlist Open)
+5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources.
+6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
+7. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
+8. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources.
+9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics.
+
+## Frequently Asked Questions (FAQ)
+- **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.
+- **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams, and every question undergoes specialist physician review before reaching learners.
+- **Can I verify explanations?** Yes. Every explanation includes a verbatim quote from the primary medical source so learners can verify every claim.
+- **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.
+- **Where can I see Israeli board exam dates?** https://meduxa.ai/exams lists IMA (הר״י) exam dates and links to each track.
+- **How can I contact MeduXa?** Email hello@meduxa.ai.

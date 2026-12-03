@@ -1,0 +1,34 @@
+# MeduXa.ai
+
+> MeduXa.ai (מדוקסה) is an AI-powered, science-backed preparation platform for Israeli medical residency board exams (Stage A / שלב א׳ and sub-specialty exams). It combines exam-style question banks, verbatim source-grounded explanations, spaced repetition, topic heatmaps, and a Socratic AI tutor.
+
+## Core Methodology
+- **Source-Grounded Truth:** Every question and explanation is anchored to official medical textbooks and clinical guidelines (with verbatim quotes and chapter/page citations), rather than unverified AI generation.
+- **Socratic AI Tutor:** Guides residents step-by-step with targeted questions using the exact textbook passage behind the question, instead of giving away flat answers.
+- **Cognitive Science:** Built around active recall, spaced repetition, interleaving, and topic-level mastery heatmaps.
+- **AI Assistant Integration:** Registered residents with an active study pack can connect MeduXa to Claude or ChatGPT via [MeduXa Connect](https://meduxa.ai/connect).
+
+## Live Study Tracks (Open Now)
+- [Nephrology (Sub-specialty, Part A)](https://meduxa.ai/nephrology) · [Sources](https://meduxa.ai/nephrology/sources)
+- [Pediatrics (Stage A)](https://meduxa.ai/pediatrics) · [Sources](https://meduxa.ai/pediatrics/sources)
+- [Cardiology (Sub-specialty, Parts A & B)](https://meduxa.ai/cardiology) · [Sources](https://meduxa.ai/cardiology/sources)
+- [Family Medicine (Stage A)](https://meduxa.ai/family-medicine) · [Sources](https://meduxa.ai/family-medicine/sources)
+
+## Upcoming Study Tracks (Early-Access Waitlist)
+- [Geriatrics (Stage A)](https://meduxa.ai/geriatrics) · [Sources](https://meduxa.ai/geriatrics/sources)
+- [Psychiatry (Stage A)](https://meduxa.ai/psychiatry) · [Sources](https://meduxa.ai/psychiatry/sources)
+- [Anesthesia (Stage A)](https://meduxa.ai/anesthesia) · [Sources](https://meduxa.ai/anesthesia/sources)
+- [Obstetrics & Gynecology (Stage A)](https://meduxa.ai/obgyn) · [Sources](https://meduxa.ai/obgyn/sources)
+- [Orthopedics (Stage A)](https://meduxa.ai/orthopedics)
+
+## Key Pages
+- [Hebrew Homepage](https://meduxa.ai/): Primary landing page for Israeli medical residents (RTL Hebrew).
+- [English Homepage](https://meduxa.ai/en): English overview of MeduXa.ai.
+- [Exam Dates & Syllabi](https://meduxa.ai/exams): Israeli Medical Association (IMA / הר״י) board exam schedule and track overview.
+- [MeduXa Connect (Claude & ChatGPT)](https://meduxa.ai/connect): Practice directly inside Claude or ChatGPT.
+- [Full AI Context](https://meduxa.ai/llms-full.txt): Detailed platform overview, FAQ, and specialty breakdown.
+- [Product App](https://app.meduxa.ai/?signup=1): Web application for registered residents.
+
+## Contact
+- Email: hello@meduxa.ai
+- Country: Israel
