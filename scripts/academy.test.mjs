@@ -49,3 +49,13 @@ test('expanded learning and wellbeing guides remain discoverable and source-back
   assert.ok(read('sitemap.xml').includes('<loc>https://meduxa.ai/academy/wellbeing</loc>'));
   assert.ok(read('scripts/check-live-discovery.mjs').includes("'/academy/wellbeing'"));
 });
+test('sample weekly schedule includes duties, rest, review and movement',()=>{
+ const text=read('academy/study-plan.html');
+ assert.match(text,/לוח שבועי לדוגמה/);
+ const block=text.match(/<div class="week-plan">([\s\S]*?)<\/div>/)?.[1];
+ assert.ok(block);
+ const headers=[...block.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>m[1]);
+ assert.deepEqual(headers,['יום א׳','יום ב׳ · תורנות','יום ג׳ · התאוששות','יום ד׳','יום ה׳','יום ו׳','יום שבת']);
+ for (const term of ['תורנות','התאוששות','חזרה','פעילות גופנית']) assert.ok(block.includes(term),term);
+ assert.match(block,/<bdi dir="ltr">19:00–20:00<\/bdi>/);
+});

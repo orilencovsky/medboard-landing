@@ -4,3 +4,5 @@
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 .study-options{display:grid;gap:0}.study-options section{border-top:1px solid var(--line);padding:14px 0}.study-options h3{font-size:1.25rem;margin:0 0 8px}.study-options p{margin:8px 0}.article strong{color:var(--text)}
+
+.week-plan{border-top:1px solid var(--line)}.week-plan section{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.week-plan h3{font-size:1rem;margin:.3em 0;color:var(--text)}.week-plan p{margin:0}.week-plan bdi{color:var(--cyan);font-variant-numeric:tabular-nums}@media(max-width:600px){.week-plan section{grid-template-columns:1fr;gap:4px}}
