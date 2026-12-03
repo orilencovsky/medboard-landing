@@ -31,3 +31,4 @@
 .skip:focus{z-index:30}#main{scroll-margin-top:68px}
 @media(max-width:700px){#main{scroll-margin-top:60px}}
 .personal-method{margin:64px 0;padding:24px 28px;background:#0b2545;border:1px solid #1e4a6e;border-radius:16px}.article .personal-method h2{margin:0 0 16px}.personal-method p:last-child{margin-bottom:0}@media(max-width:700px){.personal-method{margin:48px 0;padding:20px}}
+.overall-plan{margin:64px 0}.plan-steps{list-style:none;padding:0;margin:24px 0}.plan-steps li{margin:0;padding:22px 0;border-top:1px solid #1e4a6e}.plan-steps li:last-child{border-bottom:1px solid #1e4a6e}.plan-steps h3{font-size:1.15rem;margin:0 0 8px}.plan-steps p{margin:0}.plan-steps bdi{font-variant-numeric:tabular-nums;color:#67e8f9}
