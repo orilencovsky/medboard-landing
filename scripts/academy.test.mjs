@@ -18,3 +18,9 @@ test('Academy links to study guide, official exam information and specialty page
   assert.ok(read('academy/study-plan.html').includes('pubmed.ncbi.nlm.nih.gov/37615780/'));
   assert.ok(existsSync(new URL('../academy.css',import.meta.url)));
 });
+test('both Academy pages expose official syllabi and required footer links',()=>{
+  for(const file of ['academy.html','academy/study-plan.html']) {
+    const html=read(file);
+    for(const href of ['https://www.ima.org.il/Internship/Specializations.aspx','/privacy','/terms','/accessibility']) assert.ok(html.includes(`href="${href}"`),`${file}: ${href}`);
+  }
+});
