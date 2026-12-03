@@ -8,6 +8,9 @@ test('rejects fallback, wrong URL and locale',()=>{
   assert.throws(()=>validateResponse('/en',page('/')));
   assert.throws(()=>validateResponse('/cardiology/sources',page('/')));
   assert.doesNotThrow(()=>validateResponse('/en',page('/en')));
+  assert.throws(()=>validateResponse('/',ok('text/html',page('/').body.replace('MeduXa</title>', '</title>'))));
+  assert.throws(()=>validateResponse('/',ok('text/html',page('/').body.replace('<h1>MeduXa</h1>', '<h1></h1>'))));
+  assert.throws(()=>validateResponse('/',ok('text/html',page('/').body.replace('MeduXa</title>', 'Service unavailable</title>'))));
   assert.throws(()=>validateResponse('/',ok('text/html','<html lang=he><head><title>MeduXa</title><!-- <link rel=canonical href=https://meduxa.ai/> --></head></html>')));
   assert.throws(()=>validateResponse('/',page('/','<link rel=canonical href=https://example.com/>')));
 
