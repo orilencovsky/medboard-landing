@@ -59,3 +59,8 @@ test('sample weekly schedule includes duties, rest, review and movement',()=>{
  for (const term of ['תורנות','התאוששות','חזרה','פעילות גופנית']) assert.ok(block.includes(term),term);
  assert.match(block,/<bdi dir="ltr">19:00–20:00<\/bdi>/);
 });
+test('study guide gives concrete specialty topics and distinct preparation phases',()=>{
+ const text=read('academy/study-plan.html');
+ for(const term of ['רפואה פנימית','נפרולוגיה','אי־ספיקת לב','סוכרת','פגיעה כלייתית חריפה','הפרעות נתרן','דיאליזה','כמה חודשים לפני','חודש לפני','שבוע לפני','יום לפני']) assert.ok(text.includes(term),term);
+ for(const href of ['https://www.ima.org.il/Internship/Syllabus.aspx?SpId=1','https://www.ima.org.il/Internship/Syllabus.aspx?SpId=3']) assert.ok(text.includes(`href="${href}"`),href);
+});
