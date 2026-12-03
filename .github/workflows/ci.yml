@@ -40,6 +40,7 @@ jobs:
           node scripts/render-specialties.mjs --check
           node scripts/render-exams.mjs --check
           node scripts/render-tracks.mjs --check
+          node scripts/render-llms.mjs --check
           for id in obgyn pediatrics psychiatry anesthesia; do
             node scripts/build-sources-page.mjs "$id" --check
           done

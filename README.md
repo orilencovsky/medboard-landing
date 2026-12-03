@@ -789,3 +789,7 @@ page (`sourcesHref` in `specialties/<track>.json`) and the sitemap entry.
 ## License
 
 Private project. All rights reserved.
+
+### AI-readable public catalog
+
+After editing `tracks.json`, run `node scripts/render-llms.mjs` and commit both generated `llms` files. Run `node scripts/render-llms.mjs --check` to detect drift. Exam dates remain subject to confirmation with the IMA; these files do not establish indexing or AI citation.

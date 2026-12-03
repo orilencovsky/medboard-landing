@@ -1,36 +1,32 @@
-# MeduXa.ai — Full Reference for AI Search & Assistants
+# MeduXa.ai
 
-> MeduXa.ai (מדוקסה) is a medical education platform built by physicians for Israeli medical residents preparing for Stage A specialty board exams (בחינות התמחות שלב א׳) and sub-specialty board exams (בחינות על).
-
-## What Problem MeduXa Solves
-Traditional medical board question banks provide static questions and short explanations without personalized guidance. General-purpose AI chatbots can hallucinate medical facts or lack the exact exam context and authoritative textbook passages. MeduXa.ai combines both: a curated board-style question bank and a Socratic AI tutor constrained to verified primary medical sources.
-
-## Key Features
-1. **Exam-Style Question Bank (בנק שאלות):** Multiple-choice questions modeled on Israeli board exams, supporting both untimed practice mode (with hints) and full timed exam simulation.
-2. **Verbatim Source Citations (ציטוט מהמקור):** Every answer and explanation cites exact passages, chapters, and pages from official reference textbooks and clinical guidelines.
-3. **Socratic AI Tutor (מורה AI סוקרטי):** Available on every question; sees the question stem, the resident's selected option, and the underlying source passage to guide clinical reasoning step by step.
-4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
-5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents with an active study pack can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
+> MeduXa is a medical education platform for Israeli medical residency and subspecialty board exam preparation.
 
 ## Study Tracks & Sources
 
 ### Live Tracks (Open Now)
-1. **Nephrology — Sub-specialty, Part A (נפרולוגיה):** https://meduxa.ai/nephrology | Sources: https://meduxa.ai/nephrology/sources (Brenner & Rector's The Kidney 11e, Johnson Comprehensive Clinical Nephrology 7e, Daugirdas Handbook of Dialysis 6e, Rose & Post, Danovitch, KDIGO, KDOQI, ISPD, UpToDate).
-2. **Pediatrics — Stage A (רפואת ילדים):** https://meduxa.ai/pediatrics | Sources: https://meduxa.ai/pediatrics/sources (Nelson Textbook of Pediatrics 22e, Israeli clinical guidelines, Ministry of Health immunization guide).
-3. **Cardiology — Sub-specialty, Parts A & B (קרדיולוגיה):** https://meduxa.ai/cardiology | Sources: https://meduxa.ai/cardiology/sources (Braunwald's Heart Disease 13e, ESC Guidelines, peer-reviewed journals).
-4. **Family Medicine — Stage A (רפואת משפחה):** https://meduxa.ai/family-medicine | Sources: https://meduxa.ai/family-medicine/sources (Goroll Primary Care Medicine 9e, Nelson 22e, AFP, IMA guidelines, GINA, GOLD, ADA 2026).
+- [Nephrology — Sub-specialty, part A (נפרולוגיה)](https://meduxa.ai/nephrology) — Exam date: 2027-01-12 (verify with the IMA) | Sources: Brenner & Rector's The Kidney 11e; Johnson, Comprehensive Clinical Nephrology 7e; Daugirdas, Handbook of Dialysis 6e; Rose & Post, Clinical Physiology of Acid-Base and Electrolyte Disorders 5e; Danovitch, Handbook of Kidney Transplantation 7e; KDIGO; KDOQI; ISPD; נייר עמדה ישראלי ליתר לחץ דם 2026; UpToDate
+- [Pediatrics — Stage A (רפואת ילדים)](https://meduxa.ai/pediatrics) — Exam date: 2027-06-14 (verify with the IMA) | Sources: Nelson Textbook of Pediatrics 22e; הנחיות קליניות ישראליות עדכניות; תדריך החיסונים של משרד הבריאות
+- [Cardiology — Sub-specialty, parts A and B (קרדיולוגיה)](https://meduxa.ai/cardiology) — Exam date: 2026-12-15 (verify with the IMA) | Sources: Braunwald's Heart Disease 13e; ESC Guidelines; מאמרים עדכניים מכתבי עת (Eur Heart J, JACC, Circulation, JAMA)
+- [Family medicine — Stage A (רפואת משפחה)](https://meduxa.ai/family-medicine) — Exam date: 2027-06-14 (verify with the IMA) | Sources: Goroll, Primary Care Medicine 9e; Nelson Textbook of Pediatrics 22e; AFP review articles; הנחיות וניירות עמדה של ההסתדרות הרפואית; GINA; GOLD; ADA 2026; תדריך החיסונים של משרד הבריאות
 
 ### Upcoming Tracks (Waitlist Open)
-5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources.
-6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
-7. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
-8. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources.
-9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics.
+- [Geriatrics — Stage A (גריאטריה)](https://meduxa.ai/geriatrics) — Exam date: 2027-06-14 (verify with the IMA) | Sources: Hazzard's Geriatric Medicine and Gerontology 8e; Harrison's Principles of Internal Medicine 22e; פרסומי משרד הבריאות; מאמרים מכתבי עת
+- [Psychiatry — Stage A (פסיכיאטריה)](https://meduxa.ai/psychiatry) — Exam date: 2027-06-14 (verify with the IMA) | Sources: DSM-5 (American Psychiatric Association, 2013); Kaplan & Sadock's Comprehensive Textbook of Psychiatry; Kaplan & Sadock's Synopsis of Psychiatry; חוקי משרד הבריאות
+- [Anesthesia — Stage A (הרדמה)](https://meduxa.ai/anesthesia) — Exam date: 2027-06-22 (verify with the IMA) | Sources: Miller's Anesthesia 10e; Barash, Clinical Anesthesia; Marino, The ICU Book; Yao & Artusio's Anesthesiology: Problem-Oriented Patient Management; Kaplan's Cardiac Anesthesia; Hines & Jones, Stoelting's Anesthesia and Co-Existing Disease; Jaffe, Anesthesiologist's Manual of Surgical Procedures; Chestnut's Obstetric Anesthesia: Principles and Practice; Hadzic's Textbook of Regional Anesthesia and Acute Pain Management; Cote, A Practice of Anesthesia for Infants and Children; Cottrell and Patel's Neuroanesthesia; Ehrenwerth, Anesthesia Equipment
+- [Obstetrics and gynecology — Stage A (מיילדות וגינקולוגיה)](https://meduxa.ai/obgyn) — Exam date: 2027-06-02 (verify with the IMA) | Sources: Gabbe's Obstetrics: Normal and Problem Pregnancies 9e; Berek & Novak's Gynecology 17e; Speroff's Clinical Gynecologic Endocrinology and Infertility 10e
+- [Orthopedics — Stage A (אורתופדיה)](https://meduxa.ai/orthopedics) — Sources: Miller's Review of Orthopaedics 8e; Campbell's Operative Orthopaedics 14e
 
 ## Frequently Asked Questions (FAQ)
-- **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.
-- **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams, and every question undergoes specialist physician review before reaching learners.
-- **Can I verify explanations?** Yes. Every explanation includes a verbatim quote from the primary medical source so learners can verify every claim.
-- **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.
-- **Where can I see Israeli board exam dates?** https://meduxa.ai/exams lists IMA (הר״י) exam dates and links to each track.
-- **How can I contact MeduXa?** Email hello@meduxa.ai.
+- **Where can I find exam dates?** See [exam dates](https://meduxa.ai/exams) and confirm with the Israeli Medical Association.
+- **How do I access a study pack?** See the relevant track page for access and terms.
+- **How can I connect an AI assistant?** See [MeduXa Connect](https://meduxa.ai/connect).
+
+
+## Key Pages
+- [Hebrew homepage](https://meduxa.ai/)
+- [English homepage](https://meduxa.ai/en)
+- [Exam dates and syllabi](https://meduxa.ai/exams)
+- [MeduXa Connect](https://meduxa.ai/connect)
+
+For access and current terms, consult each study track page. Exam dates should be confirmed with the Israeli Medical Association.
