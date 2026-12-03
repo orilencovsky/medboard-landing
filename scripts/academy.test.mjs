@@ -84,3 +84,9 @@ test('overall example provides four accessible calendar tables covering sixteen 
  for (const value of ['קרדיולוגיה','זיהומיות','מעבר שני','חולשות','סימולציה','תורנות','התאוששות']) assert.ok(block.includes(value),value);
  assert.ok(text.includes('href="#overall-plan"'));
 });
+test('calendar gives concrete learning subtopics and simulation follow-up',()=>{
+ const block=read('academy/study-plan.html').match(/<section class="overall-plan"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(block);
+ assert.equal((block.match(/class="cal-detail"/g)||[]).length,48);
+ for(const part of ['פרפור פרוזדורים','דלקת ריאות','נוגדי חיידקים','סוכרת','פגיעה כלייתית חריפה','הפרעות נתרן','ניהול זמן','ניחושים']) assert.ok(block.includes(part),part);
+});
