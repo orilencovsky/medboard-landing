@@ -25,7 +25,7 @@ Traditional medical board question banks provide static questions and short expl
 6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
 7. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
 8. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources.
-9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics.
+9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics | Sources: https://meduxa.ai/orthopedics/sources.
 
 ## Frequently Asked Questions (FAQ)
 - **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.

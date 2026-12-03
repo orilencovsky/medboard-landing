@@ -422,6 +422,12 @@
   .ok-box, .err { animation: swap-in .3s var(--ease) both; }
   .back { margin: 20px 0 0; font-size: 15px; color: var(--t3); }
 
+  .other-tracks { border-top: 1px solid var(--line); background: var(--ink); padding: 24px 0; }
+  .other-tracks-in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; color: var(--t3); }
+  .other-tracks-label { font-weight: 600; color: var(--t2); }
+  .other-tracks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan-soft); font-weight: 500; }
+  .other-tracks a:hover { color: #fff; text-decoration: underline; }
+
   footer { background: var(--foot); padding: 36px 0; }
   .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
   .foot .word b, .foot .word i { font-size: 17px; }
@@ -848,6 +854,15 @@
         <p class="signup-for"><strong>הכנה לשלב א׳ ברפואת ילדים</strong> פתוחה עכשיו באפליקציה.</p>
         <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=peds_closing" data-peds-cta="closing">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
+    </div>
+  </section>
+  <section class="other-tracks" aria-label="מסלולים פתוחים ב-MeduXa">
+    <div class="wrap other-tracks-in">
+      <span class="other-tracks-label">מסלולים פתוחים להכנה:</span>
+      <a href="/nephrology" data-peds-cta="other_track">נפרולוגיה</a>
+      <a href="/cardiology" data-peds-cta="other_track">קרדיולוגיה</a>
+      <a href="/family-medicine" data-peds-cta="other_track">רפואת משפחה</a>
+      <a href="/#tracks" data-peds-cta="all_tracks">כל המסלולים</a>
     </div>
   </section>
 </main>

@@ -191,6 +191,37 @@ const CONTENT = {
     closingHtml: (launch) => `<strong>ההכנה לשלב א׳ בהרדמה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
     closingButton: 'הרשמה לעדכון',
   },
+  orthopedics: {
+    title: 'מקורות להכנה לשלב א׳ באורתופדיה | MeduXa.ai',
+    description: "על אילו מקורות מבוססות השאלות לשלב א׳ באורתופדיה ב-MeduXa: Miller's Review of Orthopaedics ו-Campbell's Operative Orthopaedics, וקישור לסילבוס וללוח הבחינות של הר״י.",
+    ogDescription: "שני ספרי לימוד: המקורות שמהם יילקחו ההסברים והציטוטים בשאלות לשלב א׳ באורתופדיה ב-MeduXa.",
+    ogImageAlt: 'MeduXa.ai: מקורות להכנה לשלב א׳ באורתופדיה',
+    h1: 'המקורות להכנה לשלב א׳ באורתופדיה',
+    lead: 'על אלה יתבססו ההסברים והציטוטים בשאלות לשלב א׳ באורתופדיה ב-MeduXa. לכל תשובה יש הסבר שמגובה בציטוט מילה במילה מהמקור, כדי שתוכלו לבדוק כל טענה בעצמכם.',
+    sourcesIntro: 'שני ספרי לימוד.',
+    groups: [
+      { title: null, items: [
+        { source: "Miller's Review of Orthopaedics 8e", icon: 'ph-book-open', text: 'ספר סקירה להכנה לבחינות באורתופדיה.' },
+        { source: "Campbell's Operative Orthopaedics 14e", icon: 'ph-book-open', text: 'ספר לימוד בכירורגיה אורתופדית.' },
+      ] },
+    ],
+    factsTitle: 'על הרשימה, על הסילבוס ועל הבחינה',
+    syllabusUrl: 'https://www.ima.org.il/Internship/Syllabus.aspx?SpId=22',
+    facts: ({ dmy, imaLink, imaSpecialty, examName, syllabusLink }) => [
+      `<p><strong>זו הרשימה של MeduXa, לא רשימה רשמית.</strong> מאלה יילקחו ההסברים והציטוטים בשאלות לאורתופדיה אצלנו. את הפרטים הרשמיים על הבחינה מפרסמת ההסתדרות הרפואית, ב${imaLink}.</p>`,
+      `<p><strong>הסילבוס הרשמי.</strong> את הסילבוס של אורתופדיה מפרסמת ההסתדרות הרפואית, ב${syllabusLink}.</p>`,
+      dmy
+        ? `<p data-exam-fact><strong>מועד הבחינה.</strong> ${examName} באורתופדיה תתקיים ב-<span class="ltr-iso">${dmy}</span>, לפי לוח הר״י.</p>`
+        : `<p><strong>מועד הבחינה.</strong> מועד ${examName} באורתופדיה טרם פורסם ב${imaLink}.</p>`,
+      `<p><strong>השם בלוח הר״י.</strong> בלוח הר״י המקצוע נקרא ${imaSpecialty}.</p>`,
+    ],
+    pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד אורתופדיה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
+    noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
+    moreText: 'עוד על ההכנה לאורתופדיה',
+    closingTitle: 'עדכון במייל כשההכנה תיפתח',
+    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ באורתופדיה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
+    closingButton: 'הרשמה לעדכון',
+  },
 };
 
 // The launch-price promise, worded as on /family-medicine/sources. Added to the
@@ -246,9 +277,9 @@ export function buildSourcesPage(id, read = (p) => readFileSync(join(root, p), '
   if (track.status !== 'soon' && !(track.status === 'live' && spec.app)) throw new Error(`${id} is ${track.status}: this script builds pages for "soon" or live-with-app tracks`);
   const prefix = spec.prefix || PREFIX[id];
   if (!/^[a-z]+$/.test(prefix || '')) throw new Error(`no analytics prefix for ${id}`);
-  const DATE = track.exam.date;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE || '')) throw new Error(`${id} has no exam date in tracks.json`);
-  const DMY = DATE.split('-').reverse().join('.');
+  const DATE = track.exam.date || null;
+  if (DATE !== null && !/^\d{4}-\d{2}-\d{2}$/.test(DATE)) throw new Error(`${id} has an invalid exam date in tracks.json`);
+  const DMY = DATE ? DATE.split('-').reverse().join('.') : null;
   const href = track.href;
   const URL_ = `https://meduxa.ai${href}/sources`;
   const cta = `data-${prefix}-cta`;
@@ -311,7 +342,7 @@ export function buildSourcesPage(id, read = (p) => readFileSync(join(root, p), '
       { '@type': 'ListItem', position: 2, name: crumb, item: `https://meduxa.ai${href}` },
       { '@type': 'ListItem', position: 3, name: 'מקורות', item: URL_ } ] }),
   ].join('\n');
-  swap(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n<script type="application\/ld\+json">[\s\S]*?<\/script>/, blocks);
+  swap(/(?:<script type="application\/ld\+json">[\s\S]*?<\/script>\n)+/, blocks + '\n');
   swap(/<\/style>(?![\s\S]*<\/style>)/, `
   /* ${href}/sources: a reading page. A short hero without the video, the
      sources as cards, one citation line as an example, then the exam facts.
@@ -366,8 +397,8 @@ ${extraCss(c)}</style>`);
   const footer = src.slice(src.indexOf('</main>') + '</main>'.length, src.indexOf('<script>', src.indexOf('<footer>')));
   let script = src.slice(src.indexOf('<script>', src.indexOf('<footer>')));
   const q0 = script.indexOf('  // Sample questions.'), q1 = script.indexOf('  // Exam countdown.');
-  if (q0 < 0 || q1 < q0) throw new Error('sample-question markers');
-  script = script.slice(0, q0) + script.slice(q1);
+  if (q1 < 0 || q0 > q1) throw new Error('sample-question markers');
+  if (q0 >= 0) script = script.slice(0, q0) + script.slice(q1);
   const cut = script.indexOf('  // Hero background pin');
   if (cut < 0) throw new Error('hero pin marker');
   script = script.slice(0, cut).replace(/\s*$/, '\n\n') + '</script>\n</body>\n</html>\n';
@@ -444,11 +475,14 @@ ${g.items.map(card).join('\n')}
         </div>
         <h1 class="enter" style="--i:1">${esc(c.h1)}</h1>
         <p class="lead enter" style="--i:2">${esc(c.lead)}</p>
-        <div class="countdown enter" style="--i:3" data-exam-date="${DATE}">
+${DATE ? `        <div class="countdown enter" style="--i:3" data-exam-date="${DATE}">
           <p class="cd-days" hidden><b data-days></b> <span data-cd-unit></span></p>
           <p class="cd-exam">${esc(track.exam.nameHe)} · <span class="ltr-iso">${DMY}</span></p>
           <p class="cd-note"><a href="${track.exam.url}" target="_blank" rel="noopener">לפי לוח הבחינות של הר״י · המועד עשוי להשתנות</a> · <a href="/exams">כל מועדי הבחינות</a></p>
-        </div>
+        </div>` : `        <div class="countdown pending enter" style="--i:3">
+          <p class="cd-exam">${esc(track.exam.nameHe)} · מועד הבחינה טרם פורסם</p>
+          <p class="cd-note"><a href="${track.exam.url}" target="_blank" rel="noopener">לוח הבחינות של הר״י</a> · <a href="/exams">כל מועדי הבחינות</a></p>
+        </div>`}
       </div>
     </div>
   </header>

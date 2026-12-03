@@ -418,6 +418,12 @@
   .ok-box, .err { animation: swap-in .3s var(--ease) both; }
   .back { margin: 20px 0 0; font-size: 15px; color: var(--t3); }
 
+  .other-tracks { border-top: 1px solid var(--line); background: var(--ink); padding: 24px 0; }
+  .other-tracks-in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; color: var(--t3); }
+  .other-tracks-label { font-weight: 600; color: var(--t2); }
+  .other-tracks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan-soft); font-weight: 500; }
+  .other-tracks a:hover { color: #fff; text-decoration: underline; }
+
   footer { background: var(--foot); padding: 36px 0; }
   .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
   .foot .word b, .foot .word i { font-size: 17px; }
@@ -863,6 +869,16 @@
         </form>
         <span id="notifyMsg" role="status" aria-live="polite"></span>
       </div>
+    </div>
+  </section>
+  <section class="other-tracks" aria-label="מסלולים פתוחים ב-MeduXa">
+    <div class="wrap other-tracks-in">
+      <span class="other-tracks-label">מסלולים פתוחים להכנה:</span>
+      <a href="/nephrology" data-geri-cta="other_track">נפרולוגיה</a>
+      <a href="/pediatrics" data-geri-cta="other_track">רפואת ילדים</a>
+      <a href="/cardiology" data-geri-cta="other_track">קרדיולוגיה</a>
+      <a href="/family-medicine" data-geri-cta="other_track">רפואת משפחה</a>
+      <a href="/#tracks" data-geri-cta="all_tracks">כל המסלולים</a>
     </div>
   </section>
 </main>

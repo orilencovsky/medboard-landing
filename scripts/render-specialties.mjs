@@ -34,6 +34,7 @@ import { daysUntil, countdownState } from './countdown.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://meduxa.ai';
+const DEFAULT_TRACKS = JSON.parse(readFileSync(join(root, 'tracks.json'), 'utf8')).tracks;
 const KEYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 const MAX_QUESTIONS = 5;
 const TEXT = ['title', 'description', 'ogDescription', 'ogImage', 'ogImageAlt', 'chip', 'heroStage', 'lead',
@@ -311,7 +312,17 @@ export function jsonLd(page, track) {
     .join('\n');
 }
 
-export function renderPage(template, page, track) {
+function otherLive(track, prefix, allTracks) {
+  const peers = allTracks.filter((t) => t.status === 'live' && t.id !== track.id);
+  const cta = `data-${esc(prefix)}-cta="other_track"`;
+  return [
+    '<span class="other-tracks-label">מסלולים פתוחים להכנה:</span>',
+    ...peers.map((t) => `<a href="${esc(t.href)}" ${cta}>${esc(t.he.name)}</a>`),
+    `<a href="/#tracks" data-${esc(prefix)}-cta="all_tracks">כל המסלולים</a>`,
+  ].join('\n');
+}
+
+export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   validatePage(page, track);
   const signup = page.signup || {};
   const view = {
@@ -328,6 +339,7 @@ export function renderPage(template, page, track) {
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
     successJs: signup.successText ? jsStr(signup.successText) : '',
+    otherLive: otherLive(track, page.prefix, allTracks),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };

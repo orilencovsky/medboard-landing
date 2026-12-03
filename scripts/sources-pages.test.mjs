@@ -94,6 +94,14 @@ const PAGES = [
       'Cote, A Practice of Anesthesia for Infants and Children', "Cottrell and Patel's Neuroanesthesia", 'Ehrenwerth, Anesthesia Equipment',
       'Chapter 44: Perioperative Acid–Base Balance', 'נסו את השאלה'],
   },
+  {
+    id: 'orthopedics', crumb: 'אורתופדיה', expertReview: false, built: true,
+    syllabus: 'https://www.ima.org.il/Internship/Syllabus.aspx?SpId=22',
+    sources: ["Miller's Review of Orthopaedics 8e", "Campbell's Operative Orthopaedics 14e"],
+    shows: ["Miller's Review of Orthopaedics, מהדורה 8", 'ספר סקירה להכנה לבחינות באורתופדיה.',
+      "Campbell's Operative Orthopaedics, מהדורה 14", 'ספר לימוד בכירורגיה אורתופדית.',
+      'בלוח הר״י המקצוע נקרא כירורגיה אורתופדית'],
+  },
 ];
 
 for (const cfg of PAGES) {
@@ -107,6 +115,7 @@ for (const cfg of PAGES) {
     assert.ok(page.includes(`<link rel="canonical" href="${url}" />`));
     assert.ok(page.includes('<meta name="robots" content="index, follow" />'));
     assert.equal(page.match(/<h1\b/g).length, 1);
+    assert.equal(ld.length, 2);
     assert.equal(ld.find((b) => b['@type'] === 'WebPage').url, url);
     const crumbs = ld.find((b) => b['@type'] === 'BreadcrumbList').itemListElement;
     assert.deepEqual(crumbs.map((c) => c.item), ['https://meduxa.ai/', `https://meduxa.ai/${cfg.id}`, url]);
@@ -114,10 +123,15 @@ for (const cfg of PAGES) {
   });
 
   test(`${cfg.id}/sources: exam exactly as tracks.json has it`, () => {
-    assert.ok(page.includes(`data-exam-date="${track.exam.date}"`), 'countdown date drifted from tracks.json');
     assert.ok(text.includes(track.exam.nameHe), 'exam name drifted from tracks.json');
-    assert.ok(text.includes(dmy(track.exam.date)), 'visible exam date drifted from tracks.json');
     assert.ok(page.includes(track.exam.url));
+    if (!track.exam.date) {
+      assert.ok(text.includes('מועד הבחינה טרם פורסם'), 'undated track must say its exam date is not published yet');
+      assert.ok(!page.includes('data-exam-date='), 'undated track must not carry data-exam-date');
+      return;
+    }
+    assert.ok(page.includes(`data-exam-date="${track.exam.date}"`), 'countdown date drifted from tracks.json');
+    assert.ok(text.includes(dmy(track.exam.date)), 'visible exam date drifted from tracks.json');
     // The dated sentence outside the countdown must be hideable after the
     // exam, and must itself carry the current date (the hero line alone
     // would satisfy a page-wide check).
@@ -173,9 +187,12 @@ for (const cfg of PAGES) {
   // show no date but its own exam's (and any date inside the exam name).
   test(`${cfg.id}/sources: shows no date but the track's own exam date`, () => {
     const body = visible(page.slice(page.indexOf('<body>')));
-    const allowed = new Set([dmy(track.exam.date), ...(track.exam.nameHe.match(/\d{2}\.\d{2}\.\d{4}/g) || [])]);
+    const allowed = new Set([
+      ...(track.exam.date ? [dmy(track.exam.date)] : []),
+      ...(track.exam.nameHe.match(/\d{2}\.\d{2}\.\d{4}/g) || []),
+    ]);
     for (const [d] of body.matchAll(/\d{2}\.\d{2}\.\d{4}/g)) assert.ok(allowed.has(d), `${d} is not ${cfg.id}'s exam date`);
-    assert.equal(page.match(/data-exam-date="/g).length, 1, 'one countdown per page');
+    assert.equal((page.match(/data-exam-date="/g) || []).length, track.exam.date ? 1 : 0, 'countdown count');
   });
 
   // A citation shown as an example is one the track's sample questions really carry.

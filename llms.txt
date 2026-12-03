@@ -19,7 +19,7 @@
 - [Psychiatry (Stage A)](https://meduxa.ai/psychiatry) · [Sources](https://meduxa.ai/psychiatry/sources)
 - [Anesthesia (Stage A)](https://meduxa.ai/anesthesia) · [Sources](https://meduxa.ai/anesthesia/sources)
 - [Obstetrics & Gynecology (Stage A)](https://meduxa.ai/obgyn) · [Sources](https://meduxa.ai/obgyn/sources)
-- [Orthopedics (Stage A)](https://meduxa.ai/orthopedics)
+- [Orthopedics (Stage A)](https://meduxa.ai/orthopedics) · [Sources](https://meduxa.ai/orthopedics/sources)
 
 ## Key Pages
 - [Hebrew Homepage](https://meduxa.ai/): Primary landing page for Israeli medical residents (RTL Hebrew).
