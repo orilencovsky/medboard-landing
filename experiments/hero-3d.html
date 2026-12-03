@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>MeduXa.ai | קונספט עיצוב תלת־ממדי</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 5 faces only: Hebrew 300/400/600/700 + Mono 500 (each face = a Hebrew and/or Latin subset file) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- Content starts hidden only when JS runs, so a blocked CDN or a JS error
+     never leaves the page blank.
+     Graphics tier is decided here, before first paint, so CSS can react to it:
+       off  = no WebGL at all (Save-Data, 2G, <=2 GB RAM, <=2 cores): three.js is never downloaded
+       lite = anything with a touchscreen, narrow, <=4 GB or <=4 cores: cheap materials, DPR <= 1.5, no card blur
+       full = fine-pointer desktops: clearcoat + real transmission glass, DPR <= 2
+     deviceMemory / connection are Chrome-only; where missing, the test is simply skipped
+     and the runtime frame-time governor in the 3D module covers for it. -->
+<script>
+(function () {
+  var d = document.documentElement, n = navigator, tier = 'full';
+  d.classList.add('js');
+  try {
+    var c = n.connection || {}, mem = n.deviceMemory, cores = n.hardwareConcurrency;
+    if (c.saveData || /2g$/.test(c.effectiveType || '') || mem <= 2 || cores <= 2) tier = 'off';
+    else if (matchMedia('(any-pointer: coarse)').matches || n.maxTouchPoints > 0 || innerWidth < 720 || mem <= 4 || cores <= 4) tier = 'lite';
+  } catch (e) { tier = 'lite'; }
+  window.__gfx = tier;
+  d.classList.add('gfx-' + tier);
+})();
+</script>
+<style>
+  :root {
+    --bg: #040B18;
+    --bg-2: #061225;
+    --ink: #EAF4FF;
+    --ink-2: #9FB8D0;
+    --ink-3: #6B95B5;
+    --cyan: #22D3EE;
+    --sky: #7DD3FC;
+    --violet: #6B4CF0;
+    --violet-2: #4A38C9;
+    --line: rgba(125, 211, 252, .14);
+    --glass: rgba(14, 30, 56, .56);
+    /* shape lock: surfaces 20, controls 12, rows inside a surface 10, eyebrow pill full */
+    --r-surface: 20px;
+    --r-control: 12px;
+    --r-inner: 10px;
+    /* motion tokens */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  * { box-sizing: border-box; }
+  /* clip on both: no scroll container is created (unlike hidden on body alone),
+     and iOS cannot pan sideways. `hidden` stays as the pre-clip fallback. */
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+  /* one mono face (500) is loaded; it serves labels and the big figures alike */
+  .mono { font-family: 'IBM Plex Mono', monospace; font-weight: 500; direction: ltr; unicode-bidi: isolate; }
+
+  /* ---------- 3D stage ---------- */
+  /* lvh: sized for the largest mobile viewport so the URL bar showing/hiding
+     never forces a WebGL buffer resize. Opacity is driven from the render loop
+     (load fade-in x scroll fade-out). */
+  #stage { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; opacity: 0; }
+  .glow { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60vw 50vh at 22% 30%, rgba(107, 76, 240, .14), transparent 70%),
+      radial-gradient(50vw 45vh at 80% 75%, rgba(34, 211, 238, .08), transparent 70%),
+      radial-gradient(90vw 70vh at 50% 120%, rgba(74, 56, 201, .16), transparent 70%); }
+  /* normal blend: overlay blending a full-screen layer over a canvas that
+     repaints every frame costs a full-viewport composite per frame */
+  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  main, nav, footer { position: relative; z-index: 2; }
+
+  /* ---------- nav ---------- */
+  nav { position: fixed; top: 16px; inset-inline: 0; z-index: 10; display: flex; justify-content: center; padding: 0 16px; }
+  .nav-pill { display: flex; align-items: center; gap: 28px; width: min(1132px, 100%); padding-block: 10px; padding-inline: 20px 10px; border-radius: 16px;
+    background: rgba(6, 18, 37, .62); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+  /* 44px tap target without growing the pill: the extra height is pulled back with negative margins */
+  .logo { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin: -9px -8px; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+  .logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 24px; margin-inline-start: auto; font-size: 15px; color: var(--ink-2); }
+  .nav-links a { transition: color 150ms ease; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: var(--r-control); font-weight: 700; white-space: nowrap;
+    transition: transform 160ms var(--ease-out), box-shadow 200ms ease, background-color 200ms ease, border-color 200ms ease; }
+  .btn-primary { background: linear-gradient(135deg, var(--violet-2), var(--violet)); color: #fff; padding: 11px 22px; box-shadow: 0 8px 20px -6px rgba(1, 5, 14, .7), inset 0 1px 0 rgba(255,255,255,.18); }
+  .btn-lg { padding: 16px 32px; font-size: 18px; }
+  .btn-ghost { padding: 15px 28px; font-size: 18px; font-weight: 600; border: 1px solid rgba(125, 211, 252, .28); color: var(--sky); background: rgba(255,255,255,.02); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -8px rgba(1, 5, 14, .8), inset 0 1px 0 rgba(255,255,255,.24); }
+    .btn-ghost:hover { background-color: rgba(125, 211, 252, .07); border-color: rgba(125, 211, 252, .45); }
+  }
+  /* after the hover block so press always wins over hover */
+  .btn:active { transform: scale(.97); transition-duration: 100ms; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 40px; width: min(1180px, 100%); margin: 0 auto; padding: 112px 24px 72px; }
+  .eyebrow { display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 100px; border: 1px solid rgba(34, 211, 238, .26); background: rgba(34, 211, 238, .06); font-size: 14px; font-weight: 400; color: var(--sky); }
+  h1 { font-size: clamp(40px, 5.4vw, 74px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; margin: 24px 0 20px; text-wrap: balance; }
+  h1 .soft { display: block; font-weight: 300; color: var(--ink-2); }
+  h1 .accent, h2 .accent { color: var(--sky); }
+  .sub { font-size: 19px; line-height: 1.65; color: var(--ink-2); max-width: 30em; margin: 0 0 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* top-aligned with the card column (see .float-zone); the offset lines the
+     headline up with the card's question instead of the zone's empty top band */
+  .hero-copy { padding-top: 64px; }
+
+  /* floating cards over the 3D scene. Three transform channels compose
+     without fighting: `transform` = pointer parallax (JS), `translate` = idle
+     bob (CSS), `scale`/opacity = entrance (WAAPI). */
+  /* The zone is sized by the real question card, which sits in flow and grows
+     as it is answered; the decorative cards are absolute and live in the
+     padding bands above and below it, so they can never cover its controls.
+     Top-aligned (as is the copy) so that growth only ever extends downward:
+     a centred column would slide the card up under the visitor's pointer. */
+  .float-zone { position: relative; align-self: start; padding: 80px 0 72px; perspective: 1200px; }
+  .fcard { position: absolute; border-radius: var(--r-surface); background: var(--glass); border: 1px solid rgba(125, 211, 252, .18);
+    backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3);
+    box-shadow: 0 30px 60px -24px rgba(1, 5, 14, .7), inset 0 1px 0 rgba(255,255,255,.08);
+    will-change: transform; }
+  /* lite tier: a blur sampled from a canvas that repaints every frame is the
+     single most expensive thing on the page for a phone GPU. Solid glass instead. */
+  .gfx-lite .fcard { background: rgba(11, 26, 50, .9); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .fcard .inner { padding: 16px 18px; }
+  /* ---------- real demo question card (ported from index.html) ----------
+     Same markup, classes and behaviour as the production hero card; only the
+     surface is re-skinned to this page's glass. It is deliberately NOT an
+     .fcard: no bob, no pointer parallax, no absolute positioning, so it never
+     moves while someone is reading or clicking it. Its glass is denser than the
+     decorative cards' because body text sits on it over the moving 3D scene. */
+  .qcard { position: relative; z-index: 1; width: min(480px, 100%); margin-inline: auto;
+    display: flex; flex-direction: column; gap: 16px; padding: 26px;
+    border-radius: var(--r-surface); background: rgba(9, 22, 44, .82); border: 1px solid rgba(125, 211, 252, .18);
+    backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow: 0 30px 80px -20px rgba(1, 5, 14, .75), inset 0 1px 0 rgba(255,255,255,.08); }
+  .gfx-lite .qcard { background: rgba(10, 24, 46, .94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Latin numerals and units inside Hebrew sentences, kept from reordering. */
+  .ltr-iso { direction: ltr; unicode-bidi: isolate; }
+  .qcard .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .qcard .q-id { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; color: var(--ink-3); direction: ltr; }
+  .qcard .q-due { font-size: 13px; font-weight: 600; color: #5EEAD4; }
+  .qcard [data-mq-demo-q] { font-size: 18px; font-weight: 600; color: #E2F4FD; line-height: 1.6; }
+  .qcard [data-mq-demo-opts] { display: flex; flex-direction: column; gap: 10px; }
+  /* mono labels: production asks for 400; the one mono face loaded here is 500 */
+  .qcard .q-mono-lbl { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: .04em; color: var(--ink-3); }
+
+  .qopt { border: 1px solid rgba(125, 211, 252, .2); border-radius: var(--r-inner); padding: 12px 16px; font-size: 15px; color: #B8D4EA; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .qopt:hover { border-color: rgba(125, 211, 252, .42); background: rgba(34,211,238,.04); }
+  .qopt .mark { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; direction: ltr; unicode-bidi: isolate; opacity: 0; }
+  .qopt.sel { border: 1.5px solid #7C5CFF; background: rgba(124,92,255,.12); color: #E2F4FD; font-weight: 600; }
+  .qopt.bad { border: 1.5px solid #F87171; background: rgba(248,113,113,.1); color: #FECACA; font-weight: 600; }
+  /* The right answer, revealed after a wrong pick. Teal, never the violet of
+     .sel: this is the key, not something the visitor chose. */
+  .qopt.key { border: 1.5px solid #5EEAD4; background: rgba(94,234,212,.07); color: #CFFAFE; font-weight: 600; }
+  .qopt.sel .mark, .qopt.bad .mark, .qopt.key .mark { opacity: 1; }
+  /* Committed: the options become a review surface (opacity + halo, never colour). */
+  .qcard.answered .qopt { opacity: .7; transition: border-color .15s, background .15s, opacity .15s, box-shadow .15s; }
+  .qcard.answered .qopt.reviewing, .qcard.answered .qopt:hover { opacity: 1; }
+  .qcard.answered .qopt.reviewing { box-shadow: 0 0 0 3px rgba(124,92,255,.22); }
+
+  .qreveal { display: flex; flex-direction: column; gap: 16px; }
+  .qtutor { display: none; background: rgba(124,92,255,.09); border: 1px solid rgba(124,92,255,.28); border-radius: var(--r-control); padding: 14px 16px; gap: 12px; align-items: flex-start; }
+  .qtutor img { flex-shrink: 0; box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(124,92,255,.4); }
+  .qtutor .t-body { font-size: 14px; color: #9CC3DF; line-height: 1.6; }
+  .qtutor .t-who { color: #C9BCFF; font-weight: 600; }
+  .qtutor .t-cite { display: block; margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; color: #7DA2C4; }
+  .qcard.answered .qtutor { display: flex; }
+  .qcard.answered .qhint { display: none; }
+  .qhint-review { display: none; }
+  .qcard.answered .qhint-review { display: block; }
+
+  /* Live chat. Production keeps it off until launch (CHAT_ENABLED=false there);
+     this concept turns it on, and the script adds .chat-on only when enabled. */
+  .qchat { display: none; flex-direction: column; gap: 10px; }
+  .qcard.chat-on.answered .qchat { display: flex; }
+  .qthread { display: flex; flex-direction: column; gap: 10px; }
+  .qreplies { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .qcard.chatted .qreplies { display: none; }
+  .qcard.limited .qinput-row { display: none !important; }
+  .qcard.limited .qreplies { display: none !important; }
+  .qreply { cursor: pointer; font-size: 13.5px; color: #A9C8E0; border: 1px solid rgba(125, 211, 252, .2); border-radius: 999px; padding: 7px 13px; transition: border-color .15s, color .15s; }
+  .qreply:hover { border-color: #7C5CFF; color: #E2F4FD; }
+  .qinput-row { display: flex; align-items: center; gap: 8px; background: rgba(4, 11, 24, .55); border: 1px solid rgba(125, 211, 252, .2); border-radius: var(--r-control); padding: 8px 13px; }
+  .qchat-input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #E2F4FD; font-family: inherit; font-size: 14px; }
+  .qchat-input::placeholder { color: var(--ink-3); }
+  .qinput-row:focus-within { border-color: rgba(125, 211, 252, .45); }
+  .qsend { cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); }
+
+  .qexp { display: none; flex-direction: column; gap: 11px; background: rgba(34,211,238,.05); border: 1px solid rgba(34,211,238,.2); border-radius: var(--r-control); padding: 16px; }
+  .qcard.expanded .qexp { display: flex; }
+  .qexp-btn { display: none; align-self: flex-start; align-items: center; gap: 8px; cursor: pointer; color: #7DD3FC; font-size: 14px; font-weight: 600; border: 1px solid rgba(125, 211, 252, .2); border-radius: var(--r-inner); padding: 9px 14px; }
+  .qcard.answered .qexp-btn { display: inline-flex; }
+  .qexp-btn .chev { transition: transform .18s ease; }
+  .qcard.expanded .qexp-btn .chev { transform: rotate(180deg); }
+  .qexp .x-title { font-size: 14px; font-weight: 700; color: #E2F4FD; }
+  .qexp .x-rows { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9CC3DF; line-height: 1.55; }
+  .qexp .x-k { color: #67E8F9; font-weight: 600; }
+  .qexp .x-or { color: #5EEAD4; }
+  .qexp .x-case { border-top: 1px solid rgba(34,211,238,.18); padding-top: 10px; font-size: 13.5px; color: #B8D4EA; line-height: 1.55; }
+  .qexp .x-case-k { color: #5EEAD4; font-weight: 600; }
+  .qexp .x-src { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  .qprog { display: flex; align-items: center; gap: 12px; }
+  .qprog .bar { flex: 1; height: 6px; background: rgba(125, 211, 252, .12); border-radius: 3px; overflow: hidden; }
+  .qprog .bar > div { width: 68%; height: 100%; background: linear-gradient(90deg, #0EA5E9, #22D3EE); }
+  .qprog .n { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; color: var(--ink-3); direction: ltr; }
+
+  .qopt:focus-visible, .qreply:focus-visible, .qexp-btn:focus-visible, .qsend:focus-visible { outline: 2px solid #22D3EE; outline-offset: 2px; }
+
+  @keyframes tDot { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
+  .t-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #C9BCFF; margin-inline-end: 3px; animation: tDot 1.2s infinite; }
+  .t-dot:nth-child(2) { animation-delay: .15s; }
+  .t-dot:nth-child(3) { animation-delay: .3s; }
+
+  /* Decorative cards, in the zone's padding bands. Clearances are sized for
+     the worst case of bob (10px up) + pointer parallax (+-20px x depth/2):
+     chip (depth 1.4) moves at most 14px down, cite (1.7) at most 27px up. */
+  .chip { top: 0; inset-inline-end: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .chip .ring { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(var(--cyan) 0 78%, rgba(255,255,255,.08) 78% 100%); display: grid; place-items: center; }
+  .chip .ring::after { content: ''; width: 26px; height: 26px; border-radius: 50%; background: #0A1A33; }
+  .chip strong { display: block; font-size: 16px; font-weight: 500; }
+  .chip span { color: var(--ink-3); font-size: 12px; }
+  .cite { bottom: 8px; inset-inline-start: 24px; padding: 10px 14px; font-size: 12px; display: flex; gap: 8px; align-items: baseline; }
+  .cite .lbl { color: var(--ink-3); font-size: 12px; }
+  .cite .mono { color: var(--sky); }
+
+  /* idle drift: compositor-only, desynchronised so the cards never move in lockstep */
+  @keyframes bob { 0%, 100% { translate: 0 0 } 50% { translate: 0 -10px } }
+  .fcard { animation: bob 7s ease-in-out infinite; }
+  .chip { animation-duration: 6.5s; animation-delay: -4s; }
+  .cite { animation-duration: 9s; animation-delay: -1s; }
+
+  /* ---------- stats ---------- */
+  /* the 1px hairline grid is the container background showing through the
+     gaps, so the container itself must carry no padding */
+  .stats { width: min(1132px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border-block: 1px solid var(--line); }
+  .stat { background: rgba(4, 11, 24, .86); padding: 34px 28px; }
+  .stat strong { display: block; font-size: 44px; font-weight: 500; letter-spacing: -.02em; color: var(--ink); margin-bottom: 4px; }
+  .stat span { color: var(--ink-3); font-size: 15px; }
+
+  /* ---------- features ---------- */
+  section { width: min(1180px, 100%); margin: 0 auto; padding: 140px 24px 60px; }
+  h2 { font-size: clamp(32px, 4.2vw, 54px); letter-spacing: -.015em; line-height: 1.12; margin: 0 0 48px; font-weight: 600; max-width: 720px; text-wrap: balance; }
+  /* asymmetric bento: one tall lead tile, two stacked */
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; gap: 16px; perspective: 1400px; }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 30px 32px; border-radius: var(--r-surface);
+    background: linear-gradient(160deg, rgba(20, 40, 72, .62), rgba(8, 18, 36, .78));
+    border: 1px solid var(--line); min-height: 230px; overflow: hidden;
+    transition: transform 500ms var(--ease-out), border-color 200ms ease; }
+  .tile.tilting { transition: transform 140ms var(--ease-out), border-color 200ms ease; }
+  .tile-lead { grid-row: span 2; min-height: 476px;
+    background:
+      radial-gradient(120% 80% at 85% 0%, rgba(34, 211, 238, .16), transparent 60%),
+      radial-gradient(90% 70% at 0% 100%, rgba(107, 76, 240, .20), transparent 65%),
+      linear-gradient(160deg, rgba(20, 40, 72, .66), rgba(8, 18, 36, .82)); }
+  .tile-lead h3 { font-size: 30px; }
+  .tile-lead p { font-size: 17px; max-width: 26em; }
+  .tile h3 { font-size: 22px; margin: 0 0 10px; position: relative; }
+  .tile p { margin: 0; color: var(--ink-2); line-height: 1.6; font-size: 15px; position: relative; }
+  .tile .src { position: relative; align-self: flex-start; margin-bottom: 18px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(125, 211, 252, .2); font-size: 12px; color: var(--sky); background: rgba(125, 211, 252, .05); }
+  /* pointer spotlight: a child moved with transform, so pointermove never
+     rewrites an inherited custom property on the whole tile subtree */
+  .tile .spot { position: absolute; top: 0; left: 0; width: 480px; height: 480px; margin: -240px 0 0 -240px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(125, 211, 252, .12), transparent); opacity: 0; transition: opacity 250ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { border-color: rgba(125, 211, 252, .32); }
+    .tile:hover .spot { opacity: 1; }
+  }
+
+  /* ---------- closing ---------- */
+  .closing { text-align: center; padding: 160px 24px 180px; }
+  .closing h2 { margin-inline: auto; max-width: 860px; margin-bottom: 40px; }
+  .closing .actions { justify-content: center; }
+
+  footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 30px; border-top: 1px solid var(--line); background: rgba(4,11,24,.9); }
+
+  /* entrance: hidden until the observer plays a WAAPI fade/rise (see bottom script) */
+  .js .reveal:not(.in) { opacity: 0; }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 108px; gap: 24px; }
+    .hero-copy { padding-top: 0; }
+    .nav-links { display: none; }
+    .nav-pill { justify-content: space-between; }
+    .grid { grid-template-columns: 1fr; }
+    .tile-lead { grid-row: auto; min-height: 320px; }
+    section { padding-top: 104px; }
+  }
+  @media (max-width: 560px) {
+    .stats { width: calc(100% - 32px); }
+    .stat { padding: 22px 12px; }
+    .stat strong { font-size: 28px; }
+    .stat span { font-size: 13px; }
+    /* phones: no parallax (coarse pointer), so the chip only needs to clear
+       the 10px bob; the cite goes and its band with it */
+    .float-zone { padding: 72px 0 8px; }
+    .cite { display: none; }
+    .chip { inset-inline-end: 0; }
+    /* production's own phone sizes for the demo card */
+    [data-mq-demo] { padding: 18px; }
+    [data-mq-demo-q] { font-size: 16px !important; }
+    [data-mq-demo-opts] > div { font-size: 14px; }
+    .qreply { font-size: 12.5px; padding: 6px 11px; }
+    /* 16px keeps iOS from zooming the viewport when the field takes focus. */
+    .qchat-input { font-size: 16px; }
+    .hero, section { padding-inline: 16px; }
+    .btn-lg, .btn-ghost { padding-inline: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fcard { animation: none; }
+    /* static scene scrolls away with the hero instead of sitting behind content */
+    #stage { position: absolute; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .fcard, .nav-pill { background: #0B1D38; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="nav-pill">
+    <a class="logo" href="/">MeduXa<span>.ai</span></a>
+    <div class="nav-links">
+      <a href="#features">איך זה עובד</a>
+      <a href="/#tracks">התמחויות</a>
+      <a href="/#science">מדע הלמידה</a>
+    </div>
+    <a class="btn btn-primary" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav">התחילו ללמוד</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">הכנה לשלב א׳ · למידה מבוססת־מדע</span>
+      <h1 class="reveal">
+        <span class="soft">הבחינה לא השתנתה.</span>
+        <span class="accent">הדרך להתכונן</span> אליה, כן.
+      </h1>
+      <p class="sub reveal">פתרון בחינות עבר מראה מה נכון. כאן גם מבינים למה: כל הסבר מגובה בציטוט מהמקור, ומורה AI סוקרטי מכוון אתכם.</p>
+      <div class="actions reveal">
+        <a class="btn btn-primary btn-lg" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero">התחילו ללמוד — חינם</a>
+        <a class="btn btn-ghost" href="#features">איך זה עובד</a>
+      </div>
+    </div>
+
+    <!-- DOM order = entrance order: the real question card first, then the
+         decorative glass. The zone itself is not hidden from assistive tech:
+         the card is the page's live demo; only the ornaments are aria-hidden. -->
+    <div class="float-zone" id="floatZone">
+      <!-- Product demo card, ported from the production hero (index.html).
+           Interactive: the visitor answers, gets the tutor line for the option
+           they picked, and may send one message to the live tutor behind
+           /api/tutor. Wired up in the script at the bottom of this page. -->
+      <div class="qcard" data-mq-demo>
+        <div class="q-meta">
+          <span class="q-id">Q-1838 · AKI</span>
+          <span class="q-due">חזרה מתוזמנת · יום 6</span>
+        </div>
+
+        <div data-mq-demo-q>בן 67 עם CKD על רקע סוכרת עובר צנתור כלילי. קראטינין לפני הפרוצדורה <span class="ltr-iso">1.5</span> מ״ג/ד״ל, ויומיים אחרי — <span class="ltr-iso">1.77</span> מ״ג/ד״ל. לפי קריטריוני KDIGO, מה נכון?</div>
+
+        <div data-mq-demo-opts>
+          <div class="qopt" role="button" tabindex="0" data-correct="1" data-tutor="בדיוק — על פי הקראטינין. עלייה של 0.27 מ״ג/ד״ל אינה מגיעה לסף המוחלט (0.3), ויחס של 1.18 מהבסיס אינו מגיע ל-1.5. אבל KDIGO מאבחן ומדרג AKI לפי שני פרמטרים — איזה נתון נוסף חסר לנו כדי לשלול AKI בביטחון?" data-review="התשובה הנכונה, על פי הקראטינין: עלייה של 0.27 מ״ג/ד״ל אינה חוצה את סף ה-0.3, ויחס של 1.18 מהבסיס אינו מגיע ל-1.5. תפוקת השתן, פרמטר עצמאי לאבחנה, לא נמסרה במקרה."><span>אינו עומד בקריטריונים ל-AKI</span><span class="mark"></span></div>
+          <div class="qopt" role="button" tabindex="0" data-tutor="קרוב. דרגה 1 דורשת עלייה של ≥0.3 מ״ג/ד״ל או 1.5–1.9 מהבסיס — שניהם לא נחצו כאן. אבל KDIGO מאבחן ומדרג AKI לפי שני פרמטרים — איזה נתון נוסף חסר לנו כדי להכריע?" data-review="נפסלת: דרגה 1 דורשת עלייה של ≥0.3 מ״ג/ד״ל או 1.5–1.9 מהבסיס. כאן העלייה היא 0.27 והיחס 1.18 — אף אחד מהשניים לא נחצה."><span>יש לו AKI דרגה 1</span><span class="mark"></span></div>
+          <div class="qopt" role="button" tabindex="0" data-tutor="דרגה 2 היא 2.0–2.9 מהבסיס, והיחס כאן הוא 1.18 — אפילו סף הדרגה הראשונה לא נחצה. אבל KDIGO מאבחן ומדרג AKI לפי שני פרמטרים — איזה נתון נוסף חסר לנו כדי להכריע?" data-review="נפסלת: דרגה 2 היא 2.0–2.9 מהבסיס, והיחס כאן הוא 1.18 — אפילו סף הדרגה הראשונה לא נחצה."><span>יש לו AKI דרגה 2</span><span class="mark"></span></div>
+          <div class="qopt" role="button" tabindex="0" data-tutor="דרגה 3 דורשת ≥3.0 מהבסיס, קראטינין ≥4.0 או דיאליזה — רחוק מהמספרים כאן. אבל KDIGO מאבחן ומדרג AKI לפי שני פרמטרים — איזה נתון נוסף חסר לנו כדי להכריע?" data-review="נפסלת: דרגה 3 דורשת ≥3.0 מהבסיס, קראטינין ≥4.0 מ״ג/ד״ל או התחלת דיאליזה — רחוק מהנתונים שבמקרה."><span>יש לו AKI דרגה 3</span><span class="mark"></span></div>
+        </div>
+
+        <div class="qreveal">
+          <div class="qhint q-mono-lbl">בחרו תשובה ←</div>
+          <!-- Replaces the hint once the verdict is in, so that options which
+               no longer move the ✓ do not read as broken. -->
+          <div class="qhint-review q-mono-lbl">תשובתכם ננעלה · לחצו על אפשרות כדי לקרוא</div>
+
+          <div class="qtutor" aria-live="polite">
+            <img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async">
+            <div class="t-body"><span class="t-who">המורה AI:</span> <span class="t-msg"></span><span class="ltr-iso t-cite">[KDIGO staging]</span></div>
+          </div>
+
+          <div class="qchat">
+            <div class="qthread" aria-live="polite"></div>
+            <div class="qreplies">
+              <span class="q-mono-lbl" style="letter-spacing: 0;">תשובתכם:</span>
+              <div class="qreply" role="button" tabindex="0">תפוקת שתן</div>
+              <div class="qreply" role="button" tabindex="0">רמת אוריאה בדם</div>
+              <div class="qreply" role="button" tabindex="0">eGFR מחושב</div>
+            </div>
+            <div class="qinput-row">
+              <input class="qchat-input" aria-label="השיבו למורה AI" placeholder="השיבו למורה, או שאלו כל דבר על המקרה…" maxlength="240">
+              <div class="qsend" role="button" tabindex="0" aria-label="שליחה">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="transform: scaleX(-1);" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="#04263C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="qexp-btn" role="button" tabindex="0" aria-expanded="false">
+            <span>הרחיבו את ההסבר · דרגות AKI</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.5 L6 8.5 L10 4.5" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+          </div>
+        </div>
+
+        <div class="qexp">
+          <div class="x-title">דרגות AKI לפי KDIGO (2012)</div>
+          <div class="x-rows">
+            <div><span class="x-k">אבחנה:</span> עליית קראטינין ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל תוך <span class="ltr-iso">48</span> שעות, או ≥<span class="ltr-iso">1.5</span>× מהבסיס תוך <span class="ltr-iso">7</span> ימים, או תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6</span> שעות.</div>
+            <div><span class="x-k">דרגה 1:</span> ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל או <span class="ltr-iso">1.5–1.9</span>× מהבסיס, <span class="x-or">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6–12</span> שעות.</div>
+            <div><span class="x-k">דרגה 2:</span> <span class="ltr-iso">2.0–2.9</span>× מהבסיס, <span class="x-or">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">12</span> שעות.</div>
+            <div><span class="x-k">דרגה 3:</span> ≥<span class="ltr-iso">3.0</span>× מהבסיס, או קראטינין ≥<span class="ltr-iso">4.0</span> מ״ג/ד״ל, או התחלת דיאליזה, <span class="x-or">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.3</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">24</span> שעות, או אנוריה ≥<span class="ltr-iso">12</span> שעות.</div>
+          </div>
+          <div class="x-case"><span class="x-case-k">במקרה הזה:</span> הפרש של <span class="ltr-iso">0.27</span> מ״ג/ד״ל (מתחת ל-<span class="ltr-iso">0.3</span>) ויחס של <span class="ltr-iso">1.18</span>× (מתחת ל-<span class="ltr-iso">1.5</span>) — שני ספי הקראטינין לא נחצו. תפוקת השתן לא נמסרה, ובלעדיה אי אפשר לשלול AKI בביטחון.</div>
+          <div class="ltr-iso x-src">KDIGO CPG for AKI · Section 2.1</div>
+        </div>
+
+        <div class="qprog">
+          <div class="bar"><div></div></div>
+          <span class="n">17/25</span>
+        </div>
+      </div>
+
+      <div class="fcard chip" data-depth="1.4" aria-hidden="true">
+        <div class="ring"></div>
+        <div><strong class="mono">78%</strong><span>מוכנות לבחינה</span></div>
+      </div>
+
+      <div class="fcard cite" data-depth="1.7" aria-hidden="true"><span class="lbl">מקור</span><span class="mono">KDIGO AKI Guideline, §2.1</span></div>
+    </div>
+  </header>
+
+  <!-- same three figures as the production hero -->
+  <div class="stats reveal">
+    <div class="stat"><strong class="mono">9</strong><span>עקרונות למידה מבוססי־ראיות</span></div>
+    <div class="stat"><strong class="mono">100%</strong><span>תשובות עם ציטוט מקור</span></div>
+    <div class="stat"><strong class="mono">AI</strong><span>מורה סוקרטי לכל שאלה</span></div>
+  </div>
+
+  <section id="features">
+    <h2 class="reveal">לא עוד מאגר שאלות. מערכת שזוכרת מה שכחתם.</h2>
+    <div class="grid">
+      <article class="tile tile-lead reveal">
+        <span class="spot" aria-hidden="true"></span>
+        <h3>חזרה מרווחת</h3>
+        <p>כל שאלה חוזרת בדיוק כשהיא עומדת להישכח. לא מוקדם מדי, ולא מאוחר מדי.</p>
+      </article>
+      <article class="tile reveal">
+        <span class="spot" aria-hidden="true"></span>
+        <h3>מורה סוקרטי</h3>
+        <p>במקום לחשוף את התשובה, המורה שואל אתכם את השאלה הבאה, עד שאתם מגיעים לבד.</p>
+      </article>
+      <article class="tile reveal">
+        <span class="spot" aria-hidden="true"></span>
+        <span class="src mono">KDIGO AKI Guideline, §2.1</span>
+        <h3>ציטוט לכל טענה</h3>
+        <p>כל הסבר מקושר לפרק ולעמוד במקור: הנחיה, ספר או מאמר. בלי ״סמכו עלינו״.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2 class="reveal">השאלה הראשונה מחכה. <span class="accent">ההסבר כבר מצוטט.</span></h2>
+    <div class="actions reveal">
+      <a class="btn btn-primary btn-lg" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing">התחילו ללמוד — חינם</a>
+    </div>
+  </section>
+</main>
+
+<footer>קונספט עיצוב, לא בפרודקשן. MeduXa.ai</footer>
+
+<!-- DOM motion lives in a classic script so it runs even if the 3D module
+     below fails to load (CDN blocked, no WebGL). -->
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const canAnimate = 'animate' in Element.prototype;
+
+  // Reveal: WAAPI with fill:'backwards' instead of a CSS transition on
+  // .reveal, so the entrance never hijacks an element's own transitions
+  // (the tiles' tilt) and no transition-delay lingers after it plays.
+  const show = (el, delay) => {
+    el.classList.add('in');
+    if (!canAnimate) return;
+    el.animate(
+      reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }],
+      { duration: reduce ? 300 : 700, delay, easing: EASE, fill: 'backwards' }
+    );
+  };
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      // stagger only within one batch (things that appear together), 60ms apart
+      let i = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        show(e.target, Math.min(i++, 4) * 60);
+        io.unobserve(e.target);
+      }
+    }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  // Float cards land after the headline has started (copy leads, product follows).
+  // The real question card leads the set; it gets the entrance only — the bob
+  // and the pointer parallax are for the decorative .fcard glass alone.
+  if (canAnimate) {
+    document.querySelectorAll('#floatZone .qcard, #floatZone .fcard').forEach((c, i) => c.animate(
+      reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, scale: '.94' }, { opacity: 1, scale: '1' }],
+      { duration: 800, delay: 280 + i * 90, easing: EASE, fill: 'backwards' }
+    ));
+  }
+
+  // Tile tilt + spotlight: mouse only, rect cached per hover, transforms only.
+  if (fine) {
+    document.querySelectorAll('.tile').forEach(t => {
+      const spot = t.querySelector('.spot');
+      let r = null;
+      t.addEventListener('pointerenter', () => { r = t.getBoundingClientRect(); t.classList.add('tilting'); });
+      t.addEventListener('pointermove', e => {
+        if (!r) r = t.getBoundingClientRect();
+        const px = e.clientX - r.left, py = e.clientY - r.top;
+        spot.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        if (reduce) return;
+        const x = px / r.width - .5, y = py / r.height - .5;
+        t.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
+      });
+      t.addEventListener('pointerleave', () => { r = null; t.classList.remove('tilting'); t.style.transform = ''; });
+    });
+  }
+})();
+</script>
+
+<!-- Hero demo card, ported from index.html ("Wired up at the bottom of the
+     page"). Same logic as production; the only differences are CHAT_ENABLED
+     (on here, off in production until launch) and the .chat-on class that
+     lets the CSS show the chat only when it is on. -->
+<script>
+  // Hero demo card. The visitor picks an answer — once, the way they would sit
+  // the exam — and gets the tutor line for that option; from there they may send
+  // one message to the live tutor behind /api/tutor, either by picking a chip or
+  // by typing. After the pick the options become a review surface: clicking one
+  // swaps the explanation and touches nothing else.
+  (function () {
+    var card = document.querySelector('.qcard');
+    if (!card) return;
+
+    var CHAT_ENABLED = false;   // matches production: live chat off until launch
+    var MAX_MESSAGES = 1;   // per visitor, enforced again server-side
+    var turns = 0, busy = false, history = [];
+    var picked = null;      // the committed answer; null until the visitor picks
+    if (CHAT_ENABLED) card.classList.add('chat-on');
+
+    function bubble(kind, text) {
+      var el = document.createElement('div');
+      if (kind === 'user') {
+        el.style.cssText = 'align-self:flex-start; max-width:88%; background:rgba(18,57,90,.85); border:1px solid rgba(125,211,252,.2); border-radius:12px 12px 12px 4px; padding:10px 13px; font-size:14px; color:#D6EBF8; line-height:1.55;';
+        el.textContent = text;
+        return el;
+      }
+      el.style.cssText = 'display:flex; gap:12px; align-items:flex-start; background:rgba(124,92,255,.09); border:1px solid rgba(124,92,255,.28); border-radius:12px; padding:14px 16px;';
+      el.innerHTML = '<svg width="22" height="22" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">'
+        + '<path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" fill="none"></path>'
+        + '<circle cx="48" cy="48" r="11" fill="#22D3EE"></circle></svg>'
+        + '<div style="font-size:14px; color:#9CC3DF; line-height:1.6; white-space:pre-line;">'
+        + '<span style="color:#C9BCFF; font-weight:600;">המורה AI:</span> <span class="t-live"></span></div>';
+      var slot = el.querySelector('.t-live');
+      // null text = still waiting, show the typing dots
+      if (text === null) slot.innerHTML = '<span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>';
+      else slot.textContent = text;
+      return el;
+    }
+
+    // The tutor is told to answer in plain prose; strip markdown if it slips through.
+    function clean(s) {
+      return (s || '').trim().replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/^[-•]\s*/gm, '').replace(/\n{2,}/g, '\n');
+    }
+
+    function send(text) {
+      if (!CHAT_ENABLED) return;
+      text = (text || '').trim();
+      if (!text || busy) return;
+      if (turns >= MAX_MESSAGES) { card.classList.add('limited'); return; }
+      var thread = card.querySelector('.qthread');
+      turns++; busy = true;
+      card.classList.add('chatted');
+      thread.appendChild(bubble('user', text));
+      var pending = bubble('tutor', null);
+      thread.appendChild(pending);
+      history.push({ role: 'user', content: text });
+
+      fetch('/api/tutor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history, locale: 'he' })
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (data) {
+          var reply = clean(data && data.reply);
+          pending.querySelector('.t-live').textContent = reply || 'רגע — לא קיבלתי תשובה. נסו שוב.';
+          history.push({ role: 'assistant', content: reply });
+          if (typeof va === 'function') va('event', { name: 'tutor_reply_shown' });
+        })
+        .catch(function (status) {
+          // 429/503 cover the daily cap, the WAF's rate limit and the endpoint
+          // being unconfigured or paused — all "try later", not "it broke", so
+          // the quota isn't refunded. Anything else (incl. a static server with
+          // no /api, or a non-JSON body) refunds it and invites a resend.
+          if (status === 429 || status === 503) {
+            pending.querySelector('.t-live').textContent = 'המורה בהפסקה קצרה כרגע — נסו שוב מאוחר יותר.';
+          } else {
+            pending.querySelector('.t-live').textContent = 'רגע — החיבור למורה נקטע. נסו לשלוח שוב.';
+            history.pop(); turns--;   // refund the quota, the visitor never got an answer
+          }
+        })
+        .then(function () {
+          busy = false;
+          if (turns >= MAX_MESSAGES) card.classList.add('limited');
+        });
+    }
+
+    // Point the tutor box at one option. The committed pick keeps its reactive
+    // line ("בדיוק —", "קרוב."); every other option gets the neutral review line.
+    function explain(opt) {
+      card.querySelectorAll('.qopt').forEach(function (o) { o.classList.remove('reviewing'); });
+      opt.classList.add('reviewing');
+      var line = opt === picked ? opt.getAttribute('data-tutor') : opt.getAttribute('data-review');
+      card.querySelector('.t-msg').textContent = line || '';
+    }
+
+    function activate(e) {
+      var toggle = e.target.closest('.qexp-btn');
+      if (toggle) {
+        var open = card.classList.toggle('expanded');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+      }
+      var chip = e.target.closest('.qreply');
+      if (chip) { send(chip.textContent); return; }
+      if (e.target.closest('.qsend')) {
+        var inp = card.querySelector('.qchat-input');
+        if (inp) { send(inp.value); inp.value = ''; }
+        return;
+      }
+      var opt = e.target.closest('.qopt');
+      if (!opt) return;
+
+      // Already answered, so this is review, not a second attempt.
+      if (picked) { explain(opt); return; }
+
+      picked = opt;
+      var right = opt.getAttribute('data-correct') === '1';
+      opt.classList.add(right ? 'sel' : 'bad');
+      opt.querySelector('.mark').textContent = right ? '✓' : '✕';
+      // Got it wrong: show which one was right, the way the app does.
+      if (!right) {
+        var key = card.querySelector('.qopt[data-correct="1"]');
+        key.classList.add('key');
+        key.querySelector('.mark').textContent = '✓';
+      }
+      card.classList.add('answered');
+
+      var line = opt.getAttribute('data-tutor') || '';
+      explain(opt);
+
+      // The conversation is seeded once, with what the learner committed to.
+      history = [
+        { role: 'user', content: 'בחרתי בתשובה: "' + opt.querySelector('span').textContent.trim() + '".' },
+        { role: 'assistant', content: line }
+      ];
+      if (typeof va === 'function') va('event', { name: 'demo_answer_selected', data: { correct: right } });
+    }
+
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', function (e) {
+      if (e.target.classList.contains('qchat-input')) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        send(e.target.value);
+        e.target.value = '';
+        return;
+      }
+      // The options and chips are divs, so Enter/Space have to be wired by hand.
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (!e.target.closest('.qopt, .qreply, .qsend, .qexp-btn')) return;
+      e.preventDefault();
+      activate(e);
+    });
+  })();
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/* The 3D scene is an enhancement layered on a page that is already complete:
+   nothing below runs until the page has loaded and the main thread is idle, so
+   three.js (139 KB br) never competes with fonts, text paint or the first tap.
+   Tier comes from the head script: off = never downloaded. */
+const tier = window.__gfx || 'lite';
+const lite = tier !== 'full';
+const canvas = document.getElementById('stage');
+const hero = document.querySelector('.hero');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// stacked = hero collapses to one column (matches the 920px CSS breakpoint)
+const isStacked = () => innerWidth <= 920;
+
+function whenIdle(fn) {
+  const go = () => 'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200);
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+}
+
+if (tier === 'off') {
+  canvas.remove(); // the CSS glow + glass cards are the whole hero
+} else {
+  whenIdle(() => boot().catch(err => {
+    // CDN blocked, no WebGL, software renderer: the page still works on the CSS glow alone
+    canvas.remove();
+    console.warn('[hero-3d] 3D scene skipped:', err && err.message || err);
+  }));
+}
+
+async function boot() {
+  const [THREE, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+    import('three'),
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/geometries/RoundedBoxGeometry.js'),
+  ]);
+
+  // failIfMajorPerformanceCaveat: refuse SwiftShader/llvmpipe, where this scene would run at a few fps
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  /* Resolution: device DPR, capped per tier, capped again by a pixel budget
+     (a 768-1024px tablet canvas is 3x a phone's), then scaled down at runtime
+     by the frame-time governor below. */
+  const DPR_CAP = lite ? 1.5 : 2, PIXEL_BUDGET = lite ? 2.0e6 : 5.2e6, DPR_FLOOR = .75;
+  let dprScale = 1;
+  const pickDpr = (w, h) => Math.max(DPR_FLOOR, Math.min(devicePixelRatio || 1, DPR_CAP, Math.sqrt(PIXEL_BUDGET / Math.max(w * h, 1))) * dprScale);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  pmrem.dispose();
+
+  const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+  camera.position.set(0, 0, 14);
+
+  scene.add(new THREE.AmbientLight(0x6B4CF0, .4));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 6); scene.add(key);
+  const rimC = new THREE.PointLight(0x22D3EE, 60, 30); rimC.position.set(6, -2, 4); scene.add(rimC);
+  const rimV = new THREE.PointLight(0x8B5CF6, 70, 30); rimV.position.set(-7, 3, 2); scene.add(rimV);
+
+  /* ---------- materials ---------- */
+  // full: MeshPhysicalMaterial (clearcoat = a second specular lobe per light, iridescence, transmission).
+  // lite: MeshStandardMaterial. The gloss comes from the environment map either
+  // way, so the look survives; the fragment shader is roughly half the size and
+  // compiles far faster on mobile drivers.
+  const glossy = (color, extra = {}) => lite
+    ? new THREE.MeshStandardMaterial({ color, roughness: .16, metalness: .05, ...extra })
+    : new THREE.MeshPhysicalMaterial({ color, roughness: .18, metalness: .05, clearcoat: 1, clearcoatRoughness: .08, ...extra });
+  const mWhite  = glossy(0xF3F7FF);
+  const mCyan   = glossy(0x22D3EE, { emissive: 0x0a3a44, emissiveIntensity: .4 });
+  const mViolet = glossy(0x6B4CF0, { emissive: 0x1d1350, emissiveIntensity: .5 });
+  const mIri    = lite
+    ? glossy(0xC4B5FD, { roughness: .1, metalness: .35 })
+    : glossy(0xC4B5FD, { iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [200, 900], roughness: .12 });
+  // transmission renders the scene a second time per frame; lite gets a cheap
+  // translucent stand-in instead
+  const mGlass  = lite
+    ? new THREE.MeshStandardMaterial({ color: 0xBFEFFF, roughness: .06, transparent: true, opacity: .5 })
+    : new THREE.MeshPhysicalMaterial({ color: 0xBFEFFF, roughness: .04, transmission: 1, thickness: 1.4, ior: 1.4, clearcoat: 1, attenuationColor: new THREE.Color(0x7DD3FC), attenuationDistance: 2.5 });
+  const mChrome = new THREE.MeshStandardMaterial({ color: 0xDCE6F5, metalness: 1, roughness: .16 });
+
+  /* ---------- objects ---------- */
+  const SEG = lite ? 32 : 48;
+  // 1. capsule pill: two coloured halves
+  function pill() {
+    const g = new THREE.Group(), r = .55, h = 1.1;
+    const halfCyl = new THREE.CylinderGeometry(r, r, h / 2, SEG);
+    const cap = new THREE.SphereGeometry(r, SEG, SEG / 2, 0, Math.PI * 2, 0, Math.PI / 2);
+    const a = new THREE.Mesh(halfCyl, mViolet); a.position.y = h / 4;
+    const ac = new THREE.Mesh(cap, mViolet); ac.position.y = h / 2;
+    const b = new THREE.Mesh(halfCyl, mWhite); b.position.y = -h / 4;
+    const bc = new THREE.Mesh(cap, mWhite); bc.position.y = -h / 2; bc.rotation.x = Math.PI;
+    g.add(a, ac, b, bc); g.rotation.z = .9; return g;
+  }
+
+  // 2. DNA helix: instanced spheres + rungs
+  function helix() {
+    const g = new THREE.Group(), n = 22, len = 5.2, rad = .75;
+    const sph = new THREE.SphereGeometry(.17, lite ? 16 : 24, lite ? 12 : 16);
+    const rung = new THREE.CylinderGeometry(.045, .045, 1, lite ? 8 : 10);
+    const s1 = new THREE.InstancedMesh(sph, mCyan, n), s2 = new THREE.InstancedMesh(sph, mViolet, n), rr = new THREE.InstancedMesh(rung, mChrome, n);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1), y = (t - .5) * len, a = t * Math.PI * 3.2;
+      const p1 = new THREE.Vector3(Math.cos(a) * rad, y, Math.sin(a) * rad), p2 = p1.clone().multiply(new THREE.Vector3(-1, 1, -1));
+      s1.setMatrixAt(i, m.makeTranslation(p1)); s2.setMatrixAt(i, m.makeTranslation(p2));
+      const dir = p2.clone().sub(p1); q.setFromUnitVectors(up, dir.clone().normalize());
+      m.compose(p1.clone().add(p2).multiplyScalar(.5), q, new THREE.Vector3(1, dir.length(), 1)); rr.setMatrixAt(i, m);
+    }
+    g.add(s1, s2, rr); g.rotation.z = -.35; return g;
+  }
+
+  // 3. medical cross: rounded, glass
+  function cross() {
+    const g = new THREE.Group();
+    const bar = new RoundedBoxGeometry(.62, 1.9, .62, lite ? 4 : 6, .22);
+    const v = new THREE.Mesh(bar, mGlass), h = new THREE.Mesh(bar, mGlass); h.rotation.z = Math.PI / 2;
+    g.add(v, h); return g;
+  }
+
+  // 4. the MeduXa X: the logo's two S-curves (favicon.svg, 96-unit box) swept
+  // into tubes, crossing through the cyan centre dot
+  function mark() {
+    const g = new THREE.Group(), k = 1 / 30;
+    const P = (x, y, z = 0) => new THREE.Vector3((x - 48) * k, (48 - y) * k, z);
+    const stroke = (pts, z) => {
+      const path = new THREE.CurvePath();
+      path.add(new THREE.CubicBezierCurve3(P(...pts[0], z), P(...pts[1]), P(...pts[2]), P(48, 48)));
+      path.add(new THREE.CubicBezierCurve3(P(48, 48), P(...pts[3]), P(...pts[4]), P(...pts[5], -z)));
+      return path;
+    };
+    const tube = (path, r, mat) => {
+      const m = new THREE.Mesh(new THREE.TubeGeometry(path, lite ? 64 : 120, r, lite ? 12 : 20), mat);
+      const capG = new THREE.SphereGeometry(r, lite ? 16 : 24, lite ? 12 : 16);
+      const a = new THREE.Mesh(capG, mat), b = new THREE.Mesh(capG, mat);
+      a.position.copy(path.getPoint(0)); b.position.copy(path.getPoint(1));
+      m.add(a, b); return m;
+    };
+    const mNavy = glossy(0x2A5F8F, { emissive: 0x0B2545, emissiveIntensity: .4 });
+    const mSky  = glossy(0x38BDF8, { emissive: 0x0b3b55, emissiveIntensity: .45 });
+    // strokes tilt slightly in z so the X reads as two crossing ribbons
+    g.add(tube(stroke([[18, 22], [30, 26], [40, 36], [56, 60], [66, 70], [78, 74]], -.15), .12, mNavy));
+    g.add(tube(stroke([[18, 74], [30, 70], [40, 60], [56, 36], [66, 26], [78, 22]], .15), .14, mSky));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.3, lite ? 32 : 48, lite ? 16 : 24), mCyan));
+    return g;
+  }
+
+  const torus = () => new THREE.Mesh(new THREE.TorusGeometry(1, .36, lite ? 32 : 48, lite ? 96 : 128), mIri);
+  const knot = () => new THREE.Mesh(new THREE.TorusKnotGeometry(.7, .22, lite ? 128 : 200, lite ? 20 : 32, 2, 3), mChrome);
+  const orb = (mat, r = .5) => new THREE.Mesh(new THREE.SphereGeometry(r, lite ? 40 : 64, lite ? 20 : 32), mat);
+
+  /* Layout. RTL: copy sits on the right, so on desktop the cluster lives on the
+     left and nothing glossy sits behind the Hebrew copy (only one small pill in
+     the far bottom-right corner, below the CTAs, for balance).
+     Stacked: cluster centred and pushed below the fold-line of the copy; the
+     scroll rise carries it up behind the float cards.
+     d = desktop [x, y, z, scale], m = stacked [x, y, z, scale] or null to hide. */
+  const L = -3.2;
+  const world = new THREE.Group(); scene.add(world); // rotated by the pointer; lights stay put
+  const items = [];
+  function add(obj, d, m, { spin = [.1, .2, 0], bob = .25, speed = 1, depth = 1 } = {}) {
+    obj.userData = { d, m, base: new THREE.Vector3(), spin, bob, speed, depth, phase: Math.random() * Math.PI * 2 };
+    world.add(obj); items.push(obj); return obj;
+  }
+  add(helix(),          [L - 1.6,  .4, -1.5, 1],    [-1.3, -2.2, -1.5, .62],  { spin: [0, .35, 0], bob: .2, depth: .6 });
+  // pill: lifted from behind the question text (the real card is ~480px wide
+  // now) so it peeks over the card's top corner nearest the copy instead
+  // (the 78% chip owns the other corner)
+  add(pill(),           [L + 2.4, 3.1,   .5, 1],    [ 1.2, -1.2,   .5, .62],  { spin: [.25, .4, .1], bob: .35, depth: 1.3 });
+  add(cross(),          [L + 1.4, -2.0, 1.2, .95],  [ 0.8, -3.8,  1.2, .6],   { spin: [.15, .45, .05], bob: .3, depth: 1.6 });
+  add(torus(),          [L - 3.6, -2.6, -.5, .8],   [-1.8, -4.6,  -.5, .45],  { spin: [.3, .2, 0], bob: .25, depth: .9 });
+  // the brand X takes the top-left slot the chrome knot had; it sways on y
+  // only, so the logo never tumbles upside down
+  add(mark(),           [L - 3.3,  3.0,  -.6, .95], [-0.2, -1.5,  1.0, .55],  { spin: [0, .22, 0], bob: .22, depth: .8, speed: .8 });
+  add(knot(),           [L + 0.4,  4.3, -4.5, .45], null,                     { spin: [.2, .3, 0], bob: .2, depth: .4 });
+  add(orb(mCyan, .42),  [L + 3.0,   .2,  -.6, 1],   [ 1.7, -2.8,  -.6, .8],   { bob: .5, depth: 1.1, speed: 1.3 });
+  add(orb(mViolet, .3), [L - 3.9,   .2,   .5, 1],   [-1.6, -0.9,   .2, .8],   { bob: .45, depth: 1.4, speed: .9 });
+  add(orb(mGlass, .55), [L + 2.6, -3.6, -1.5, 1],   [ 0.1, -5.2, -1.0, .8],   { bob: .4, depth: 1.0, speed: .8 });
+  add(orb(mIri, .22),   [0.3,     3.8, -2.5, 1],    [ 1.6, -4.4, -2.0, .8],   { bob: .5, depth: .7, speed: 1.5 });
+  add(pill(),           [9.5,    -4.2, -5.0, .55],  null,                     { spin: [.2, .3, .2], bob: .25, depth: .4 });
+
+  let stacked = null;
+  function layout() {
+    const s = isStacked();
+    if (s === stacked) return;
+    stacked = s;
+    for (const o of items) {
+      const p = s ? o.userData.m : o.userData.d;
+      o.visible = !!p;
+      if (!p) continue;
+      o.userData.base.set(p[0], p[1], p[2]);
+      o.scale.setScalar(p[3]);
+    }
+  }
+
+  /* ---------- sizing ---------- */
+  let vw = 0, vh = 0, heroH = 1;
+  function measure(force) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    // ignore height-only jitter (mobile URL bar); the canvas is lvh-sized anyway
+    if (force || w !== vw || Math.abs(h - vh) > 160) {
+      vw = w; vh = h;
+      renderer.setPixelRatio(pickDpr(w, h));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    heroH = hero.offsetHeight || innerHeight;
+    layout();
+  }
+  measure();
+  document.fonts?.ready.then(() => { heroH = hero.offsetHeight || heroH; });
+
+  /* ---------- interaction ---------- */
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (finePointer && !reduce) {
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return; // touch-drag scrolling must not shove the scene
+      mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5;
+    }, { passive: true });
+    // pointer leaves the window: drift home instead of freezing off-centre
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget) { mouse.tx = 0; mouse.ty = 0; } });
+  }
+  const cards = finePointer && !reduce ? [...document.querySelectorAll('#floatZone .fcard')].map(el => ({ el, d: +el.dataset.depth })) : [];
+
+  /* ---------- loop ---------- */
+  const clock = new THREE.Clock(false);
+  const smooth01 = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+  const easeOut = x => 1 - Math.pow(1 - Math.min(x, 1), 3);
+  const INTRO = 1.2; // seconds: scene fades and settles in once, after the first frame
+  let t = 0, raf = 0, running = false, dead = false, heroInView = true, lastOpacity = -1, lastMx = NaN, lastMy = NaN;
+
+  function frame(dt) {
+    t += dt;
+    // frame-rate independent smoothing: same feel at 60Hz and 120Hz
+    const k = 1 - Math.exp(-dt * 3.2);
+    mouse.x += (mouse.tx - mouse.x) * k; mouse.y += (mouse.ty - mouse.y) * k;
+
+    const sp = scrollY / vh;                       // scroll rise, in viewports
+    const intro = reduce ? 1 : easeOut(t / INTRO);
+    const settle = (1 - intro) * -.8;              // world rises .8 units into place on load
+
+    for (const o of items) {
+      if (!o.visible) continue;
+      const u = o.userData;
+      if (!reduce) {
+        o.rotation.x += u.spin[0] * .6 * dt; o.rotation.y += u.spin[1] * .6 * dt; o.rotation.z += u.spin[2] * .6 * dt;
+      }
+      o.position.x = u.base.x + mouse.x * u.depth * 1.1;
+      o.position.y = u.base.y + settle + (reduce ? 0 : Math.sin(t * u.speed + u.phase) * u.bob + sp * u.depth * 3.2) - mouse.y * u.depth * .8;
+      o.position.z = u.base.z;
+    }
+    world.rotation.y = mouse.x * .18; world.rotation.x = mouse.y * .1;
+    if (!reduce) camera.position.z = 14 + sp * 3;
+
+    // canvas opacity = load fade-in x fade-out across the bottom of the hero.
+    // Fully faded before the hero leaves, so the loop can stop with no pop.
+    const fade = reduce ? 1 : 1 - smooth01(.5, .95, scrollY / heroH);
+    const o = +(intro * fade).toFixed(3);
+    if (o !== lastOpacity) { canvas.style.opacity = o; lastOpacity = o; }
+
+    // glass cards counter-parallax; only touch the DOM when the value moved
+    if (cards.length && (Math.abs(mouse.x - lastMx) > 1e-4 || Math.abs(mouse.y - lastMy) > 1e-4 || Number.isNaN(lastMx))) {
+      lastMx = mouse.x; lastMy = mouse.y;
+      for (const c of cards) {
+        c.el.style.transform = `translate3d(${-mouse.x * 26 * c.d}px, ${-mouse.y * 20 * c.d}px, 0) rotateY(${mouse.x * 8}deg) rotateX(${-mouse.y * 6}deg)`;
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  /* Frame-time governor. Device sniffing cannot tell a fast phone from a slow
+     one (Safari exposes neither deviceMemory nor a GPU name), so measure:
+     average 45 real frame intervals; if the scene misses 60fps, render at 80%
+     of the resolution and measure again. If a step buys nothing, the limit is
+     not fill-rate (iOS Low Power Mode caps rAF at 30fps; or the CPU is the
+     bottleneck), so the step is undone and the governor retires. Below ~20fps
+     with nothing left to try, the scene bows out and leaves the CSS glow. */
+  const GOV = { on: !reduce, sum: 0, n: 0, last: 0, prevAvg: 0, prevScale: 1 };
+  function retire() {
+    dead = true; stop();
+    canvas.style.transition = 'opacity 600ms ease';
+    canvas.style.opacity = 0;
+  }
+  function govern(now) {
+    const d = now - GOV.last; GOV.last = now;
+    // skip the intro (shader warm-up, texture uploads) and throttled/resumed frames
+    if (t < INTRO + .5 || d <= 0 || d > 100) return;
+    GOV.sum += d;
+    if (++GOV.n < 45) return;
+    const avg = GOV.sum / GOV.n; GOV.sum = GOV.n = 0;
+    if (avg <= 22) { GOV.prevAvg = 0; return; }                // holding ~60fps (or better)
+    if (GOV.prevAvg && avg > GOV.prevAvg * .85) {              // last step did not help: undo it and stop
+      GOV.on = false;
+      if (avg > 50) { retire(); return; }
+      dprScale = GOV.prevScale; measure(true); return;
+    }
+    if (renderer.getPixelRatio() <= DPR_FLOOR + .01) {         // nothing left to trade
+      GOV.on = false;
+      if (avg > 50) retire();
+      return;
+    }
+    GOV.prevAvg = avg; GOV.prevScale = dprScale;
+    dprScale *= .8; measure(true);
+  }
+
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    // one clock read per frame (getElapsedTime() would reset the delta to ~0);
+    // clamp so a dropped frame or a resumed tab never jumps the scene
+    frame(Math.min(clock.getDelta(), 1 / 20));
+    if (GOV.on) govern(now);
+  }
+  function start() {
+    if (running || dead) return;
+    running = true;
+    clock.start();          // resets the delta, so resuming does not jump
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(raf);
+    clock.stop();
+  }
+  // one source of truth for whether we render: tab visible AND hero on screen
+  function sync() { (!document.hidden && heroInView) ? start() : stop(); }
+
+  // GPU process reset / backgrounded on a memory-starved phone: bow out quietly
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; stop(); canvas.style.opacity = 0; });
+
+  // Compile every shader program before the first visible frame. With
+  // KHR_parallel_shader_compile this happens off the main thread, so the fade-in
+  // starts on a warm pipeline instead of hitching on its first frames.
+  try { await renderer.compileAsync(scene, camera); } catch (_) { /* compiles lazily on first render instead */ }
+  if (dead) return;
+
+  if (reduce) {
+    // static: one settled frame, canvas fades in with opacity only, re-rendered on resize
+    frame(0);
+    canvas.style.transition = 'opacity 400ms ease';
+    canvas.style.opacity = 1;
+    addEventListener('resize', () => { if (!dead) { measure(); frame(0); } });
+  } else {
+    new IntersectionObserver(([e]) => { heroInView = e.isIntersecting; sync(); }).observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    let pending = false;
+    addEventListener('resize', () => {
+      if (pending) return; pending = true;
+      requestAnimationFrame(() => { pending = false; measure(); });
+    });
+    sync();
+  }
+}
+</script>
+</body>
+</html>
