@@ -59,5 +59,14 @@ test('the normal catalog renderer updates both summaries after a status change',
       const url=`https://meduxa.ai${changed.href}`;
       assert.ok(body.indexOf(url)>body.indexOf('Upcoming'));
     }
+    for (const f of ['llms.txt','llms-full.txt']) {
+      const target=join(dir,f);
+      writeFileSync(target, 'stale summary');
+      const checked=spawnSync(process.execPath,['scripts/render-llms.mjs','--check'],{cwd:dir,encoding:'utf8'});
+      assert.equal(checked.status,1);
+      assert.equal(readFileSync(target,'utf8'),'stale summary');
+      assert.equal(spawnSync(process.execPath,['scripts/render-llms.mjs'],{cwd:dir}).status,0);
+      assert.equal(spawnSync(process.execPath,['scripts/render-llms.mjs','--check'],{cwd:dir}).status,0);
+    }
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
