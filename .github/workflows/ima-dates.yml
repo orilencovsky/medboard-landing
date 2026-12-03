@@ -62,7 +62,7 @@ jobs:
           set +e
           ok=true
           : > "$RUNNER_TEMP/failed.txt"
-          for r in render-specialties render-exams render-tracks; do
+          for r in render-specialties render-exams render-tracks render-llms; do
             node "scripts/$r.mjs" > "$RUNNER_TEMP/log.txt" 2>&1 || { ok=false; echo "- scripts/$r.mjs" >> "$RUNNER_TEMP/failed.txt"; cat "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY"; }
           done
           for f in scripts/*.test.mjs; do

@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ICON_DIR = join(root, 'scripts', 'icons');
@@ -205,6 +206,8 @@ function main() {
     writeFileSync(path, after);
     console.log(`written  ${file}`);
   }
+  const llms = spawnSync(process.execPath, [join(root, 'scripts/render-llms.mjs'), ...(check ? ['--check'] : [])], { stdio: 'inherit' });
+  if (llms.error || llms.status !== 0) drift++;
   process.exit(drift ? 1 : 0);
 }
 

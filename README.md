@@ -792,4 +792,4 @@ Private project. All rights reserved.
 
 ### AI-readable public catalog
 
-After editing `tracks.json`, run `node scripts/render-llms.mjs` and commit both generated `llms` files. Run `node scripts/render-llms.mjs --check` to detect drift. Exam dates remain subject to confirmation with the IMA; these files do not establish indexing or AI citation.
+After editing `tracks.json`, run `node scripts/render-tracks.mjs` to regenerate the homepage and both `llms` files, then commit the generated files. The IMA date workflow also regenerates the summaries. Run `node scripts/render-llms.mjs --check` to detect drift. Exam dates remain subject to confirmation with the IMA; these files do not establish indexing or AI citation.
