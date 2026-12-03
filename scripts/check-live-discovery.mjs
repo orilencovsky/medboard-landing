@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 const origin = 'https://meduxa.ai';
 const agents = ['Googlebot','bingbot','OAI-SearchBot','ChatGPT-User','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User'];
-const paths = ['/en','/robots.txt','/sitemap.xml','/llms.txt','/llms-full.txt','/nephrology','/family-medicine','/pediatrics','/cardiology','/geriatrics','/obgyn','/psychiatry','/anesthesia','/orthopedics','/exams','/connect', ...['nephrology','family-medicine','pediatrics','cardiology','geriatrics','obgyn','psychiatry','anesthesia'].map(id=>`/${id}/sources`)];
+const paths = ['/en','/academy','/academy/study-plan','/academy/wellbeing','/robots.txt','/sitemap.xml','/llms.txt','/llms-full.txt','/nephrology','/family-medicine','/pediatrics','/cardiology','/geriatrics','/obgyn','/psychiatry','/anesthesia','/orthopedics','/exams','/connect', ...['nephrology','family-medicine','pediatrics','cardiology','geriatrics','obgyn','psychiatry','anesthesia'].map(id=>`/${id}/sources`)];
 const blocked = /(?:^|[\s,:;])(?:noindex|none)(?:$|[\s,;])/i;
 function parseDocument(path,body) {
   const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
