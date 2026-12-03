@@ -24,3 +24,16 @@ test('both Academy pages expose official syllabi and required footer links',()=>
     for(const href of ['https://www.ima.org.il/Internship/Specializations.aspx','/privacy','/terms','/accessibility']) assert.ok(html.includes(`href="${href}"`),`${file}: ${href}`);
   }
 });
+test('Academy preserves shared consent, accessibility and catalog integration',()=>{
+  const tracks=JSON.parse(read('tracks.json')).tracks;
+  const hub=read('academy.html');
+  const block=hub.match(/<div class="tracks">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(block, 'specialty links section missing');
+  const links=[...block.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).sort();
+  assert.deepEqual(links,tracks.map(t=>t.href).sort());
+  for(const file of ['academy.html','academy/study-plan.html']) assert.ok(read(file).includes('src="/consent.js"'));
+  assert.match(read('en/index.html'),/href="\/academy"[^>]*hreflang="he"/);
+  assert.match(read('scripts/check-live-discovery.mjs'),/['"]\/academy['"]/);
+  assert.match(read('scripts/check-live-discovery.mjs'),/['"]\/academy\/study-plan['"]/);
+  assert.match(read('academy.css'),/prefers-reduced-motion/);
+});
