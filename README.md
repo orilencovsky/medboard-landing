@@ -150,8 +150,7 @@ The pages stay plain static HTML, so crawlers, no-JS visitors and the first pain
   description, and the link carries `hreflang="he"`.
 - `{{…}}` inside a Hebrew blurb marks a Latin run (`1,000+`, `AI`) that is rendered as
   `<span class="ltr-iso">`.
-- When a coming-soon track goes live: flip its `status`, point `href` at the app with a `pl` value
-  the app already accepts, and re-render — its card widens, and it drops out of the banner and the
+- When a coming-soon track goes live: flip its `status`, retain the public specialty page in its top-level `href`, update any locale-specific app CTA with an accepted `pl` value, and re-render — its card widens, and it drops out of the banner and the
   closing line by itself.
 
 ## Specialty pages
@@ -238,7 +237,7 @@ By hand:
    part A / Stage A.
 3. Update `exam.date` for each track in `tracks.json`.
 4. Re-check each date a month before it, when the IMA finalises it.
-5. Run `node scripts/render-specialties.mjs` and `node scripts/render-exams.mjs`, and commit `tracks.json` with the regenerated pages. The
+5. Run `node scripts/render-specialties.mjs`, `node scripts/render-exams.mjs`, and `node scripts/render-tracks.mjs`, and commit `tracks.json` with the regenerated pages and summaries. The
    footnote on the pages says the date may change (`לפי לוח הבחינות של הר״י · המועד עשוי להשתנות`),
    so a late move is a data fix, not a redesign.
 
@@ -789,3 +788,7 @@ page (`sourcesHref` in `specialties/<track>.json`) and the sitemap entry.
 ## License
 
 Private project. All rights reserved.
+
+### AI-readable public catalog
+
+After editing `tracks.json`, run `node scripts/render-tracks.mjs` to regenerate the homepage and both `llms` files, then commit the generated files. The IMA date workflow also regenerates the summaries. Run `node scripts/render-llms.mjs --check` to detect drift. Exam dates remain subject to confirmation with the IMA; these files do not establish indexing or AI citation.
