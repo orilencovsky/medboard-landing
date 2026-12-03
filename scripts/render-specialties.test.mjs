@@ -386,19 +386,24 @@ test('approved questions render with the rights note', () => {
   assert.throws(() => validatePage({ ...page('nephrology'), examBased: 'yes' }, track('nephrology')), /examBased must be true or absent/);
 });
 
-test('every specialty page carries valid WebPage + BreadcrumbList JSON-LD for its own URL', () => {
+test('every specialty page carries valid WebPage + BreadcrumbList + Course JSON-LD for its own URL', () => {
   for (const id of PAGES) {
     const html = render(id);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">\r?\n([\s\S]*?)\r?\n<\/script>/g)].map((m) => JSON.parse(m[1]));
-    assert.equal(blocks.length, 2, id);
+    assert.equal(blocks.length, 3, id);
     const url = 'https://meduxa.ai' + track(id).href;
     const web = blocks.find((b) => b['@type'] === 'WebPage');
     const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList');
+    const course = blocks.find((b) => b['@type'] === 'Course');
     assert.equal(web.url, url, id);
     assert.equal(web.inLanguage, 'he', id);
-    assert.ok(!/\{\{|\}\}/.test(web.name + web.description), `${id}: Latin-run markers leaked into JSON-LD`);
+    assert.ok(!/\{\{|\}\}/.test(web.name + web.description + course.name + course.description), `${id}: Latin-run markers leaked into JSON-LD`);
     assert.deepEqual(crumbs.itemListElement.map((i) => i.position), [1, 2], id);
     assert.equal(crumbs.itemListElement[1].item, url, id);
+    assert.equal(course.url, url, id);
+    assert.equal(course.provider.name, 'MeduXa', id);
+    assert.equal(course.hasCourseInstance.courseMode, 'online', id);
+    assert.equal(Boolean(course.offers), page(id).mode === 'live', id);
   }
 });
 

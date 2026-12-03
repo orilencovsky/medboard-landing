@@ -62,13 +62,19 @@ test('title, h1, og and twitter titles carry the years; title fits in 60 charact
   assert.match(page, new RegExp(`<h1[^>]*>מועדי הבחינות <span class="ltr-iso" style="white-space: nowrap;">${y}</span></h1>`));
 });
 
-test('canonical, JSON-LD and sitemap point at /exams', () => {
+test('canonical, JSON-LD, OG dimensions, share link and sitemap point at /exams', () => {
   assert.ok(page.includes('<link rel="canonical" href="https://meduxa.ai/exams" />'));
+  assert.ok(page.includes('<meta property="og:image:width" content="1200" />'));
+  assert.ok(page.includes('<meta property="og:image:height" content="630" />'));
+  assert.ok(page.includes('data-ex-cta="share_whatsapp"'));
   const blocks = [...page.matchAll(/<script type="application\/ld\+json">\n(.*)\n<\/script>/g)].map((m) => JSON.parse(m[1]));
-  assert.deepEqual(blocks.map((b) => b['@type']), ['WebPage', 'BreadcrumbList']);
+  assert.deepEqual(blocks.map((b) => b['@type']), ['WebPage', 'BreadcrumbList', 'ItemList']);
   assert.equal(blocks[0].url, 'https://meduxa.ai/exams');
   assert.equal(blocks[0].name, page.match(/<title>(.*?)<\/title>/)[1]);
   assert.equal(blocks[1].itemListElement.at(-1).item, 'https://meduxa.ai/exams');
+  const dated = ordered(data.tracks).filter((t) => t.exam.date);
+  assert.deepEqual(blocks[2].itemListElement.map((e) => e.url), dated.map((t) => 'https://meduxa.ai' + t.href));
+  assert.deepEqual(blocks[2].itemListElement.map((e) => e.position), dated.map((_, i) => i + 1));
   assert.ok(read('sitemap.xml').includes('<loc>https://meduxa.ai/exams</loc>'));
 });
 

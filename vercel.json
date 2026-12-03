@@ -23,6 +23,12 @@
       ]
     },
     {
+      "source": "/(team/.*\\.jpg|hero(?:-mobile)?\\.(?:mp4|webm)|socrates-avatar-(?:64|128)\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "^(www\\.)?meduxa\\.ai$" }],
       "headers": [

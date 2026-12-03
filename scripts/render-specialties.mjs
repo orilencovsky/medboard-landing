@@ -264,13 +264,27 @@ function fill(tpl, view) {
 // Plain text for JSON-LD: drops the {{…}} Latin-run marker used in copy fields.
 const plain = (s) => String(s).replace(/\{\{|\}\}/g, '');
 
-// schema.org blocks for a specialty page: a WebPage (what the page is) and a
-// BreadcrumbList (Home › specialty) so search results can show the path. Built
-// only from fields the page already publishes: no new claims. Output is two
+// schema.org blocks for a specialty page: a WebPage (what the page is), a
+// BreadcrumbList (Home › specialty) so search results can show the path, and a
+// Course (provider, online instance, and free offer on live tracks). Built
+// only from fields the page already publishes: no new claims. Output is three
 // <script type="application/ld+json"> tags. `<` is escaped so a value can
 // never close the script element.
 export function jsonLd(page, track) {
   const url = SITE + track.href;
+  const course = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: plain(page.heroStage),
+    description: plain(page.description),
+    url,
+    inLanguage: 'he',
+    provider: { '@type': 'Organization', name: 'MeduXa', url: SITE + '/' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'he' },
+    ...(page.mode === 'live'
+      ? { offers: { '@type': 'Offer', category: 'Free', price: '0', priceCurrency: 'ILS', url } }
+      : {}),
+  };
   const blocks = [
     {
       '@context': 'https://schema.org',
@@ -290,6 +304,7 @@ export function jsonLd(page, track) {
         { '@type': 'ListItem', position: 2, name: plain(track.he.name), item: url },
       ],
     },
+    course,
   ];
   return blocks
     .map((b) => `<script type="application/ld+json">\n${JSON.stringify(b).replace(/</g, '\\u003c')}\n</script>`)

@@ -28,9 +28,11 @@ export function faqJsonLd(html) {
   return null;
 }
 
-test('homepage FAQ: JSON-LD matches the visible questions and answers', () => {
-  const html = readFileSync(root + 'index.html', 'utf8');
-  const shown = visibleFaq(html);
-  assert.ok(shown.length >= 3, 'expected a #faq section with questions');
-  assert.deepEqual(faqJsonLd(html), shown);
+test('homepage FAQ (he + en): JSON-LD matches the visible questions and answers', () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const html = readFileSync(root + file, 'utf8');
+    const shown = visibleFaq(html);
+    assert.ok(shown.length >= 3, `${file}: expected a #faq section with questions`);
+    assert.deepEqual(faqJsonLd(html), shown, file);
+  }
 });

@@ -76,7 +76,8 @@ export function row(track, ui, srcHref) {
   ].join('\n');
 }
 
-function jsonLd(view) {
+function jsonLd(view, sortedTracks) {
+  const dated = sortedTracks.filter((t) => t.exam.date);
   const blocks = [
     {
       '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_,
@@ -89,6 +90,16 @@ function jsonLd(view) {
         { '@type': 'ListItem', position: 1, name: 'MeduXa.ai', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: 'מועדי בחינות', item: URL_ },
       ],
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'ItemList',
+      name: view.title,
+      itemListElement: dated.map((t, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${t.he.name} · ${t.exam.nameHe} (${dateText(t.exam.date)})`,
+        url: SITE + t.href,
+      })),
     },
   ];
   return blocks.map((b) => `<script type="application/ld+json">\n${JSON.stringify(b).replace(/</g, '\\u003c')}\n</script>`).join('\n');
@@ -107,17 +118,18 @@ function fill(tpl, view) {
 
 export function renderExams(template, data, srcOf = sourcesHref) {
   const tracks = data.tracks;
+  const sorted = ordered(tracks);
   const y = years(tracks);
   const view = {
     years: y,
     title: `מועדי בחינות שלב א׳ ומקצוע-על ${y} | MeduXa.ai`,
     description: `מועדי בחינות שלב א׳ ומקצוע-על ${y} במקצועות שיש להם הכנה ב-MeduXa, לפי לוח הבחינות של הר״י, עם ספירת ימים לכל בחינה.`,
     lead: `בחינות שלב א׳ ובחינות מקצוע-על ב-${tracks.length} המקצועות שיש להם הכנה ב-MeduXa, במקום אחד ולפי סדר התאריכים. כל מועד לקוח מלוח הבחינות של הר״י.`,
-    list: ordered(tracks).map((t) => row(t, data.ui.he, srcOf(t))).join('\n'),
+    list: sorted.map((t) => row(t, data.ui.he, srcOf(t))).join('\n'),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  view.jsonld = jsonLd(view);
+  view.jsonld = jsonLd(view, sorted);
   return fill(template, view);
 }
 
