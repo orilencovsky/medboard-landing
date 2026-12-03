@@ -73,12 +73,14 @@ test('personal study method preserves the author’s stated sequence',()=>{
  for(const part of steps) { const current=block.indexOf(part); assert.ok(current>previous,part); previous=current; }
  assert.ok(text.includes('href="#personal-method"'));
 });
-test('overall example follows first pass, second pass and simulations',()=>{
+test('overall example provides four accessible calendar tables covering sixteen weeks',()=>{
  const text=read('academy/study-plan.html');
  const block=text.match(/<section class="overall-plan"[\s\S]*?<\/section>/)?.[0];
  assert.ok(block);
- for (const value of ['16 שבועות','קרדיולוגיה','זיהומיות','שאלות','מעבר שני','נקודות חלשות','סימולציות מלאות']) assert.ok(block.includes(value),value);
- const periods=[...block.matchAll(/<h3>[^<]*<bdi dir="ltr">([^<]+)<\/bdi>/g)].map(m=>m[1]);
- assert.deepEqual(periods,['1–3','4–5','6–9','10–12','13','14–16']);
+ assert.equal((block.match(/<table class="plan-calendar">/g)||[]).length,4);
+ const weeks=[...block.matchAll(/scope="row">שבוע <bdi dir="ltr">(\d+)<\/bdi>/g)].map(m=>Number(m[1]));
+ assert.deepEqual(weeks,Array.from({length:16},(_,i)=>i+1));
+ assert.ok(block.includes("קרדיולוגיה + שאלות"));
+ for (const value of ['קרדיולוגיה','זיהומיות','מעבר שני','חולשות','סימולציה','תורנות','התאוששות']) assert.ok(block.includes(value),value);
  assert.ok(text.includes('href="#overall-plan"'));
 });
