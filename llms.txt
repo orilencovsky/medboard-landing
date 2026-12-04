@@ -25,6 +25,7 @@
 - [Hebrew Homepage](https://meduxa.ai/): Primary landing page for Israeli medical residents (RTL Hebrew).
 - [English Homepage](https://meduxa.ai/en): English overview of MeduXa.ai.
 - [Exam Dates & Syllabi](https://meduxa.ai/exams): Israeli Medical Association (IMA / הר״י) board exam schedule and track overview.
+- [MeduXa Academy](https://meduxa.ai/academy): Evidence-based board exam preparation guides ([Study Plan](https://meduxa.ai/academy/study-plan), [Wellbeing & Burnout Prevention](https://meduxa.ai/academy/wellbeing)).
 - [MeduXa Connect (Claude & ChatGPT)](https://meduxa.ai/connect): Practice directly inside Claude or ChatGPT.
 - [Full AI Context](https://meduxa.ai/llms-full.txt): Detailed platform overview, FAQ, and specialty breakdown.
 - [Product App](https://app.meduxa.ai/?signup=1): Web application for registered residents.

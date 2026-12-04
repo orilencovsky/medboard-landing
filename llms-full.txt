@@ -33,4 +33,5 @@ Traditional medical board question banks provide static questions and short expl
 - **Can I verify explanations?** Yes. Every explanation includes a verbatim quote from the primary medical source so learners can verify every claim.
 - **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.
 - **Where can I see Israeli board exam dates?** https://meduxa.ai/exams lists IMA (הר״י) exam dates and links to each track.
+- **Does MeduXa publish study-strategy guides?** Yes. MeduXa Academy (https://meduxa.ai/academy) covers evidence-based board preparation, including building a study plan (https://meduxa.ai/academy/study-plan) and preventing burnout during residency exam prep (https://meduxa.ai/academy/wellbeing).
 - **How can I contact MeduXa?** Email hello@meduxa.ai.
