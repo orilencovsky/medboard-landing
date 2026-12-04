@@ -48,7 +48,7 @@ test('expanded learning and wellbeing guides remain discoverable and source-back
 });
 test('sample weekly schedule includes duties, rest, review and movement',()=>{
  const text=read('academy/study-plan.html');
- assert.match(text,/לוח שבועי לדוגמה/);
+ assert.match(text,/דוגמה לשבוע במהלך העבודה/);
  const block=text.match(/<div class="week-plan">([\s\S]*?)<\/div>/)?.[1];
  assert.ok(block);
  const headers=[...block.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>m[1]);
@@ -84,6 +84,19 @@ test('overall example provides four accessible calendar tables covering sixteen 
 test('calendar gives concrete learning subtopics and simulation follow-up',()=>{
  const block=read('academy/study-plan.html').match(/<section class="overall-plan"[\s\S]*?<\/section>/)?.[0];
  assert.ok(block);
- assert.equal((block.match(/class="cal-detail"/g)||[]).length,48);
+ assert.ok((block.match(/class="cal-detail"/g)||[]).length>=48);
  for(const part of ['פרפור פרוזדורים','דלקת ריאות','נוגדי חיידקים','סוכרת','פגיעה כלייתית חריפה','הפרעות נתרן','ניהול זמן','ניחושים']) assert.ok(block.includes(part),part);
+});
+test('the final month illustrates dedicated study leave and realistic simulation review',()=>{
+ const text=read('academy/study-plan.html');
+ const month=text.match(/<div class="calendar-block"><h3>חודש רביעי[\s\S]*?<\/table><\/div><\/div>/)?.[0];
+ assert.ok(month);
+ assert.match(month,/חופשת לימודים/);
+ assert.doesNotMatch(month,/תורנות|התאוששות אחרי תורנות/);
+ assert.ok((month.match(/סימולציה מלאה/g)||[]).length>=3);
+ assert.match(month,/תחקור/);
+ assert.match(month,/יום לפני הבחינה/);
+ assert.match(month,/יום הבחינה/);
+ assert.match(text,/דוגמה לשבוע במהלך העבודה/);
+ assert.match(text,/חופשת לימודים.*לדוגמה|לדוגמה.*חופשת לימודים/);
 });
