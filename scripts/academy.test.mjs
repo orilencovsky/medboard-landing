@@ -116,3 +116,10 @@ test('guides connect study advice to MeduXa features without claiming personal p
  assert.ok(read('academy/wellbeing.html').includes('לוח הלמידה של MeduXa'));
  assert.ok(guide.includes('זמינות הכלים והתכנים משתנה בין מסלולים'));
 });
+test('smart planner is described distinctly from the illustrative calendar',()=>{
+ const guide=read('academy/study-plan.html');
+ assert.match(guide,/בונה לוח הזמנים החכם/);
+ for (const term of ['מועד הבחינה','שעות הלימוד','תקופות','ימי מנוחה','מעדיפים לקרוא','ממוקד שאלות','מאוזן']) assert.ok(guide.includes(term),term);
+ assert.match(guide,/אינה תוכנית שנוצרה בחשבון|אינם תוכנית שנוצרה בחשבון/);
+ assert.match(guide,/href="#smart-planner"/);
+});
