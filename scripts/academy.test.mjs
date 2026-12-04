@@ -110,3 +110,9 @@ test('calendar demonstrates broad internal-medicine study with reading and quest
  assert.match(block,/קריאה מעמיקה/);
  assert.match(block,/מעבר שני/);
 });
+test('guides connect study advice to MeduXa features without claiming personal product use',()=>{
+ const guide=read('academy/study-plan.html');
+ for(const term of ['לוח הלמידה של MeduXa','מורה ה־AI','מפת החום','מצב בחינה','הסבר לשאלה']) assert.ok(guide.includes(term),term);
+ assert.ok(read('academy/wellbeing.html').includes('לוח הלמידה של MeduXa'));
+ assert.ok(guide.includes('זמינות הכלים והתכנים משתנה בין מסלולים'));
+});
