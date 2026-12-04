@@ -20,6 +20,13 @@
 (function () {
   var GA_ID = 'G-XGGFVEFFWZ';
   var CLARITY_ID = 'yhjkv4kj7h';
+  // Empty until the owner creates and verifies a Meta Pixel. No marketing UI or network requests when empty.
+  var META_PIXEL_ID = '';
+  var MARKETING_KEY = 'mx_marketing_consent';
+  var pixelLoaded = false;
+  var pixelHalted = false;
+  var pixelScript = null;
+  var marketingBanner = null;
   var KEY = 'mx_analytics_consent';
   var loaded = false;
 
@@ -90,7 +97,8 @@
     write(value);
     close();
     if (value === 'granted') loadTrackers();
-    else if (before === 'granted' && loaded) window.location.reload();
+    else if (before === 'granted' && loaded) { window.location.reload(); return; }
+    maybeMarketing();
   }
 
   // Phones: a full-width bar on the bottom edge rather than a floating card, so
@@ -115,6 +123,7 @@
 
   function open() {
     if (banner) return;
+    if (marketingBanner) closeMarketing();
     banner = document.createElement('div');
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', T.label);
@@ -152,12 +161,114 @@
     }
   }
 
-  window.mxConsent = { open: open };
+  // Advertising is a separate choice: a previous analytics grant is never marketing consent.
+  function marketingChoice() {
+    try { return window.localStorage.getItem(MARKETING_KEY); } catch (e) { return null; }
+  }
+  function pixelConfigured() { return /^[0-9]{8,20}$/.test(META_PIXEL_ID) && /^(www\.)?meduxa\.ai$/.test(window.location.hostname) && document.documentElement.getAttribute('data-page') !== 'not-found'; }
+  function loadPixel() {
+    if (pixelLoaded || pixelHalted || !pixelConfigured() || marketingChoice() !== 'granted') return;
+    pixelLoaded = true;
+    // Do not pass email, phone, form values or custom event data to Meta.
+    var f = window.fbq = window.fbq || function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+    f.push = f; f.loaded = true; f.version = '2.0'; f.queue = f.queue || [];
+    f('set', 'autoConfig', false, META_PIXEL_ID);
+    f('init', META_PIXEL_ID);
+    f('trackSingle', META_PIXEL_ID, 'PageView');
+    pixelScript = document.createElement('script');
+    pixelScript.async = true; pixelScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(pixelScript);
+  }
+  var marketingPad = '';
+  var marketingObserver = null;
+  function padMarketing() { if (marketingBanner && narrow) document.body.style.paddingBottom = marketingBanner.offsetHeight + 'px'; }
+  function closeMarketing() {
+    if (marketingBanner && marketingBanner.parentNode) marketingBanner.parentNode.removeChild(marketingBanner);
+    marketingBanner = null;
+    if (marketingObserver) { marketingObserver.disconnect(); marketingObserver = null; }
+    window.removeEventListener('resize', padMarketing);
+    if (narrow) document.body.style.paddingBottom = marketingPad;
+  }
+  function haltPixel() {
+    if (!pixelLoaded) return;
+    var f = window.fbq;
+    if (f && f.callMethod) f('consent', 'revoke');
+    else if (f && f.queue) { f.queue.length = 0; f('consent', 'revoke'); }
+    if (pixelScript && pixelScript.parentNode) pixelScript.parentNode.removeChild(pixelScript);
+    pixelScript = null;
+    pixelLoaded = false;
+    pixelHalted = true;
+  }
+  function chooseMarketing(value) {
+    var before = marketingChoice();
+    if (value !== 'granted') haltPixel();
+    try {
+      window.localStorage.setItem(MARKETING_KEY, value);
+      if (marketingChoice() !== value) throw new Error('choice not saved');
+    } catch (e) {
+      // Do not pretend that a rejected change was saved. Keep the choice visible.
+      var notice = marketingBanner.querySelector('[data-consent-error]') || document.createElement('p');
+      notice.setAttribute('data-consent-error', '');
+      notice.textContent = he ? 'לא הצלחנו לשמור את הבחירה בדפדפן. בדקו את הגדרות האחסון ונסו שוב.' : 'We could not save your choice. Check browser storage settings and try again.';
+      if (!notice.parentNode) marketingBanner.appendChild(notice);
+      return;
+    }
+    closeMarketing();
+    if (value === 'granted' && pixelHalted) window.location.reload();
+    else if (value === 'granted') loadPixel();
+    else if (before === 'granted') window.location.reload();
+  }
+  function marketingButton(label, value) {
+    var b = button(label, value);
+    // Build a fresh control so analytics and marketing choices stay independent.
+    var m = document.createElement('button');
+    m.type = 'button'; m.textContent = label; m.style.cssText = b.style.cssText;
+    m.addEventListener('click', function () { chooseMarketing(value); });
+    return m;
+  }
+  function openMarketing() {
+    if (!pixelConfigured() || marketingBanner) return;
+    if (banner) close();
+    marketingBanner = document.createElement('div');
+    marketingBanner.setAttribute('role', 'region');
+    marketingBanner.setAttribute('aria-label', he ? 'הסכמה למדידת פרסום' : 'Advertising measurement consent');
+    marketingBanner.dir = he ? 'rtl' : 'ltr';
+    marketingBanner.style.cssText = 'position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;padding:16px 18px;max-width:640px;margin:0 auto;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.18);background:#fff;color:#0F172A;font-family:inherit;display:flex;flex-direction:column;gap:12px;';
+    var p = document.createElement('p');
+    p.style.cssText = 'margin:0;font-size:14px;line-height:1.6;';
+    p.appendChild(document.createTextNode(he ? 'האם לאפשר ל־Meta לקבל מידע על ביקורכם באתר לשם מדידת פרסום ושיפור מודעות? הבחירה נפרדת מהסכמה למדידת שימוש. ' : 'May Meta receive information about your site visit to measure and improve advertising? This choice is separate from analytics consent. '));
+    var a = document.createElement('a'); a.href = T.moreHref; a.textContent = T.more;
+    a.style.cssText = 'color:#0369A1;text-decoration:underline;'; p.appendChild(a);
+    var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';
+    row.appendChild(marketingButton(T.accept, 'granted')); row.appendChild(marketingButton(T.reject, 'denied'));
+    marketingBanner.appendChild(p); marketingBanner.appendChild(row); document.body.appendChild(marketingBanner);
+    if (narrow) {
+      marketingPad = document.body.style.paddingBottom; padMarketing();
+      if (window.ResizeObserver) { marketingObserver = new ResizeObserver(padMarketing); marketingObserver.observe(marketingBanner); }
+      else window.addEventListener('resize', padMarketing);
+    }
+  }
+  function maybeMarketing() {
+    if (!pixelConfigured()) return;
+    var choice = marketingChoice();
+    if (choice === 'granted') loadPixel();
+    else if (choice !== 'denied') openMarketing();
+  }
+  window.addEventListener('storage', function (event) {
+    if ((event.key === MARKETING_KEY || event.key === null) && event.newValue !== 'granted' && pixelLoaded) { haltPixel(); window.location.reload(); }
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && pixelLoaded && marketingChoice() !== 'granted') { haltPixel(); window.location.reload(); }
+  });
+  window.mxConsent = { open: open, openMarketing: openMarketing };
 
   function start() {
+    var setting = document.getElementById('marketing-settings');
+    if (setting && pixelConfigured()) setting.hidden = false;
     var v = read();
-    if (v === 'granted') loadTrackers();
-    else if (v !== 'denied') open();
+    if (v === 'granted') { loadTrackers(); maybeMarketing(); }
+    else if (v === 'denied') maybeMarketing();
+    else { if (marketingChoice() === 'granted') loadPixel(); open(); }
   }
   if (document.body) start();
   else document.addEventListener('DOMContentLoaded', start);

@@ -414,14 +414,14 @@ test('CSP: connect-src gained exactly https://app.meduxa.ai on the meduxa.ai hos
   const dirs = Object.fromEntries(csp.split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const [k, ...v] = d.split(/\s+/); return [k, v]; }));
   assert.ok(dirs['connect-src'].includes('https://app.meduxa.ai'));
   assert.deepEqual(dirs['connect-src'].filter((x) => /meduxa/.test(x)), ['https://app.meduxa.ai']);
-  // The whole policy, pinned: the previous directives are byte-for-byte what they were, plus the one new connect-src origin.
+  // Pin the policy, including the explicitly approved Meta hosts.
   assert.deepEqual(dirs, {
     'default-src': ["'self'"],
-    'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://*.clarity.ms'],
+    'script-src': ["'self'", "'unsafe-inline'", 'https://connect.facebook.net', 'https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://*.clarity.ms'],
     'style-src': ["'self'", "'unsafe-inline'"],
     'font-src': ["'self'"],
-    'img-src': ["'self'", 'data:', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
-    'connect-src': ["'self'", 'https://pappjpdsajkcoqrfqqqx.supabase.co', 'https://app.meduxa.ai', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
+    'img-src': ["'self'", 'data:', 'https://www.facebook.com', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
+    'connect-src': ["'self'", 'https://www.facebook.com', 'https://pappjpdsajkcoqrfqqqx.supabase.co', 'https://app.meduxa.ai', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
     'media-src': ["'self'"], 'object-src': ["'none'"], 'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'none'"], 'upgrade-insecure-requests': [],
   });
   assert.equal(ENDPOINT_ORIGIN(), 'https://app.meduxa.ai');
