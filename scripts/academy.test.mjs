@@ -100,3 +100,13 @@ test('the final month illustrates dedicated study leave and realistic simulation
  assert.match(text,/דוגמה לשבוע במהלך העבודה/);
  assert.match(text,/חופשת לימודים.*לדוגמה|לדוגמה.*חופשת לימודים/);
 });
+test('calendar demonstrates broad internal-medicine study with reading and question targets',()=>{
+ const text=read('academy/study-plan.html');
+ const block=text.match(/<section class="overall-plan"[\s\S]*?<\/section>/)?.[0];
+ for(const subject of ['קרדיולוגיה','זיהומיות','נפרולוגיה','ריאות','המטולוגיה','ראומטולוגיה','אנדוקרינולוגיה','אונקולוגיה','רפואת חירום','גסטרואנטרולוגיה','אימונולוגיה']) assert.ok(block.includes(subject),subject);
+ assert.match(block,/נתוני הדגמה/);
+ assert.match(block,/10 שאלות/);
+ assert.match(block,/20 שאלות/);
+ assert.match(block,/קריאה מעמיקה/);
+ assert.match(block,/מעבר שני/);
+});
