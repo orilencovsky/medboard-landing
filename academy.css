@@ -38,3 +38,4 @@
 @media(max-width:700px){.top .wrap{flex-wrap:wrap;padding:8px 0;gap:0}.nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:16px}.nav a:not(.nav-cta){display:inline-flex;white-space:nowrap}.nav .nav-cta{white-space:nowrap;flex-shrink:0}.article h2{scroll-margin-top:132px}#main{scroll-margin-top:120px}}
 .guide-jump{margin-top:12px}.calendar-scroll{overscroll-behavior-x:contain;scrollbar-color:#7da2c4 #081d3a;scrollbar-width:thin}.calendar-hint{color:#b8d4ea}
 .guide-secondary{padding:24px 0 0}.guide-secondary h3{font-size:1.25rem;margin:0 0 8px}.guide-secondary p{color:#b8d4ea;margin:0 0 10px}.guide-secondary a{font-weight:600}.nav a:focus-visible{outline-offset:-4px}
+.nav .nav-cta:focus-visible{outline-color:#fff}@media(forced-colors:active){.nav .nav-cta:focus-visible{outline-color:Highlight}}
