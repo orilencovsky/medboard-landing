@@ -305,6 +305,8 @@
     .float-zone { padding: 72px 0 8px; }
     .cite { display: none; }
     .chip { inset-inline-end: 0; }
+    /* variant B: a band above the card for the brand X and the fanned deck */
+    .v-b .float-zone { padding-top: 168px; }
     /* production's own phone sizes for the demo card */
     [data-mq-demo] { padding: 18px; }
     [data-mq-demo-q] { font-size: 16px !important; }
@@ -725,6 +727,7 @@ const lite = tier !== 'full';
 // A/B: ?v=b = calm "studio" variant (brand X + glass card deck), default = original playful set
 const V = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
 document.querySelector(`.ab-switch a[data-v="${V}"]`)?.setAttribute('aria-current', 'page');
+if (V === 'b' && (window.__gfx || 'lite') !== 'off') document.documentElement.classList.add('v-b');
 const canvas = document.getElementById('stage');
 const hero = document.querySelector('.hero');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -888,8 +891,11 @@ async function boot() {
   const world = new THREE.Group(); scene.add(world); // rotated by the pointer; lights stay put
   const items = [];
   // turn: absolute y-rotation driven by scroll (radians per viewport) instead of idle spin
-  function add(obj, d, m, { spin = [.1, .2, 0], bob = .25, speed = 1, depth = 1, turn = null } = {}) {
-    obj.userData = { d, m, base: new THREE.Vector3(), spin, bob, speed, depth, turn, rot0: obj.rotation.clone(), phase: Math.random() * Math.PI * 2 };
+  // fan: [dx, dy, dRotZ] the object travels as the deck opens (0..1)
+  // anchor: on stacked layouts, m is an offset from the question card's centre
+  // (world units at the object's own depth), so the object scrolls with the card
+  function add(obj, d, m, { spin = [.1, .2, 0], bob = .25, speed = 1, depth = 1, turn = null, fan = null, anchor = false } = {}) {
+    obj.userData = { d, m, base: new THREE.Vector3(), spin, bob, speed, depth, turn, fan, anchor, rot0: obj.rotation.clone(), phase: Math.random() * Math.PI * 2 };
     world.add(obj); items.push(obj); return obj;
   }
   if (V === 'b') {
@@ -904,9 +910,10 @@ async function boot() {
     const mFrost = lite
       ? new THREE.MeshStandardMaterial({ color: 0x14294A, roughness: .3, metalness: .3, transparent: true, opacity: .7 })
       : new THREE.MeshPhysicalMaterial({ color: 0x14294A, roughness: .28, metalness: .25, clearcoat: 1, clearcoatRoughness: .15, transparent: true, opacity: .72 });
-    const mEdge = new THREE.MeshBasicMaterial({ color: 0x7DD3FC, transparent: true, opacity: .28 });
+    const mEdge = new THREE.MeshBasicMaterial({ color: 0x7DD3FC, transparent: true, opacity: .4 });
+    const mHead = new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: .75 });
     const mInk  = new THREE.MeshBasicMaterial({ color: 0xBFD9F2, transparent: true, opacity: .1 });
-    const mAccent = new THREE.MeshStandardMaterial({ color: 0x22D3EE, emissive: 0x22D3EE, emissiveIntensity: .55, roughness: .3 });
+    const mAccent = new THREE.MeshStandardMaterial({ color: 0x22D3EE, emissive: 0x22D3EE, emissiveIntensity: 1.1, roughness: .3 });
 
     function plate(w, h) {
       const g = new THREE.Group();
@@ -916,7 +923,10 @@ async function boot() {
       rim.position.z = -.05; g.add(rim);
       // faint "question" lines: a heading bar and four option rows
       const bar = (bw, y, bh = .08) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mInk); m.position.set(w / 2 - .3 - bw / 2, y, .045); g.add(m); };
-      bar(w * .62, h / 2 - .45, .1); bar(w * .4, h / 2 - .7);
+      // cyan header strip: the part that shows when the deck fans out
+      const head = new THREE.Mesh(new THREE.PlaneGeometry(w * .34, .1), mHead);
+      head.position.set(w / 2 - .3 - w * .17, h / 2 - .42, .045); g.add(head);
+      bar(w * .5, h / 2 - .7);
       for (let i = 0; i < 4; i++) bar(w - .6, h / 2 - 1.2 - i * .42, .26);
       return g;
     }
@@ -936,21 +946,26 @@ async function boot() {
         a.position.copy(path.getPoint(0)); b.position.copy(path.getPoint(1));
         m.add(a, b); return m;
       };
-      g.add(tube(stroke([[18, 22], [30, 26], [40, 36], [56, 60], [66, 70], [78, 74]], -.12), .1, satin(0x2B4F78)));
-      g.add(tube(stroke([[18, 74], [30, 70], [40, 60], [56, 36], [66, 26], [78, 22]], .12), .11, satin(0xD6E6F5, { metalness: .75, roughness: .28 })));
+      g.add(tube(stroke([[18, 22], [30, 26], [40, 36], [56, 60], [66, 70], [78, 74]], -.12), .1, satin(0x38BDF8, { metalness: .2, roughness: .28, emissive: 0x0B5A8E, emissiveIntensity: .9 })));
+      g.add(tube(stroke([[18, 74], [30, 70], [40, 60], [56, 36], [66, 26], [78, 22]], .12), .11, satin(0xFFFFFF, { metalness: .3, roughness: .22, emissive: 0x52657A, emissiveIntensity: .7 })));
       g.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 16), mAccent));
       return g;
     }
     const calm = { spin: [0, 0, 0], bob: .07, speed: .35 };
     // plates are a touch larger than the real card and fanned up-and-left,
     // so their edges peek out from behind it like the rest of a deck
-    const p1 = plate(5.0, 5.0); p1.rotation.set(.04, .12, .09);
-    const p2 = plate(5.0, 5.0); p2.rotation.set(.06, .18, .19);
-    add(p1, [L - .3, .65, -1.4, 1],  [ 0, .5, -1.6, .9], { ...calm, depth: .5 });
-    add(p2, [L - .75, 1.15, -2.8, 1], [ -.15, 1.4, -3.0, .9], { ...calm, depth: .35, speed: .3 });
+    // closed: squared up behind the card; open (fan = 1): fanned up and out
+    const p1 = plate(5.0, 5.0); p1.rotation.set(.04, .12, 0);
+    const p2 = plate(5.0, 5.0); p2.rotation.set(.06, .18, 0);
+    add(p1, [L + 0, .3, -1.4, 1],  [ 0, 1.0, -1.6, .88], { ...calm, depth: .5, fan: [-.3, .35, .09], anchor: true });
+    add(p2, [L - .1, .3, -2.8, 1], [ 0, 1.0, -3.0, .88], { ...calm, depth: .35, speed: .3, fan: [-.65, .85, .19], anchor: true });
+    // phones: little side room, so the deck fans like a hand of cards, one
+    // plate tipping each way, corners rising into the band above the card
+    p1.userData.fanM = [-.35, .7, .12];
+    p2.userData.fanM = [.4, 1.15, -.14];
     // the brand X tucks under the card's lower outer corner
     const x = markB(); x.rotation.set(.12, -.35, 0);
-    add(x, [-4.75, -2.3, .4, 1.15], [-1.0, -4.3, .6, .85], { ...calm, bob: .1, depth: 1.0, turn: .9 });
+    add(x, [-4.75, -2.3, .4, 1.15], [ .95, 4.0, .6, .9], { ...calm, bob: .1, depth: 1.0, turn: .9, anchor: true });
   } else {
   add(helix(),          [L - 1.6,  .4, -1.5, 1],    [-1.3, -2.2, -1.5, .62],  { spin: [0, .35, 0], bob: .2, depth: .6 });
   // pill: lifted from behind the question text (the real card is ~480px wide
@@ -977,6 +992,7 @@ async function boot() {
     stacked = s;
     for (const o of items) {
       const p = s ? o.userData.m : o.userData.d;
+      if (o.userData.fanM) { o.userData.fanD ??= o.userData.fan; o.userData.fan = s ? o.userData.fanM : o.userData.fanD; }
       o.visible = !!p;
       if (!p) continue;
       o.userData.base.set(p[0], p[1], p[2]);
@@ -985,7 +1001,18 @@ async function boot() {
   }
 
   /* ---------- sizing ---------- */
-  let vw = 0, vh = 0, heroH = 1;
+  let vw = 0, vh = 0, heroH = 1, cardTop = 0, cardH = 0, cardCx = 0;
+  const qcard = document.querySelector('#floatZone .qcard');
+  const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  // layout position via offsetTop: immune to the card's entrance transform
+  function measureCard() {
+    if (!qcard) return;
+    let y = 0, x = 0;
+    for (let el = qcard; el; el = el.offsetParent) { y += el.offsetTop; x += el.offsetLeft; }
+    cardTop = y; cardH = qcard.offsetHeight; cardCx = x + qcard.offsetWidth / 2;
+  }
+  // fonts, the chip and the card's own content all move the card after boot
+  if ('ResizeObserver' in window) new ResizeObserver(() => { heroH = hero.offsetHeight || heroH; measureCard(); }).observe(hero);
   function measure(force) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     // ignore height-only jitter (mobile URL bar); the canvas is lvh-sized anyway
@@ -996,6 +1023,7 @@ async function boot() {
       camera.aspect = w / h; camera.updateProjectionMatrix();
     }
     heroH = hero.offsetHeight || innerHeight;
+    measureCard();
     layout();
   }
   measure();
@@ -1030,25 +1058,44 @@ async function boot() {
     const intro = reduce ? 1 : easeOut(t / INTRO);
     const settle = (1 - intro) * -.8;              // world rises .8 units into place on load
 
+    const camZ = reduce ? 14 : 14 + sp * 3;
+    // deck opening: on load on desktop; on phones as the card comes up the screen
+    const cardY = cardTop - scrollY + cardH / 2;   // card centre, viewport px
+    const open = reduce ? 1 : stacked ? smooth01(.9, .55, cardY / vh) : easeOut(Math.max(t - .5, 0) / 1.4);
+
     for (const o of items) {
       if (!o.visible) continue;
       const u = o.userData;
+      if (u.anchor && stacked) {
+        // pin to the card: px -> world units at this object's depth
+        const upp = 2 * (camZ - u.base.z) * tanHalf / vh;
+        const f = u.fan ? open : 1;
+        o.position.set(
+          (cardCx - vw / 2) * upp + u.base.x + (u.fan ? u.fan[0] * f : 0),
+          (vh / 2 - cardY) * upp + u.base.y + (u.fan ? u.fan[1] * f : 0) + (reduce ? 0 : Math.sin(t * u.speed + u.phase) * u.bob),
+          u.base.z);
+        if (u.fan) o.rotation.z = u.rot0.z + u.fan[2] * f;
+        if (u.turn !== null) o.rotation.y = u.rot0.y + (reduce ? 0 : Math.sin(t * .3 + u.phase) * .12 + (1 - cardY / vh) * u.turn * .6);
+        continue;
+      }
+      if (u.fan) o.rotation.z = u.rot0.z + u.fan[2] * open;
       if (u.turn !== null) {
         // scroll turns it; a slow sway keeps it alive at rest
         o.rotation.y = u.rot0.y + (reduce ? 0 : sp * u.turn + Math.sin(t * .3 + u.phase) * .08);
       } else if (!reduce) {
         o.rotation.x += u.spin[0] * .6 * dt; o.rotation.y += u.spin[1] * .6 * dt; o.rotation.z += u.spin[2] * .6 * dt;
       }
-      o.position.x = u.base.x + mouse.x * u.depth * 1.1;
-      o.position.y = u.base.y + settle + (reduce ? 0 : Math.sin(t * u.speed + u.phase) * u.bob + sp * u.depth * 3.2) - mouse.y * u.depth * .8;
+      o.position.x = u.base.x + (u.fan ? u.fan[0] * open : 0) + mouse.x * u.depth * 1.1;
+      o.position.y = u.base.y + (u.fan ? u.fan[1] * open : 0) + settle + (reduce ? 0 : Math.sin(t * u.speed + u.phase) * u.bob + sp * u.depth * 3.2) - mouse.y * u.depth * .8;
       o.position.z = u.base.z;
     }
     world.rotation.y = mouse.x * .18; world.rotation.x = mouse.y * .1;
-    if (!reduce) camera.position.z = 14 + sp * 3;
+    camera.position.z = camZ;
 
     // canvas opacity = load fade-in x fade-out across the bottom of the hero.
     // Fully faded before the hero leaves, so the loop can stop with no pop.
-    const fade = reduce ? 1 : 1 - smooth01(.5, .95, scrollY / heroH);
+    // phones: the hero is tall and the card sits low in it, so fade later
+    const fade = reduce ? 1 : stacked ? 1 - smooth01(.78, 1.0, (scrollY + vh * .25) / heroH) : 1 - smooth01(.5, .95, scrollY / heroH);
     const o = +(intro * fade).toFixed(3);
     if (o !== lastOpacity) { canvas.style.opacity = o; lastOpacity = o; }
 
