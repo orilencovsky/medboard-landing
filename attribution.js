@@ -90,7 +90,9 @@
   }
 
   // Only https://app.meduxa.ai links that already carry src=landing; never any other link.
-  function decorate(href, page, via) {
+  // `invite` is the ?invite= value of THIS page's URL (a shared pilot link). It is normalised like the
+  // app does (non-alphanumerics dropped, uppercased) and forwarded only when 4-32 characters remain.
+  function decorate(href, page, via, invite) {
     var u;
     try { u = new URL(href); } catch (e) { return href; }
     if (u.protocol !== 'https:' || u.hostname !== APP_HOST) return href;
@@ -98,6 +100,8 @@
     var changed = false;
     if (typeof page === 'string' && /^[a-z][a-z-]{0,30}$/.test(page)) { u.searchParams.set('pg', page); changed = true; }
     if (isVia(via)) { u.searchParams.set('via', via); changed = true; }
+    var inv = typeof invite === 'string' ? invite.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : '';
+    if (/^[A-Z0-9]{4,32}$/.test(inv)) { u.searchParams.set('invite', inv); changed = true; }
     return changed ? u.toString() : href;
   }
 
@@ -117,7 +121,9 @@
     if (!el || el.nodeType !== 1 || !el.getAttribute) return;
     var href = el.getAttribute('href');
     if (!href) return;
-    var next = decorate(el.href, document.documentElement.getAttribute('data-page'), via);
+    var invite = null;
+    try { invite = new URL(root.location.href).searchParams.get('invite'); } catch (e) { invite = null; }
+    var next = decorate(el.href, document.documentElement.getAttribute('data-page'), via, invite);
     if (next !== el.href) el.setAttribute('href', next);
   }
   document.addEventListener('click', onClick, true);
