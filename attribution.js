@@ -90,8 +90,8 @@
   }
 
   // Only https://app.meduxa.ai links that already carry src=landing; never any other link.
-  // `invite` is the ?invite= value of THIS page's URL (a shared pilot link). It is forwarded
-  // only when it is 4-32 plain alphanumerics, so nothing else can ride along.
+  // `invite` is the ?invite= value of THIS page's URL (a shared pilot link). It is normalised like the
+  // app does (non-alphanumerics dropped, uppercased) and forwarded only when 4-32 characters remain.
   function decorate(href, page, via, invite) {
     var u;
     try { u = new URL(href); } catch (e) { return href; }
@@ -100,7 +100,8 @@
     var changed = false;
     if (typeof page === 'string' && /^[a-z][a-z-]{0,30}$/.test(page)) { u.searchParams.set('pg', page); changed = true; }
     if (isVia(via)) { u.searchParams.set('via', via); changed = true; }
-    if (typeof invite === 'string' && /^[A-Za-z0-9]{4,32}$/.test(invite)) { u.searchParams.set('invite', invite); changed = true; }
+    var inv = typeof invite === 'string' ? invite.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : '';
+    if (/^[A-Z0-9]{4,32}$/.test(inv)) { u.searchParams.set('invite', inv); changed = true; }
     return changed ? u.toString() : href;
   }
 

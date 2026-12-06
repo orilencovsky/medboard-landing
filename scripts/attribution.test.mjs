@@ -83,7 +83,9 @@ test('storage that throws gives the computed value and stores nothing', () => {
 test('a shared ?invite= code rides along to the app link, and only a plain code', () => {
   const app = 'https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero';
   assert.equal(A.decorate(app, 'pediatrics', 'facebook', 'ABCD1234'), app + '&pg=pediatrics&via=facebook&invite=ABCD1234');
-  for (const bad of ['', 'ab', 'a b c d', 'x'.repeat(33), '<script>', null, undefined]) {
+  assert.equal(A.decorate(app, 'pediatrics', 'facebook', 'ABCDE-FGHIJ'), app + '&pg=pediatrics&via=facebook&invite=ABCDEFGHIJ');
+  assert.equal(A.decorate(app, 'pediatrics', 'facebook', 'abcd 1234'), app + '&pg=pediatrics&via=facebook&invite=ABCD1234');
+  for (const bad of ['', 'ab', 'a-b', 'x'.repeat(33), '<>', null, undefined]) {
     assert.equal(A.decorate(app, 'pediatrics', 'facebook', bad), app + '&pg=pediatrics&via=facebook', String(bad));
   }
   assert.equal(A.decorate('https://example.com/?src=landing', 'x', 'google', 'ABCD1234'), 'https://example.com/?src=landing');
