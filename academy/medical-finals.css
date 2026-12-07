@@ -1,0 +1,87 @@
+/* Page-specific reading layout. Shared typography, brand, tokens, buttons and
+   core spacing come from academy.css, loaded before this file. */
+.finals-guide .top .nav-cta { white-space: nowrap; }
+.finals-guide .finals-hero { padding-block: clamp(42px, 7vw, 100px); }
+.finals-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+  gap: clamp(24px, 5vw, 70px); align-items: center;
+}
+.finals-guide .finals-intro h1 { margin-block: 14px 16px; letter-spacing: -.035em; text-wrap: balance; }
+.finals-guide .finals-intro .lead { max-width: 47ch; margin: 0; }
+.finals-actions { display: flex; gap: 6px 20px; flex-wrap: wrap; align-items: center; margin-block-start: 26px; }
+.finals-actions .button { margin: 0; min-block-size: 44px; display: inline-flex; align-items: center; }
+.finals-secondary { min-block-size: 44px; display: inline-flex; align-items: center; font-size: .94rem; font-weight: 600; }
+
+.finals-brief { border: 1px solid var(--line); background: #0b2545; border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
+.finals-brief h2 { font-size: 1.18rem; margin: 0 0 12px; }
+.finals-brief a { display: grid; gap: 1px; padding: 13px 0; text-decoration: none; border-block-start: 1px solid var(--line); }
+.finals-brief a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+.finals-brief a span { color: var(--muted); font-size: .86rem; }
+.finals-brief a strong { color: var(--cyan); font-size: 1.02rem; }
+.finals-brief p { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+
+.finals-section { scroll-margin-block-start: 72px; }
+.finals-section h2 { text-wrap: balance; }
+.finals-section > .wrap > .lead, .finals-section > .wrap > .muted { max-width: 71ch; }
+.finals-section > .wrap > .lead { font-size: 1.08rem; margin-block: 0 1.35rem; }
+.finals-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(18px, 4vw, 48px); margin-block: 22px; }
+.finals-pair article { border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+.finals-pair h3, .finals-weeks h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.finals-pair article p, .finals-weeks article p { margin: 0; color: var(--muted); }
+.finals-pair article .finals-tag { color: var(--cyan); font-size: .87rem; margin-block-end: 6px; }
+.finals-note { max-width: 82ch; margin-block-start: 16px; color: var(--muted); }
+.finals-note strong { color: var(--text); }
+.finals-guide time { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.finals-table { border: 1px solid var(--line); border-radius: 16px; background: var(--deep); margin-block: 18px 14px; }
+.finals-table table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; }
+.finals-table thead { background: #0b2545; }
+.finals-table th, .finals-table td { padding: 12px clamp(10px, 2.5vw, 26px); text-align: start; border-block-end: 1px solid var(--line); }
+.finals-table tr > :first-child { width: 42%; }
+.finals-table thead th:first-child { border-start-start-radius: 15px; }
+.finals-table thead th:last-child { border-start-end-radius: 15px; }
+.finals-table tbody tr:last-child > * { border-block-end: 0; }
+.finals-table .finals-first { color: var(--cyan); }
+.finals-table tbody td:last-child { color: var(--muted); }
+
+.finals-weeks { margin-block-start: 28px; border-block-end: 1px solid var(--line); }
+.finals-weeks article { display: grid; grid-template-columns: minmax(122px, .24fr) 1fr; gap: 18px; border-block-start: 1px solid var(--line); padding-block: 17px; }
+.finals-weeks article .finals-week-label { color: var(--cyan); font-size: .91rem; font-weight: 600; }
+.finals-weeks article div { max-width: 72ch; }
+
+.finals-schools { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); column-gap: 32px; }
+.finals-schools .school { display: grid; gap: 2px; border-block-start: 1px solid var(--line); padding: 12px 0; min-block-size: 58px; text-decoration: none; }
+.finals-schools a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+.finals-schools a span { color: var(--muted); font-size: .89rem; }
+.finals-section details { max-width: 760px; border-block-start: 1px solid var(--line); }
+.finals-section details:last-child { border-block-end: 1px solid var(--line); }
+.finals-section summary { cursor: pointer; min-block-size: 44px; padding: 11px 0; font-weight: 600; }
+.finals-section summary::marker { color: var(--cyan); }
+.finals-section summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.finals-section details p { margin: 0; padding: 0 18px 14px 0; color: var(--muted); }
+
+@media (max-width: 850px) {
+  .finals-hero-grid { grid-template-columns: minmax(0,1fr); }
+  .finals-brief { max-width: 590px; }
+  .finals-schools { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .finals-section { scroll-margin-block-start: 65px; }
+  .finals-pair { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 450px) {
+  .finals-guide .wrap { width: calc(100% - 32px); }
+  .finals-guide .finals-intro h1 { font-size: clamp(2rem, 10vw, 2.65rem); }
+  .finals-actions { gap: 4px 14px; }
+  .finals-table th, .finals-table td { font-size: .83rem; padding: 10px 6px; }
+  .finals-table tr > :first-child { width: 36%; }
+  .finals-schools, .finals-weeks article { grid-template-columns: minmax(0,1fr); gap: 4px; }
+}
+@media print {
+  .finals-guide, .finals-guide .hero, .finals-guide .finals-brief, .finals-guide .note,
+  .finals-guide .finals-table, .finals-guide .finals-table thead { background: white; color: black; }
+  .finals-guide { --text: #102236; --muted: #34495d; --cyan: #144e74; --line: #a6b4c0; }
+  .finals-guide .top, .finals-actions { display: none; }
+  .finals-guide .section, .finals-guide .finals-hero { padding-block: 16px; }
+  .finals-guide tr, .finals-guide .finals-weeks article { break-inside: avoid; }
+}
