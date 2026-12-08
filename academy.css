@@ -39,3 +39,13 @@
 .guide-jump{margin-top:12px}.calendar-scroll{overscroll-behavior-x:contain;scrollbar-color:#7da2c4 #081d3a;scrollbar-width:thin}.calendar-hint{color:#b8d4ea}
 .guide-secondary{padding:24px 0 0}.guide-secondary h3{font-size:1.25rem;margin:0 0 8px}.guide-secondary p{color:#b8d4ea;margin:0 0 10px}.guide-secondary a{font-weight:600}.nav a:focus-visible{outline-offset:-4px}
 .nav .nav-cta:focus-visible{outline-color:#fff}@media(forced-colors:active){.nav .nav-cta:focus-visible{outline-color:Highlight}}
+
+/* Audience shortcuts on the Academy landing page. */
+.academy-entry-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:24px}
+.academy-entry-links a{display:inline-flex;align-items:center;min-height:48px;line-height:1.4}
+.academy-entry-links .academy-student-entry{gap:12px;margin-top:0}
+.academy-resident-entry{font-weight:600}
+@media(max-width:520px){
+  .academy-entry-links{align-items:stretch;flex-direction:column}
+  .academy-entry-links a{justify-content:center;text-align:center}
+}
