@@ -122,4 +122,14 @@
   <url><loc>https://meduxa.ai/academy/medical-finals</loc></url>
   <url><loc>https://meduxa.ai/academy/study-plan</loc></url>
   <url><loc>https://meduxa.ai/academy/wellbeing</loc></url>
+  <url>
+    <loc>https://meduxa.ai/contact</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://meduxa.ai/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meduxa.ai/en/contact"/>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://meduxa.ai/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meduxa.ai/en/contact"/>
+  </url>
 </urlset>
