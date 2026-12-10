@@ -482,3 +482,13 @@ test('the exam guide requires an actual sources page and a live track', () => {
   assert.throws(() => render('cardiology', (p) => { delete p.sourcesHref; }), /examGuide/);
   assert.throws(() => render('cardiology', (p) => { p.mode = 'soon'; }), /examGuide/);
 });
+
+test('cardiology discloses the account requirement before both signup links and in the exam guide', () => {
+  const out = served(render('cardiology'));
+  assert.match(out, /data-cardio-cta="hero">פתיחת חשבון לתרגול/);
+  assert.ok(out.includes('href="#start">תרגול באפליקציה (נדרש חשבון)'));
+  assert.match(out, /כדי לתרגל צריך לפתוח חשבון במדוקסה או להתחבר לחשבון קיים/);
+  assert.match(out, /data-cardio-cta="closing">פתיחת חשבון לתרגול/);
+  assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם|ללא הרשמה/);
+  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+});

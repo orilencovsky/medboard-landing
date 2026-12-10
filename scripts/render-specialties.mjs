@@ -85,6 +85,7 @@ export function validatePage(page, track) {
     }
   } else {
     if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefClosing)');
+    if (page.app.accountRequired !== undefined && typeof page.app.accountRequired !== 'boolean') fail('app.accountRequired must be a boolean');
     for (const k of ['hrefHero', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
   }
   if (!Array.isArray(page.questions)) fail('questions must be a list (empty for none)');
@@ -121,7 +122,7 @@ function countdown(track, page) {
     ] : [];
   const guide = !page.examGuide ? [] : [
     '  <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>',
-    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : '<a href="#start">תרגול באפליקציה</a>'}</p>`,
+    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה${page.app.accountRequired ? ' (נדרש חשבון)' : ''}</a>`}</p>`,
   ];
   // No published date yet: name the exam, say the date is not out, and leave
   // out data-exam-date so the page script draws no countdown. "pending" lets
@@ -342,6 +343,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const signup = page.signup || {};
   const view = {
     ...page,
+    liveCta: page.app?.accountRequired ? 'פתיחת חשבון לתרגול' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd(page, track),
@@ -359,7 +361,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined };
+  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true };
   return fill(keepBlocks(template, flags), view);
 }
 
