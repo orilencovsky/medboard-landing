@@ -278,3 +278,11 @@ test('sourcesHref adds the link only where set, and is validated', () => {
   assert.ok(!renderPage(template, without, structuredClone(track)).includes('class="src-more"'));
   assert.throws(() => renderPage(template, { ...p, sourcesHref: '/x"><script>' }, structuredClone(track)), /sourcesHref/);
 });
+
+test('linked cardiology and nephrology sources pages also disclose the invitation gate', () => {
+  for (const id of ['cardiology', 'nephrology']) {
+    const html = read(id + '/sources.html');
+    assert.match(html, /כניסה לחשבון קיים או הרשמה עם קוד הצטרפות/);
+    assert.match(html, /data-\w+-cta="sources_closing">כניסה או הצטרפות עם קוד/);
+  }
+});

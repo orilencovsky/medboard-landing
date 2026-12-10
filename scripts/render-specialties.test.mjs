@@ -305,7 +305,7 @@ test('nephrology is a live page with app links and no form', () => {
   const s = served(out);
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero'));
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing'));
-  assert.ok(s.includes('התחילו ללמוד — חינם'));
+  assert.ok(s.includes('כניסה או הצטרפות עם קוד'));
   assert.ok(s.includes('בחינה במקצוע-על — חלק א׳'));
   assert.ok(s.includes(examDay('nephrology')));
   assert.ok(s.includes('Brenner &amp; Rector'));
@@ -485,10 +485,20 @@ test('the exam guide requires an actual sources page and a live track', () => {
 
 test('cardiology discloses the account requirement before both signup links and in the exam guide', () => {
   const out = served(render('cardiology'));
-  assert.match(out, /data-cardio-cta="hero">פתיחת חשבון לתרגול/);
+  assert.match(out, /data-cardio-cta="hero">כניסה או הצטרפות עם קוד/);
   assert.ok(out.includes('href="#start">תרגול באפליקציה (נדרש חשבון)'));
-  assert.match(out, /כדי לתרגל צריך לפתוח חשבון במדוקסה או להתחבר לחשבון קיים/);
-  assert.match(out, /data-cardio-cta="closing">פתיחת חשבון לתרגול/);
+  assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
+  assert.match(out, /data-cardio-cta="closing">כניסה או הצטרפות עם קוד/);
   assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם|ללא הרשמה/);
+  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+});
+
+test('both specialty pages explain the invitation code without gating the public nephrology samples', () => {
+  for (const id of ['cardiology', 'nephrology']) {
+    const out = served(render(id));
+    assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
+    assert.match(out, /data-\w+-cta="hero">כניסה או הצטרפות עם קוד/);
+    assert.match(out, /data-\w+-cta="closing">כניסה או הצטרפות עם קוד/);
+  }
   assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
 });

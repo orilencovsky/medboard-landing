@@ -343,7 +343,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const signup = page.signup || {};
   const view = {
     ...page,
-    liveCta: page.app?.accountRequired ? 'פתיחת חשבון לתרגול' : 'התחילו ללמוד — חינם',
+    liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd(page, track),
