@@ -146,7 +146,7 @@ test('validate accepts a track whose exam date is not published yet, but not an 
   assert.throws(() => validate(c), /exam is required/);
 });
 
-test('the shipped list has the eight tracks, IMA dates and the nephrology page link', () => {
+test('the shipped list has the nine tracks, IMA dates and the nephrology page link', () => {
   const by = Object.fromEntries(real.tracks.map((t) => [t.id, t]));
   assert.deepEqual(Object.keys(by).sort(), ['anesthesia', 'cardiology', 'family-medicine', 'geriatrics', 'nephrology', 'obgyn', 'orthopedics', 'pediatrics', 'psychiatry']);
   for (const id of ['geriatrics', 'psychiatry', 'anesthesia', 'obgyn']) {
@@ -167,7 +167,11 @@ test('the shipped list has the eight tracks, IMA dates and the nephrology page l
   assert.equal(by.nephrology.en.href, 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero');
   assert.equal(by.nephrology.en.cta, 'hero');
   assert.equal(by.cardiology.status, 'live');
-  assert.match(by.cardiology.exam.nameHe, /^בחינה במקצוע-על — חלק א׳ \(חלק ב׳ למחרת, \d{2}\.\d{2}\.\d{4}\)$/);
+  for (const id of ['cardiology', 'nephrology']) {
+    assert.equal(by[id].exam.nameHe, 'בחינה במקצוע-על — חלק א׳');
+    assert.equal(by[id].partB.nameHe, 'בחינה במקצוע-על — חלק ב׳');
+    assert.ok(by[id].partB.ima.event.endsWith("חלק ב'"));
+  }
   assert.equal(by.cardiology.href, '/cardiology');
   assert.ok(!/מחיר השקה/.test(by.cardiology.he.blurb));
 });

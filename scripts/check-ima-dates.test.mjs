@@ -208,3 +208,18 @@ test('updateSourcesPages swaps the old date on a sources page, and flags what it
   assert.deepEqual(results[1].notes, []);
   assert.match(results[2].notes[0], /by hand/);
 });
+
+test('a changed Part B sitting is matched and updated independently of Part A', () => {
+  const t = track('cardiology', '2026-12-15', 'קרדיולוגיה', "בחינה במקצוע-על - חלק א'", 'חלק א׳');
+  t.partB = { ...t.exam, date: '2026-12-16', nameHe: 'חלק ב׳', ima: { ...t.exam.ima, event: "בחינה במקצוע-על - חלק ב'" } };
+  const rs = parseRows(page([
+    ['15/12/2026', 'קרדיולוגיה', t.exam.ima.event],
+    ['17/12/2026', 'קרדיולוגיה', t.partB.ima.event],
+  ]));
+  const result = compare([t], rs, '2026-12-10');
+  assert.deepEqual(result.map((x) => x.status), ['ok', 'change']);
+  const updated = JSON.parse(applyChanges(JSON.stringify({ tracks: [t] }), result)).tracks[0];
+  assert.equal(updated.exam.date, '2026-12-15');
+  assert.equal(updated.partB.date, '2026-12-17');
+  assert.deepEqual(updateSourcesPages(result, () => { throw new Error('primary sources must not be touched for Part B'); }), {});
+});

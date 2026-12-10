@@ -22,10 +22,10 @@ test('exams.html is what the renderer makes from tracks.json', () => {
   assert.equal(renderExams(template, data), page);
 });
 
-test('every track appears once, with its exam name, date and page link', () => {
+test('every track has a link for each of its sittings, with name and date', () => {
   const out = served(page);
   for (const t of data.tracks) {
-    assert.equal(out.split(`href="${t.href}" data-ex-cta="row"`).length - 1, 1, t.id);
+    assert.equal(out.split(`href="${t.href}" data-ex-cta="row"`).length - 1, t.partB ? 2 : 1, t.id);
     assert.ok(out.includes(t.exam.nameHe.replace(/&/g, '&amp;')), t.id);
     if (t.exam.date) assert.ok(out.includes(`data-exam-date="${t.exam.date}"`), t.id);
     if (t.exam.date) assert.ok(out.includes(`<span class="ltr-iso">${dotted(t.exam.date)}</span> · `), t.id);
@@ -34,7 +34,7 @@ test('every track appears once, with its exam name, date and page link', () => {
 
 test('rows are in date order, undated last', () => {
   const dates = [...page.matchAll(/<li class="exam-row"(?: data-exam-date="([\d-]+)")?>/g)].map((m) => m[1] || null);
-  assert.equal(dates.length, data.tracks.length);
+  assert.equal(dates.length, data.tracks.length + data.tracks.filter((t) => t.partB).length);
   const dated = dates.filter(Boolean);
   assert.deepEqual(dated, [...dated].sort());
   assert.ok(dates.indexOf(null) === -1 || dates.slice(dates.indexOf(null)).every((d) => d === null));
@@ -120,8 +120,8 @@ test('every footer links to /exams', () => {
 });
 
 // Run the page's countdown script against a fake DOM.
-function runCountdown(now, dates = ['2027-06-14', '2026-11-16', '2026-11-15'], intl = Intl) {
-  const src = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('[data-exam-date]'));
+function runCountdown(now, dates = ['2027-06-14', '2026-11-16', '2026-11-15'], intl = Intl, html = page) {
+  const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('[data-exam-date]'));
   const iife = src.slice(src.indexOf('  // Exam countdowns'));
   const mk = (date) => {
     const el = (extra = {}) => ({ textContent: '', hidden: true, ...extra });
@@ -191,4 +191,33 @@ test('pages inside the site link to /exams, not only footers', () => {
   // Every dated countdown, on the specialty pages and the sources pages.
   const files = [...data.tracks.filter((t) => t.exam.date).map((t) => t.href.slice(1) + '.html'), ...sourcesPages];
   for (const f of files) assert.match(read(f), /<p class="cd-note">[^\n]*<a href="\/exams">כל מועדי הבחינות<\/a><\/p>/, f);
+});
+
+test('the hub serves separate Part A and Part B sittings and a dated orthopedics row', () => {
+  for (const [id, key, label] of [
+    ['cardiology', 'exam', 'חלק א׳'], ['cardiology', 'partB', 'חלק ב׳'],
+    ['nephrology', 'exam', 'חלק א׳'], ['nephrology', 'partB', 'חלק ב׳'],
+    ['orthopedics', 'exam', 'שלב א׳'],
+  ]) {
+    const { date } = data.tracks.find((t) => t.id === id)[key];
+    assert.ok(date, id + ' must have a date');
+    const items = [...served(page).matchAll(/<li class="exam-row" data-exam-date="([\d-]+)">([\s\S]*?)<\/li>/g)];
+    assert.ok(items.some(([, day, html]) => day === date && html.includes('data-track="' + id + '"')
+      && html.includes(dotted(date)) && html.includes(label)), id + ' missing ' + label);
+  }
+});
+
+test('at midnight in Israel, cardiology Part B says today while Part A rolls over', () => {
+  const fixture = clone();
+  const t = fixture.tracks.find((x) => x.id === 'cardiology');
+  t.exam.date = '2026-12-15';
+  t.partB.date = '2026-12-16';
+  fixture.tracks = [t];
+  const html = renderExams(template, fixture);
+  const dates = [...served(html).matchAll(/<li class="exam-row" data-exam-date="([\d-]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(dates, ['2026-12-15', '2026-12-16']);
+  const [a, b] = runCountdown(new Date('2026-12-15T22:00:00Z'), dates, Intl, html);
+  assert.equal(a.line.hidden, true);
+  assert.equal(b.line.hidden, false);
+  assert.equal(b.unit.textContent, 'הבחינה היום');
 });

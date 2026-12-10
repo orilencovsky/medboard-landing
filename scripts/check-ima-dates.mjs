@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Compares every exam.date in tracks.json with the IMA exam calendar
+// Compares each primary and Part B sitting in tracks.json with the IMA exam calendar
 // (https://www.ima.org.il/Internship/Events.aspx) and, when the calendar
 // shows a different next sitting, writes the new date into tracks.json. It
 // never publishes anything itself: the daily workflow
@@ -65,7 +65,7 @@ export function israelToday(now = new Date()) {
 
 const dotted = (iso) => iso.split('-').reverse().join('.');
 
-// One verdict per track:
+// One verdict per sitting:
 //   ok      exam.date is a listed, upcoming sitting
 //   change  the calendar's next sitting differs (or the track had none): `to`
 //   none    no upcoming sitting listed; the date stays (a past date makes the
@@ -73,9 +73,11 @@ const dotted = (iso) => iso.split('-').reverse().join('.');
 // `notes` are things a person should look at.
 export function compare(tracks, rows, today) {
   const specialties = new Set(rows.map((r) => norm(r.specialty)));
-  return tracks.map((t) => {
-    const { specialty, event, route = '' } = t.exam.ima;
-    const from = t.exam.date || null;
+  const sittings = tracks.flatMap((t) => t.partB ? [[t, 'exam'], [t, 'partB']] : [[t, 'exam']]);
+  return sittings.map(([t, key]) => {
+    const exam = t[key];
+    const { specialty, event, route = '' } = exam.ima;
+    const from = exam.date || null;
     const notes = [];
     if (!specialties.has(norm(specialty))) notes.push(`The calendar has no rows at all for "${specialty}": renamed?`);
     const ofSpecialty = rows.filter((r) => norm(r.specialty) === norm(specialty));
@@ -92,31 +94,32 @@ export function compare(tracks, rows, today) {
       verdict = { status: 'none' };
       if (from && from >= today) notes.push(`${dotted(from)} is no longer on the calendar and no other sitting is listed.`);
     }
-    if (verdict.status === 'change' && /\d{1,2}\.\d{1,2}\.\d{4}/.test(t.exam.nameHe)) {
-      notes.push(`exam.nameHe carries its own date ("${t.exam.nameHe}"): check it by hand.`);
+    if (verdict.status === 'change' && /\d{1,2}\.\d{1,2}\.\d{4}/.test(exam.nameHe)) {
+      notes.push(`${key}.nameHe carries its own date ("${exam.nameHe}"): check it by hand.`);
     }
-    return { id: t.id, specialty, event, from, upcoming, ...verdict, notes };
+    return { id: t.id, ...(key === 'partB' ? { key } : {}), specialty, event, from, upcoming, ...verdict, notes };
   });
 }
 
 export function report(results, today) {
   const changed = results.filter((r) => r.status === 'change');
   const notes = results.filter((r) => r.notes.length);
+  const label = (r) => r.key === 'partB' ? r.id + ' (Part B)' : r.id;
   const out = [`IMA exam calendar check, ${dotted(today)} (Israel). Source: ${IMA_URL}`, ''];
   if (changed.length) {
     out.push('Dates changed in tracks.json:', '');
-    for (const r of changed) out.push(`- ${r.id}: ${r.from ? dotted(r.from) : '(none)'} → ${dotted(r.to)} (${r.specialty}, ${r.event})`);
+    for (const r of changed) out.push(`- ${label(r)}: ${r.from ? dotted(r.from) : '(none)'} → ${dotted(r.to)} (${r.specialty}, ${r.event})`);
     out.push('');
   }
   if (notes.length) {
     out.push('Needs a person:', '');
-    for (const r of notes) for (const n of r.notes) out.push(`- ${r.id}: ${n}`);
+    for (const r of notes) for (const n of r.notes) out.push(`- ${label(r)}: ${n}`);
     out.push('');
   }
   out.push('All tracks:', '');
   for (const r of results) {
     const listed = r.upcoming.length ? r.upcoming.map(dotted).join(', ') : 'none';
-    out.push(`- ${r.id}: site ${r.from ? dotted(r.from) : '(none)'}; calendar upcoming: ${listed}; ${r.status}`);
+    out.push(`- ${label(r)}: site ${r.from ? dotted(r.from) : '(none)'}; calendar upcoming: ${listed}; ${r.status}`);
   }
   return out.join('\n') + '\n';
 }
@@ -128,7 +131,8 @@ export function applyChanges(src, results) {
   const data = JSON.parse(src);
   for (const r of results.filter((x) => x.status === 'change')) {
     const t = data.tracks.find((x) => x.id === r.id);
-    t.exam = { date: r.to, ...Object.fromEntries(Object.entries(t.exam).filter(([k]) => k !== 'date')) };
+    const key = r.key || 'exam';
+    t[key] = { date: r.to, ...Object.fromEntries(Object.entries(t[key]).filter(([k]) => k !== 'date')) };
   }
   return JSON.stringify(data, null, 2) + '\n';
 }
@@ -140,7 +144,8 @@ export function applyChanges(src, results) {
 // cannot be done mechanically. `read` returns a file's text or null.
 export function updateSourcesPages(results, read) {
   const out = {};
-  for (const r of results.filter((x) => x.status === 'change')) {
+  // Secondary dates are rendered in the hub, not copied to source pages.
+  for (const r of results.filter((x) => x.status === 'change' && x.key !== 'partB')) {
     const spec = read(`specialties/${r.id}.json`);
     const href = spec && JSON.parse(spec).sourcesHref;
     if (!href) continue;

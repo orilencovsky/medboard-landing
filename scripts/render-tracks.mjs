@@ -66,12 +66,16 @@ export function validate(data) {
     // exam.date may be absent while the IMA has not published the sitting yet;
     // the page then says so and shows no countdown.
     if (!t.exam) throw new Error(`${t.id}: exam is required`);
-    if (t.exam.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(t.exam.date || '')) throw new Error(`${t.id}: exam.date must be YYYY-MM-DD or absent`);
-    for (const k of ['nameHe', 'url']) if (!t.exam[k]) throw new Error(`${t.id}: exam.${k} is required`);
-    // exam.ima names the row on the IMA calendar that scripts/check-ima-dates.mjs
-    // compares exam.date with: the specialty and event columns, as the IMA spells them.
-    if (!t.exam.ima || typeof t.exam.ima.specialty !== 'string' || !t.exam.ima.specialty || typeof t.exam.ima.event !== 'string' || !t.exam.ima.event) throw new Error(`${t.id}: exam.ima needs specialty and event`);
-    if (t.exam.ima.route !== undefined && typeof t.exam.ima.route !== 'string') throw new Error(`${t.id}: exam.ima.route must be a string`);
+    for (const key of t.partB !== undefined ? ['exam', 'partB'] : ['exam']) {
+      const sitting = t[key];
+      if (!sitting || typeof sitting !== 'object') throw new Error(`${t.id}: ${key} must be an object`);
+      if (sitting.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(sitting.date || '')) throw new Error(`${t.id}: ${key}.date must be YYYY-MM-DD or absent`);
+      for (const k of ['nameHe', 'url']) if (!sitting[k]) throw new Error(`${t.id}: ${key}.${k} is required`);
+      // The checker matches the specialty, event and optional route as the IMA spells them.
+      if (!sitting.ima || typeof sitting.ima.specialty !== 'string' || !sitting.ima.specialty || typeof sitting.ima.event !== 'string' || !sitting.ima.event) throw new Error(`${t.id}: ${key}.ima needs specialty and event`);
+      if (sitting.ima.route !== undefined && typeof sitting.ima.route !== 'string') throw new Error(`${t.id}: ${key}.ima.route must be a string`);
+    }
+    if (t.partB && t.partB.ima.event === t.exam.ima.event) throw new Error(`${t.id}: Part B must have its own IMA event`);
     if (!Array.isArray(t.sources) || !t.sources.length) throw new Error(`${t.id}: sources must be a non-empty list`);
     for (const src of t.sources) {
       if (!src || !src.title) throw new Error(`${t.id}: every source needs a title`);
