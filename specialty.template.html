@@ -672,7 +672,7 @@
         <a class="btn hero-cta enter" style="--i:4" href="#signup">הרשמה לעדכון<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
 <!-- /if:soon -->
 <!-- if:live -->
-        <a class="btn hero-cta enter" style="--i:4" href="{{app.hrefHero}}" data-{{prefix}}-cta="hero">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+        <a class="btn hero-cta enter" style="--i:4" href="{{app.hrefHero}}" data-{{prefix}}-cta="hero">{{liveCta}}<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
 <!-- /if:live -->
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
@@ -877,7 +877,10 @@
       <div class="signup-copy" data-reveal>
         <h2 id="t-start">מוכנים להתחיל?</h2>
         <p class="signup-for"><strong>{{heroStage}}</strong> פתוחה עכשיו באפליקציה.</p>
-        <a class="btn hero-cta" href="{{app.hrefClosing}}" data-{{prefix}}-cta="closing">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+<!-- if:accountRequired -->
+        <p class="signup-for">לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות.</p>
+<!-- /if:accountRequired -->
+        <a class="btn hero-cta" href="{{app.hrefClosing}}" data-{{prefix}}-cta="closing">{{liveCta}}<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -1128,7 +1131,7 @@
       unit.textContent = 'הבחינה היום';
       line.hidden = false;
     } else {
-      box.querySelector('.cd-exam').textContent = 'מועד הבחינה הבא יפורסם בקרוב';
+      box.querySelector('.cd-exam').textContent = '{{nextDateText}}';
     }
   })();
 

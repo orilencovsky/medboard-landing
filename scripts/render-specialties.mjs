@@ -63,6 +63,7 @@ export function validatePage(page, track) {
   if (!/^[a-z]+$/.test(page.prefix || '')) fail('prefix must be lowercase letters');
   if (page.mode !== 'soon' && page.mode !== 'live') fail('mode must be "soon" or "live"');
   if (page.sourcesHref !== undefined && !/^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(page.sourcesHref)) fail('sourcesHref must be a site path such as /cardiology/sources');
+  if (page.examGuide !== undefined && (page.examGuide !== true || page.mode !== 'live' || !page.sourcesHref)) fail('examGuide needs a live track and a sources page');
   for (const k of TEXT) if (!lookup(page, k)) fail(`${k} is required`);
   // The comparison row on expert review is optional: a page whose questions are
   // not (yet) reviewed leaves cmpReview out and the row is not rendered.
@@ -84,6 +85,7 @@ export function validatePage(page, track) {
     }
   } else {
     if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefClosing)');
+    if (page.app.accountRequired !== undefined && typeof page.app.accountRequired !== 'boolean') fail('app.accountRequired must be a boolean');
     for (const k of ['hrefHero', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
   }
   if (!Array.isArray(page.questions)) fail('questions must be a list (empty for none)');
@@ -110,15 +112,27 @@ export function validatePage(page, track) {
 
 // The served HTML names the exam and its date; the page script only adds
 // the day count to <b data-days> (or swaps in the "today" / "next date" text).
-function countdown(track) {
+function countdown(track, page) {
   const { date, nameHe, url } = track.exam;
+  // Keep official IMA materials distinct from MeduXa's teaching references.
+  // The IMA's index stays current even if an individual document is replaced.
+  const partB = page.examGuide && track.partB?.date
+    ? [
+      `  <p class="cd-exam">מועד שפורסם לחלק ב׳ · <time class="ltr-iso" datetime="${esc(track.partB.date)}">${esc(dateText(track.partB.date))}</time></p>`,
+    ] : [];
+  const guide = !page.examGuide ? [] : [
+    '  <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>',
+    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה${page.app.accountRequired ? ' (נדרש חשבון)' : ''}</a>`}</p>`,
+  ];
   // No published date yet: name the exam, say the date is not out, and leave
   // out data-exam-date so the page script draws no countdown. "pending" lets
   // phones drop it: it holds no date, and it pushed the sample question down.
   if (!date) return [
     '<div class="countdown pending enter" style="--i:4">',
     `  <p class="cd-exam">${esc(nameHe)} · מועד הבחינה טרם פורסם</p>`,
+    ...partB,
     `  <p class="cd-note"><a href="${esc(url)}" target="_blank" rel="noopener">לוח הבחינות של הר״י</a></p>`,
+    ...guide,
     '</div>',
   ].join('\n');
   return [
@@ -127,8 +141,10 @@ function countdown(track) {
     // "days to the exam" line without its number.
     '  <p class="cd-days" hidden><b data-days></b> <span data-cd-unit></span></p>',
     `  <p class="cd-exam">${esc(nameHe)} · <span class="ltr-iso">${esc(dateText(date))}</span></p>`,
+    ...partB,
     // Then /exams, every track's date on one page.
     `  <p class="cd-note"><a href="${esc(url)}" target="_blank" rel="noopener">לפי לוח הבחינות של הר״י · המועד עשוי להשתנות</a> · <a href="/exams">כל מועדי הבחינות</a></p>`,
+    ...guide,
     '</div>',
   ].join('\n');
 }
@@ -327,13 +343,15 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const signup = page.signup || {};
   const view = {
     ...page,
+    liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd(page, track),
     leadHtml: rich(page.lead),
     // The h1: a hyphenated compound (מקצוע-על) never breaks at its hyphen.
     heroStageHtml: esc(page.heroStage).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
-    countdown: countdown(track),
+    countdown: countdown(track, page),
+    nextDateText: page.examGuide && track.partB ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : 'מועד הבחינה הבא יפורסם בקרוב',
     sources: sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
     questions: page.questions.length ? questions(page.questions, page.examBased) : '',
     states: states(page.states),
@@ -343,7 +361,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined };
+  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true };
   return fill(keepBlocks(template, flags), view);
 }
 
