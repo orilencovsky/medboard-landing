@@ -145,7 +145,7 @@ test('countdown script: future shows the number, today says so, past gives way t
     assert.equal(today.unit, 'הבחינה היום', id);
     assert.equal(today.exam, 'SERVED', id);
     const past = runCountdown(html, { now: '2027-06-15T10:00:00Z', examDate: '2027-06-14' });
-    assert.equal(past.exam, NEXT, id);
+    assert.equal(past.exam, page(id).examGuide ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : NEXT, id);
     assert.equal(past.lineHidden, true, id);
     assert.equal(past.num, '', id);
     // Failure: Intl throws, or the day count is NaN. Nothing is touched, and
@@ -179,7 +179,7 @@ test('sources speak in the future tense on a page with no questions yet', () => 
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; delete p.app; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -444,4 +444,41 @@ test('the sign-up button names the same action as the nav and hero links', () =>
   const html = render('geriatrics');
   assert.ok(html.includes('<button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>'));
   assert.ok(!html.includes('עדכנו אותי'));
+});
+
+test('board-exam guide serves the Part B date and official reading above the fold for both tracks', () => {
+  for (const id of ['nephrology', 'cardiology']) {
+    const t = track(id);
+    const out = served(render(id));
+    const guide = out.match(/<div class="countdown[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(guide?.includes('ספרות לבחינה באתר הר״י'), id);
+    assert.ok(guide.includes('https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446'), id);
+    assert.ok(guide.includes(t.exam.date.split('-').reverse().join('.')), id);
+    assert.ok(guide.includes('חלק ב׳') && guide.includes(t.partB.date.split('-').reverse().join('.')), id);
+    assert.ok(guide.includes(`href="/${id}/sources"`), id);
+    assert.ok(out.indexOf('ספרות לבחינה באתר הר״י') < out.indexOf('<section class="sources"'), id);
+  }
+});
+
+test('nephrology points to existing public practice; cardiology never promises a public sample', () => {
+  const neph = served(render('nephrology'));
+  const cardio = served(render('cardiology'));
+  assert.match(neph, /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+  assert.ok(neph.includes('id="q-title"'));
+  assert.ok(!cardio.includes('href="#q-title"') && !cardio.includes('ללא הרשמה'));
+  assert.match(cardio, /href="#start">תרגול באפליקציה/);
+  assert.ok(cardio.includes('id="start"'));
+  assert.ok(!served(render('geriatrics')).includes('ספרות לבחינה באתר הר״י'));
+});
+
+test('a past Part A does not announce that the entire exam has no scheduled date', () => {
+  const html = render('cardiology');
+  const r = runCountdown(html, { now: '2026-12-15T22:00:00Z', examDate: '2026-12-15' });
+  assert.equal(r.exam, 'מועד חלק א׳ הבא יפורסם בלוח הר״י');
+  assert.ok(served(html).includes('מועד שפורסם לחלק ב׳'));
+});
+
+test('the exam guide requires an actual sources page and a live track', () => {
+  assert.throws(() => render('cardiology', (p) => { delete p.sourcesHref; }), /examGuide/);
+  assert.throws(() => render('cardiology', (p) => { p.mode = 'soon'; }), /examGuide/);
 });
