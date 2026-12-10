@@ -38,6 +38,9 @@
   .updated { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; color: #5B6B80; letter-spacing: .04em; }
   .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px 26px; margin: 22px 0; }
   .card p:first-child { margin-top: 0; } .card p:last-child { margin-bottom: 0; }
+  /* Contact links are the page's actions: 44px tap targets, as on the rest of the site. */
+  .card a { display: inline-block; padding-block: 8px; }
+  .doc h1, .doc h2 { text-wrap: balance; }
   .card-warn { background: #FFF7ED; border-color: #FED7AA; }
   .doc-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   /* Header links are tap targets: 44px tall, as on the rest of the site. */
@@ -70,7 +73,7 @@
   <nav style="background: rgba(6,18,37,.96); border-bottom: 1px solid rgba(34,211,238,.15);">
     <div class="doc-nav" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 68px;">
       <a href="/en" style="display: flex; align-items: center; gap: 12px;">
-        <svg width="34" height="34" viewBox="0 0 96 96" fill="none">
+        <svg width="34" height="34" viewBox="0 0 96 96" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
           <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="3"></rect>
           <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="6" stroke-linecap="round" fill="none"></path>
@@ -88,6 +91,7 @@
 
   <main class="doc" id="main">
     <h1>Contact</h1>
+    <p class="updated">We are happy to help with any question about MeduXa, a purchase or your account.</p>
     <div class="card">
       <p><strong>Support, orders and cancellations:</strong> <a href="mailto:support@meduxa.ai">support@meduxa.ai</a></p>
       <p><strong>General questions and partnerships:</strong> <a href="mailto:hello@meduxa.ai">hello@meduxa.ai</a></p>
@@ -96,6 +100,7 @@
     </div>
     <h2>Business details</h2>
     <p>MeduXa is operated by <bdi>נובד איי בע״מ</bdi> (Israeli company no. 515348134).</p>
+    <p>Cancelling a purchase? Use the “My orders” screen in the app, or email support.</p>
   </main>
 
   <!-- FOOTER -->
