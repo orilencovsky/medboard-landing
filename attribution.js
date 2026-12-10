@@ -34,7 +34,7 @@
   var ALIASES = {
     google: 'google', bing: 'bing', facebook: 'facebook', fb: 'facebook', instagram: 'instagram',
     ig: 'instagram', whatsapp: 'whatsapp', wa: 'whatsapp', linkedin: 'linkedin', x: 'x',
-    twitter: 'x', chatgpt: 'chatgpt', newsletter: 'newsletter', direct: 'direct'
+    twitter: 'x', chatgpt: 'chatgpt', 'chatgpt.com': 'chatgpt', newsletter: 'newsletter', direct: 'direct'
   };
   var GOOGLE_RE = /^(?:[a-z0-9-]+\.)*google\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
   var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };

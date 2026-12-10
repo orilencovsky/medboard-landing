@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Renders /exams (exams.html): the exam date of every study track, in date
-// order, from the `exam` objects in tracks.json, the same data behind the
+// Renders /exams (exams.html): each sitting in date order, from the
+// `exam` and optional `partB` objects in tracks.json, the same data behind the
 // specialty pages' countdowns, so the two can never disagree. The page shell
 // is exams.template.html; this fills it and writes exams.html, which is
 // committed (the site has no build step at deploy).
@@ -27,7 +27,7 @@ const dateText = (iso) => iso.split('-').reverse().join('.');
 // Dated tracks first, earliest exam first; a track without a date keeps its
 // tracks.json place at the end. Array.prototype.sort is stable.
 export function ordered(tracks) {
-  return [...tracks].sort((a, b) => {
+  return tracks.flatMap((t) => t.partB ? [t, { ...t, exam: t.partB }] : [t]).sort((a, b) => {
     const x = a.exam.date, y = b.exam.date;
     if (x && y) return x < y ? -1 : x > y ? 1 : 0;
     return x ? -1 : y ? 1 : 0;
@@ -56,8 +56,7 @@ export function row(track, ui, srcHref) {
   const { date, nameHe } = track.exam;
   const id = esc(track.id);
   const cta = (placement) => `data-ex-cta="${placement}" data-track="${id}"`;
-  // Date first: in a list of dates it is what the eye scans for, and a name
-  // that carries a second date (cardiology's part B) no longer comes before it.
+  // Date first: each separately timed sitting has its own row.
   const when = date
     ? `<span class="ltr-iso">${esc(dateText(date))}</span> · ${esc(nameHe)}`
     : `${esc(nameHe)} · <a href="${esc(track.exam.url)}" target="_blank" rel="noopener" ${cta('row_ima')}>המועד בלוח הר״י</a>`;
@@ -119,7 +118,7 @@ function fill(tpl, view) {
 export function renderExams(template, data, srcOf = sourcesHref) {
   const tracks = data.tracks;
   const sorted = ordered(tracks);
-  const y = years(tracks);
+  const y = years(sorted);
   const view = {
     years: y,
     title: `מועדי בחינות שלב א׳ ומקצוע-על ${y} | MeduXa.ai`,

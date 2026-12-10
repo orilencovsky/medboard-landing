@@ -133,7 +133,7 @@ test('mapping tables equal the app-side via.js snapshot', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(T.ALIASES)), {
     google: 'google', bing: 'bing', facebook: 'facebook', fb: 'facebook', instagram: 'instagram',
     ig: 'instagram', whatsapp: 'whatsapp', wa: 'whatsapp', linkedin: 'linkedin', x: 'x',
-    twitter: 'x', chatgpt: 'chatgpt', newsletter: 'newsletter', direct: 'direct',
+    twitter: 'x', chatgpt: 'chatgpt', 'chatgpt.com': 'chatgpt', newsletter: 'newsletter', direct: 'direct',
   });
   assert.equal(T.GOOGLE_RE.source, '^(?:[a-z0-9-]+\\.)*google\\.[a-z]{2,3}(?:\\.[a-z]{2})?$');
 });
@@ -260,4 +260,16 @@ test('every page with an app src=landing link has attribution.js (explicit)', ()
     const h = readFileSync(f, 'utf8');
     if (/app\.meduxa\.ai\/[^"']*src=landing/.test(h)) assert.ok(h.includes('/attribution.js'), f);
   }
+});
+
+test('ChatGPT search links preserve the exact referral through exams to specialty signup', () => {
+  for (const referrer of ['', 'https://chatgpt.com/']) {
+    const s = memStore();
+    assert.equal(A.firstTouch(s, 'https://meduxa.ai/exams?utm_source=chatgpt.com', referrer), 'chatgpt');
+    const via = A.firstTouch(s, 'https://meduxa.ai/nephrology', 'https://meduxa.ai/exams');
+    const link = new URL(A.decorate('https://app.meduxa.ai/?signup=1&src=landing', 'nephrology', via));
+    assert.equal(link.searchParams.get('via'), 'chatgpt');
+    assert.equal(link.searchParams.get('pg'), 'nephrology');
+  }
+  assert.equal(A.viaOfUtm('unrelated.chatgpt.com'), 'other');
 });
