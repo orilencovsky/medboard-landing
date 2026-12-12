@@ -115,14 +115,42 @@ function fill(tpl, view) {
   });
 }
 
+// The search snippet: the dates themselves, so a searcher sees the answer before clicking.
+// Stage A first (most searches are for it), then the sub-specialty part A sittings; part B
+// sittings stay on the page only, to keep the snippet short. Sittings on one day share it
+// ("14.6.2027 רפואת ילדים, רפואת משפחה"). Built from tracks.json like the rows, never from
+// today's date, so the committed page stays exactly what the renderer makes.
+const shortDate = (iso) => iso.split('-').reverse().map((p, i) => (i < 2 ? String(Number(p)) : p)).join('.');
+export function snippetDates(sorted) {
+  const groups = { a: new Map(), sub: new Map() };
+  for (const t of sorted) {
+    if (!t.exam.date || t.exam === t.partB) continue;
+    const g = /שלב א/.test(t.exam.nameHe) ? groups.a : groups.sub;
+    if (!g.has(t.exam.date)) g.set(t.exam.date, []);
+    g.get(t.exam.date).push(t.he.name);
+  }
+  const list = (g) => [...g].map(([d, names]) => `${shortDate(d)} ${names.join(', ')}`).join(' · ');
+  return [groups.a.size && `שלב א׳: ${list(groups.a)}.`, groups.sub.size && `מקצוע-על: ${list(groups.sub)}.`]
+    .filter(Boolean).join(' ');
+}
+
 export function renderExams(template, data, srcOf = sourcesHref) {
   const tracks = data.tracks;
   const sorted = ordered(tracks);
   const y = years(sorted);
+  // Served fallback for the next-exam box (no-JS readers and crawlers): the first dated
+  // sitting as rendered. The page script replaces it with the first one still upcoming.
+  const next = sorted.find((t) => t.exam.date);
   const view = {
     years: y,
-    title: `מועדי בחינות שלב א׳ ומקצוע-על ${y} | MeduXa.ai`,
-    description: `מועדי בחינות שלב א׳ ומקצוע-על ${y} במקצועות שיש להם הכנה ב-MeduXa, לפי לוח הבחינות של הר״י, עם ספירת ימים לכל בחינה.`,
+    // "שלב א" without the geresh: that is how people type it into Google.
+    title: `מועדי בחינות שלב א ומקצוע-על ${y} | MeduXa.ai`,
+    description: `${snippetDates(sorted)} לפי לוח הבחינות של הר״י.`,
+    nextName: next.he.name,
+    nextHref: next.href,
+    nextTrack: next.id,
+    nextExamName: next.exam.nameHe,
+    nextDate: dateText(next.exam.date),
     lead: `בחינות שלב א׳ ובחינות מקצוע-על ב-${tracks.length} המקצועות שיש להם הכנה ב-MeduXa, במקום אחד ולפי סדר התאריכים. כל מועד לקוח מלוח הבחינות של הר״י.`,
     list: sorted.map((t) => row(t, data.ui.he, srcOf(t))).join('\n'),
     daysUntilFn: String(daysUntil),

@@ -718,7 +718,9 @@ served by the platform, so it 404s on a local static server. Custom events, all 
   `peds_home_click`, `psych_home_click` and `anes_home_click`.
 - `exams_click` — the links on `/exams` that carry `data-ex-cta` (all but the footer). `data.placement` is
   `logo`, `nav`, `nav_tracks`, `crumb`, `row` (the specialty name), `row_sources`, `row_ima` (a row with no date yet),
-  `facts_ima` or `closing`; on a specialty row `data.track` names the track.
+  `facts_ima`, `closing`, `next` (the specialty in the hero's next-exam box), `hero_app` (the hero's app sign-up
+  button, `pl=hero`; the app records `pg=exams` from `<html data-page>`) or `hero_ima` (the hero's link to the IMA
+  calendar for Stage B and other specialties); on a specialty row and on `next`, `data.track` names the track.
 
 **Google Analytics 4 + Microsoft Clarity — only after opt-in.** The specialty pages' sample-question
 widget sends `<prefix>_sample_question` (`fm_`, `peds_`, `nephro_`, `cardio_`) through `gtag` when a
@@ -749,6 +751,14 @@ from the line under the study tracks on the home page, and from every dated coun
 (`כל מועדי הבחינות`). The row order is fixed when the page is rendered; once a sitting passes, the page script
 moves its row to the end and says the next date is coming, until `tracks.json` gets the new date.
 `exams.template.html` is in `.vercelignore`, like `specialty.template.html`.
+
+Search snippet (2026-12-12): Search Console showed `/exams` on Google's first page for searches like
+`מועדי בחינות שלב א 2027` and `מועדי בחינות שלב ב 2026` with almost no clicks. So the title says `שלב א` without the
+geresh (how it is typed), the meta description is the dates themselves (`snippetDates()`: Stage A first, then the
+sub-specialty part A sittings, part B left out for length), and the hero shows the nearest sitting with its day
+count, an app sign-up button and a line sending Stage B / internal medicine / other specialties to the IMA calendar
+(the page lists only MeduXa's tracks). The next-exam box is served with the first dated sitting; the page script
+moves it to the first one still upcoming and hides it when none is.
 
 ## Sources pages (/cardiology/sources, /nephrology/sources, /family-medicine/sources, /geriatrics/sources, /obgyn/sources, /pediatrics/sources, /psychiatry/sources, /anesthesia/sources)
 

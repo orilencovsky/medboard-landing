@@ -25,12 +25,12 @@
   }, true);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<title>מועדי בחינות שלב א׳ ומקצוע-על {{years}} | MeduXa.ai</title>
+<title>{{title}}</title>
 <link rel="canonical" href="https://meduxa.ai/exams" />
 <meta name="description" content="{{description}}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MeduXa.ai" />
-<meta property="og:title" content="מועדי בחינות שלב א׳ ומקצוע-על {{years}} | MeduXa.ai" />
+<meta property="og:title" content="{{title}}" />
 <meta property="og:description" content="{{description}}" />
 <meta property="og:url" content="https://meduxa.ai/exams" />
 <meta property="og:image" content="https://meduxa.ai/og-image-he.png" />
@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="MeduXa.ai: מועדי בחינות שלב א׳ ומקצוע-על" />
 <meta property="og:locale" content="he_IL" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="מועדי בחינות שלב א׳ ומקצוע-על {{years}} | MeduXa.ai" />
+<meta name="twitter:title" content="{{title}}" />
 <meta name="twitter:description" content="{{description}}" />
 <meta name="twitter:image" content="https://meduxa.ai/og-image-he.png" />
 <meta name="robots" content="index, follow" />
@@ -617,6 +617,19 @@
   .hero.page-hero { min-height: 0; padding-block: 140px 72px; }
   .page-hero h1 { font-size: clamp(34px, 4.4vw, 56px); }
   .page-hero .lead { max-width: 60ch; }
+  .next-exam { margin-top: 24px; display: inline-grid; gap: 4px; padding: 16px 22px; border-radius: var(--r-md);
+               background: var(--card); border: 1px solid rgba(34,211,238,.32); }
+  .next-exam[hidden] { display: none; }
+  .next-exam p { margin: 0; }
+  .next-label { font-size: 13.5px; font-weight: 600; color: var(--t3); }
+  .next-what { font-size: 19px; font-weight: 700; color: #fff; line-height: 1.45; }
+  .next-what a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .next-what a:hover { color: var(--cyan-soft); }
+  .next-when { font-size: 16px; color: var(--t2); }
+  .next-days { font-weight: 600; color: var(--cyan-soft); }
+  .page-hero .share-row { align-items: center; }
+  .other-exams { margin: 16px 0 0; font-size: 15px; color: var(--t3); }
+  .other-exams a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
   .crumbs { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--t3); }
   .crumbs li + li::before { content: '/'; margin-inline-end: 8px; color: var(--t4); }
   .crumbs a { color: var(--t3); text-decoration: underline; text-underline-offset: 3px; }
@@ -678,11 +691,19 @@
             <li aria-current="page">מועדי בחינות</li>
           </ol>
         </div>
-        <h1 class="enter" style="--i:1">מועדי הבחינות <span class="ltr-iso" style="white-space: nowrap;">{{years}}</span></h1>
+        <h1 class="enter" style="--i:1">מועדי בחינות שלב א׳ ומקצוע-על <span class="ltr-iso" style="white-space: nowrap;">{{years}}</span></h1>
         <p class="lead enter" style="--i:2">{{lead}}</p>
-        <div class="share-row enter" style="--i:3">
+        <!-- The nearest sitting, filled from the first dated row; the page script moves it on once that date passes. -->
+        <div class="next-exam enter" style="--i:3" data-next-exam>
+          <p class="next-label">הבחינה הקרובה</p>
+          <p class="next-what"><a href="{{nextHref}}" data-ex-cta="next" data-track="{{nextTrack}}" data-next-link>{{nextName}}</a> · <span data-next-name>{{nextExamName}}</span></p>
+          <p class="next-when"><span class="ltr-iso" data-next-date>{{nextDate}}</span> <span class="next-days" data-next-days hidden></span></p>
+        </div>
+        <div class="share-row enter" style="--i:4">
+          <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-ex-cta="hero_app">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
           <a class="share-wa" href="https://wa.me/?text=%D7%9E%D7%95%D7%A2%D7%93%D7%99%20%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%D7%91%20%D7%90%D7%B3%20%D7%95%D7%9E%D7%A7%D7%A6%D7%95%D7%A2-%D7%A2%D7%9C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%90%D7%97%D7%93%3A%20https%3A%2F%2Fmeduxa.ai%2Fexams%3Futm_source%3Dwhatsapp" target="_blank" rel="noopener" data-ex-cta="share_whatsapp"><i class="ph ph-share-network" aria-hidden="true"></i>שתפו בוואטסאפ</a>
         </div>
+        <p class="other-exams enter" style="--i:5">מחפשים שלב ב׳, פנימית או מקצוע אחר? <a href="https://www.ima.org.il/Internship/Events.aspx" target="_blank" rel="noopener" data-ex-cta="hero_ima">כל המועדים בלוח הבחינות של הר״י</a></p>
       </div>
     </div>
   </header>
@@ -906,6 +927,28 @@
         row.parentNode.appendChild(row);
       }
     });
+    // The next-exam box follows the first row that is still upcoming. When none is, it hides
+    // rather than name a date that has passed.
+    var box = document.querySelector('[data-next-exam]');
+    if (!box) return;
+    var next = null, nextDays = null;
+    Array.prototype.some.call(document.querySelectorAll('[data-exam-date]'), function (row) {
+      var d;
+      try { d = daysUntil(row.getAttribute('data-exam-date'), now); } catch (e) { return false; }
+      if (typeof d !== 'number' || !isFinite(d) || d < 0) return false;
+      next = row; nextDays = d; return true;
+    });
+    if (!next) { box.hidden = true; return; }
+    var link = next.querySelector('h3 a'), when = next.querySelector('.exam-when').textContent.split(' · ');
+    var boxLink = box.querySelector('[data-next-link]');
+    boxLink.textContent = link.textContent;
+    boxLink.setAttribute('href', link.getAttribute('href'));
+    boxLink.setAttribute('data-track', link.getAttribute('data-track'));
+    box.querySelector('[data-next-date]').textContent = when[0];
+    box.querySelector('[data-next-name]').textContent = when.slice(1).join(' · ');
+    var daysEl = box.querySelector('[data-next-days]');
+    daysEl.textContent = nextDays === 0 ? '· הבחינה היום' : nextDays === 1 ? '· מחר' : '· בעוד ' + nextDays + ' ימים';
+    daysEl.hidden = false;
   })();
 
 </script>
