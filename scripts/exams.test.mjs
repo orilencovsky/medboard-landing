@@ -54,12 +54,13 @@ test('years() spans the dated exams', () => {
 test('title, h1, og and twitter titles carry the years; title fits in 60 characters', () => {
   const y = years(data.tracks);
   const title = page.match(/<title>(.*?)<\/title>/)[1];
-  assert.equal(title, `מועדי בחינות שלב א׳ ומקצוע-על ${y} | MeduXa.ai`);
+  // "שלב א" without the geresh: the way it is typed into Google.
+  assert.equal(title, `מועדי בחינות שלב א ומקצוע-על ${y} | MeduXa.ai`);
   assert.ok(title.length <= 60, title.length);
   assert.ok(page.includes(`<meta property="og:title" content="${title}" />`));
   assert.ok(page.includes(`<meta name="twitter:title" content="${title}" />`));
   // The year range is one isolated LTR run that never breaks at its hyphen.
-  assert.match(page, new RegExp(`<h1[^>]*>מועדי הבחינות <span class="ltr-iso" style="white-space: nowrap;">${y}</span></h1>`));
+  assert.match(page, new RegExp(`<h1[^>]*>מועדי בחינות שלב א׳ ומקצוע-על <span class="ltr-iso" style="white-space: nowrap;">${y}</span></h1>`));
 });
 
 test('canonical, JSON-LD, OG dimensions, share link and sitemap point at /exams', () => {
@@ -126,22 +127,72 @@ function runCountdown(now, dates = ['2027-06-14', '2026-11-16', '2026-11-15'], i
   const mk = (date) => {
     const el = (extra = {}) => ({ textContent: '', hidden: true, ...extra });
     const num = el(), unit = el(), line = el({ querySelector: (q) => (q === '[data-days]' ? num : unit) }), when = el({ textContent: 'served' });
-    return { date, num, unit, line, when, getAttribute: () => date, querySelector: (q) => (q === '.exam-days' ? line : when) };
+    const attrs = { href: `/t-${date}`, 'data-track': `t-${date}` };
+    const link = el({ textContent: `name ${date}`, getAttribute: (a) => attrs[a] });
+    return { date, num, unit, line, when, link, getAttribute: () => date,
+      querySelector: (q) => (q === '.exam-days' ? line : q === 'h3 a' ? link : when) };
   };
   const rows = dates.map(mk);
+  // The hero's next-exam box: its parts, and what the script sets on its link.
+  const part = () => ({ textContent: 'served', hidden: true, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
+  const parts = { '[data-next-link]': part(), '[data-next-date]': part(), '[data-next-name]': part(), '[data-next-days]': part() };
+  const box = { hidden: false, parts, querySelector: (q) => parts[q] };
+  rows.box = box;
   const list = { order: [...rows], appendChild(r) { this.order.splice(this.order.indexOf(r), 1); this.order.push(r); } };
   for (const r of rows) r.parentNode = list;
   const RealDate = Date;
   const ctx = vm.createContext({
     Intl: intl, Math, Number, isFinite, Array,
     Date: class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(now); } static UTC(...a) { return RealDate.UTC(...a); } },
-    document: { querySelectorAll: () => rows },
+    document: { querySelectorAll: () => rows, querySelector: (q) => (q === '[data-next-exam]' ? box : null) },
     window: { matchMedia: () => ({ matches: true }) },
   });
   vm.runInContext(iife, ctx);
   rows.order = list.order;
   return rows;
 }
+
+test('next-exam box: points at the first sitting still upcoming, with its day count', () => {
+  const again = runCountdown(new Date('2026-12-20T10:00:00+02:00'), ['2026-12-15', '2027-01-12', '2027-06-14']);
+  const { parts } = again.box;
+  assert.equal(parts['[data-next-link]'].textContent, 'name 2027-01-12');
+  assert.equal(parts['[data-next-link]'].attrs.href, '/t-2027-01-12');
+  assert.equal(parts['[data-next-link]'].attrs['data-track'], 't-2027-01-12');
+  assert.equal(parts['[data-next-days]'].textContent, '· בעוד 23 ימים');
+  assert.equal(parts['[data-next-days]'].hidden, false);
+  assert.equal(again.box.hidden, false);
+});
+
+test('next-exam box: exam day and the day before read as such', () => {
+  assert.equal(runCountdown(new Date('2027-06-14T10:00:00+03:00'), ['2027-06-14']).box.parts['[data-next-days]'].textContent, '· הבחינה היום');
+  assert.equal(runCountdown(new Date('2027-06-13T10:00:00+03:00'), ['2027-06-14']).box.parts['[data-next-days]'].textContent, '· מחר');
+});
+
+test('next-exam box: hides when every sitting has passed, never names a past date', () => {
+  const rows = runCountdown(new Date('2027-07-01T10:00:00+03:00'), ['2026-12-15', '2027-06-14']);
+  assert.equal(rows.box.hidden, true);
+  assert.equal(rows.box.parts['[data-next-link]'].textContent, 'served');
+});
+
+test('next-exam box: served with the first dated sitting, a signup button and the IMA link', () => {
+  const out = served(page);
+  const first = ordered(data.tracks).find((t) => t.exam.date);
+  assert.ok(out.includes(`<a href="${first.href}" data-ex-cta="next" data-track="${first.id}" data-next-link>${first.he.name}</a>`));
+  assert.ok(out.includes(`<span class="ltr-iso" data-next-date>${dotted(first.exam.date)}</span>`));
+  assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-ex-cta="hero_app"'));
+  assert.ok(out.includes('data-ex-cta="hero_ima"'));
+});
+
+test('description lists the stage A and sub-specialty dates, earliest first, part B left out', () => {
+  const d = page.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.ok(d.startsWith('שלב א׳: '), d);
+  for (const t of data.tracks.filter((x) => x.exam.date)) {
+    const [y, m, day] = t.exam.date.split('-');
+    assert.ok(d.includes(`${Number(day)}.${Number(m)}.${y}`), t.id);
+  }
+  assert.ok(!d.includes('חלק ב'));
+  assert.ok(page.includes(`<meta property="og:description" content="${d}" />`));
+});
 
 test('countdown: future shows days, exam day says so, past swaps the line', () => {
   const [future, today, past] = runCountdown(new Date('2026-11-16T10:00:00+02:00'));
