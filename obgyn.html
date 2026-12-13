@@ -17,41 +17,48 @@
      is served by the platform, so it 404s on a local static server. -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  // obgyn_home_click: which link sent a visitor from this "coming soon" page back
-  // to the homepage (logo / nav). Cookieless like the rest of Vercel Analytics,
-  // so it counts regardless of the GA4/Clarity consent choice.
+  // obgyn_app_click: which "start" link (hero / sample / closing) sent a
+  // visitor to the app. obgyn_home_click: which link (logo / nav) sent them to
+  // the homepage. Cookieless like the rest of Vercel Analytics, so both count
+  // regardless of the GA4/Clarity consent choice. An app click is also sent to GA4
+  // as landing_app_click (only once the visitor consented, since gtag exists only
+  // then), so a campaign's clicks show next to its utm source in GA.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-obgyn-cta]') : null;
-    if (a) window.va('event', { name: 'obgyn_home_click', data: { placement: a.getAttribute('data-obgyn-cta') } });
+    if (!a) return;
+    var placement = a.getAttribute('data-obgyn-cta');
+    var toApp = /^https:\/\/app\.meduxa\.ai\//.test(a.href || '');
+    window.va('event', { name: toApp ? 'obgyn_app_click' : 'obgyn_home_click', data: { placement: placement } });
+    if (toApp && typeof window.gtag === 'function') window.gtag('event', 'landing_app_click', { page: 'obgyn', placement: placement });
   }, true);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<title>הכנה לשלב א׳ במיילדות וגינקולוגיה, בקרוב | MeduXa.ai</title>
+<title>הכנה לשלב א׳ במיילדות וגינקולוגיה | MeduXa.ai</title>
 <link rel="canonical" href="https://meduxa.ai/obgyn" />
-<meta name="description" content="בקרוב ב-MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי." />
+<meta name="description" content="MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות מבחינות העבר, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. לתרגול נדרש חשבון במדוקסה. הרשמה חדשה עם קוד הצטרפות." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MeduXa.ai" />
-<meta property="og:title" content="הכנה לשלב א׳ במיילדות וגינקולוגיה, בקרוב | MeduXa.ai" />
+<meta property="og:title" content="הכנה לשלב א׳ במיילדות וגינקולוגיה | MeduXa.ai" />
 <meta property="og:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי." />
 <meta property="og:url" content="https://meduxa.ai/obgyn" />
-<meta property="og:image" content="https://meduxa.ai/og-obgyn.png?v=1" />
+<meta property="og:image" content="https://meduxa.ai/og-obgyn.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="MeduXa.ai: בקרוב, הכנה לשלב א׳ במיילדות וגינקולוגיה" />
+<meta property="og:image:alt" content="MeduXa.ai: ההכנה לשלב א׳ במיילדות וגינקולוגיה פתוחה עכשיו" />
 <meta property="og:locale" content="he_IL" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="הכנה לשלב א׳ במיילדות וגינקולוגיה, בקרוב | MeduXa.ai" />
+<meta name="twitter:title" content="הכנה לשלב א׳ במיילדות וגינקולוגיה | MeduXa.ai" />
 <meta name="twitter:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי." />
-<meta name="twitter:image" content="https://meduxa.ai/og-obgyn.png?v=1" />
+<meta name="twitter:image" content="https://meduxa.ai/og-obgyn.png?v=2" />
 <meta name="robots" content="index, follow" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://meduxa.ai/obgyn#webpage","url":"https://meduxa.ai/obgyn","name":"הכנה לשלב א׳ במיילדות וגינקולוגיה, בקרוב | MeduXa.ai","description":"בקרוב ב-MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.","inLanguage":"he","isPartOf":{"@type":"WebSite","name":"MeduXa.ai","url":"https://meduxa.ai/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meduxa.ai/obgyn#webpage","url":"https://meduxa.ai/obgyn","name":"הכנה לשלב א׳ במיילדות וגינקולוגיה | MeduXa.ai","description":"MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות מבחינות העבר, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. לתרגול נדרש חשבון במדוקסה. הרשמה חדשה עם קוד הצטרפות.","inLanguage":"he","isPartOf":{"@type":"WebSite","name":"MeduXa.ai","url":"https://meduxa.ai/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeduXa.ai","item":"https://meduxa.ai/"},{"@type":"ListItem","position":2,"name":"מיילדות וגינקולוגיה","item":"https://meduxa.ai/obgyn"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ במיילדות וגינקולוגיה","description":"בקרוב ב-MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.","url":"https://meduxa.ai/obgyn","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"}}
+{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ במיילדות וגינקולוגיה","description":"MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות מבחינות העבר, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. לתרגול נדרש חשבון במדוקסה. הרשמה חדשה עם קוד הצטרפות.","url":"https://meduxa.ai/obgyn","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"},"offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"ILS","url":"https://meduxa.ai/obgyn"}}
 </script>
 <meta name="theme-color" content="#061225" />
 <meta name="color-scheme" content="dark" />
@@ -97,21 +104,22 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   i.ph { line-height: 1; }
 
-  /* Violet commit button: the hover gradient cross-fades on a pseudo-element,
-     since CSS cannot interpolate between two gradients. */
+  /* The one commit button: solid brand cyan with navy text (#062033 on
+     #22D3EE is 10.6:1), no glow. Hover lifts to the softer cyan, faded in on
+     a pseudo-element. */
   .btn { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-         border: none; cursor: pointer; background: linear-gradient(135deg, var(--violet), #6B4CF0); color: #fff; font-weight: 700;
-         border-radius: var(--r-md); white-space: nowrap; box-shadow: 0 10px 30px rgba(74,56,201,.4);
+         border: none; cursor: pointer; background: var(--cyan); color: #062033; font-weight: 700;
+         border-radius: var(--r-md); white-space: nowrap;
          transition: transform var(--press), box-shadow .2s var(--ease); }
   .btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
-                background: linear-gradient(135deg, var(--violet-deep), var(--violet)); opacity: 0; transition: opacity .15s ease; }
-  .btn:hover, .btn:focus { color: #fff; text-decoration: none; }
+                background: var(--cyan-soft); opacity: 0; transition: opacity .15s ease; }
+  .btn:hover, .btn:focus { color: #062033; text-decoration: none; }
   .btn:active { transform: scale(.97); }
-  /* Two rings: the ground's colour, then the light violet (#C4B5FD: 10.2:1 on
-     --ink), so the ring never touches the button's own violet. */
-  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--violet-on-soft); }
+  /* Two rings: the ground's colour, then near-white, so the ring never
+     touches the button's own cyan. */
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--t1); }
   .btn:disabled { opacity: .7; cursor: default; }
-  /* Forced colours drop the gradient fill: an outline keeps the button a button. */
+  /* Forced colours drop the fill: an outline keeps the button a button. */
   @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
   .btn .ph { font-size: 18px; transition: transform .2s var(--ease); }
   /* Hover only where there is a real pointer: a tap on a phone would leave
@@ -121,7 +129,7 @@
     .btn:hover .ph-arrow-left { transform: translateX(-3px); }
   }
   /* Sending: a fast spinner reads as a fast send. */
-  .spin { width: 18px; height: 18px; margin-block: 2px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+  .spin { width: 18px; height: 18px; margin-block: 2px; border-radius: 50%; border: 2px solid rgba(6,32,51,.3); border-top-color: #062033;
           animation: spin .6s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -137,7 +145,12 @@
   .nav-r { display: flex; align-items: center; gap: 24px; }
   .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
   .nav-link:hover { color: var(--cyan); text-decoration: none; }
-  .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; box-shadow: 0 6px 18px rgba(74,56,201,.4); }
+  /* The nav's start link stays quiet (an outline), so the hero button is the
+     page's one filled action. */
+  .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; background: transparent; color: var(--cyan-soft);
+             border: 1px solid rgba(34,211,238,.5); }
+  .nav-cta::after { background: rgba(34,211,238,.1); }
+  .nav-cta:hover, .nav-cta:focus { color: var(--cyan-soft); }
 
   /* HERO: copy on the start side, a working sample question on the end side. */
   .hero { position: relative; overflow: hidden; background: linear-gradient(165deg, var(--ink) 0%, var(--deep) 82%, var(--navy2) 100%);
@@ -177,7 +190,7 @@
   h1 { margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: #fff; text-wrap: balance; }
   .nw { white-space: nowrap; }
   .slogan { margin: -8px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.4; color: var(--t2); }
-  .slogan .grad { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .slogan .grad { color: var(--cyan-soft); }
   .lead { margin: 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 30ch; }
   .lead strong { color: #fff; font-weight: 600; }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
@@ -204,6 +217,27 @@
   .cd-note { isolation: isolate; }
   .cd-note a { position: relative; display: inline-block; max-width: 100%; }
   .cd-note a::after { content: ''; position: absolute; inset: -15px 0; z-index: -1; }
+
+  /* TOUR: tabs over the sample question. Tab 1 is the working question; the
+     others are screenshots of the same question in the app, framed as the
+     light app surface they are. */
+  .tour-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 0 0 auto;
+              border-radius: var(--pill); border: 1px solid var(--border); background: rgba(6,18,37,.55); color: var(--t3);
+              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+              transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+  .tour-tab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px;
+                font-family: var(--mono); border: 1px solid currentColor; }
+  .tour-tab[aria-selected="true"] { color: var(--cyan-soft); border-color: rgba(34,211,238,.55); background: rgba(34,211,238,.08); }
+  @media (hover: hover) and (pointer: fine) { .tour-tab:hover:not([aria-selected="true"]) { color: var(--t1); border-color: rgba(34,211,238,.35); } }
+  .tour-shot { margin: 0; background: rgba(11,37,69,.78); border: 1px solid rgba(34,211,238,.22); border-radius: var(--r-xl); padding: 16px;
+               box-shadow: 0 30px 80px rgba(2,8,20,.55), inset 0 1px 0 rgba(255,255,255,.04); }
+  .tour-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: #fff; }
+  .tour-shot figcaption { margin: 14px 4px 2px; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .tour-panel:not([hidden]) { animation: tourIn .25s ease both; }
+  @keyframes tourIn { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .tour-panel:not([hidden]) { animation: none; } }
 
   /* SAMPLE QUESTION: a real, working component, not a picture of one. */
   .q { background: rgba(11,37,69,.78); border: 1px solid rgba(34,211,238,.22); border-radius: var(--r-xl); padding: 24px;
@@ -240,7 +274,7 @@
   .q-explain { display: grid; gap: 12px; animation: swap-in .3s var(--ease) both; }
   .q-explain p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--t2); }
   .q-explain p strong { color: #fff; }
-  .q-src { margin: 0; border-inline-start: 3px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 12px 14px; }
+  .q-src { margin: 0; border: 1px solid rgba(34,211,238,.28); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 12px 14px; }
   .q-src blockquote { margin: 0; font-size: 15px; line-height: 1.65; color: #DDEBF7; }
   .q-src figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--t4); }
   .q-tutor { display: flex; gap: 12px; align-items: flex-start; background: rgba(124,92,255,.1); border: 1px solid rgba(124,92,255,.4);
@@ -251,6 +285,23 @@
                        border: 1px solid rgba(124,92,255,.4); }
   .q-tutor p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--violet-on-soft); }
   .q-tutor b { color: #fff; }
+  /* The rest of a right answer's explanation (the other options and their
+     quotes) waits behind one disclosure, so the answer and its deciding
+     source read first. */
+  .q-more { border-top: 1px solid var(--line); padding-top: 4px; }
+  .q-more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+                    font-size: 15px; font-weight: 600; color: var(--cyan-soft); }
+  .q-more summary::-webkit-details-marker { display: none; }
+  .q-more summary .ph { font-size: 16px; transition: transform .2s var(--ease); }
+  .q-more[open] summary .ph { transform: rotate(-90deg); }
+  .q-more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .q-more-in { display: grid; gap: 12px; padding-top: 8px; }
+  /* After any answer: the next step, in the card, where the visitor already is. */
+  .q-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+            border-top: 1px solid var(--line); padding-top: 16px; }
+  .q-next p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .q-next .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+  @media (max-width: 600px) { .q-next .btn { flex: 1 1 100%; } }
   /* A wrong answer without a tutor line: why it is wrong. */
   .q-why { display: flex; gap: 12px; align-items: flex-start; background: rgba(248,113,113,.07); border: 1px solid rgba(248,113,113,.45);
            border-radius: var(--r-md); padding: 12px 14px; animation: swap-in .3s var(--ease) both; }
@@ -341,17 +392,16 @@
   .tile .ph { font-size: 26px; color: var(--cyan); }
   .tile h3 { margin: 0; font-size: 18.5px; font-weight: 700; color: #fff; line-height: 1.35; }
   .tile p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--t3); }
-  .t-tutor { grid-area: tutor; padding: 34px; justify-content: flex-end; min-height: 380px; border-color: rgba(124,92,255,.45);
-             background: radial-gradient(120% 90% at 85% 0%, rgba(124,92,255,.34), transparent 60%), linear-gradient(160deg, #10204A, var(--card)); }
+  .t-tutor { grid-area: tutor; padding: 34px; justify-content: flex-end; min-height: 380px; border-color: rgba(124,92,255,.45); }
   .t-tutor .t-avatar { align-self: flex-start; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
   .t-tutor h3 { font-size: 26px; }
   .t-tutor p { font-size: 16px; color: var(--t2); max-width: 46ch; }
   .styles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 0; list-style: none; }
   .styles li { font-size: 13.5px; font-weight: 600; color: var(--violet-on-soft); border: 1px solid rgba(167,139,250,.4); border-radius: var(--pill); padding: 5px 12px; }
-  .t-quote { grid-area: quote; background: radial-gradient(90% 120% at 0% 100%, rgba(34,211,238,.18), transparent 60%), var(--card); }
+  .t-quote { grid-area: quote; }
   .t-exam { grid-area: exam; } .t-filter { grid-area: filter; } .t-map { grid-area: map; }
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
-  .t-builder { grid-area: builder; background: radial-gradient(90% 140% at 100% 0%, rgba(34,211,238,.16), transparent 60%), var(--card); }
+  .t-builder { grid-area: builder; }
   .t-builder p { max-width: 62ch; }
   .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
   .later .ph { font-size: 18px; color: var(--t4); flex: none; }
@@ -472,9 +522,6 @@
                     transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
                     transition-delay: calc(var(--wi) * 55ms + var(--d, 0ms)); }
     .rv-on .split.seen .w, .rv-on [data-reveal].seen .split .w { opacity: 1; transform: none; filter: none; }
-    /* The gradient words carry their own gradient: a clipped background on a
-       parent does not follow children that move on their own layer. */
-    .rv-on .split .grad .w { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; }
     /* A split heading's block does not fade as a whole; the words do the
        entrance, and the paragraph follows the last word. */
     .rv-on [data-reveal].has-split { opacity: 1; transform: none; }
@@ -621,7 +668,7 @@
     </a>
     <div class="nav-r">
       <a class="nav-link" href="/" data-obgyn-cta="nav">לעמוד הבית</a>
-      <a class="btn nav-cta" href="#signup">הרשמה לעדכון</a>
+      <a class="btn nav-cta" href="#start">התחילו ללמוד</a>
     </div>
   </div>
 </nav>
@@ -652,11 +699,11 @@
     </svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="chip enter" style="--i:0"><span class="live" aria-hidden="true"></span>בקרוב: מיילדות וגינקולוגיה, שלב א׳</span>
+        <span class="chip enter" style="--i:0"><span class="live" aria-hidden="true"></span>פתוח עכשיו: מיילדות וגינקולוגיה, שלב א׳</span>
         <h1 class="enter" style="--i:1">הכנה לשלב א׳ במיילדות וגינקולוגיה</h1>
         <p class="slogan enter" style="--i:2">הבחינה לא השתנתה.<br><span class="grad">הדרך להתכונן אליה, כן.</span></p>
-        <p class="lead enter" style="--i:3"><strong>נעשה על ידי רופאים, עבור רופאים.</strong> שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ועדכון במייל כשההכנה תיפתח.</p>
-        <a class="btn hero-cta enter" style="--i:4" href="#signup">הרשמה לעדכון<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+        <p class="lead enter" style="--i:3"><strong>נעשה על ידי רופאים, עבור רופאים.</strong> שאלות מבחינות העבר של שלב א׳, הסבר עם ציטוט מהמקור, מורה <span class="ltr-iso">AI</span> סוקרטי וחזרה מרווחת.</p>
+        <a class="btn hero-cta enter" style="--i:4" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-obgyn-cta="hero">כניסה או הצטרפות עם קוד<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
         <div class="countdown enter" style="--i:4" data-exam-date="2027-06-02">
@@ -668,7 +715,14 @@
 
       <!-- A working sample question, in the app's own shape: answer it and the
            explanation opens with its source, or the tutor asks a question back. -->
-      <section class="q enter" style="--i:2" aria-labelledby="q-title">
+      <div class="tour enter" style="--i:2">
+        <div class="tour-tabs" role="tablist" aria-label="איך זה נראה באפליקציה">
+          <button type="button" role="tab" class="tour-tab" id="tour-t0" aria-controls="tour-p0" aria-selected="true"><b>1</b>נסו שאלה</button>
+          <button type="button" role="tab" class="tour-tab" id="tour-t1" aria-controls="tour-p1" aria-selected="false" tabindex="-1"><b>2</b>הסבר ומקור</button>
+          <button type="button" role="tab" class="tour-tab" id="tour-t2" aria-controls="tour-p2" aria-selected="false" tabindex="-1"><b>3</b>חזרה ומורה <span class="ltr-iso">AI</span></button>
+        </div>
+        <div class="tour-panel" role="tabpanel" id="tour-p0" aria-labelledby="tour-t0">
+      <section class="q" aria-labelledby="q-title">
         <div class="q-head">
           <p class="q-title" id="q-title">שאלה לדוגמה, נסו לענות</p>
           <span class="q-topic">ניתוח קיסרי</span>
@@ -684,6 +738,15 @@
         <template class="q-explain-src"><p><strong>נכון.</strong> חום, רגישות של הרחם והפרשה עם ריח רע שבוע אחרי ניתוח קיסרי מתאימים לאנדומטריטיס. לידה פעילה או ירידת מים לפני הניתוח מעלות את הסיכון לזיהום, ובמטופלות האלה מוסיפים <span class="ltr-iso">azithromycin</span> ל-<span class="ltr-iso">cefazolin</span> לפני הניתוח. בשאר הניתוחים הקיסריים, כיסוי רחב יותר לא הראה יתרון.</p><p><strong>א. <span class="ltr-iso">Ampicillin</span>:</strong> אינו התוספת שהמקור ממליץ עליה לירידת מים או ללידה פעילה: שם מוסיפים <span class="ltr-iso">azithromycin</span> ל-<span class="ltr-iso">cefazolin</span>.</p><p><strong>ג. <span class="ltr-iso">Vancomycin</span>:</strong> מכוון בעיקר לחיידקים גראם-חיוביים עמידים, ואינו התוספת שמומלצת לירידת מים או ללידה פעילה.</p><p><strong>ד. <span class="ltr-iso">Cefuroxime</span>:</strong> עוד צפלוספורין לא מוסיף כיסוי של ממש על <span class="ltr-iso">cefazolin</span>. לפי המקור, כיסוי רחב יותר לא הראה יתרון, פרט למצב הזה, שבו מוסיפים <span class="ltr-iso">azithromycin</span>.</p><figure class="q-src"><blockquote>״<span class="ltr-iso">No apparent advantage has been shown with more broad-spectrum antibiotic prophylaxis (e.g., metronidazole), except for patients in labor or with rupture of membranes; preoperative azithromycin should be added to cefazolin in these patients.</span>״</blockquote><figcaption><span class="ltr-iso">Gabbe&#39;s Obstetrics: Normal and Problem Pregnancies, 9th ed. — Chapter 21: Cesarean Delivery</span></figcaption></figure></template>
         <p class="q-note">השאלה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>
       </section>
+        </div>
+      <div class="tour-panel" role="tabpanel" id="tour-p1" aria-labelledby="tour-t1" hidden>
+        <figure class="tour-shot"><img src="/obgyn-tour-explain.webp" width="912" height="1173" alt="מסך ההסבר באפליקציה: התשובה הנכונה, למה כל מסיח שגוי, וציטוט מ-Gabbe&#39;s Obstetrics, פרק 21." fetchpriority="low" decoding="async"><figcaption>אחרי כל תשובה: הסבר, למה המסיחים שגויים, וציטוט מילה במילה מהספר.</figcaption></figure>
+      </div>
+      <div class="tour-panel" role="tabpanel" id="tour-p2" aria-labelledby="tour-t2" hidden>
+        <figure class="tour-shot"><img src="/obgyn-tour-review.webp" width="912" height="440" alt="בתחתית השאלה באפליקציה: כפתור לשאול את סוקרטס, המורה ה-AI, ודירוג כמה טוב זכרתם, שקובע מתי השאלה תחזור." fetchpriority="low" decoding="async"><figcaption>שואלים את סוקרטס, המורה ה-<span class="ltr-iso">AI</span>, על השאלה, ומדרגים כמה טוב זכרתם: הדירוג קובע מתי היא תחזור.</figcaption></figure>
+      </div>
+      </div>
+      <template class="q-next-src"><div class="q-next"><p>רוצים עוד שאלות כמו זו, עם הסבר ומקור?</p><a class="btn" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=sample" data-obgyn-cta="sample">כניסה או הצטרפות עם קוד<i class="ph ph-arrow-left" aria-hidden="true"></i></a></div></template>
     </div>
   </header>
 
@@ -703,11 +766,11 @@
   </section>
 
   <section class="status" aria-labelledby="t-status">
-    <h2 id="t-status" class="sr">מה כבר קיים ומה נבנה עכשיו</h2>
+    <h2 id="t-status" class="sr">מה כבר קיים</h2>
     <div class="wrap status-grid">
       <div class="status-state" data-reveal>
         <div class="state done"><i class="ph ph-check-circle" aria-hidden="true"></i><div><h3>המנוע קיים ועובד</h3><p>מתמחים כבר מתכוננים איתו לשלב א׳.</p></div></div>
-        <div class="state build"><i class="ph ph-hammer" aria-hidden="true"></i><div><h3>התוכן למיילדות וגינקולוגיה נבנה עכשיו</h3><p>השאירו מייל ונעדכן ברגע שזה נפתח.</p></div></div>
+        <div class="state done"><i class="ph ph-rocket-launch" aria-hidden="true"></i><div><h3>ההכנה למיילדות וגינקולוגיה פתוחה עכשיו</h3><p>שאלות מבחינות העבר של שלב א׳, באפליקציה. נכנסים לחשבון קיים או נרשמים עם קוד הצטרפות.</p></div></div>
       </div>
       <p class="statement" data-reveal style="--i:1">שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.</p>
     </div>
@@ -813,7 +876,7 @@
           </ul>
         </article>
       </div>
-      <p class="later"><i class="ph ph-clock" aria-hidden="true"></i><span><strong>בהמשך, לא ביום הפתיחה:</strong> דו-קרבות בין מתמחים.</span></p>
+      <p class="later"><i class="ph ph-clock" aria-hidden="true"></i><span><strong>בהמשך:</strong> דו-קרבות בין מתמחים.</span></p>
     </div>
   </section>
 
@@ -842,31 +905,13 @@
     </div>
   </section>
 
-  <section id="signup" class="sec signup-band" aria-labelledby="t-signup">
-    <div class="wrap signup-grid">
+  <section id="start" class="sec signup-band" aria-labelledby="t-start">
+    <div class="wrap">
       <div class="signup-copy" data-reveal>
-        <span class="eyebrow">גישה מוקדמת</span>
-        <h2 id="t-signup">הרשמה לעדכון: מיילדות וגינקולוגיה</h2>
-        <p class="signup-for">ההרשמה היא ל<strong>הכנה לשלב א׳ במיילדות וגינקולוגיה</strong>. נכתוב לכם כשהיא תיפתח.</p>
-        <ul class="perks">
-          <li><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>נכתוב לכם ברגע שההכנה במיילדות וגינקולוגיה תיפתח.</span></li>
-        </ul>
-      </div>
-      <div class="signup" data-reveal style="--i:1">
-        <!-- `required` inside a real <form> makes the browser block the submit
-             itself, so the handler never sees an unconsented address. -->
-        <form id="notifyForm">
-          <label class="field" for="notifyEmail">כתובת מייל
-            <input id="notifyEmail" dir="auto" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com">
-          </label>
-          <label class="consent" for="notifyConsent">
-            <input id="notifyConsent" type="checkbox" required>
-            <span>אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ במיילדות וגינקולוגיה תיפתח.</span>
-          </label>
-          <button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>
-          <p class="notice">מסירת המייל היא מרצון ואינה חובה חוקית. הוא נשמר אצל ספק אחסון הנתונים שלנו (<span class="ltr-iso">Supabase</span>), משמש רק לעדכוני <span class="ltr-iso">MeduXa</span> ולא נמסר למפרסמים, ואפשר לבקש את מחיקתו בכל עת. הפרטים המלאים ב<a href="/privacy">מדיניות הפרטיות</a> וב<a href="/terms">תנאי השימוש</a>.</p>
-        </form>
-        <span id="notifyMsg" role="status" aria-live="polite"></span>
+        <h2 id="t-start">מוכנים להתחיל?</h2>
+        <p class="signup-for"><strong>הכנה לשלב א׳ במיילדות וגינקולוגיה</strong> פתוחה עכשיו באפליקציה.</p>
+        <p class="signup-for" data-code-note>לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות.</p>
+        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing" data-obgyn-cta="closing">כניסה או הצטרפות עם קוד<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -890,6 +935,58 @@
   </div>
 </footer>
 
+<script>
+  // The hero tour: an ARIA tablist with roving focus. In this RTL page the
+  // left arrow moves to the next tab. A tab switch is counted (cookieless) so we
+  // can see whether visitors look past the question.
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.tour-tab'));
+    if (!tabs.length) return;
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (typeof window.va === 'function') window.va('event', { name: 'obgyn_tour_tab', data: { tab: i + 1 } });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') show(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, to = null;
+        if (e.key === 'ArrowLeft') to = (i + 1) % n;
+        else if (e.key === 'ArrowRight') to = (i - 1 + n) % n;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = n - 1;
+        if (to !== null) { e.preventDefault(); show(to, true); }
+      });
+    });
+  })();
+</script>
+<script>
+  // A campaign link that carries a join code (?invite=…, the same check as
+  // attribution.js, which forwards it to the app links) already holds the
+  // "free" part: the app redeems it at sign-up. So for that visitor the start
+  // links promise a free start instead of asking for a code. Runs before the
+  // sample-question script copies the q-next template, so that copy is changed too.
+  (function () {
+    var inv = '';
+    try { inv = (new URL(location.href).searchParams.get('invite') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); } catch (e) { return; }
+    if (!/^[A-Z0-9]{4,32}$/.test(inv)) return;
+    var label = 'התחילו ללמוד — חינם';
+    function relabel(root) {
+      var links = root.querySelectorAll('a[data-obgyn-cta="hero"], a[data-obgyn-cta="sample"], a[data-obgyn-cta="closing"]');
+      for (var i = 0; i < links.length; i++) if (links[i].firstChild && links[i].firstChild.nodeType === 3) links[i].firstChild.nodeValue = label;
+    }
+    relabel(document);
+    var t = document.querySelector('.q-next-src');
+    if (t && t.content) relabel(t.content);
+    var note = document.querySelector('[data-code-note]');
+    if (note) note.textContent = 'קוד ההצטרפות כבר בקישור: נרשמים ומתחילים ללמוד.';
+  })();
+</script>
 <script>
   // Height tween for a box whose content is swapped: measure, swap, then
   // animate from the old height to the new one. WAAPI runs off the main
@@ -1039,6 +1136,23 @@
     var card = document.querySelector('.q');
     if (!card) return;
     var groups = Array.prototype.slice.call(card.querySelectorAll('.q-opts'));
+    var nextSrc = document.querySelector('.q-next-src');
+    var nextHtml = nextSrc ? nextSrc.innerHTML : '';
+    // A right answer's explanation: the verdict and the source quotes right
+    // after it stay open; everything after them (the other options, notes)
+    // goes behind one disclosure.
+    function shortExplain(html) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var kids = Array.prototype.slice.call(box.children);
+      var keep = 1;
+      while (keep < kids.length && kids[keep].classList.contains('q-src')) keep++;
+      var head = kids.slice(0, keep).map(function (k) { return k.outerHTML; }).join('');
+      var rest = kids.slice(keep).map(function (k) { return k.outerHTML; }).join('');
+      return '<div class="q-explain">' + head +
+        (rest ? '<details class="q-more"><summary><i class="ph ph-arrow-left" aria-hidden="true"></i>למה התשובות האחרות לא נכונות</summary><div class="q-more-in">' + rest + '</div></details>' : '') +
+        '</div>';
+    }
     groups.forEach(function (group, qi) {
       var opts = Array.prototype.slice.call(group.querySelectorAll('.q-opt'));
       var out = group.parentNode.querySelector('.q-out');
@@ -1054,7 +1168,7 @@
             o.setAttribute('aria-pressed', 'true');
             swapHeight(out, function () {
               if (right) {
-                out.innerHTML = '<div class="q-explain">' + explain.innerHTML + '</div>';
+                out.innerHTML = shortExplain(explain.innerHTML);
               } else if (o.hasAttribute('data-tutor')) {
                 out.innerHTML =
                   '<div class="q-tutor"><img class="q-avatar" src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async">' +
@@ -1064,6 +1178,7 @@
                   '<div class="q-why"><i class="ph ph-x-circle" aria-hidden="true"></i>' +
                     '<p><b>לא נכון.</b> ' + o.getAttribute('data-why') + '</p></div>';
               }
+              out.insertAdjacentHTML('beforeend', nextHtml);
             });
           }
           if (typeof gtag === 'function') gtag('event', 'obgyn_sample_question', { result: right ? 'right' : 'wrong', answer: o.getAttribute('data-k'), q: qi + 1 });
@@ -1201,79 +1316,6 @@ function countdownState(days) {
     }, 250);
   })();
 
-  // "Notify me" → Supabase waitlist (insert-only via the publishable key; RLS
-  // blocks reads). source 'landing_obgyn' marks these rows as obgyn
-  // sign-ups, apart from 'landing' (old homepage form) and 'app_door'/'app_gate'.
-  (function () {
-    var SUPA_URL = 'https://pappjpdsajkcoqrfqqqx.supabase.co';
-    var SUPA_KEY = 'sb_publishable_tV1q0WG7_bMLfsCIqOU1tA_PH8gZfCU';
-    var LABEL = 'הרשמה לעדכון';
-    var form = document.getElementById('notifyForm');
-    var email = document.getElementById('notifyEmail');
-    var consent = document.getElementById('notifyConsent');
-    var btn = document.getElementById('notifySubmit');
-    var msg = document.getElementById('notifyMsg');
-    var card = form.parentNode;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var val = (email.value || '').trim();
-      if (!val || !consent.checked) return;
-      btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">שולחים</span>'; form.setAttribute('aria-busy', 'true');
-      if (msg.textContent) swapHeight(card, function () { msg.textContent = ''; msg.className = ''; });
-      var via = window.MeduxaAttribution && window.MeduxaAttribution.current();
-      function entry(withVia) {
-        var row = { email: val, locale: 'he', source: 'landing_obgyn', consent_at: new Date().toISOString() };
-        if (withVia && via) row.via = via;
-        return row;
-      }
-      function post(row) {
-        return fetch(SUPA_URL + '/rest/v1/waitlist', {
-          method: 'POST',
-          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY,
-                     'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify(row)
-        });
-      }
-      post(entry(true)).then(function (r) {
-        // `via` (traffic source, /attribution.js) is a newer column: if the insert is refused (400 —
-        // column not there yet, or a value the CHECK rejects), retry once without it.
-        return r.status === 400 && via ? post(entry(false)) : r;
-      }).then(function (r) {
-        if (!(r.ok || r.status === 409)) { var err = new Error('status ' + r.status); err.server = true; throw err; } // 409 = already listed
-        // Every bundle's early signup is a mark in waitlist.interests, so this
-        // page's list is simply interests ? 'obgyn'. Set it on a new
-        // row and on a 409 (the address is already listed from an earlier form;
-        // the email is unique). Best effort: a failure here must not turn a
-        // sign-up the person already has into an error on screen; the row's
-        // source 'landing_obgyn' still identifies a new sign-up.
-        return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
-          method: 'POST',
-          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_email: val, p_interest: 'obgyn' })
-        }).catch(function () {});
-      }).then(function () {
-        form.removeAttribute('aria-busy');
-        swapHeight(card, function () {
-          form.style.display = 'none';
-          msg.className = 'ok-box';
-          msg.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i><span></span>';
-          msg.lastChild.textContent = 'נרשמתם לעדכונים על מיילדות וגינקולוגיה. נכתוב לכם כשההכנה לשלב א׳ תיפתח.';
-        });
-        if (typeof gtag === 'function') gtag('event', 'sign_up', { method: 'waitlist_obgyn' });
-        if (typeof window.va === 'function') window.va('event', { name: 'obgyn_signup' });
-      }).catch(function (err) {
-        form.removeAttribute('aria-busy');
-        btn.disabled = false; btn.textContent = LABEL;
-        // A thrown fetch (offline, blocked) is not the address's fault.
-        swapHeight(card, function () {
-          msg.className = 'err';
-          msg.textContent = err && err.server
-            ? 'ההרשמה לא נשמרה. בדקו את כתובת המייל ונסו שוב.'
-            : 'לא הצלחנו להתחבר. בדקו את החיבור לאינטרנט ונסו שוב בעוד רגע.';
-        });
-      });
-    });
-  })();
 </script>
 </body>
 </html>

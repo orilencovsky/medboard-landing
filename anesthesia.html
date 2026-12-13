@@ -97,21 +97,22 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   i.ph { line-height: 1; }
 
-  /* Violet commit button: the hover gradient cross-fades on a pseudo-element,
-     since CSS cannot interpolate between two gradients. */
+  /* The one commit button: solid brand cyan with navy text (#062033 on
+     #22D3EE is 10.6:1), no glow. Hover lifts to the softer cyan, faded in on
+     a pseudo-element. */
   .btn { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-         border: none; cursor: pointer; background: linear-gradient(135deg, var(--violet), #6B4CF0); color: #fff; font-weight: 700;
-         border-radius: var(--r-md); white-space: nowrap; box-shadow: 0 10px 30px rgba(74,56,201,.4);
+         border: none; cursor: pointer; background: var(--cyan); color: #062033; font-weight: 700;
+         border-radius: var(--r-md); white-space: nowrap;
          transition: transform var(--press), box-shadow .2s var(--ease); }
   .btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
-                background: linear-gradient(135deg, var(--violet-deep), var(--violet)); opacity: 0; transition: opacity .15s ease; }
-  .btn:hover, .btn:focus { color: #fff; text-decoration: none; }
+                background: var(--cyan-soft); opacity: 0; transition: opacity .15s ease; }
+  .btn:hover, .btn:focus { color: #062033; text-decoration: none; }
   .btn:active { transform: scale(.97); }
-  /* Two rings: the ground's colour, then the light violet (#C4B5FD: 10.2:1 on
-     --ink), so the ring never touches the button's own violet. */
-  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--violet-on-soft); }
+  /* Two rings: the ground's colour, then near-white, so the ring never
+     touches the button's own cyan. */
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--t1); }
   .btn:disabled { opacity: .7; cursor: default; }
-  /* Forced colours drop the gradient fill: an outline keeps the button a button. */
+  /* Forced colours drop the fill: an outline keeps the button a button. */
   @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
   .btn .ph { font-size: 18px; transition: transform .2s var(--ease); }
   /* Hover only where there is a real pointer: a tap on a phone would leave
@@ -121,7 +122,7 @@
     .btn:hover .ph-arrow-left { transform: translateX(-3px); }
   }
   /* Sending: a fast spinner reads as a fast send. */
-  .spin { width: 18px; height: 18px; margin-block: 2px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+  .spin { width: 18px; height: 18px; margin-block: 2px; border-radius: 50%; border: 2px solid rgba(6,32,51,.3); border-top-color: #062033;
           animation: spin .6s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -137,7 +138,12 @@
   .nav-r { display: flex; align-items: center; gap: 24px; }
   .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
   .nav-link:hover { color: var(--cyan); text-decoration: none; }
-  .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; box-shadow: 0 6px 18px rgba(74,56,201,.4); }
+  /* The nav's start link stays quiet (an outline), so the hero button is the
+     page's one filled action. */
+  .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; background: transparent; color: var(--cyan-soft);
+             border: 1px solid rgba(34,211,238,.5); }
+  .nav-cta::after { background: rgba(34,211,238,.1); }
+  .nav-cta:hover, .nav-cta:focus { color: var(--cyan-soft); }
 
   /* HERO: copy on the start side, a working sample question on the end side. */
   .hero { position: relative; overflow: hidden; background: linear-gradient(165deg, var(--ink) 0%, var(--deep) 82%, var(--navy2) 100%);
@@ -177,7 +183,7 @@
   h1 { margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: #fff; text-wrap: balance; }
   .nw { white-space: nowrap; }
   .slogan { margin: -8px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.4; color: var(--t2); }
-  .slogan .grad { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .slogan .grad { color: var(--cyan-soft); }
   .lead { margin: 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 30ch; }
   .lead strong { color: #fff; font-weight: 600; }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
@@ -204,6 +210,27 @@
   .cd-note { isolation: isolate; }
   .cd-note a { position: relative; display: inline-block; max-width: 100%; }
   .cd-note a::after { content: ''; position: absolute; inset: -15px 0; z-index: -1; }
+
+  /* TOUR: tabs over the sample question. Tab 1 is the working question; the
+     others are screenshots of the same question in the app, framed as the
+     light app surface they are. */
+  .tour-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 0 0 auto;
+              border-radius: var(--pill); border: 1px solid var(--border); background: rgba(6,18,37,.55); color: var(--t3);
+              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+              transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+  .tour-tab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px;
+                font-family: var(--mono); border: 1px solid currentColor; }
+  .tour-tab[aria-selected="true"] { color: var(--cyan-soft); border-color: rgba(34,211,238,.55); background: rgba(34,211,238,.08); }
+  @media (hover: hover) and (pointer: fine) { .tour-tab:hover:not([aria-selected="true"]) { color: var(--t1); border-color: rgba(34,211,238,.35); } }
+  .tour-shot { margin: 0; background: rgba(11,37,69,.78); border: 1px solid rgba(34,211,238,.22); border-radius: var(--r-xl); padding: 16px;
+               box-shadow: 0 30px 80px rgba(2,8,20,.55), inset 0 1px 0 rgba(255,255,255,.04); }
+  .tour-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: #fff; }
+  .tour-shot figcaption { margin: 14px 4px 2px; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .tour-panel:not([hidden]) { animation: tourIn .25s ease both; }
+  @keyframes tourIn { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .tour-panel:not([hidden]) { animation: none; } }
 
   /* SAMPLE QUESTION: a real, working component, not a picture of one. */
   .q { background: rgba(11,37,69,.78); border: 1px solid rgba(34,211,238,.22); border-radius: var(--r-xl); padding: 24px;
@@ -240,7 +267,7 @@
   .q-explain { display: grid; gap: 12px; animation: swap-in .3s var(--ease) both; }
   .q-explain p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--t2); }
   .q-explain p strong { color: #fff; }
-  .q-src { margin: 0; border-inline-start: 3px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 12px 14px; }
+  .q-src { margin: 0; border: 1px solid rgba(34,211,238,.28); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 12px 14px; }
   .q-src blockquote { margin: 0; font-size: 15px; line-height: 1.65; color: #DDEBF7; }
   .q-src figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--t4); }
   .q-tutor { display: flex; gap: 12px; align-items: flex-start; background: rgba(124,92,255,.1); border: 1px solid rgba(124,92,255,.4);
@@ -251,6 +278,23 @@
                        border: 1px solid rgba(124,92,255,.4); }
   .q-tutor p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--violet-on-soft); }
   .q-tutor b { color: #fff; }
+  /* The rest of a right answer's explanation (the other options and their
+     quotes) waits behind one disclosure, so the answer and its deciding
+     source read first. */
+  .q-more { border-top: 1px solid var(--line); padding-top: 4px; }
+  .q-more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+                    font-size: 15px; font-weight: 600; color: var(--cyan-soft); }
+  .q-more summary::-webkit-details-marker { display: none; }
+  .q-more summary .ph { font-size: 16px; transition: transform .2s var(--ease); }
+  .q-more[open] summary .ph { transform: rotate(-90deg); }
+  .q-more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .q-more-in { display: grid; gap: 12px; padding-top: 8px; }
+  /* After any answer: the next step, in the card, where the visitor already is. */
+  .q-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+            border-top: 1px solid var(--line); padding-top: 16px; }
+  .q-next p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .q-next .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+  @media (max-width: 600px) { .q-next .btn { flex: 1 1 100%; } }
   /* A wrong answer without a tutor line: why it is wrong. */
   .q-why { display: flex; gap: 12px; align-items: flex-start; background: rgba(248,113,113,.07); border: 1px solid rgba(248,113,113,.45);
            border-radius: var(--r-md); padding: 12px 14px; animation: swap-in .3s var(--ease) both; }
@@ -341,17 +385,16 @@
   .tile .ph { font-size: 26px; color: var(--cyan); }
   .tile h3 { margin: 0; font-size: 18.5px; font-weight: 700; color: #fff; line-height: 1.35; }
   .tile p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--t3); }
-  .t-tutor { grid-area: tutor; padding: 34px; justify-content: flex-end; min-height: 380px; border-color: rgba(124,92,255,.45);
-             background: radial-gradient(120% 90% at 85% 0%, rgba(124,92,255,.34), transparent 60%), linear-gradient(160deg, #10204A, var(--card)); }
+  .t-tutor { grid-area: tutor; padding: 34px; justify-content: flex-end; min-height: 380px; border-color: rgba(124,92,255,.45); }
   .t-tutor .t-avatar { align-self: flex-start; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
   .t-tutor h3 { font-size: 26px; }
   .t-tutor p { font-size: 16px; color: var(--t2); max-width: 46ch; }
   .styles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 0; list-style: none; }
   .styles li { font-size: 13.5px; font-weight: 600; color: var(--violet-on-soft); border: 1px solid rgba(167,139,250,.4); border-radius: var(--pill); padding: 5px 12px; }
-  .t-quote { grid-area: quote; background: radial-gradient(90% 120% at 0% 100%, rgba(34,211,238,.18), transparent 60%), var(--card); }
+  .t-quote { grid-area: quote; }
   .t-exam { grid-area: exam; } .t-filter { grid-area: filter; } .t-map { grid-area: map; }
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
-  .t-builder { grid-area: builder; background: radial-gradient(90% 140% at 100% 0%, rgba(34,211,238,.16), transparent 60%), var(--card); }
+  .t-builder { grid-area: builder; }
   .t-builder p { max-width: 62ch; }
   .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
   .later .ph { font-size: 18px; color: var(--t4); flex: none; }
@@ -472,9 +515,6 @@
                     transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
                     transition-delay: calc(var(--wi) * 55ms + var(--d, 0ms)); }
     .rv-on .split.seen .w, .rv-on [data-reveal].seen .split .w { opacity: 1; transform: none; filter: none; }
-    /* The gradient words carry their own gradient: a clipped background on a
-       parent does not follow children that move on their own layer. */
-    .rv-on .split .grad .w { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; }
     /* A split heading's block does not fade as a whole; the words do the
        entrance, and the paragraph follows the last word. */
     .rv-on [data-reveal].has-split { opacity: 1; transform: none; }
@@ -684,6 +724,7 @@
         <template class="q-explain-src"><p><strong>נכון.</strong> ההפרעה הופיעה אחרי הניתוח, עם נשימה איטית ורדודה ובלי רקע של מחלת ריאות כרונית, ולכן היא חריפה. בחמצת נשימתית חריפה ה-<span class="ltr-iso">HCO₃⁻</span> עולה ב-1 <span class="ltr-iso">mEq/L</span> על כל עלייה של 10 <span class="ltr-iso">mmHg</span> ב-<span class="ltr-iso">PaCO₂</span>. כאן ה-<span class="ltr-iso">PaCO₂</span> עלה ב-30 (מ-40 ל-70), ולכן צפוי <span class="ltr-iso">HCO₃⁻</span> של כ-27 (24 ועוד 3). זה בדיוק הערך שנמדד, כלומר הפיצוי מתאים.</p><p><strong>ב. חריפה, פיצוי לא מתאים:</strong> ה-<span class="ltr-iso">HCO₃⁻</span> שנמדד, 27, הוא בדיוק מה שהכלל מנבא. אין כאן הפרעה מטבולית נוספת.</p><p><strong>ג. כרונית, פיצוי מתאים:</strong> בחמצת כרונית הכליות מעלות את ה-<span class="ltr-iso">HCO₃⁻</span> הרבה יותר מ-3 <span class="ltr-iso">mEq/L</span>, ותהליך כזה נמשך ימים. כאן ההפרעה הופיעה אחרי הניתוח.</p><p><strong>ד. כרונית, פיצוי לא מתאים:</strong> אין בסיפור רקע של שמירת <span class="ltr-iso">CO₂</span> כרונית. ההפרעה חריפה, והפיצוי מתאים להפרעה חריפה.</p><figure class="q-src"><blockquote>״<span class="ltr-iso">Blood gas analysis of acute respiratory acidosis will reflect a dramatic fall in pH, an elevated PaCO2, a slight rise in HCO3− (by 1 mEq/L for every 10 mm Hg [or 1.2 kPa] rise in PaCO2).</span>״</blockquote><figcaption><span class="ltr-iso">Miller&#39;s Anesthesia, 10th ed. — Chapter 44: Perioperative Acid–Base Balance</span></figcaption></figure></template>
         <p class="q-note">השאלה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>
       </section>
+      <template class="q-next-src"><div class="q-next"><p>רוצים לדעת כשההכנה תיפתח?</p><a class="btn" href="#signup">הרשמה לעדכון<i class="ph ph-arrow-left" aria-hidden="true"></i></a></div></template>
     </div>
   </header>
 
@@ -886,6 +927,7 @@
       <a href="/pediatrics" data-anes-cta="other_track">רפואת ילדים</a>
       <a href="/cardiology" data-anes-cta="other_track">קרדיולוגיה</a>
       <a href="/family-medicine" data-anes-cta="other_track">רפואת משפחה</a>
+      <a href="/obgyn" data-anes-cta="other_track">מיילדות וגינקולוגיה</a>
       <a href="/#tracks" data-anes-cta="all_tracks">כל המסלולים</a>
     </div>
   </section>
@@ -1048,6 +1090,23 @@
     var card = document.querySelector('.q');
     if (!card) return;
     var groups = Array.prototype.slice.call(card.querySelectorAll('.q-opts'));
+    var nextSrc = document.querySelector('.q-next-src');
+    var nextHtml = nextSrc ? nextSrc.innerHTML : '';
+    // A right answer's explanation: the verdict and the source quotes right
+    // after it stay open; everything after them (the other options, notes)
+    // goes behind one disclosure.
+    function shortExplain(html) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var kids = Array.prototype.slice.call(box.children);
+      var keep = 1;
+      while (keep < kids.length && kids[keep].classList.contains('q-src')) keep++;
+      var head = kids.slice(0, keep).map(function (k) { return k.outerHTML; }).join('');
+      var rest = kids.slice(keep).map(function (k) { return k.outerHTML; }).join('');
+      return '<div class="q-explain">' + head +
+        (rest ? '<details class="q-more"><summary><i class="ph ph-arrow-left" aria-hidden="true"></i>למה התשובות האחרות לא נכונות</summary><div class="q-more-in">' + rest + '</div></details>' : '') +
+        '</div>';
+    }
     groups.forEach(function (group, qi) {
       var opts = Array.prototype.slice.call(group.querySelectorAll('.q-opt'));
       var out = group.parentNode.querySelector('.q-out');
@@ -1063,7 +1122,7 @@
             o.setAttribute('aria-pressed', 'true');
             swapHeight(out, function () {
               if (right) {
-                out.innerHTML = '<div class="q-explain">' + explain.innerHTML + '</div>';
+                out.innerHTML = shortExplain(explain.innerHTML);
               } else if (o.hasAttribute('data-tutor')) {
                 out.innerHTML =
                   '<div class="q-tutor"><img class="q-avatar" src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async">' +
@@ -1073,6 +1132,7 @@
                   '<div class="q-why"><i class="ph ph-x-circle" aria-hidden="true"></i>' +
                     '<p><b>לא נכון.</b> ' + o.getAttribute('data-why') + '</p></div>';
               }
+              out.insertAdjacentHTML('beforeend', nextHtml);
             });
           }
           if (typeof gtag === 'function') gtag('event', 'anes_sample_question', { result: right ? 'right' : 'wrong', answer: o.getAttribute('data-k'), q: qi + 1 });

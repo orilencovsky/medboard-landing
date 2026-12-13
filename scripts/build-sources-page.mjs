@@ -371,7 +371,7 @@ export function buildSourcesPage(id, read = (p) => readFileSync(join(root, p), '
   .src-detail p { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--t2); }
   .sec.cite-ex { padding-block: 0 80px; background: var(--ink); }
   .sec.cite-ex + .sec { border-top: 1px solid var(--line); }
-  .cite-line { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; max-width: 760px; margin: 0; border-inline-start: 3px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 18px 20px; }
+  .cite-line { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; max-width: 760px; margin: 0; border: 1px solid rgba(34,211,238,.28); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 18px 20px; }
   .cite-line .ph { grid-row: span 2; font-size: 24px; color: var(--cyan); margin-top: 2px; }
   .cite-topic { font-size: 14px; color: var(--t3); }
   .cite-line cite { font-style: normal; font-size: 16px; line-height: 1.6; color: #DDEBF7; overflow-wrap: anywhere; }

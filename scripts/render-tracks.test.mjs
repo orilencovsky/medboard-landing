@@ -73,7 +73,7 @@ test('announce and closing name every soon track, with Hebrew prefixes', () => {
   const out = render(real, page(ALL), 'he', 'x');
   // family medicine is live now: no soon track carries the launch offer, so the bar is empty
   assert.doesNotMatch(out, /class="announce"/);
-  assert.match(out, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
+  assert.match(out, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה או באורתופדיה\?/);
 });
 
 test('a new soon entry is one list item: it reaches cards, chips, announce and closing', () => {
@@ -149,7 +149,9 @@ test('validate accepts a track whose exam date is not published yet, but not an 
 test('the shipped list has the nine tracks, IMA dates and the nephrology page link', () => {
   const by = Object.fromEntries(real.tracks.map((t) => [t.id, t]));
   assert.deepEqual(Object.keys(by).sort(), ['anesthesia', 'cardiology', 'family-medicine', 'geriatrics', 'nephrology', 'obgyn', 'orthopedics', 'pediatrics', 'psychiatry']);
-  for (const id of ['geriatrics', 'psychiatry', 'anesthesia', 'obgyn']) {
+  assert.equal(by.obgyn.status, 'live');
+  assert.equal(by.obgyn.en.href, 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero');
+  for (const id of ['geriatrics', 'psychiatry', 'anesthesia']) {
     assert.equal(by[id].status, 'soon', id);
     assert.equal(by[id].href, '/' + id, id);
     assert.equal(by[id].launchOffer, undefined, id); // no launch-price promise on these
@@ -184,7 +186,7 @@ test('cardiology is live: a live card, out of the launch-price bar and the closi
   // no soon track carries the launch offer any more (FM is live): no bar
   assert.doesNotMatch(html, /class="announce"/);
   // the closing line names soon tracks only
-  assert.match(html, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה\?/);
+  assert.match(html, /מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה או באורתופדיה\?/);
   assert.doesNotMatch(html, /בקרדיולוגיה\? <a href="#tracks">/);
 });
 

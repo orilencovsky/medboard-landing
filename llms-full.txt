@@ -19,12 +19,12 @@ Traditional medical board question banks provide static questions and short expl
 2. **Pediatrics — Stage A (רפואת ילדים):** https://meduxa.ai/pediatrics | Sources: https://meduxa.ai/pediatrics/sources (Nelson Textbook of Pediatrics 22e, Israeli clinical guidelines, Ministry of Health immunization guide).
 3. **Cardiology — Sub-specialty, Parts A & B (קרדיולוגיה):** https://meduxa.ai/cardiology | Sources: https://meduxa.ai/cardiology/sources (Braunwald's Heart Disease 13e, ESC Guidelines, peer-reviewed journals).
 4. **Family Medicine — Stage A (רפואת משפחה):** https://meduxa.ai/family-medicine | Sources: https://meduxa.ai/family-medicine/sources (Goroll Primary Care Medicine 9e, Nelson 22e, AFP, IMA guidelines, GINA, GOLD, ADA 2026).
+5. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources (Gabbe's Obstetrics 9e, Berek & Novak's Gynecology 17e, Speroff's Clinical Gynecologic Endocrinology and Infertility 10e).
 
 ### Upcoming Tracks (Waitlist Open)
-5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources.
-6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
-7. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
-8. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources.
+6. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources.
+7. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
+8. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
 9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics | Sources: https://meduxa.ai/orthopedics/sources.
 
 ## Frequently Asked Questions (FAQ)

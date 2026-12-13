@@ -3,15 +3,15 @@
  "trackId": "obgyn",
  "prefix": "obgyn",
  "sourcesHref": "/obgyn/sources",
- "mode": "soon",
- "title": "הכנה לשלב א׳ במיילדות וגינקולוגיה, בקרוב | MeduXa.ai",
- "description": "בקרוב ב-MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.",
+ "mode": "live",
+ "title": "הכנה לשלב א׳ במיילדות וגינקולוגיה | MeduXa.ai",
+ "description": "MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה. שאלות מבחינות העבר, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. לתרגול נדרש חשבון במדוקסה. הרשמה חדשה עם קוד הצטרפות.",
  "ogDescription": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי.",
- "ogImage": "https://meduxa.ai/og-obgyn.png?v=1",
- "ogImageAlt": "MeduXa.ai: בקרוב, הכנה לשלב א׳ במיילדות וגינקולוגיה",
- "chip": "בקרוב: מיילדות וגינקולוגיה, שלב א׳",
+ "ogImage": "https://meduxa.ai/og-obgyn.png?v=2",
+ "ogImageAlt": "MeduXa.ai: ההכנה לשלב א׳ במיילדות וגינקולוגיה פתוחה עכשיו",
+ "chip": "פתוח עכשיו: מיילדות וגינקולוגיה, שלב א׳",
  "heroStage": "הכנה לשלב א׳ במיילדות וגינקולוגיה",
- "lead": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ועדכון במייל כשההכנה תיפתח.",
+ "lead": "שאלות מבחינות העבר של שלב א׳, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
  "states": [
   {
    "kind": "done",
@@ -20,10 +20,10 @@
    "text": "מתמחים כבר מתכוננים איתו לשלב א׳."
   },
   {
-   "kind": "build",
-   "icon": "hammer",
-   "title": "התוכן למיילדות וגינקולוגיה נבנה עכשיו",
-   "text": "השאירו מייל ונעדכן ברגע שזה נפתח."
+   "kind": "done",
+   "icon": "rocket-launch",
+   "title": "ההכנה למיילדות וגינקולוגיה פתוחה עכשיו",
+   "text": "שאלות מבחינות העבר של שלב א׳, באפליקציה. נכנסים לחשבון קיים או נרשמים עם קוד הצטרפות."
   }
  ],
  "statementHtml": "שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.",
@@ -32,17 +32,10 @@
   "label": "שאלות בסגנון שלב א׳",
   "full": "שאלות בפורמט שלב א׳, עם הסבר מלא"
  },
- "signup": {
-  "source": "landing_obgyn",
-  "interest": "obgyn",
-  "consentText": "אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ במיילדות וגינקולוגיה תיפתח.",
-  "successText": "נרשמתם לעדכונים על מיילדות וגינקולוגיה. נכתוב לכם כשההכנה לשלב א׳ תיפתח.",
-  "perks": [
-   {
-    "icon": "envelope-simple",
-    "html": "נכתוב לכם ברגע שההכנה במיילדות וגינקולוגיה תיפתח."
-   }
-  ]
+ "app": {
+  "accountRequired": true,
+  "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero",
+  "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing"
  },
  "examBased": true,
  "questions": [
@@ -74,6 +67,24 @@
    "explanationHtml": "<p><strong>נכון.</strong> חום, רגישות של הרחם והפרשה עם ריח רע שבוע אחרי ניתוח קיסרי מתאימים לאנדומטריטיס. לידה פעילה או ירידת מים לפני הניתוח מעלות את הסיכון לזיהום, ובמטופלות האלה מוסיפים <span class=\"ltr-iso\">azithromycin</span> ל-<span class=\"ltr-iso\">cefazolin</span> לפני הניתוח. בשאר הניתוחים הקיסריים, כיסוי רחב יותר לא הראה יתרון.</p><p><strong>א. <span class=\"ltr-iso\">Ampicillin</span>:</strong> אינו התוספת שהמקור ממליץ עליה לירידת מים או ללידה פעילה: שם מוסיפים <span class=\"ltr-iso\">azithromycin</span> ל-<span class=\"ltr-iso\">cefazolin</span>.</p><p><strong>ג. <span class=\"ltr-iso\">Vancomycin</span>:</strong> מכוון בעיקר לחיידקים גראם-חיוביים עמידים, ואינו התוספת שמומלצת לירידת מים או ללידה פעילה.</p><p><strong>ד. <span class=\"ltr-iso\">Cefuroxime</span>:</strong> עוד צפלוספורין לא מוסיף כיסוי של ממש על <span class=\"ltr-iso\">cefazolin</span>. לפי המקור, כיסוי רחב יותר לא הראה יתרון, פרט למצב הזה, שבו מוסיפים <span class=\"ltr-iso\">azithromycin</span>.</p>",
    "quote": "{{No apparent advantage has been shown with more broad-spectrum antibiotic prophylaxis (e.g., metronidazole), except for patients in labor or with rupture of membranes; preoperative azithromycin should be added to cefazolin in these patients.}}",
    "citation": "{{Gabbe's Obstetrics: Normal and Problem Pregnancies, 9th ed. — Chapter 21: Cesarean Delivery}}"
+  }
+ ],
+ "tour": [
+  {
+   "label": "הסבר ומקור",
+   "img": "/obgyn-tour-explain.webp",
+   "w": 912,
+   "h": 1173,
+   "alt": "מסך ההסבר באפליקציה: התשובה הנכונה, למה כל מסיח שגוי, וציטוט מ-Gabbe's Obstetrics, פרק 21.",
+   "caption": "אחרי כל תשובה: הסבר, למה המסיחים שגויים, וציטוט מילה במילה מהספר."
+  },
+  {
+   "label": "חזרה ומורה {{AI}}",
+   "img": "/obgyn-tour-review.webp",
+   "w": 912,
+   "h": 440,
+   "alt": "בתחתית השאלה באפליקציה: כפתור לשאול את סוקרטס, המורה ה-AI, ודירוג כמה טוב זכרתם, שקובע מתי השאלה תחזור.",
+   "caption": "שואלים את סוקרטס, המורה ה-{{AI}}, על השאלה, ומדרגים כמה טוב זכרתם: הדירוג קובע מתי היא תחזור."
   }
  ]
 }

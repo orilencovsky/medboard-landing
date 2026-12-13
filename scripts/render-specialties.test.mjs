@@ -2,7 +2,7 @@
 //   node --test scripts/render-specialties.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { renderPage, validatePage } from './render-specialties.mjs';
 import { daysUntil, countdownState } from './countdown.mjs';
@@ -76,9 +76,9 @@ test('every sample question explains each wrong answer on its own', () => {
   }
 });
 
-test('the four new soon pages carry their own source and interest key', () => {
+test('the three soon pages carry their own source and interest key', () => {
   const want = { geriatrics: ['landing_geri', 'geriatrics'], psychiatry: ['landing_psych', 'psychiatry'],
-    anesthesia: ['landing_anes', 'anesthesia'], obgyn: ['landing_obgyn', 'obgyn'] };
+    anesthesia: ['landing_anes', 'anesthesia'] };
   for (const [id, [source, interest]] of Object.entries(want)) {
     const html = render(id);
     assert.ok(html.includes(`source: '${source}'`), id);
@@ -86,7 +86,33 @@ test('the four new soon pages carry their own source and interest key', () => {
     assert.ok(html.includes(`<link rel="canonical" href="https://meduxa.ai/${id}" />`), id);
     assert.ok(!/מחיר השקה/.test(served(html)), id + ': no launch-price promise');
   }
-  assert.ok(served(render('obgyn')).includes(examDay('obgyn')));
+});
+
+test('obgyn is a live page: app links with plain placements, no waitlist, account note, invite-aware start links', () => {
+  const out = render('obgyn');
+  const s = served(out);
+  assert.ok(s.includes(examDay('obgyn')));
+  assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero'));
+  assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing'));
+  // The app records only nav/hero/closing; the page itself travels as pg=obgyn (attribution.js).
+  assert.ok(!/pl=obgyn_/.test(s));
+  assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=sample'));
+  assert.ok(out.includes('obgyn_app_click'));
+  assert.ok(out.includes("'landing_app_click'"));
+  assert.ok(!s.includes('id="notifyForm"'));
+  assert.ok(!out.includes('landing_obgyn'));
+  assert.ok(!s.includes('בקרוב'));
+  assert.ok(s.includes('פתוח עכשיו: מיילדות וגינקולוגיה, שלב א׳'));
+  assert.ok(s.includes('כניסה או הצטרפות עם קוד'));
+  assert.ok(s.includes('data-code-note'));
+  assert.ok(out.includes("searchParams.get('invite')"), 'a join code in the campaign link turns the start links into a free start');
+  assert.ok(!out.includes('ביקורת מומחה'), 'no expert-review claim for obgyn');
+  assert.ok(out.includes('https://meduxa.ai/og-obgyn.png?v=2'));
+});
+
+test('the invite-aware start links ship only on pages that need an account', () => {
+  assert.ok(!render('pediatrics').includes("searchParams.get('invite')"));
+  assert.ok(render('cardiology').includes("searchParams.get('invite')"));
 });
 
 test('countdown is readable without script', () => {
@@ -230,7 +256,7 @@ test('the tutor box carries the Socrates avatar, sized, on every page with quest
 
 test('no placeholder survives', () => {
   for (const id of PAGES) {
-    for (const out of [render(id), render(id, (p) => { p.questions = []; delete p.examBased; })]) {
+    for (const out of [render(id), render(id, (p) => { p.questions = []; delete p.examBased; delete p.tour; })]) {
       assert.doesNotMatch(out, /\{\{/);
       assert.doesNotMatch(out, /<!-- (\/)?if:/);
     }
@@ -317,11 +343,12 @@ test('nephrology is a live page with app links and no form', () => {
   assert.equal(out.match(/class="q-item"/g).length, 5, 'the five owner-approved questions');
 });
 
-test('a live page sends nephro_app_click for its two app links, home click for the rest; soon pages are untouched', () => {
+test('a live page sends nephro_app_click for every app link (by its href), home click for the rest; soon pages are untouched', () => {
   const live = scripts(render('nephrology'));
   assert.ok(live.includes("'nephro_app_click'"));
   assert.ok(live.includes("'nephro_home_click'"));
-  assert.ok(live.includes("'hero'") && live.includes("'closing'"));
+  assert.ok(live.includes('app\\.meduxa\\.ai'), 'an app link is told apart by where it goes, so the sample-question link counts too');
+  assert.ok(live.includes("'landing_app_click'"));
   assert.ok(!render('nephrology').includes('"coming soon"'));
   for (const id of SOON) assert.ok(!render(id).includes('_app_click'), `${id} must not get an app click event`);
 });
@@ -501,4 +528,19 @@ test('both specialty pages explain the invitation code without gating the public
     assert.match(out, /data-\w+-cta="closing">כניסה או הצטרפות עם קוד/);
   }
   assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+});
+
+test('a page with a tour wraps its sample question in tabs, with real-size screenshots; other pages are unchanged', () => {
+  const s = served(render('obgyn'));
+  assert.ok(s.includes('role="tablist"'));
+  assert.equal(s.split('role="tab"').length - 1, 1 + page('obgyn').tour.length);
+  assert.ok(s.includes('id="tour-p0"') && s.includes('<section class="q"'), 'tab 1 is the working question');
+  for (const t of page('obgyn').tour) {
+    assert.ok(s.includes(`src="${t.img}" width="${t.w}" height="${t.h}"`), t.img);
+    assert.ok(existsSync(new URL('..' + t.img, import.meta.url)), `${t.img} is in the repo`);
+  }
+  assert.ok(render('obgyn').includes("'obgyn_tour_tab'"));
+  assert.ok(!served(render('pediatrics')).includes('role="tablist"'));
+  assert.throws(() => validatePage({ ...page('obgyn'), tour: [{ label: 'x', img: 'https://x/y.png', w: 1, h: 1, alt: 'a', caption: 'c' }] }, track('obgyn')), /tour img/);
+  assert.throws(() => validatePage({ ...page('cardiology'), tour: page('obgyn').tour }, track('cardiology')), /tour needs a sample question/);
 });
