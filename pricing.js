@@ -14,7 +14,8 @@
 
    No payment happens here. A paid card links to https://app.meduxa.ai/?signup=1&plan=<plan id>&src=landing: the app
    stashes the plan through signup/login (src/payments/planStash.js in the app repo, id /^[a-z0-9_]{2,64}$/) and opens
-   on the order summary, then Grow. The free card and the code strip are the plain signup link. Every link carries
+   on the order summary, then Grow. The free card is the plain signup link; the code line has no button (a code is
+   entered at signup). While the section shows, the page's closing sign-up band (#start) is hidden. Every link carries
    src=landing, so /attribution.js adds pg/via at click time. No `pl`: the app's placement list is closed.
 
    Shown only with something real to show: off, a failed read, no plan for this exam, or a paid tier with no plan keeps
@@ -64,17 +65,17 @@
     {
       id: 'free', name: 'סקרנים', who: 'להכיר את המאגר', free: true,
       items: [['question', '5 שאלות ביום, עד 40 בסך הכול'], ['chat', '2 הודעות לסוקרטס ביום'], ['book', '5 ערכים בספרייה בחודש']],
-      cta: 'להתחיל בחינם'
+      cta: 'להרשמה בחינם'
     },
     {
       id: 'basic', name: 'מתמחים', who: 'הכנה מלאה למבחן', recommended: true, includes: 'כל מה שבסקרנים, ועוד:',
       items: [['question', 'עד 200 שאלות ביום, 3,000 בחודש'], ['chat', '20 הודעות לסוקרטס ביום'], ['book', 'כל הספרייה'], ['calendar', 'לוח זמנים ללימוד מותאם אישית']],
-      cta: 'להתחיל עם מתמחים'
+      cta: 'לבחירת מסלול'
     },
     {
       id: 'premium', name: 'מומחים', who: 'בלי מגבלות, בכל מקום', includes: 'כל מה שבמתמחים, ועוד:',
       items: [['infinity', 'שאלות ללא מכסה יומית *'], ['chat', '100 הודעות לסוקרטס ביום'], ['plug', 'חיבור ל-Claude ול-ChatGPT']],
-      cta: 'להתחיל עם מומחים'
+      cta: 'לבחירת מסלול'
     }
   ];
   var FINE = 'המחירים כוללים מע״מ. * שימוש הוגן: עד 1,000 שאלות ביום.';
@@ -186,16 +187,15 @@
         '<div class="mxp-rule"></div>' +
         (t.includes ? '<p class="mxp-incl">' + esc(t.includes) + '</p>' : '') +
         '<ul>' + t.items.map(function (it) { return '<li>' + icon(it[0]) + '<span>' + esc(it[1]) + '</span></li>'; }).join('') + '</ul>' +
-        '<a class="mxp-cta" data-mxp="cta" href="' + esc(hrefFor(model, t, days)) + '">' + esc(t.cta) + '</a>' +
+        '<a class="' + (t.recommended ? 'btn' : 'mxp-ghost') + '" data-mxp="cta" href="' + esc(hrefFor(model, t, days)) + '">' + esc(t.cta) + '</a>' +
         '</article>';
     }).join('');
-    return '<section id="pricing" class="mxp" aria-labelledby="mxp-title"><div class="mxp-in">' +
-      '<h2 id="mxp-title" class="mxp-t">מחירים</h2>' +
-      '<p class="mxp-s">מתחילים בחינם. בוחרים מסלול כדי לתרגל יותר ולפתוח את כל הכלים.</p>' +
+    return '<section id="pricing" class="sec mxp" aria-labelledby="mxp-title"><div class="wrap">' +
+      '<div class="sec-head"><h2 id="mxp-title">מחירים</h2>' +
+      '<p>מתחילים בחינם. בוחרים מסלול כדי לתרגל יותר ולפתוח את כל הכלים.</p></div>' +
       '<fieldset class="mxp-seg"><legend class="mxp-sr">משך המסלול</legend>' + seg + '</fieldset>' +
       '<div class="mxp-tiers">' + cards + '</div>' +
-      '<div class="mxp-strip"><p class="mxp-strip-h">יש לך קוד?</p><p>קוד הזמנה ממחלקה, מקורס או מחבר פותח גישה בלי תשלום. מזינים אותו בהרשמה.</p>' +
-      '<a class="mxp-strip-cta" href="' + esc(signupHref(null)) + '">להזנת קוד</a></div>' +
+      '<p class="mxp-code">יש לכם קוד הצטרפות ממחלקה, מקורס או מחבר? הוא פותח גישה בלי תשלום, ומזינים אותו בהרשמה.</p>' +
       '<p class="mxp-fine">' + esc(FINE) + '</p>' +
       '</div></section>';
   }
@@ -241,6 +241,13 @@
         if (t && t.name === 'mxp-months') applyDays(host, model, Number(t.value));
       });
       host.hidden = false;
+      // The nav link to #pricing ships hidden in the page; show it only with the section.
+      var navLink = doc.getElementById('pricing-nav');
+      if (navLink) navLink.hidden = false;
+      // The closing sign-up band (#start) repeats the same sign-up action and says new sign-ups need a code: the
+      // pricing section replaces it while it shows (one sign-up path per page, no contradicting line).
+      var closing = doc.getElementById('start');
+      if (closing) closing.hidden = true;
     } catch (e) {
       host.hidden = true;
       host.innerHTML = '';

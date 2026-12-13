@@ -393,7 +393,10 @@ ${extraCss(c)}</style>`);
   const navCta = isLive ? '<a class="btn nav-cta" href="#start">' : '<a class="btn nav-cta" href="#signup">';
   if (!body0.includes(navCta)) throw new Error('nav cta marker');
   const navTarget = isLive ? spec.app.hrefHero : `${href}#signup`;
-  const nav = body0.replace('<nav>', '<nav aria-label="ניווט ראשי">')
+  // The pricing nav link points at a section only the track page has: drop it here.
+  const pricingNav = /\n *<a class="nav-link" id="pricing-nav" href="#pricing" hidden>מחירים<\/a>/;
+  if (!pricingNav.test(body0)) throw new Error('pricing nav marker');
+  const nav = body0.replace(pricingNav, '').replace('<nav>', '<nav aria-label="ניווט ראשי">')
     .replace(navCta, `<a class="btn nav-cta" href="${navTarget}" ${cta}="sources_nav">`);
   if (!nav.includes('<nav aria-label="ניווט ראשי">')) throw new Error('nav marker');
   const footer = src.slice(src.indexOf('</main>') + '</main>'.length, src.indexOf('<script>', src.indexOf('<footer>')));

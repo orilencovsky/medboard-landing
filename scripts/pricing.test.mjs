@@ -136,6 +136,7 @@ test('pages: every specialty page has one hidden mount + one script; the home pa
     const html = read(id + '.html');
     assert.equal((html.match(/<div id="pricing-mount" hidden><\/div>/g) || []).length, 1, id);
     assert.equal((html.match(/<script defer src="\/pricing\.js"><\/script>/g) || []).length, 1, id);
+    assert.equal((html.match(/<a class="nav-link" id="pricing-nav" href="#pricing" hidden>/g) || []).length, 1, id);
     assert.doesNotMatch(html, /<link[^>]*pricing\.css/, id);
   }
   for (const p of ['index.html', 'en/index.html']) assert.doesNotMatch(read(p), /pricing-mount|\/pricing\.js/, p);
@@ -144,17 +145,19 @@ test('pages: every specialty page has one hidden mount + one script; the home pa
 // ---- init against a tiny fake DOM ----
 async function initWith({ patch, href = 'https://meduxa.ai/nephrology', page = 'nephrology', fetchImpl } = {}) {
   const mount = { hidden: true, innerHTML: '', addEventListener() {}, querySelector: () => null };
+  const nav = { hidden: true };
+  const closing = { hidden: false };
   const head = { children: [], appendChild(n) { this.children.push(n); } };
   const doc = {
     readyState: 'complete', head, documentElement: { getAttribute: (k) => (k === 'data-page' ? page : null) },
-    getElementById: (id) => (id === 'pricing-mount' ? mount : null), createElement: () => ({}),
+    getElementById: (id) => (id === 'pricing-mount' ? mount : id === 'pricing-nav' ? nav : id === 'start' ? closing : null), createElement: () => ({}),
   };
   const calls = [];
   const fetch = (url, opts) => { calls.push(url); return fetchImpl ? fetchImpl(url, opts) : Promise.resolve({ ok: true, json: () => Promise.resolve(NEPHRO) }); };
   const win = { location: { href }, fetch };
   vm.runInNewContext(patch ? patch(src) : src, { ...ctxBase(), window: win, document: doc });
   await win.MeduxaPricing.init(doc, win.location, fetch); // the auto-run already happened; this awaits a second, identical run
-  return { mount, head, calls };
+  return { mount, nav, closing, head, calls };
 }
 const ON = (s) => s.replace('var ENABLED = false;', 'var ENABLED = true;');
 
@@ -164,6 +167,8 @@ test('init OFF: hidden, empty, no fetch, no stylesheet', async () => {
   assert.equal(r.mount.innerHTML, '');
   assert.deepEqual(r.calls, []);
   assert.equal(r.head.children.length, 0);
+  assert.equal(r.nav.hidden, true);
+  assert.equal(r.closing.hidden, false); // the closing sign-up band stays while pricing is off
 });
 test('init ON: reads the API, renders this page\'s prices, loads pricing.css', async () => {
   const r = await initWith({ patch: ON });
@@ -171,6 +176,8 @@ test('init ON: reads the API, renders this page\'s prices, loads pricing.css', a
   assert.equal(r.mount.hidden, false);
   assert.match(r.mount.innerHTML, /plan=nb180/);
   assert.equal(r.head.children[0].href, '/pricing.css');
+  assert.equal(r.nav.hidden, false);
+  assert.equal(r.closing.hidden, true); // pricing replaces the closing sign-up band
 });
 test('init ON: failed read / 503 / today\'s API without id+tier stay hidden; never a zero price', async () => {
   for (const fetchImpl of [
@@ -182,6 +189,8 @@ test('init ON: failed read / 503 / today\'s API without id+tier stay hidden; nev
     assert.equal(r.mount.hidden, true);
     assert.equal(r.mount.innerHTML, '');
     assert.equal(r.head.children.length, 0);
+    assert.equal(r.nav.hidden, true);
+    assert.equal(r.closing.hidden, false);
   }
 });
 test('init ON on a page with no exam mapping does nothing', async () => {
@@ -194,4 +203,16 @@ test('init preview: sample plans, no network', async () => {
   assert.deepEqual(r.calls, []);
   assert.equal(r.mount.hidden, false);
   assert.match(r.mount.innerHTML, /plan=sample_basic_180/);
+});
+
+test('one button per card: only the recommended card gets the violet .btn; no code button', () => {
+  const P = load();
+  const m = P.buildModel(NEPHRO, P.EXAMS_BY_PAGE.nephrology);
+  const html = P.sectionHtml(m, m.defaultDays);
+  assert.equal((html.match(/data-mxp="cta"/g) || []).length, 3);
+  assert.equal((html.match(/<a class="btn" data-mxp="cta"/g) || []).length, 1);
+  assert.match(html, /data-tier="basic"[\s\S]*?<a class="btn" data-mxp="cta"/);
+  assert.equal((html.match(/<a class="mxp-ghost" data-mxp="cta"/g) || []).length, 2);
+  assert.doesNotMatch(html, /mxp-strip|להזנת קוד/);
+  assert.match(html, /class="sec mxp"[\s\S]*class="sec-head"/);
 });
