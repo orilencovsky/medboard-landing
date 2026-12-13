@@ -21,6 +21,7 @@ index.html               Hebrew / RTL landing page — the root (single file: ma
 en/index.html            English landing page — a full translation, not a wrapper
 privacy.html, terms.html, accessibility.html          Legal pages, Hebrew (/privacy, /terms, /accessibility)
 en/privacy.html, en/terms.html, en/accessibility.html Legal pages, English (under /en)
+pricing.js / pricing.css Home page pricing section, OFF by default; see "Pricing section (off)"
 404.html                 Not-found page — one bilingual file for every missing path
 fonts/                   Self-hosted IBM Plex: `fonts.css` (the @font-face rules every page links), the woff2
                          subsets, `OFL.txt` (the font license) and `README.md` (source, version, how to regenerate);
@@ -408,6 +409,26 @@ roadmap; when one is actually being added, plan for more than a new folder:
   each new page means an edit to all the *existing* pages too, not just a new one.
 - **Medical copy** — the KDIGO criteria and similar clinical content need a native-speaking medical
   reviewer, not just a translator; this is body-copy accuracy, not marketing copy.
+
+## Pricing section (off)
+
+`pricing.js` + `pricing.css` draw a "מסלולים" section on the Hebrew home page (design option B, owner
+2026-12-13): a 1/3/6/12-month toggle that opens on 6 months and three cards, סקרנים (free) / מתמחים
+(recommended) / מומחים. **It ships switched off** (`ENABLED = false` in `pricing.js`): the mount
+`<div id="pricing-mount" hidden>` in `index.html` stays hidden and empty, and `pricing.css` is never
+loaded. Prices, tiers, plan ids and the free tier's limits are not decided: everything in the
+`PRICING` object is a placeholder from the mock.
+
+- **No payment on this site.** A paid card links to `https://app.meduxa.ai/?signup=1&plan=<id>&src=landing`;
+  the app keeps the plan through signup/login and opens on the order summary, then Grow. The free
+  card and the "יש לך קוד?" strip link to the plain signup. `attribution.js` adds `pg`/`via` at click
+  time; no `pl` is sent, because the app's placement list is closed (a new one is an app migration).
+- **Local preview:** open `http://localhost:<port>/?pricing=preview` from a static server in the repo
+  root. The switch is ignored on every other host, so the placeholder prices never reach a visitor.
+- **Switching it on:** put the real prices and the app's plan ids in `PRICING`, set
+  `placeholder: false`, then `ENABLED = true`. Rendering refuses data that fails `validate()` (a
+  missing price, a plan id the app would reject, a duplicate id). `scripts/pricing.test.mjs` pins
+  the rules.
 
 ## Waitlist
 
