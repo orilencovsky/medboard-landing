@@ -423,8 +423,10 @@ loaded. Prices, tiers, plan ids and the free tier's limits are not decided: ever
   the app keeps the plan through signup/login and opens on the order summary, then Grow. The free
   card and the "יש לך קוד?" strip link to the plain signup. `attribution.js` adds `pg`/`via` at click
   time; no `pl` is sent, because the app's placement list is closed (a new one is an app migration).
-- **Local preview:** open `http://localhost:<port>/?pricing=preview` from a static server in the repo
-  root. The switch is ignored on every other host, so the placeholder prices never reach a visitor.
+- **Preview:** add `?pricing=preview` on localhost (a static server in the repo root) or on a Vercel
+  branch preview of this repo (`medboard-landing-git-<branch>-orilencovskys-projects.vercel.app`). It is
+  ignored on meduxa.ai, on the main-branch alias and on every other host, so the placeholder prices
+  never reach a visitor.
 - **Switching it on:** put the real prices and the app's plan ids in `PRICING`, set
   `placeholder: false`, then `ENABLED = true`. Rendering refuses data that fails `validate()` (a
   missing price, a plan id the app would reject, a duplicate id). `scripts/pricing.test.mjs` pins

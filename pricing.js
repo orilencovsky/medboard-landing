@@ -9,8 +9,8 @@
 
    OFF BY DEFAULT. Prices, tiers, plan ids and the free tier's limits are NOT decided: everything in PRICING below is a
    placeholder from the design mock. While ENABLED is false the mount stays `hidden`, nothing is rendered and the
-   stylesheet is never loaded. For a local look, open the page on localhost with ?pricing=preview (ignored on any
-   other host, so the placeholder prices never reach a visitor).
+   stylesheet is never loaded. For a look, add ?pricing=preview on localhost or on a Vercel branch preview of this repo
+   (ignored on meduxa.ai, the main-branch alias and every other host, so the placeholder prices never reach a visitor).
 
    Before switching it on: real prices + plan ids (the app's `plans` rows) in PRICING, set placeholder:false, then
    ENABLED = true. scripts/pricing.test.mjs pins the rules. */
@@ -19,6 +19,9 @@
 
   var ENABLED = false;
   var PREVIEW_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+  // Vercel branch previews of this project (medboard-landing-git-<branch>-orilencovskys-projects.vercel.app), never
+  // the main-branch alias and never meduxa.ai.
+  var VERCEL_PREVIEW_RE = /^medboard-landing-git-(?!main-)[a-z0-9-]+-orilencovskys-projects\.vercel\.app$/;
   var APP = 'https://app.meduxa.ai/';
   var PLAN_ID_RE = /^[a-z0-9_]{2,64}$/; // same rule as the app's planStash
 
@@ -176,7 +179,8 @@
     if (enabled) return true;
     try {
       var u = new URL(loc.href);
-      return PREVIEW_HOSTS.indexOf(u.hostname) !== -1 && u.searchParams.get('pricing') === 'preview';
+      var host = PREVIEW_HOSTS.indexOf(u.hostname) !== -1 || VERCEL_PREVIEW_RE.test(u.hostname);
+      return host && u.searchParams.get('pricing') === 'preview';
     } catch (e) { return false; }
   }
 

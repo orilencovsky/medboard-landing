@@ -23,13 +23,21 @@ test('ships switched OFF, and the data is still marked as placeholder', () => {
   assert.match(src, /PLACEHOLDER DATA/);
 });
 
-test('preview only on a local host with ?pricing=preview, never on the live site', () => {
+test('preview only on localhost or a Vercel branch preview with ?pricing=preview, never on the live site', () => {
   assert.equal(P.isOn(false, { href: 'http://localhost:4173/?pricing=preview' }), true);
   assert.equal(P.isOn(false, { href: 'http://127.0.0.1:8080/?pricing=preview' }), true);
   assert.equal(P.isOn(false, { href: 'http://localhost:4173/' }), false);
   assert.equal(P.isOn(false, { href: 'https://meduxa.ai/?pricing=preview' }), false);
   assert.equal(P.isOn(false, { href: 'https://localhost.evil.example/?pricing=preview' }), false);
   assert.equal(P.isOn(true, { href: 'https://meduxa.ai/' }), true);
+  // Vercel branch previews of this project only
+  assert.equal(P.isOn(false, { href: 'https://medboard-landing-git-feat-pricing-1ffecd-orilencovskys-projects.vercel.app/?pricing=preview' }), true);
+  assert.equal(P.isOn(false, { href: 'https://medboard-landing-git-feat-pricing-1ffecd-orilencovskys-projects.vercel.app/' }), false);
+  assert.equal(P.isOn(false, { href: 'https://medboard-landing-git-main-orilencovskys-projects.vercel.app/?pricing=preview' }), false);
+  assert.equal(P.isOn(false, { href: 'https://medboard-landing-orilencovskys-projects.vercel.app/?pricing=preview' }), false);
+  assert.equal(P.isOn(false, { href: 'https://evil-git-x-orilencovskys-projects.vercel.app/?pricing=preview' }), false);
+  assert.equal(P.isOn(false, { href: 'https://medboard-landing-git-x-orilencovskys-projects.vercel.app.evil.com/?pricing=preview' }), false);
+  assert.equal(P.isOn(false, { href: 'https://www.meduxa.ai/?pricing=preview' }), false);
 });
 
 test('per-month price rounds UP, saving rounds DOWN against the same tier (mock: 19/33/60%)', () => {
