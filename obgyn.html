@@ -6,6 +6,7 @@
 <!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
 <script defer src="/consent.js"></script>
 <script defer src="/attribution.js"></script>
+<script defer src="/pricing.js"></script>
 <script defer src="/answer-counter.js" onerror="document.documentElement.classList.add('mx-live-off')"></script>
 <style>.mx-live-off [data-mx-live] { display: none; } @media (max-width: 480px) { [data-mx-live] { min-height: 66px !important; } }</style>
 <noscript><style>[data-mx-live] { display: none; }</style></noscript>
@@ -841,6 +842,10 @@
       <p class="cmp-note">ההשוואה מתייחסת לקטגוריות כלליות של פתרונות נפוצים, לא למוצר מסחרי מסוים.</p>
     </div>
   </section>
+
+  <!-- Pricing (/pricing.js): this specialty's prices, read live from the app. OFF by default; stays hidden and empty
+       until there is something real to show. pricing.css is loaded only then. -->
+  <div id="pricing-mount" hidden></div>
 
   <section id="signup" class="sec signup-band" aria-labelledby="t-signup">
     <div class="wrap signup-grid">

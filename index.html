@@ -4,7 +4,6 @@
 <!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
 <script defer src="/consent.js"></script>
 <script defer src="/attribution.js"></script>
-<script defer src="/pricing.js"></script>
 <script defer src="/answer-counter.js" onerror="document.documentElement.classList.add('mx-live-off')"></script>
 <style>.mx-live-off [data-mx-live] { display: none; } @media (max-width: 480px) { [data-mx-live] { min-height: 66px !important; } }</style>
 <noscript><style>[data-mx-live] { display: none; }</style></noscript>
@@ -1611,10 +1610,6 @@
         </div>
     </div>
   </section>
-
-  <!-- Pricing (/pricing.js): OFF by default, prices are placeholders. The mount stays hidden and empty until
-       ENABLED is switched on in pricing.js; pricing.css is loaded only then. -->
-  <div id="pricing-mount" hidden></div>
 
   <!-- FAQ. Every answer restates something this page (or a specialty page)
        already says: no new claims. The FAQPage JSON-LD in <head> carries the
