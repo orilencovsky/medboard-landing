@@ -148,7 +148,10 @@ function chips(data, locale) {
     // Coming soon is never colour alone: the words on wide screens, a clock
     // where the row is too narrow for them (CSS swaps the two at 600px).
     const soon = t.status === 'soon' ? `${CLOCK}<span class="hero-track-soon">${esc(ui.chipSoon)}</span>` : '';
-    return `<a class="hero-track hero-track--${t.status}" href="#track-${t.id}" data-track="${t.id}" data-track-via="chip" data-pack="${esc(packLabel(ui, t[locale]))}">${icon(t.icon, 'hero-track-icon')}${esc(t[locale].name)}${soon}</a>`;
+    // Hebrew chips open the specialty page itself. /en has no specialty pages,
+    // so its chips jump to the card, which says where it leads.
+    const href = locale === 'he' ? t.he.href || t.href : `#track-${t.id}`;
+    return `<a class="hero-track hero-track--${t.status}" href="${esc(href)}" data-track="${t.id}" data-track-via="chip" data-pack="${esc(packLabel(ui, t[locale]))}">${icon(t.icon, 'hero-track-icon')}${esc(t[locale].name)}${soon}</a>`;
   }).join('\n');
 }
 

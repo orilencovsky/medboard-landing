@@ -83,7 +83,8 @@ test('a new soon entry is one list item: it reaches cards, chips, announce and c
     en: { name: 'Internal medicine', inline: 'internal medicine', stage: 'Stage A', blurb: 'x', action: 'Join' } });
   const out = render(d, page(ALL), 'he', 'x');
   assert.match(out, /id="track-internal"/);
-  assert.match(out, /href="#track-internal"/);
+  assert.match(out, /class="hero-track hero-track--soon" href="\/internal-medicine"/);
+  assert.match(render(d, page(ALL), 'en', 'x'), /class="hero-track hero-track--soon" href="#track-internal"/);
   assert.match(out, /באורתופדיה או בפנימית/);
   // the entry carries the launch offer, so the bar names it
   assert.match(out, /class="announce"/);
@@ -179,7 +180,7 @@ test('the shipped list has the nine tracks, IMA dates and the nephrology page li
 test('cardiology is live: a live card, out of the launch-price bar and the closing line', () => {
   const html = render(real, page(ALL), 'he', 't');
   assert.match(html, /<article class="track track--live" id="track-cardiology">/);
-  assert.match(html, /class="hero-track hero-track--live" href="#track-cardiology"/);
+  assert.match(html, /class="hero-track hero-track--live" href="\/cardiology"/);
   assert.match(html, /href="\/nephrology"/);
   // no soon track carries the launch offer any more (FM is live): no bar
   assert.doesNotMatch(html, /class="announce"/);
@@ -190,6 +191,19 @@ test('cardiology is live: a live card, out of the launch-price bar and the closi
 
 test('fillSpans keeps every track card the same size', () => {
   assert.deepEqual(fillSpans(real.tracks), {});
+});
+
+test('a Hebrew chip opens the specialty page; an English one jumps to its card', () => {
+  const he = render(real, page(ALL), 'he', 'x');
+  const en = render(real, page(ALL), 'en', 'x');
+  for (const t of real.tracks) {
+    assert.match(he, new RegExp(`href="${t.href}" data-track="${t.id}" data-track-via="chip"`), t.id);
+    assert.match(en, new RegExp(`href="#track-${t.id}" data-track="${t.id}" data-track-via="chip"`), t.id);
+  }
+});
+
+test('/en keeps the script that finishes the card entrance before a chip jump', () => {
+  assert.match(readFileSync(new URL('../en/index.html', import.meta.url), 'utf8'), /closest\('a\.hero-track'\)/);
 });
 
 test('every track has its specialty icon on the card and the chip, hidden from screen readers', () => {

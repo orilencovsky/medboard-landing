@@ -139,7 +139,7 @@ writes four places in **both** landing pages, between marker comments:
 | Marker | What | Notes |
 |---|---|---|
 | `tracks:cards` | the `#tracks` grid | a `live` card spans two of four columns; `soon` cards one |
-| `tracks:chips` | the hero chips under the main CTA | in-page jumps to `#track-<id>` |
+| `tracks:chips` | the hero chips under the main CTA | Hebrew: link to the specialty page (`href`). `/en`: in-page jumps to `#track-<id>` (no English specialty pages) |
 | `tracks:announce` | the top banner | optional. Currently removed from both pages (2026-11-17); to bring it back, re-add the marker pair + the `.announce` CSS to index.html. Hebrew only; lists the `soon` tracks with `"launchOffer": true`; omitted when there is none |
 | `tracks:closing` | the line under the `#pilot` CTA | lists every `soon` track |
 
@@ -793,7 +793,9 @@ served by the platform, so it 404s on a local static server. Custom events, all 
   reaches the app through `/nephrology`'s own buttons, counted by `nephro_app_click` below.
 - `track_click` — `data.track` is the track `id` from `tracks.json` (`nephrology`,
   `family-medicine`, `pediatrics`, `cardiology`, `geriatrics`, `psychiatry`, `anesthesia`, `obgyn`), `data.via` is `card` (a `#tracks` card) or `chip`
-  (a hero chip). `via` is deliberately not called `placement`, so it is never joined with
+  (a hero chip). On the Hebrew page a `chip` click means the visitor went to the specialty page; on
+  `/en`, and on both pages before the chips were linked directly, it is a jump to the card, so do not
+  compare the two periods. `via` is deliberately not called `placement`, so it is never joined with
   `cta_click`'s.
 - The same buttons link to `app.meduxa.ai/?signup=1&src=landing&pl=<placement>`. The app reads
   `src`/`pl`, carries them through signup, and records one row per NEW account in its
