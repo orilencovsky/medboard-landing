@@ -598,6 +598,9 @@ theme is set before the first paint. No page writes `data-theme` in its markup.
 - **Narrow screens:** under 440px the homepages move the button to the top of the mobile menu (their
   header row has no room). Under 420px the specialty, sources and exams headers take the homepage's phone
   sizes. Legal pages wrap their header links to a second row somewhat earlier than without the button.
+- **Into the app:** `app.meduxa.ai` is another origin and cannot read the key, so `theme.js` adds
+  `?mx_theme=light|dark` (the theme showing) to a link into the app as it is used. The app saves it as its
+  own choice, over an earlier one, and removes it from the address.
 - **No JavaScript, or `theme.js` blocked:** `data-theme` is not set and the button stays `hidden`, so the
   page is the pre-theme design.
 - **Rollback:** revert the pull request that added `theme.js` and the button (the theme-on stage). The

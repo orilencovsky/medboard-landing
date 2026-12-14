@@ -1321,7 +1321,7 @@ function fakeTheme({ saved, dark = false, lang = 'he', noMatchMedia = false, blo
     return media;
   };
   Object.defineProperty(window, 'localStorage', { get: blocked === 'access' ? fail : () => localStorage });
-  vm.runInNewContext(readFileSync(join(root, 'theme.js'), 'utf8'), { window, document });
+  vm.runInNewContext(readFileSync(join(root, 'theme.js'), 'utf8'), { window, document, URL });
   return {
     T: window.MeduxaTheme, store, buttons, head,
     theme: () => document.documentElement.dataset.theme,
@@ -1526,4 +1526,32 @@ test('theme.js: the button stays in the header when wide, or when the page has n
     page.ready();
     assert.deepEqual(page.places(), { header: ['lang', 'toggle', 'cta'], menu: ['menu-link'] }, JSON.stringify(options));
   }
+});
+
+test('theme.js: using a link into the app carries the theme that is showing', () => {
+  const link = (href) => ({ href, hostname: new URL(href).hostname });
+  const use = (page, a, type = 'click') => page.fire(type, { target: { closest: () => a } });
+
+  const page = fakeTheme({ saved: 'dark' });
+  page.ready();
+  const app = link('https://app.meduxa.ai/?signup=1&src=landing#top');
+  use(page, app);
+  assert.equal(app.href, 'https://app.meduxa.ai/?signup=1&src=landing&mx_theme=dark#top');
+
+  page.click();
+  use(page, app, 'auxclick');
+  assert.equal(app.href, 'https://app.meduxa.ai/?signup=1&src=landing&mx_theme=light#top', 'replaced, never doubled');
+
+  const device = fakeTheme({ dark: false });
+  device.ready();
+  const bare = link('https://app.meduxa.ai/');
+  use(device, bare, 'contextmenu');
+  assert.equal(bare.href, 'https://app.meduxa.ai/?mx_theme=light');
+
+  for (const href of ['https://claude.ai/directory/meduxa', 'https://meduxa.ai/connect', 'https://app.meduxa.ai.evil.example/']) {
+    const other = link(href);
+    use(page, other);
+    assert.equal(other.href, href);
+  }
+  page.fire('click', { target: { closest: () => null } });
 });

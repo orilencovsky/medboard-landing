@@ -5,6 +5,7 @@
   'use strict';
 
   var KEY = 'mx_theme';
+  var APP_HOST = 'app.meduxa.ai';
   // The browser's address bar. A <meta> cannot read a CSS variable: these are the page grounds.
   var BAR = { light: '#F0F6FA', dark: '#061225' };
   // Each label names what the button does from the theme that is showing.
@@ -115,12 +116,24 @@
     place();
   }
 
+  // The app is another origin and cannot read KEY, so a link into it carries the theme that is showing.
+  // Set when the link is used, not at load: the theme can change in between.
+  function carry(event) {
+    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hostname !== APP_HOST) return;
+    var url = new URL(link.href);
+    url.searchParams.set('mx_theme', root.dataset.theme);
+    link.href = url.href;
+  }
+
   function init() {
     try { media = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) { media = null; }
     try { narrow = window.matchMedia('(max-width: 439px)'); } catch (e) { narrow = null; }
     if (narrow && narrow.addEventListener) narrow.addEventListener('change', place);
     else if (narrow && narrow.addListener) narrow.addListener(place);
     refresh();
+    // click, middle click, and the menu's "open in new tab". Capture: before anything can stop the event.
+    ['click', 'auxclick', 'contextmenu'].forEach(function (type) { document.addEventListener(type, carry, true); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
     else wire();
     // A saved choice survives this: refresh() only looks at the device when nothing valid is saved.
