@@ -1,6 +1,6 @@
 # Light and dark themes for meduxa.ai
 
-Status: waiting for owner approval. Nothing built.
+Status: approved. Stage 1 built, uncommitted (2026-12-13); stages 2 to 5 follow the amended plan.
 Branch: `feat/light-theme` (from `origin/main` @ 26ab07d), worktree `~/dev/medboard-landing-theme`.
 
 > **Review amendments, 2026-12-13.** This doc was checked against the repo at 26ab07d and
@@ -24,7 +24,7 @@ color changes, plus one new control.
 |---|---|
 | Surface | Marketing site only |
 | Themes | Two full themes. Light: whole page light. Dark: whole page dark, including today's white sections |
-| Hero in light | Same video under a light veil |
+| Hero in light | Same video under a light veil. **Refined 2026-12-13: the veil is the app sign-in screen's wash** (`.mbauth-bg::after` in the app: cyan dot grid over `#F0F6FA` at 0.955 / 0.93 / 0.965) |
 | Pages | All, in stages; the toggle ships when every page supports it |
 
 ## Non-goals
@@ -152,14 +152,21 @@ in the same file. Light shadows are navy-tinted and faint, never the dark-theme 
 
 ### Hero in light
 
-- Veil: `#F0F6FA` at 0.90 to 0.93 over the video, fading to solid at the bottom. Over
-  pure black footage at 0.90 the worst case is 13:1 for `--text` and 5.5:1 for
-  `--text-muted`. `--accent-text` drops to 3.9:1, so small cyan text inside the hero uses
-  `#155E75` (5.3:1). **[amended]** `--text-faint` also fails there (3.99:1 at 0.90, 4.27:1
-  at 0.93), so hero text that is faint today takes the `--text-muted` value in light.
-- Known cost: at this opacity the video reads as a faint texture (see the preview). Going
-  lower fails contrast. If it looks lifeless, the fallback is "no video in light", which
-  is one rule.
+- **[amended, owner 2026-12-13]** Veil: the app's sign-in wash, copied: a 1px cyan dot
+  every 22px (`rgba(14,116,144,0.14)`, which is the app's `color-mix(in srgb,#0e7490 14%,transparent)`)
+  over `linear-gradient(165deg, rgba(240,246,250,.955) 0%, .93 60%, .965 100%)`. It replaces
+  the earlier "0.90 to 0.93, fading to solid" veil. It is one `html[data-theme="light"] .hero-overlay`
+  rule on the two homepages, written with tokens (plan, Task 9).
+- Over pure black footage at the lowest stop (0.93) the worst case is 14.0:1 for `--text`,
+  5.95:1 for `--text-muted`, 6.1:1 for `--ai-text`, 3.7:1 for `--border-control`.
+  `--accent-text` (4.21), `--text-faint` (4.27) and `--ok-text` (4.30) fail, so hero text
+  outside the question card uses its own tokens in light: small cyan `#155E75` (5.7:1),
+  faint text the `--text-muted` value, the live-track chip `#115E59` (6.0:1; 4.9:1 on its
+  tint). The question card is a solid card and uses the palette.
+- Known cost: under this wash the video is 3.5 to 7% of each pixel, a faint texture, as in
+  the app. The owner chose that look. "No video in light" remains a one-rule fallback and
+  the owner's call. Captures and screenshots in the plan do not serve the video, so this is
+  judged on a local server or the preview.
 - The question card becomes a light card: white surface, hairline border, soft shadow.
   Its states (selected, wrong, correct, tutor box, chips) use the tokens above.
   **[amended]** Colors that the page script writes with `style.cssText` stay there and
@@ -215,7 +222,7 @@ Every stage is a separate PR. Stages 1 to 4 change **nothing visible**, because
 | Stage | Content | Proof |
 |---|---|---|
 | 1 | `theme.css`, the tools; tokenize `index.html` and `en/index.html` | **[amended]** The three checks below |
-| 2 | Specialty template and the 9 pages, `answer-counter.js` | Same, plus `render-specialties --check` |
+| 2 | Specialty template and the 9 pages, `answer-counter.js`; **[amended]** the 5 generated sources pages are re-rendered too (they copy the track page's `<head>`) | Same, plus `render-specialties --check` and the sources `--check` runs |
 | 3 | Sources, exams, academy pages | Same, plus the other `--check` commands |
 | 4 | Legal, contact, connect, 404, consent banner | Same |
 | 5 | `theme.js`, light and dark values, toggle, light hero. Preview deploy, owner looks, then merge | Full QA below |
@@ -277,8 +284,9 @@ neither pass reliably nor catch a hover color. Stages 1 to 4 are proven by:
   (`meduxa-academy-theme`), dark by default, and its own button. Merged next to this design,
   two scripts would write one attribute with two rules. Needs an owner decision; the plan
   assumes #108 is closed in favor of this work and its light values are reused for Academy.
-- **[amended]** After stage 1 the ratchet fails any PR that adds a raw color to a tokenized
-  file. Other sessions need the README section ("Colors and themes") to know what to do.
+- **[amended]** The ratchet warns, without failing CI, until PR 4 (owner, 2026-12-13); from
+  PR 4 on it fails any PR that adds a raw color to a site file. Other sessions need the README
+  section ("Colors and themes") to know what to do.
 - **[amended]** Every page's colors will depend on `/theme.css` loading. If it fails, text
   falls back to the browser default on the default canvas (readable, unstyled). Stage 5 QA
   checks this once with the file blocked.
@@ -299,4 +307,6 @@ Owner decisions are untouched. What changed and why:
 | 8 | `ph.css` moves to tokens | Not touched | It has no color values |
 | 9 | Shared scripts tokenized with "their" stage | In the stage of the last page that loads them | `answer-counter.js` is on 12 pages, `consent.js` on all |
 | 10 | (missing) | PR #108, ratchet effect on other sessions, `theme.css` as a dependency | `gh pr list`, `git worktree list` |
+| 11 | Light hero veil `#F0F6FA` 0.90 to 0.93, fading to solid | The app sign-in wash (dot grid, 0.955 / 0.93 / 0.965); hero-only tokens for cyan, faint and live-chip text | Owner, 2026-12-13; contrast re-computed at 0.93 |
+| 12 | Ratchet fails from stage 1 | Warns until PR 4, fails after | Owner, 2026-12-13 |
 

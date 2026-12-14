@@ -14,9 +14,9 @@
 
 - Marketing site only. Nothing in `app.meduxa.ai` or its repo changes.
 - Two full themes. Default: `localStorage.mx_theme` (`light` or `dark`) wins; else `matchMedia('(prefers-color-scheme: dark)').matches` gives dark; else light.
-- Five PRs, one per stage. Stages 1 to 4 must be visually identical to `origin/main`; `data-theme` is never set before stage 5.
+- Five PRs, one per stage. Stages 1 to 4 must be visually identical to `$BASE` (see below); `data-theme` is never set before stage 5.
 - No layout, copy, type, spacing or motion changes. No new fonts, libraries, runtime dependencies or build step. No third toggle state. No new OG images.
-- Hero video stays in light, under a `#F0F6FA` veil at 0.90 to 0.93.
+- Hero video stays in light, under the app's sign-in wash (owner, 2026-12-13; exact value in Task 9): a cyan dot grid over `rgba(240,246,250,…)` stops at 0.955 / 0.93 / 0.965. This replaces the earlier "0.90 to 0.93 veil" everywhere.
 - New tokens are named `--mx-{ink|paper|fixed}-{role}-{n}`; roles are the closed list in Task 1. Existing page variables (`--cyan`, `--line`, ...) keep their names and become aliases.
 - In stages 1 to 4 a token's `:root` value is today's color exactly. No merging of near-duplicates.
 - `<meta name="color-scheme" content="dark">` and `color-scheme:dark` in `academy.css` stay in every stage.
@@ -24,7 +24,14 @@
 - `index.html` and `en/index.html` are changed together, always. Generated pages are changed through their template or renderer and re-rendered; never by hand.
 - Live site: a merge deploys. **Commit, push and opening a PR happen only when the owner asks in the session.** Each stage ends at "ready for the owner", not at a push.
 - Work only in `~/dev/medboard-landing-theme`. Do not touch the other worktrees or their branches. Temporary files go outside the repo (`$TMPDIR`); any local server binds `127.0.0.1` and is stopped by its PID.
-- Rebase rule for stages 1 to 4: on a conflict in a tokenized file, take `origin/main`'s version of the file, run `theme-tokenize.mjs apply` again, then `verify`. Never hand-merge color lines.
+- Rebase rule for stages 1 to 4: on a conflict in a tokenized file, take `origin/main`'s version of the file, run `theme-tokenize.mjs apply` again, then `verify`. Never hand-merge color lines. `apply` then prints `unmapped colors` for literals the other side added (add map defaults and tokens) and `STALE <file>: override|keep <id>` for ids whose 80-character context moved (re-author those overrides from `scan`); both must be cleared before `verify`.
+- **All stages accumulate, uncommitted, in this one worktree** (owner rule: commit only on request). Therefore:
+  - `BASE` is the commit the worktree's files came from, not whatever `origin/main` is today: `BASE=$(cat .superpowers/sdd/2026-12-13-light-theme/pr1/base.txt)` (26ab07d). Every `verify` runs `--base "$BASE"`; every sweep baseline is an export of `$BASE`. `git fetch` at the start of each stage; if `origin/main` is no longer `$BASE`, report it and run the rebase procedure below before building, never silently.
+  - `verify --base "$BASE"` with **no file list** checks every file mapped so far plus the pages generated from them. Use it at every stage gate; it is the cumulative Proof 1.
+  - Each stage gate writes `.superpowers/sdd/2026-12-13-light-theme/prN/`: `base.txt` (`$BASE`), `files.txt` (every path that differs from `$BASE`, untracked included, `.superpowers/` excluded: `git status --porcelain -uall | cut -c4- | grep -v '^\.superpowers/'`), and `prN-tree.tgz` (`tar -czf … -T files.txt`). Snapshots are **cumulative** (`pr2` holds stage 1 too), because `theme-tokens.json`, `theme-map.json`, `theme.css`, `theme-ratchet.json`, `theme.test.mjs`, `README.md` and `ci.yml` grow in every stage.
+  - When the owner asks to commit, the PRs are **stacked**: branch `feat/light-theme-1` at `$BASE`, extract `pr1`, commit; branch `feat/light-theme-2` from it, extract `pr2`, commit; and so on. Each commit's diff is exactly one stage. PR N targets PR N-1's branch (or `main` once N-1 merged; after a squash merge use `git rebase --onto origin/main feat/light-theme-<N-1> feat/light-theme-<N>`). `docs/superpowers/*` rides along at its latest version; no proof depends on it.
+  - A later stage that has to fix a file owned by an earlier stage makes the fix in the tree; it lands in the later PR and the stage report lists it. Earlier snapshots are not rewritten.
+- **PRs #124 (pricing section: `pricing.css`, `pricing.js`, template, nine pages, `build-sources-page.mjs`) and #125 (OB/GYN live: template, both renderers, nine pages, five generated sources pages, `exams.html`, both homepages through `tracks.json`) stay unmerged** (owner, 2026-12-13). While they are open, nothing changes and `$BASE` stays 26ab07d. If either merges before this stack: new `$BASE` = `origin/main`; for every file of ours it touched, take `origin/main`'s version and re-`apply` (rebase rule above); re-render generated pages; `theme-build`; `verify --base "$NEW_BASE"` all `same`; capture a new full sweep baseline from `$NEW_BASE`; rewrite every `prN` snapshot in order. New shared files from #124 (`pricing.css`, `pricing.js`) are tokenized in the stage of the last page that loads them (stage 2 if only the nine specialty pages do; stage 3 if `build-sources-page.mjs` keeps them in the sources pages' head). If they merge after this stack instead, their branches take `main`'s tokenized files and re-`apply` the map; until PR 4 their new raw colors only warn, after PR 4 they fail CI.
 
 ## Review Focus
 
@@ -155,15 +162,15 @@ test('verify catches a one-character color change and a deleted declaration', ()
 - [ ] **Step 2: Null test.** Export the base once and sweep it twice:
 
 ```bash
-BASE=$(mktemp -d); git archive origin/main | tar -x -C "$BASE"
-node scripts/theme-sweep.mjs capture --root "$BASE" --out "$TMPDIR/sweep-a"
-node scripts/theme-sweep.mjs capture --root "$BASE" --out "$TMPDIR/sweep-b"
+BASE_DIR=$(mktemp -d); git archive origin/main | tar -x -C "$BASE_DIR"
+node scripts/theme-sweep.mjs capture --root "$BASE_DIR" --out "$TMPDIR/sweep-a"
+node scripts/theme-sweep.mjs capture --root "$BASE_DIR" --out "$TMPDIR/sweep-b"
 node scripts/theme-sweep.mjs compare "$TMPDIR/sweep-a" "$TMPDIR/sweep-b"
 ```
 
 Expected: exit 0 for all 36 served pages. A page that differs between two runs of the same tree is a harness problem (an animation or timer not settled); fix the wait or add that property to a per-page ignore with a comment, before the sweep is used as evidence. Measured so far: `index.html` and `nephrology.html` are stable in all six width/motion combinations.
 
-- [ ] **Step 3: Sensitivity test.** In a copy of `$BASE`, change `color: #B8D4EA` to `#B8D4EB` in the `.qopt` rule of `index.html`; capture; `compare` against `sweep-a`. Expected: exit 1, about 49 differing lines at 1440.
+- [ ] **Step 3: Sensitivity test.** In a copy of `$BASE_DIR`, change `color: #B8D4EA` to `#B8D4EB` in the `.qopt` rule of `index.html`; capture; `compare` against `sweep-a`. Expected: exit 1, about 49 differing lines at 1440.
 - [ ] **Step 4: Confirm nothing is left running:** `pgrep -fl "remote-debugging-port"` prints nothing from this tool.
 
 ### Task 4: Tokenize `index.html` and `en/index.html`; invariants; docs
@@ -200,24 +207,42 @@ test('theme.css defines no token that no site file uses', ...);
 
 ---
 
+## What stage 1 taught (binding for Tasks 5 to 11)
+
+Stage 1 is built and reviewed, uncommitted (snapshot `pr1/`). The tools differ from the text of Tasks 1 to 4 in ways later tasks depend on:
+
+- **Commands as they really are.** Baselines live in `$TMPDIR/meduxa-theme/`: `base` (export of `$BASE`), `sweep-a` (full capture, 256 files, 36 pages), `nojs-a` (`--no-js`, 228 files). macOS may clear `$TMPDIR`; if `sweep-a/manifest.json` is missing, rebuild: `git archive "$BASE" | tar -x -C "$TMPDIR/meduxa-theme/base"`, then `capture --root "$TMPDIR/meduxa-theme/base" --out "$TMPDIR/meduxa-theme/sweep-a"` (about 7 minutes; `nojs-a` the same with `--no-js`).
+- **`compare` needs `--subset` for a partial page set.** Without it, captures with different page sets fail. Use `--pages …` plus `compare --subset` only for quick iteration. **Proof 2 at every stage gate is a full capture of the tree compared with `sweep-a` without `--subset`** (all 36 pages, so pages from earlier stages and pages that load a shared file are re-proven too).
+- `compare` also fails when the two captures were taken with different `--theme/--saved/--no-js/--block` (`none` and `light` count as one), on pages under their line floor (500, or the named lower floors for six small pages), and on a directory compared with itself. Captures never serve the hero video and do not capture `<head>`.
+- `apply` reports `STALE` override ids and exits 1; `ratchet --write` refuses to raise a count without `--allow-raise` (never use that flag in this plan: a raised count is a mapping miss).
+- Override ids collide in repeated markup (11 shared ids on `index.html`): an override by id hits every copy. Where copies need different tokens, use a different default per `group|literal` or split the markup's context; check with `scan` that the count of overridden occurrences is what you meant.
+- `verify` cannot see whether a page that loads a tokenized shared `.js`/`.css` links `theme.css`; the Task 4 invariant test does. Run the full test file, not only `verify`.
+- **The ratchet test warns, it does not fail, until PR 4** (owner, 2026-12-13): `the site scans clean; raw colors above theme-ratchet.json only warn until PR 4` in `theme.test.mjs`. A file the scanner cannot read still fails. Task 7 turns it back into a hard failure.
+- The token count is far above the first estimate (221 after stage 1: 156 ink, 38 paper, 27 fixed). Do not merge tokens to keep it down.
+- `fixed` tokens carry palette roles (`accent-fill`, `on-accent`, `shadow`); they get **no** themed value (Task 9).
+- `shots` tiles pages taller than 4000px and needs `ffmpeg`. Screenshots are informative only.
+
+---
+
 ## Stage 2 (PR 2): specialty pages
 
 ### Task 5: `specialty.template.html`, its renderer, nine pages, `answer-counter.js`
 
 **Files:**
 - Modify: `specialty.template.html`, `scripts/render-specialties.mjs` (only if `scan` finds a literal in it), `answer-counter.js`, `scripts/theme-map.json`, `scripts/theme-tokens.json`, `theme.css`, `scripts/theme-ratchet.json`
-- Regenerate: `anesthesia.html`, `cardiology.html`, `family-medicine.html`, `geriatrics.html`, `nephrology.html`, `obgyn.html`, `orthopedics.html`, `pediatrics.html`, `psychiatry.html`
+- Regenerate: `anesthesia.html`, `cardiology.html`, `family-medicine.html`, `geriatrics.html`, `nephrology.html`, `obgyn.html`, `orthopedics.html`, `pediatrics.html`, `psychiatry.html`, **and the five generated sources pages** `obgyn|pediatrics|psychiatry|anesthesia|orthopedics/sources.html`: `build-sources-page.mjs` copies the track page's whole `<head>` (its `<style>` and the new `theme.css` link included), so after the nine pages change, CI's `build-sources-page.mjs <id> --check` fails unless they are re-rendered in this stage. They carry the template's tokens from now on; the script's own `<style>` literals (2 hex, 1 rgba) stay raw until Task 6 (same color either way, so nothing visible changes).
 
 **Interfaces:**
 - Consumes: tools from stage 1.
 - Produces: the template's `:root` block keeps its 23 color variable names as aliases, e.g. `--cyan: var(--mx-ink-accent-fill-1)`; the 198 existing `var(--cyan)`-style uses are not rewritten. The 36 rgba literals and remaining hex become tokens directly.
+- `answer-counter.js` sits in the hero on both homepages (over the light wash in stage 5): its tokens are its own (do not reuse homepage tokens) and carry `"note": "live counter, hero"`, so Task 9 gives them hero values.
 
-- [ ] **Step 1:** `scan` the template; map; note every alias used as both text and fill or ground (`--cyan`, `--violet`) in the PR notes, for the stage 5 audit.
-- [ ] **Step 2:** `apply` to the template and `answer-counter.js`; add the `theme.css` link before the `fonts.css` link in the template; `node scripts/render-specialties.mjs`; `node scripts/theme-build.mjs`.
-- [ ] **Step 3: Proof 1.** `verify --base origin/main` over the template, `answer-counter.js` and the nine pages. Expected: all `same`.
-- [ ] **Step 4: Proof 2.** Sweep the nine pages and both homepages (they load `answer-counter.js`) against a fresh base export. Expected: exit 0.
-- [ ] **Step 5:** All tests, all `--check` commands, `ratchet --write`. `scripts/answer-counter.test.mjs` must pass unchanged; if it pins a color string, that assertion moves to the token name and the PR says so.
-- [ ] **Step 6: Stage gate**, as in Task 4 Step 11.
+- [ ] **Step 1:** `scan` the template; map; note every alias used as both text and fill or ground (`--cyan`, `--violet`) in the PR notes, for the stage 5 audit. Specialty pages are ink top to bottom: where a block must alternate grounds in light, give it its own ground token now (Spec, Bands).
+- [ ] **Step 2:** `apply` to the template and `answer-counter.js` (clear every `STALE` and `unmapped` line); add the `theme.css` link before the `fonts.css` link in the template; `node scripts/render-specialties.mjs`; `for id in obgyn pediatrics psychiatry anesthesia orthopedics; do node scripts/build-sources-page.mjs "$id"; done`; `node scripts/theme-build.mjs`.
+- [ ] **Step 3: Proof 1.** `node scripts/theme-tokenize.mjs verify --base "$BASE"` (no file list: homepages, template, `answer-counter.js`, nine pages and five sources pages). Expected: every line `same`, exit 0.
+- [ ] **Step 4: Proof 2.** Full capture of the tree to `$TMPDIR/meduxa-theme/tree2`; `compare "$TMPDIR/meduxa-theme/sweep-a" "$TMPDIR/meduxa-theme/tree2"` without `--subset`. Expected: `same 256 files of 36 pages`, exit 0.
+- [ ] **Step 5:** All tests (the ratchet test may print `WARNING RAW` lines for files not yet tokenized; none may name a file mapped in stages 1 or 2), all `--check` commands including the four sources `--check` runs, `ratchet --write` (no `--allow-raise`). `scripts/answer-counter.test.mjs` must pass unchanged; if it pins a color string, that assertion moves to the token name and the PR says so.
+- [ ] **Step 6: Stage gate**, as in Task 4 Step 11, plus the `pr2/` snapshot (Global Constraints).
 
 ---
 
@@ -233,11 +258,11 @@ test('theme.css defines no token that no site file uses', ...);
 - Produces: the same alias pattern in `exams.template.html` and the hand-built sources pages (their `:root` block is identical to the specialty template's, so their maps `extends` it); in `academy.css` the seven variables on `:root` become aliases and `color-scheme:dark` stays. Academy pages link `/theme.css` before `/academy.css`.
 - CI: the sources `--check` loop becomes `obgyn pediatrics psychiatry anesthesia orthopedics` (`orthopedics --check` passes today; `geriatrics` is hand-built and must stay out).
 
-- [ ] **Step 1:** Map and `apply`; re-render `exams.html` and the five generated sources pages; `theme-build`.
-- [ ] **Step 2: Proof 1** over every changed and regenerated file. Expected: all `same`.
-- [ ] **Step 3: Proof 2** over `exams.html`, nine sources pages, four Academy pages. Expected: exit 0.
+- [ ] **Step 1:** Map and `apply` (clear `STALE`/`unmapped`); re-render `exams.html` and the five generated sources pages (they already carry the template's tokens from stage 2; this pass tokenizes `build-sources-page.mjs`'s own `<style>`); `theme-build`.
+- [ ] **Step 2: Proof 1.** `verify --base "$BASE"` with no file list. Expected: every line `same` (stages 1 and 2 included). The four hand-built sources pages and the Academy files must be in `theme-map.json`, or `verify` does not see them.
+- [ ] **Step 3: Proof 2.** Full capture, `compare` with `sweep-a` without `--subset`. Expected: exit 0, 36 pages.
 - [ ] **Step 4:** Tests, `--check` (with orthopedics), `ratchet --write`.
-- [ ] **Step 5: Stage gate.** If PR #108 (Academy light mode) is still open, name it in the report: it edits `academy.css` and three Academy pages and sets the same `html[data-theme]`.
+- [ ] **Step 5: Stage gate** plus `pr3/`. If PR #108 (Academy light mode) is still open, name it in the report: it edits `academy.css` and three Academy pages and sets the same `html[data-theme]`.
 
 ---
 
@@ -251,12 +276,14 @@ test('theme.css defines no token that no site file uses', ...);
 **Interfaces:**
 - Produces: `consent.js` colors as `mx-paper-*` tokens inside its `cssText` strings (the banner is a light surface on every page today). After this task every served page links `/theme.css`.
 
-- [ ] **Step 1:** Add the invariant `test('every served page links /theme.css exactly once', ...)` and `test('ratchet file lists only allowlisted literals', ...)`. Run: FAIL.
+- Modify also: `README.md` (the ratchet now fails CI; say so in "Colors and themes").
+
+- [ ] **Step 1:** Add the invariant `test('every served page links /theme.css exactly once', ...)` and `test('ratchet file lists only allowlisted literals', ...)`, and **turn the warn-only ratchet test back into a hard failure** (rename it `the site scans clean and no file is above theme-ratchet.json`; body `assert.equal(result.status, 0, result.stdout + result.stderr)`; delete the owner-decision comment and the `WARNING` diagnostics). Run: FAIL.
 - [ ] **Step 2:** Map and `apply` (the ten legal-family pages carry eight different `<style>` blocks with the same 21 hex and 2 rgba literals; map `privacy.html` and let the others `extends` it, with overrides only where `scan` shows a difference). Add the link. `theme-build`.
-- [ ] **Step 3: Proof 1** over the twelve files. Expected: all `same`.
-- [ ] **Step 4: Proof 2** over **all 36 pages** (every page loads `consent.js`), including the `consent` state. Expected: exit 0.
-- [ ] **Step 5:** Tests pass, `ratchet --write` leaves only the allowlist.
-- [ ] **Step 6: Stage gate.**
+- [ ] **Step 3: Proof 1.** `verify --base "$BASE"` with no file list. Expected: every line `same`.
+- [ ] **Step 4: Proof 2.** Full capture (every page loads `consent.js`, and the `consent` state is in every capture), `compare` with `sweep-a` without `--subset`. Expected: exit 0, 36 pages.
+- [ ] **Step 5:** Tests pass (the ratchet test now fails on any count above the file), `ratchet --write` leaves only the allowlist.
+- [ ] **Step 6: Stage gate** plus `pr4/`. Stage 4 is the last stage that `verify` and the full sweep prove byte-for-byte; record `pr4/` carefully, it is also the "no theme" reference for stage 5.
 
 ---
 
@@ -303,31 +330,70 @@ test('toggle: hidden removed, aria-label in Hebrew on lang="he" and English othe
 
 ### Task 9: Themed values, contrast, light hero
 
-**Owner, 2026-12-13: the light hero copies the app's sign-in screen** (`src/Auth.jsx`, `.mbauth-bg::after`; same video clip). Light `.hero-overlay`, replacing the 0.90 to 0.93 veil: `radial-gradient(color-mix(in srgb,#0e7490 14%,transparent) 1px,transparent 1.4px) 0 0/22px 22px, linear-gradient(165deg,rgba(240,246,250,.955) 0%,rgba(240,246,250,.93) 60%,rgba(240,246,250,.965) 100%)`. Dark hero stays as it is today. Keep the existing two-copy crossfade and the reduced-motion rule.
+**Owner, 2026-12-13: the light hero copies the app's sign-in screen** (`src/Auth.jsx`, `.mbauth-bg::after`; same video clip). It replaces the earlier "0.90 to 0.93 veil" in every place. Dark hero stays as it is today. Keep the existing two-copy crossfade and the reduced-motion rule.
 
-**Added by the PR 1 review:** before theming, `theme-build.mjs` must fail when an ink token in a non-palette role (`on-accent`, `focus`, `tint`, `shadow`, `veil`) has no `light` value, or a paper token in one has no `dark` value. Two known cases: the compose button arrow (`mx-paper-on-accent-1` on `mx-paper-text-3`) and the cyan focus ring (`mx-ink-focus-1`) on a light ground.
+The app's value is `radial-gradient(color-mix(in srgb,#0e7490 14%,transparent) 1px,transparent 1.4px) 0 0/22px 22px, linear-gradient(165deg,rgba(240,246,250,.955) 0%,rgba(240,246,250,.93) 60%,rgba(240,246,250,.965) 100%)`. Here it is written with tokens, because the scanner rejects `color-mix()` and raw literals are ratcheted: `color-mix(in srgb,#0e7490 14%,transparent)` is exactly `rgba(14,116,144,0.14)`. Rule, added to both homepages' `<style>` directly after the `.hero-overlay` rule:
+
+```css
+html[data-theme="light"] .hero-overlay { background: radial-gradient(var(--mx-ink-tint-D) 1px, transparent 1.4px) 0 0/22px 22px, linear-gradient(165deg, var(--mx-ink-veil-1) 0%, var(--mx-ink-veil-2) 60%, var(--mx-ink-veil-3) 100%); }
+```
+
+`mx-ink-tint-D` = the next free `mx-ink-tint-<n>`, `{ "base": "rgba(14,116,144,0.14)", "role": "tint", "light": "rgba(14,116,144,0.14)", "note": "light hero dot grid; used only under html[data-theme=light]" }`. `mx-ink-veil-1/2/3` get `light` `rgba(240,246,250,0.955)`, `rgba(240,246,250,0.93)`, `rgba(240,246,250,0.965)`. The rule needs a selector the dark state never matches, so it is the one structural CSS addition of stage 5 (besides Task 10's markup); it does not touch the no-theme state.
+
+**What the wash costs, measured** (WCAG, worst case = black video frame, lowest stop 0.93): `--text` 14.0, `--text-muted` 5.95, `--ai-text` 6.1, `--border-control` 3.7 pass; `--text-faint` 4.27, `--accent-text` 4.21 and `--ok-text` `#0F766E` 4.30 **fail**. The video contributes 3.5 to 7% of each pixel: in light it is a faint texture, as in the app. The dot grid is 1px dots every 22px; it is texture, not a ground, and is left out of contrast numbers.
+
+**Hero elements outside the question card** (`<header data-mq-hero>` minus `.qcard`; on both homepages, plus the live counter line from `answer-counter.js`) sit on the wash, not on a solid ground. Each gets a token of its own where it shares one today, by map override (same base, so `verify` stays `same`), and these light values:
+
+| Element | Token today | Light value |
+|---|---|---|
+| Stage label `.hero-stage`, small cyan text | `mx-ink-accent-text-4` (own) | `#155E75` (5.71) |
+| Headline gradient text (large) | `mx-ink-accent-text-9` / `-10` (own) | `#0369A1` / `#0E7490` (large text, ≥ 3) |
+| `.hero-tracks-label`, `.hero-track-soon`, faint text under the CTA | `mx-ink-text-faint-4` (own; the CTA note uses shared `mx-ink-text-faint-1` today: override it to `-faint-4`) | `#475569` (muted, 5.95) |
+| `.hero-track--live` text | shared `mx-ink-ok-text-4`: new own token, same base `#5EEAD4` | `#115E59` (5.96 on the wash, 4.93 with a 0.15 teal tint) |
+| Live counter line (`answer-counter.js`) | its own tokens (Task 5) | text `#0F172A` / `#475569`, accent `#155E75` |
+| Subtitle, chip text, `.hero-track` border | `text-muted-1`, `border-control-1` (shared) | palette default (pass) |
+
+The question card, its chips (`.qreply`) and tutor box are ink tokens on the card's own ground `mx-ink-surface-5`; in light they take the palette (white card, `#E2E8F0` hairline, light text roles, all ≥ 4.92 on white). Its shadow `mx-ink-shadow-3` (`0 30px 80px`) gets the shadow rule below, which keeps the card distinct from a 93 to 96% white wash. Nothing in the card keeps a dark value; check that in the Task 11 shots.
+
+**Non-palette roles need explicit themed values** (added by the PR 1 review; builder must enforce). Value order for a token in its themed block: its explicit `light`/`dark`; else the role rule below; else, for a palette role, `palette[theme][role]` with the token's alpha; else the build fails naming the token. `fixed` tokens: neither block, no value needed, whatever their role.
+
+| Band → theme | Role | Rule |
+|---|---|---|
+| ink → light | `tint` | by hue, alpha kept: `34,211,238` and `56,189,248` → `14,116,144`; `124,92,255` → `74,56,201`; `94,234,212` → `15,118,110`; `248,113,113` → `185,28,28`; `125,162,196` → `71,85,105`. Any other hue: explicit value required |
+| ink → light | `shadow` | `rgba(15,23,42, a/4)`, rounded to 2 decimals, at least 0.04 |
+| ink → light | `veil` | `rgba(240,246,250, a)` (hero veils 1 to 3 are explicit, above) |
+| ink → light | `focus` | explicit: `mx-ink-focus-1` `#0E7490`, `mx-ink-focus-2` `#4A38C9` |
+| paper → dark | `tint` | hue `34,211,238` kept as is; others explicit (`mx-paper-tint-6` `#E6F4F8`, the outline-button hover: `rgba(34,211,238,0.1)`) |
+| paper → dark | `focus` | explicit: `mx-paper-focus-1` `#A78BFA`, `mx-paper-focus-2` `#22D3EE` |
+| paper → dark | `on-accent` | explicit: `mx-paper-on-accent-1` (arrow on the compose button, whose circle `mx-paper-text-3` turns light) `#061225` |
+| paper → dark | `shadow` | explicit (2 tokens): `rgba(0,0,0,a)` with the token's alpha, judged in the shots |
+
+The hue rules live in `theme-tokens.json` under `"rules"` (read by the builder; a hue not listed fails), so a later tint needs no code change. Tokens added in Tasks 5 to 7 follow the same table.
 
 **Files:**
-- Modify: `scripts/theme-tokens.json`, `scripts/theme-build.mjs`, `theme.css`, `scripts/theme-sweep.mjs` (`contrast`), `scripts/theme.test.mjs`
-- Modify (hero only): `index.html`, `en/index.html` if a hero element needs a different token (small cyan text to a hero-specific token; faint text to a muted one)
+- Modify: `scripts/theme-tokens.json`, `scripts/theme-build.mjs`, `theme.css`, `scripts/theme-sweep.mjs` (`contrast`, `--force-theme`), `scripts/theme-map.json`, `scripts/theme.test.mjs`
+- Modify (hero only): `index.html`, `en/index.html` (the light hero rule above; the hero overrides are map changes plus `apply`)
 
 **Interfaces:**
-- Produces: `buildThemeCss` also emits `html[data-theme="light"]{color-scheme:light;<every mx-ink token>}` and `html[data-theme="dark"]{color-scheme:dark;<every mx-paper token>}`. Value of a token in its themed block: its explicit `light`/`dark` if present; else `palette[theme][role]`, carrying the base's alpha when the base is `rgba`. Roles `tint`, `shadow`, `veil`, `focus` have no default: the build throws and names the token if the explicit value is missing. `fixed` tokens appear in neither block.
-- Produces: `theme-sweep.mjs contrast --root <dir> --theme light|dark [--pages ...]`: for every element with its own text, computed `color` against the ground composited from its ancestors' `background-color`s; prints `page | width | domPath | fg | bg | ratio` for ratios under 4.5 (under 3.0 when `font-size` is at least 24px, or 18.66px and bold), and separately lists elements over a gradient, image or video as `manual`. Exit 1 if any ratio line is printed.
+- Produces: `buildThemeCss` also emits `html[data-theme="light"]{color-scheme:light;<every mx-ink token>}` and `html[data-theme="dark"]{color-scheme:dark;<every mx-paper token>}`, values by the order above.
+- Produces: `theme-sweep.mjs capture|shots|contrast --force-theme light|dark`: sets `document.documentElement.dataset.theme` from `Page.addScriptToEvaluateOnNewDocument`, so the themed CSS can be audited **before** `theme.js` is wired (Task 10). Recorded in the manifest; `compare` treats it like `--theme`.
+- Produces: `theme-sweep.mjs contrast --root <dir> (--theme light|dark | --force-theme light|dark) [--pages ...]`: for every element with its own text, computed `color` against the ground composited from its ancestors' `background-color`s; prints `page | width | domPath | fg | bg | ratio` for ratios under 4.5 (under 3.0 when `font-size` is at least 24px, or 18.66px and bold), and separately lists elements over a gradient, image or video as `manual`. Exit 1 if any ratio line is printed. The hero is always `manual` (the header has a gradient and the capture serves no video).
 
 - [ ] **Step 1: Failing tests**
 
 ```js
-test('themed blocks: ink tokens only in light, paper tokens only in dark, fixed in neither', ...);
+test('themed blocks: ink tokens only in light, paper tokens only in dark, fixed in neither (a fixed accent-fill token gets no value)', ...);
 test('default value is the palette role, with the token alpha kept', () => { /* base rgba(34,211,238,0.15), role accent-fill, light -> rgba(14,116,144,0.15) */ });
-test('a tint/shadow/veil/focus token without an explicit themed value fails the build, naming the token', ...);
+test('role rules: an ink tint maps by hue with its alpha, an ink shadow becomes rgba(15,23,42,a/4), an ink veil becomes rgba(240,246,250,a)', ...);
+test('a tint with an unlisted hue, a focus or an on-accent token without an explicit themed value fails the build, naming the token', ...);
 test('contrast of the palette: every text role on bg, bg-alt and surface is >= 4.5 in both themes; border-control >= 3', ...);
-test('hero in light: text, muted and the hero cyan #155E75 are >= 4.5 over the veil at 0.90 on black', ...);
+test('hero in light, over rgba(240,246,250,0.93) on black: #0F172A, #475569, #155E75, #115E59, #4A38C9 >= 4.5; #0E7490 and #0369A1 >= 3; #64748B >= 3', ...);
 ```
 
 - [ ] **Step 2:** Run, FAIL; implement; PASS.
-- [ ] **Step 3: Fill the explicit values.** Hero veil stops: `rgba(240,246,250,0.90)` to `0.93`; nav ground `rgba(240,246,250,0.92)`; light shadows navy-tinted (`rgba(15,23,42,…)`) and faint; focus rings per the spec. For Academy, start from the light values in PR #108's `academy.css`.
-- [ ] **Step 4: Browser contrast audit, both themes, all pages** (with `theme.js` loaded by the page, after Task 10; this step is run again there). Expected: exit 0. Each finding is one of: wrong band in the map (fix the map, `apply`, and `verify --base origin/main` must still say `same`), or a role value that needs an explicit override. Look at every `manual` line in a screenshot.
+- [ ] **Step 3: Fill the values.** Hero: the table and the light hero rule above (both homepages). Nav ground: the veil rule gives `mx-ink-veil-8/9` `rgba(240,246,250,0.92)` / `0.98`. For Academy, start from the light values in PR #108's `academy.css` (explicit `light` on the Academy tokens). `theme-build`.
+- [ ] **Step 4: Contrast audit before wiring, both themes, all pages:** `contrast --force-theme light` and `--force-theme dark`. Expected: exit 0 after fixes. Each finding is one of: wrong band in the map, or a value that needs an explicit override. **Band and token fixes happen here, before Task 10**, because they are proven with the stage-4 tools: change the map, restore the file from the stage-4 snapshot (`tar -xzf .superpowers/sdd/2026-12-13-light-theme/pr4/pr4-tree.tgz <file>`; homepages: then re-add the light hero rule) and `apply`, then `verify --base "$BASE"`: every file except the two homepages `same`; the homepages differ only at the light hero rule's line (check with `git diff --no-index` against `pr4/`). Look at every `manual` line in a `shots --force-theme` image.
+- [ ] **Step 5: No-theme state still unchanged.** Full capture (no `--force-theme`), `compare` with `sweep-a` without `--subset`: exit 0. This is the last byte-for-byte proof; after Task 10 adds markup, `verify` reports `DIFFERS` on every page by design, and Task 11 Steps 1 and 2 carry the proof.
 
 ### Task 10: Head wiring and toggle on every page
 
@@ -356,12 +422,18 @@ test('no page sets data-theme in its markup', ...);
 
 **Files:** none new; fixes land in the files of Tasks 8 to 10.
 
-- [ ] **Step 1: No JavaScript is today's design.** `capture --no-js` on the base export and on the tree; `compare --ignore "[data-theme-toggle]"`. Expected: exit 0 on all pages.
-- [ ] **Step 2: `theme.js` blocked is today's design.** `capture --block "*/theme.js"` on the tree against the base idle capture, same ignore. Expected: exit 0.
-- [ ] **Step 3: `theme.css` blocked stays readable.** `shots --block "*/theme.css"` for `index.html` and `nephrology.html`; look at them. Expected: text readable on the canvas. If not, give `body` ground and text a literal fallback (`var(--token, #literal)`) and re-run Proof 1.
-- [ ] **Step 4: No flash.** For device light and dark × saved none, light, dark: `capture` with a script installed by `Page.addScriptToEvaluateOnNewDocument` that records `document.documentElement.dataset.theme` in the first `requestAnimationFrame`. Expected: it already equals `resolve(saved, deviceDark)` in all six cases, on `index.html`, `nephrology.html`, `privacy.html`, `academy.html`.
-- [ ] **Step 5: Contrast audit** (Task 9 Step 4), both themes, all pages, all scripted states. Expected: exit 0, every `manual` line looked at.
-- [ ] **Step 6: Matrix by eye.** Both themes at 360, 768, 1440, Hebrew and English: hero question answered wrong and right, tutor box and chips, mobile menu, FAQ open, consent banner, the four homepage inputs and any other form control (native controls change with `color-scheme`), focus ring on a link and on `.btn-action` in an ink and a paper section, forced colors, reduced motion, print preview, the live counter line. Hero in light: if the video reads as lifeless, report it to the owner with the screenshot; "no video in light" is the spec's one-rule fallback and is the owner's call.
+From here `verify --base "$BASE"` reports `DIFFERS` on every page by design (Task 10 markup). "Today's design" is proven by Steps 1 and 2 against the `$BASE` baselines.
+
+- [ ] **Step 0: Two sweep changes, test first** (`scripts/theme.test.mjs`, pure parts):
+  - `compare --accept-block`: the only way to compare a `--block` capture with an unblocked one. It lets exactly the `block` option differ and prints `block differs (accepted)`; any other option difference still fails. Test: without the flag exit 1; with it exit 0; with it and a `--theme` difference exit 1.
+  - `--ignore "[data-theme-toggle]"` must drop the button **and its descendants** (the sun and moon SVGs) and renumber later siblings. Test with a fixture page that has the button with two SVG children, before trusting Steps 1 and 2.
+  - `first-frame --root <dir> --pages a,b [--theme light|dark] [--saved light|dark|none]`: installs a script with `Page.addScriptToEvaluateOnNewDocument` that stores `document.documentElement.dataset.theme` in the first `requestAnimationFrame`; prints `page | device | saved | expected | got` and exits 1 on any mismatch (`expected` from `MeduxaTheme.resolve` loaded with `node:vm`).
+- [ ] **Step 1: No JavaScript is today's design.** `capture --no-js` of the tree (all pages); `compare "$TMPDIR/meduxa-theme/nojs-a" <tree> --ignore "[data-theme-toggle]"` without `--subset`. Expected: exit 0, 36 pages.
+- [ ] **Step 2: `theme.js` blocked is today's design.** `capture --block "*/theme.js"` of the tree (all pages); `compare "$TMPDIR/meduxa-theme/sweep-a" <tree> --ignore "[data-theme-toggle]" --accept-block`. Expected: exit 0, 36 pages. (A base capture with the same `--block` is impossible: a block that matches nothing fails by design.)
+- [ ] **Step 3: `theme.css` blocked stays readable.** `shots --block "*/theme.css"` for `index.html` and `nephrology.html`; look at them. Expected: text readable on the canvas. If not, give `body` ground and text a literal fallback (`var(--token, #literal)`), then re-run Steps 1 and 2.
+- [ ] **Step 4: No flash.** `first-frame` for device light and dark × saved none, light, dark on `index.html`, `nephrology.html`, `privacy.html`, `academy.html`. Expected: exit 0, all 24 lines match.
+- [ ] **Step 5: Contrast audit with the real `theme.js`:** `contrast --theme light` and `--theme dark` (device emulation, nothing saved), all pages, all scripted states. Expected: exit 0, every `manual` line looked at. A band fix now is made by hand at the occurrence (swap for a token with the same base) **and** in `theme-map.json` (so a later re-`apply` gives the same text), then Steps 1 and 2 again.
+- [ ] **Step 6: Matrix by eye.** Both themes at 360, 768, 1440, Hebrew and English: hero question answered wrong and right, tutor box and chips, mobile menu, FAQ open, consent banner, the four homepage inputs and any other form control (native controls change with `color-scheme`), focus ring on a link and on `.btn-action` in an ink and a paper section, forced colors, reduced motion, print preview, the live counter line. Hero in light needs the real video, which no capture or `shots` serves: look at it on a `127.0.0.1` static server of the tree (stopped by PID) or on the preview, both themes, a frame with dark footage and one with bright footage. The video is 3.5 to 7% of each pixel under the wash, as in the app (owner's choice); show the owner the light hero screenshot either way. "No video in light" stays the spec's one-rule fallback and the owner's call. Also check: the question card is a white card with a visible edge and shadow on the wash, its chips and tutor box have no dark remnant, and the dot grid does not crawl when the video crossfades.
 - [ ] **Step 7:** All tests, all `--check` commands.
 - [ ] **Step 8: Stage gate.** Report to the owner with screenshots of both themes. After the owner asks for the push: open the Vercel preview, repeat Step 6 on a phone-sized viewport there, and say plainly that the preview does not send the production CSP. After the owner merges: load `https://meduxa.ai` in both themes and read the console for CSP reports.
 
@@ -373,4 +445,5 @@ test('no page sets data-theme in its markup', ...);
 2. **Step scan.** Map authoring (Task 4 Step 3) is the one step that is judgment rather than transcription; its errors are caught by Proof 1 (wrong value) and the contrast audit (wrong band).
 3. **Names.** `canonicalColor`, `buildThemeCss` (Task 1); `scan`, `tokenize`, `detokenize`, `sameColors` (Task 2); `capture`, `compare`, `shots`, `shots-diff`, `contrast` (Tasks 3, 9); `MeduxaTheme.{KEY,resolve,next,apply,init}` (Task 8); `data-theme-toggle`, `data-mx-fill|stroke|stop`, `mx_theme` used with the same spelling throughout.
 4. **Review Focus.** Lines 1 to 5 are pinned in Tasks 9, 8, 4, 11 and 8.
-5. **Open for the owner** (none blocks stage 1): what to do with PR #108; merge order against PRs #124 and #125 and the uncommitted work in two other worktrees; whether the ratchet may fail other sessions' PRs from stage 1 on, or only warn until stage 4.
+6. **Amended 2026-12-13 after stage 1** (Opus review): Global Constraints (`$BASE`, cumulative snapshots, stacked PRs, PRs #124/#125), "What stage 1 taught", Tasks 5 to 7 proofs (no-file-list `verify`, full sweep without `--subset`, the five generated sources pages in stage 2, ratchet hardening in Task 7), Task 9 rewritten (app wash, hero token table, role rules, `--force-theme`, band fixes before wiring), Task 11 Steps 0 to 5 (`--accept-block`, ignore descendants, `first-frame`).
+5. **Open for the owner:** what to do with PR #108 (before Task 6 Step 5 and Task 9 Step 3, which reuse its Academy light values). Decided 2026-12-13: the ratchet only warns until PR 4 (Task 7 hardens it); PRs #124 and #125 stay unmerged for now (Global Constraints say what happens when either merges); the light hero copies the app's sign-in wash (Task 9). Uncommitted work in two other worktrees still conflicts with stages 1 to 4 and is resolved by the rebase rule.
