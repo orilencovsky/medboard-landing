@@ -105,10 +105,10 @@
     // Accept and reject carry equal visual weight: same size, same shape.
     b.style.cssText = 'font:inherit;font-size:14px;font-weight:700;' +
       (narrow ? 'padding:9px 14px;flex:1 1 0;min-height:44px;' : 'padding:10px 18px;') +
-      'border-radius:10px;cursor:pointer;min-width:110px;border:1px solid #0E7490;' +
+      'border-radius:10px;cursor:pointer;min-width:110px;border:1px solid var(--mx-paper-accent-fill-1);' +
       // #0E7490, not the brand sky #0EA5E9: white on sky is 2.77:1, under the 4.5:1
       // the accessibility statement promises; white on #0E7490 is 5.36:1.
-      (value === 'granted' ? 'background:#0E7490;color:#fff;' : 'background:#fff;color:#0F172A;');
+      (value === 'granted' ? 'background:var(--mx-paper-accent-fill-1);color:var(--mx-paper-on-accent-2);' : 'background:var(--mx-paper-surface-1);color:var(--mx-paper-text-1);');
     b.addEventListener('click', function () { choose(value); });
     return b;
   }
@@ -121,10 +121,10 @@
     banner.dir = he ? 'rtl' : 'ltr';
     banner.style.cssText = 'position:fixed;z-index:2147483000;' +
       (narrow ? 'left:0;right:0;bottom:0;box-sizing:border-box;padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));gap:10px;' +
-                'border-top:1px solid #E2E8F0;border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(15,23,42,.16);'
+                'border-top:1px solid var(--mx-paper-border-1);border-radius:14px 14px 0 0;box-shadow:0 -8px 24px var(--mx-paper-shadow-3);'
               : 'left:16px;right:16px;bottom:16px;padding:16px 18px;gap:12px;max-width:640px;margin:0 auto;' +
-                'border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.18);') +
-      'background:#fff;color:#0F172A;' +
+                'border:1px solid var(--mx-paper-border-1);border-radius:14px;box-shadow:0 10px 30px var(--mx-paper-shadow-4);') +
+      'background:var(--mx-paper-surface-1);color:var(--mx-paper-text-1);' +
       'font-family:inherit;display:flex;flex-direction:column;';
 
     var p = document.createElement('p');
@@ -133,7 +133,7 @@
     var a = document.createElement('a');
     a.href = T.moreHref;
     a.textContent = T.more;
-    a.style.cssText = 'color:#0369A1;text-decoration:underline;';
+    a.style.cssText = 'color:var(--mx-paper-accent-text-5);text-decoration:underline;';
     p.appendChild(a);
 
     var row = document.createElement('div');

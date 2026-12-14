@@ -1400,6 +1400,86 @@
       "base": "rgba(11,37,69,0.65)",
       "role": "surface",
       "note": "exams page share button ground"
+    },
+    "mx-paper-bg-3": {
+      "base": "#F0F6FA",
+      "role": "bg",
+      "note": "legal, contact and connect page ground"
+    },
+    "mx-paper-bg-alt-3": {
+      "base": "#E7F0F7",
+      "role": "bg-alt",
+      "note": "legal table head ground"
+    },
+    "mx-paper-surface-6": {
+      "base": "#FFF7ED",
+      "role": "surface",
+      "note": "legal warning card ground (warm)"
+    },
+    "mx-paper-border-6": {
+      "base": "#FED7AA",
+      "role": "border",
+      "note": "legal warning card frame (warm)"
+    },
+    "mx-paper-accent-text-4": {
+      "base": "#0891B2",
+      "role": "accent-text",
+      "note": "legal link hover"
+    },
+    "mx-ink-bg-18": {
+      "base": "#061225",
+      "role": "bg",
+      "note": "404 ground"
+    },
+    "mx-ink-bg-alt-10": {
+      "base": "#0A1F3D",
+      "role": "bg-alt",
+      "note": "404 ground, gradient end"
+    },
+    "mx-ink-bg-19": {
+      "base": "#04101E",
+      "role": "bg",
+      "note": "legal footer and skip link ground"
+    },
+    "mx-ink-veil-12": {
+      "base": "rgba(6,18,37,0.96)",
+      "role": "veil",
+      "note": "legal header bar"
+    },
+    "mx-ink-text-faint-9": {
+      "base": "#5B87A8",
+      "role": "text-faint",
+      "note": "legal footer copyright, 404 link row"
+    },
+    "mx-ink-text-muted-10": {
+      "base": "#9FC3DE",
+      "role": "text-muted",
+      "note": "404 links"
+    },
+    "mx-fixed-accent-fill-25": {
+      "base": "#6D4AFF",
+      "role": "accent-fill",
+      "note": "404 home button gradient"
+    },
+    "mx-paper-accent-text-5": {
+      "base": "#0369A1",
+      "role": "accent-text",
+      "note": "consent banner link"
+    },
+    "mx-paper-on-accent-2": {
+      "base": "#FFFFFF",
+      "role": "on-accent",
+      "note": "consent banner accept label"
+    },
+    "mx-paper-shadow-3": {
+      "base": "rgba(15,23,42,0.16)",
+      "role": "shadow",
+      "note": "consent banner, phone bar"
+    },
+    "mx-paper-shadow-4": {
+      "base": "rgba(15,23,42,0.18)",
+      "role": "shadow",
+      "note": "consent banner, card"
     }
   }
 }

@@ -26,7 +26,7 @@ theme.css                GENERATED color tokens (`--mx-*`), linked by every page
                          See "Colors and themes"
 scripts/theme-tokens.json    the source of theme.css: one entry per color token (value and role)
 scripts/theme-map.json       which color literal in which file becomes which token
-scripts/theme-ratchet.json   how many raw color literals each not-yet-tokenized file may still hold; only goes down
+scripts/theme-ratchet.json   raw color literals a site file may still hold: none; the tests fail on any
 scripts/theme-build.mjs      writes theme.css (`--check` = drift guard)
 scripts/theme-tokenize.mjs   scan / apply / verify / ratchet
 scripts/theme-sweep.mjs      computed colors and screenshots from headless Chrome (tests of all of these: theme.test.mjs)
@@ -577,11 +577,12 @@ two quick merges are both checked. The daily exam-date workflow (`ima-dates.yml`
 
 Colors live in `scripts/theme-tokens.json`, not in the pages. A tokenized page writes
 `var(--mx-ink-text-1)` and links `/theme.css` (generated from that file) before any other stylesheet.
-Tokenized so far: both homepages, the nine specialty pages (through `specialty.template.html`),
-`answer-counter.js`, `/exams` (through `exams.template.html`), all the sources pages (and
-`build-sources-page.mjs`'s own styles), `academy.css`, `academy/medical-finals.css` and the four Academy
-pages. The legal, contact and connect pages, `404.html` and `consent.js` still hold literals, counted in
-`scripts/theme-ratchet.json`. There is no light/dark switching yet: every token holds today's color.
+Tokenized: every served page (homepages, the nine specialty pages through `specialty.template.html`,
+`/exams` through `exams.template.html`, all the sources pages and `build-sources-page.mjs`'s own styles, the
+Academy pages and stylesheets, the legal, contact and connect pages, `404.html`) and the shared scripts that
+set colors (`answer-counter.js`, `consent.js`). So every page links `/theme.css`, and
+`scripts/theme-ratchet.json` is empty: a raw color in any of these files fails the tests. There is no
+light/dark switching yet: every token holds today's color.
 
 A token is `mx-{ink|paper|fixed}-{role}-{n}`. The band says what ground the element sits on today:
 **ink** (dark), **paper** (light), **fixed** (the same in both themes: the violet button, brand gradients,
@@ -595,7 +596,8 @@ the logo). `role` is one of the list in `theme-build.mjs` and must match the ent
 3. Map it in `theme-map.json`: `defaults` by `"group|LITERAL"`, `overrides` by id where one literal plays two
    parts (`node scripts/theme-tokenize.mjs scan <file>` prints id, line, group and literal).
    A file can extend another's entry (`en/index.html` extends `index.html`; the exams and hand-built
-   sources pages extend `specialty.template.html`). An id is shared by repeated identical markup, so an override
+   sources pages extend `specialty.template.html`; the other legal, contact and connect pages extend
+   `privacy.html`). An id is shared by repeated identical markup, so an override
    applies to every one of those occurrences.
 4. `node scripts/theme-tokenize.mjs apply <file...> && node scripts/theme-build.mjs`, then re-render the
    pages generated from a changed template or renderer. A new page also needs the `theme.css` link: on
@@ -604,9 +606,9 @@ the logo). `role` is one of the list in `theme-build.mjs` and must match the ent
 5. An SVG `fill=` / `stroke=` / `stop-color=` keeps its literal and gets `data-mx-*` from `apply`;
    change both together (the tests check the pair).
 
-A token nothing uses fails the tests. A raw color added to a file only warns in the tests until the fourth
-stage, then fails; `node scripts/theme-tokenize.mjs ratchet` exits 1 on it now. After tokenizing more, lower the counts with `ratchet --write`;
-it refuses to raise one (`--allow-raise` overrides, and needs a reason in the PR).
+A token nothing uses fails the tests, and so does a raw color in any site file (`node
+scripts/theme-tokenize.mjs ratchet` lists them); map it as above. `ratchet --write` refuses to raise a count
+(`--allow-raise` overrides), but the tests also require the ratchet file to stay empty.
 
 **Rebase rule.** If a branch conflicts with a tokenized file, do not merge the colors by hand: take the other
 side's file as it is and run `apply` and `theme-build` again. New literals stop `apply` until they are mapped.

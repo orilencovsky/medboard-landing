@@ -458,5 +458,99 @@
   },
   "academy/wellbeing.html": {
     "extends": "academy.html"
+  },
+  "privacy.html": {
+    "defaults": {
+      "ground|#F0F6FA": "mx-paper-bg-3",
+      "ground|#FFFFFF": "mx-paper-surface-1",
+      "ground|#E7F0F7": "mx-paper-bg-alt-3",
+      "ground|#FFF7ED": "mx-paper-surface-6",
+      "line|#FED7AA": "mx-paper-border-6",
+      "line|#E2E8F0": "mx-paper-border-1",
+      "line|#EEF2F6": "mx-paper-border-3",
+      "line|#0E7490": "mx-paper-focus-2",
+      "text|#0E7490": "mx-paper-accent-text-1",
+      "text|#0891B2": "mx-paper-accent-text-4",
+      "text|#0F172A": "mx-paper-text-1",
+      "text|#334155": "mx-paper-text-muted-1",
+      "text|#5B6B80": "mx-paper-text-faint-2",
+      "ground|#04101E": "mx-ink-bg-19",
+      "ground|rgba(6,18,37,0.96)": "mx-ink-veil-12",
+      "line|rgba(34,211,238,0.15)": "mx-ink-tint-36",
+      "line|#1E4A6E": "mx-ink-border-control-1",
+      "text|#FFFFFF": "mx-ink-text-3",
+      "text|#B8D4EA": "mx-ink-text-muted-1",
+      "text|#7DD3FC": "mx-ink-accent-text-3",
+      "text|#22D3EE": "mx-ink-accent-text-5",
+      "text|#7DA2C4": "mx-ink-text-faint-5",
+      "text|#5B87A8": "mx-ink-text-faint-9",
+      "svg|#0B2545": "mx-fixed-accent-fill-12",
+      "svg|#22D3EE": "mx-fixed-accent-fill-13",
+      "svg|#1E4A6E": "mx-fixed-accent-fill-14",
+      "svg|#38BDF8": "mx-fixed-accent-fill-15"
+    }
+  },
+  "terms.html": {
+    "extends": "privacy.html"
+  },
+  "accessibility.html": {
+    "extends": "privacy.html"
+  },
+  "contact.html": {
+    "extends": "privacy.html"
+  },
+  "connect.html": {
+    "extends": "privacy.html"
+  },
+  "en/privacy.html": {
+    "extends": "privacy.html"
+  },
+  "en/terms.html": {
+    "extends": "privacy.html"
+  },
+  "en/accessibility.html": {
+    "extends": "privacy.html"
+  },
+  "en/contact.html": {
+    "extends": "privacy.html"
+  },
+  "en/connect.html": {
+    "extends": "privacy.html"
+  },
+  "404.html": {
+    "defaults": {
+      "ground|#061225": "mx-ink-bg-18",
+      "ground|#0A1F3D": "mx-ink-bg-alt-10",
+      "ground|#4A38C9": "mx-fixed-accent-fill-3",
+      "ground|#6D4AFF": "mx-fixed-accent-fill-25",
+      "line|#22D3EE": "mx-ink-focus-1",
+      "text|#7DD3FC": "mx-ink-accent-text-3",
+      "text|#22D3EE": "mx-ink-accent-text-5",
+      "text|#FFFFFF": "mx-ink-text-3",
+      "text|#B8D4EA": "mx-ink-text-muted-1",
+      "text|#5B87A8": "mx-ink-text-faint-9",
+      "text|#9FC3DE": "mx-ink-text-muted-10",
+      "svg|#0B2545": "mx-fixed-accent-fill-12",
+      "svg|#22D3EE": "mx-fixed-accent-fill-13",
+      "svg|#1E4A6E": "mx-fixed-accent-fill-14",
+      "svg|#38BDF8": "mx-fixed-accent-fill-15"
+    },
+    "overrides": {
+      "51b7c5eb": "mx-fixed-on-accent-1",
+      "36530166": "mx-fixed-on-accent-1"
+    }
+  },
+  "consent.js": {
+    "defaults": {
+      "ground|#FFFFFF": "mx-paper-surface-1",
+      "ground|#0E7490": "mx-paper-accent-fill-1",
+      "line|#0E7490": "mx-paper-accent-fill-1",
+      "line|#E2E8F0": "mx-paper-border-1",
+      "text|#0F172A": "mx-paper-text-1",
+      "text|#FFFFFF": "mx-paper-on-accent-2",
+      "text|#0369A1": "mx-paper-accent-text-5",
+      "shadow|rgba(15,23,42,0.16)": "mx-paper-shadow-3",
+      "shadow|rgba(15,23,42,0.18)": "mx-paper-shadow-4"
+    }
   }
 }
