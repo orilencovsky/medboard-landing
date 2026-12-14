@@ -104,10 +104,11 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  body { margin: 0; background: #061225; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
-  a { color: #0E7490; text-decoration: none; } a:hover { color: #22D3EE; }
+  body { margin: 0; background: var(--mx-ink-bg-1); font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
+  a { color: var(--mx-paper-accent-text-1); text-decoration: none; } a:hover { color: var(--mx-paper-accent-text-2); }
   /* The video sits in .hero-bg rather than in <header> directly: object-fit
      re-crops on every height change, and the demo card below grows as it is
      answered. The pin script at the bottom of the page freezes this box's
@@ -116,20 +117,20 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
   .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: opacity 1s linear; }
-  .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(165deg, rgba(6,18,37,.88) 0%, rgba(10,31,61,.84) 85%, rgba(12,42,78,.82) 100%); }
+  .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(165deg, var(--mx-ink-veil-1) 0%, var(--mx-ink-veil-2) 85%, var(--mx-ink-veil-3) 100%); }
   @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 
   /* ===== Hero demo card (interactive) ===== */
   /* Latin numerals and units inside Hebrew sentences, kept from reordering. */
   .ltr-iso { direction: ltr; unicode-bidi: isolate; }
-  .qopt { border: 1px solid #1E4A6E; border-radius: 10px; padding: 12px 16px; font-size: 15px; color: #B8D4EA; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
-  .qopt:hover { border-color: #2E6D9E; background: rgba(34,211,238,.04); }
+  .qopt { border: 1px solid var(--mx-ink-border-control-1); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--mx-ink-text-muted-1); display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .qopt:hover { border-color: var(--mx-ink-border-control-2); background: var(--mx-ink-tint-1); }
   .qopt .mark { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; direction: ltr; unicode-bidi: isolate; opacity: 0; }
-  .qopt.sel { border: 1.5px solid #7C5CFF; background: rgba(124,92,255,.12); color: #E2F4FD; font-weight: 600; }
-  .qopt.bad { border: 1.5px solid #F87171; background: rgba(248,113,113,.1); color: #FECACA; font-weight: 600; }
+  .qopt.sel { border: 1.5px solid var(--mx-ink-ai-text-1); background: var(--mx-ink-tint-2); color: var(--mx-ink-text-1); font-weight: 600; }
+  .qopt.bad { border: 1.5px solid var(--mx-ink-bad-text-1); background: var(--mx-ink-tint-3); color: var(--mx-ink-bad-text-2); font-weight: 600; }
   /* The right answer, revealed after a wrong pick. Teal, never the violet of
      .sel: this is the key, not something the visitor chose. */
-  .qopt.key { border: 1.5px solid #5EEAD4; background: rgba(94,234,212,.07); color: #CFFAFE; font-weight: 600; }
+  .qopt.key { border: 1.5px solid var(--mx-ink-ok-text-1); background: var(--mx-ink-tint-4); color: var(--mx-ink-ok-text-2); font-weight: 600; }
   .qopt.sel .mark, .qopt.bad .mark, .qopt.key .mark { opacity: 1; }
   /* Committed. The options stay clickable, but only as a review surface — the
      one whose explanation is showing stands out and the rest step back. Opacity
@@ -137,7 +138,7 @@
      halo is the violet of .qtutor, tying the option to the box explaining it. */
   .qcard.answered .qopt { opacity: .7; transition: border-color .15s, background .15s, opacity .15s, box-shadow .15s; }
   .qcard.answered .qopt.reviewing, .qcard.answered .qopt:hover { opacity: 1; }
-  .qcard.answered .qopt.reviewing { box-shadow: 0 0 0 3px rgba(124,92,255,.22); }
+  .qcard.answered .qopt.reviewing { box-shadow: 0 0 0 3px var(--mx-ink-tint-5); }
 
   .qtutor { display: none; }
   .qcard.answered .qtutor { display: flex; }
@@ -152,8 +153,8 @@
   .qcard.limited .qinput-row { display: none !important; }
   .qcard.limited .qreplies { display: none !important; }
 
-  .qreply { cursor: pointer; font-size: 13.5px; color: #A9C8E0; border: 1px solid #1E4A6E; border-radius: 999px; padding: 7px 13px; transition: border-color .15s, color .15s; }
-  .qreply:hover { border-color: #7C5CFF; color: #E2F4FD; }
+  .qreply { cursor: pointer; font-size: 13.5px; color: var(--mx-ink-text-muted-2); border: 1px solid var(--mx-ink-border-control-1); border-radius: 999px; padding: 7px 13px; transition: border-color .15s, color .15s; }
+  .qreply:hover { border-color: var(--mx-ink-ai-text-1); color: var(--mx-ink-text-1); }
 
   .qexp { display: none; }
   .qcard.expanded .qexp { display: flex; }
@@ -164,88 +165,88 @@
   /* The chat field has no frame of its own: its row shows the focus ring. */
   .qchat-input:focus, .qchat-input:focus-visible { outline: none; }
   .qinput-row:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .qopt:focus-visible, .qreply:focus-visible, .qexp-btn:focus-visible, .qsend:focus-visible { outline: 2px solid #22D3EE; outline-offset: 2px; }
+  .qopt:focus-visible, .qreply:focus-visible, .qexp-btn:focus-visible, .qsend:focus-visible { outline: 2px solid var(--mx-ink-focus-1); outline-offset: 2px; }
 
   @keyframes tDot { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
-  .t-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #C9BCFF; margin-inline-end: 3px; animation: tDot 1.2s infinite; }
+  .t-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--mx-ink-ai-text-2); margin-inline-end: 3px; animation: tDot 1.2s infinite; }
   .t-dot:nth-child(2) { animation-delay: .15s; }
   .t-dot:nth-child(3) { animation-delay: .3s; }
 
   /* ===== Science section (flashcard deck) ===== */
-  .sci-section { position: relative; overflow: hidden; background: linear-gradient(165deg, #061225 0%, #0A1F3D 100%); padding: 108px 32px 124px; }
+  .sci-section { position: relative; overflow: hidden; background: linear-gradient(165deg, var(--mx-ink-bg-2) 0%, var(--mx-ink-bg-alt-1) 100%); padding: 108px 32px 124px; }
   .sci-bg-grid, .sci-bg-glow, .sci-bg-scrim { position: absolute; inset: 0; pointer-events: none; }
   .sci-bg-grid {
     opacity: .55;
     background:
-      repeating-linear-gradient(90deg, rgba(56,189,248,.16) 0 1px, transparent 1px 72px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.16) 0 1px, transparent 1px 72px),
-      repeating-linear-gradient(90deg, rgba(56,189,248,.06) 0 1px, transparent 1px 18px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.06) 0 1px, transparent 1px 18px);
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 72px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 72px),
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 18px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 18px);
   }
   .sci-bg-glow {
     opacity: .55;
     background:
-      radial-gradient(46% 38% at calc(50% + var(--sci-dir, 1) * -36%) 8%, rgba(34,211,238,.42), transparent 70%),
-      radial-gradient(52% 44% at calc(50% + var(--sci-dir, 1) * 38%) 26%, rgba(56,189,248,.36), transparent 72%),
-      radial-gradient(60% 42% at 50% 104%, rgba(34,211,238,.3), transparent 70%);
+      radial-gradient(46% 38% at calc(50% + var(--sci-dir, 1) * -36%) 8%, var(--mx-ink-tint-8), transparent 70%),
+      radial-gradient(52% 44% at calc(50% + var(--sci-dir, 1) * 38%) 26%, var(--mx-ink-tint-9), transparent 72%),
+      radial-gradient(60% 42% at 50% 104%, var(--mx-ink-tint-10), transparent 70%);
   }
-  .sci-bg-scrim { background: radial-gradient(125% 95% at 50% 0%, rgba(6,18,37,.3), rgba(6,18,37,.58) 60%, rgba(6,18,37,.76) 100%); }
+  .sci-bg-scrim { background: radial-gradient(125% 95% at 50% 0%, var(--mx-ink-veil-4), var(--mx-ink-veil-5) 60%, var(--mx-ink-veil-6) 100%); }
   /* Nine principles, each readable as it stands: name, what it means in the
      app, and its reference. A plain grid (3 / 2 / 1 columns), nothing to
      hover, flip or swipe. The per-card texture is the deck's old surface,
      faded out before it reaches the text. */
   .sci-grid { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .sci-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 20px;
-              background: linear-gradient(180deg, rgba(10,26,48,.92), rgba(8,20,40,.86)); border: 1px solid #1E4A6E; box-shadow: 0 24px 60px rgba(2,8,20,.5); }
+              background: linear-gradient(180deg, var(--mx-ink-surface-1), var(--mx-ink-surface-2)); border: 1px solid var(--mx-ink-border-1); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
   .sci-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--texture, none); opacity: .5;
                       transform: scaleX(var(--sci-dir, 1));
                       -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 42%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 42%); }
   .sci-card > * { position: relative; }
   .sci-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .sci-eyebrow { font-size: 13px; font-weight: 600; color: #7DA2C4; }
-  .sci-card h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: #E2F4FD; }
-  .sci-desc { margin: 0; font-size: 15px; line-height: 1.7; color: #B8D4EA; }
+  .sci-eyebrow { font-size: 13px; font-weight: 600; color: var(--mx-ink-text-faint-1); }
+  .sci-card h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--mx-ink-text-1); }
+  .sci-desc { margin: 0; font-size: 15px; line-height: 1.7; color: var(--mx-ink-text-muted-1); }
   /* The reference marker is a real link to its entry below; the ::after
      gives the small label a ~44px tap area. */
-  .sci-cite { position: relative; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; font-weight: 500; color: #67E8F9; text-decoration: none; direction: ltr; }
+  .sci-cite { position: relative; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; font-weight: 500; color: var(--mx-ink-accent-text-1); text-decoration: none; direction: ltr; }
   .sci-cite::after { content: ''; position: absolute; inset: -14px -12px; }
-  .sci-cite:hover { color: #A5F3FC; text-decoration: underline; text-underline-offset: 2px; }
-  .sci-cite:focus-visible { outline: 2px solid #C4B5FD; outline-offset: 3px; border-radius: 3px; }
+  .sci-cite:hover { color: var(--mx-ink-accent-text-2); text-decoration: underline; text-underline-offset: 2px; }
+  .sci-cite:focus-visible { outline: 2px solid var(--mx-ink-focus-2); outline-offset: 3px; border-radius: 3px; }
   @media (max-width: 980px) {
     .sci-section { padding: 88px 26px 100px; }
     .sci-bg-grid { background:
-      repeating-linear-gradient(90deg, rgba(56,189,248,.16) 0 1px, transparent 1px 56px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.16) 0 1px, transparent 1px 56px),
-      repeating-linear-gradient(90deg, rgba(56,189,248,.06) 0 1px, transparent 1px 14px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.06) 0 1px, transparent 1px 14px);
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 14px);
     }
     .sci-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   }
   @media (max-width: 640px) {
     .sci-section { padding: 68px 20px 76px; }
     .sci-bg-grid { background:
-      repeating-linear-gradient(90deg, rgba(56,189,248,.16) 0 1px, transparent 1px 40px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.16) 0 1px, transparent 1px 40px),
-      repeating-linear-gradient(90deg, rgba(56,189,248,.06) 0 1px, transparent 1px 10px),
-      repeating-linear-gradient(180deg, rgba(56,189,248,.06) 0 1px, transparent 1px 10px);
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-6) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 10px),
+      repeating-linear-gradient(180deg, var(--mx-ink-tint-7) 0 1px, transparent 1px 10px);
     }
     .sci-bg-glow { background:
-      radial-gradient(92% 26% at calc(50% + var(--sci-dir, 1) * -36%) 8%, rgba(34,211,238,.42), transparent 70%),
-      radial-gradient(92% 26% at calc(50% + var(--sci-dir, 1) * 38%) 26%, rgba(56,189,248,.36), transparent 72%),
-      radial-gradient(92% 26% at 50% 104%, rgba(34,211,238,.3), transparent 70%);
+      radial-gradient(92% 26% at calc(50% + var(--sci-dir, 1) * -36%) 8%, var(--mx-ink-tint-8), transparent 70%),
+      radial-gradient(92% 26% at calc(50% + var(--sci-dir, 1) * 38%) 26%, var(--mx-ink-tint-9), transparent 72%),
+      radial-gradient(92% 26% at 50% 104%, var(--mx-ink-tint-10), transparent 70%);
     }
     .sci-grid { grid-template-columns: 1fr; gap: 14px; }
     .sci-card { padding: 22px; gap: 10px; }
     .sci-card h3 { font-size: 20px; }
   }
 
-  .sci-refs { position: relative; margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(125,162,196,.18); }
-  .sci-refs-title { font-size: 13px; font-weight: 600; color: #7DA2C4; margin: 0 0 12px; }
+  .sci-refs { position: relative; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--mx-ink-border-2); }
+  .sci-refs-title { font-size: 13px; font-weight: 600; color: var(--mx-ink-text-faint-1); margin: 0 0 12px; }
   .sci-refs ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .sci-refs li { font-size: 13px; line-height: 1.6; color: #7DA2C4; scroll-margin-top: 96px; border-radius: 6px; transition: background-color .6s ease; }
+  .sci-refs li { font-size: 13px; line-height: 1.6; color: var(--mx-ink-text-faint-1); scroll-margin-top: 96px; border-radius: 6px; transition: background-color .6s ease; }
   /* A [n] jump lands below the sticky nav and marks the entry it opened. */
-  .sci-refs li:target { background: rgba(34,211,238,.1); box-shadow: 0 0 0 6px rgba(34,211,238,.1); color: #B8D4EA; }
-  .sci-refs a { color: #7DD3FC; text-decoration: underline; text-underline-offset: 2px; }
+  .sci-refs li:target { background: var(--mx-ink-tint-11); box-shadow: 0 0 0 6px var(--mx-ink-tint-12); color: var(--mx-ink-text-muted-1); }
+  .sci-refs a { color: var(--mx-ink-accent-text-3); text-decoration: underline; text-underline-offset: 2px; }
 
   /* ===== Comparison cards =====
      A table forces a horizontal swipe on a phone before you've read a single
@@ -256,32 +257,32 @@
      quiz's progress bar, the "loop-heat" bars in #how) as an honest rollup
      of the six rows directly beneath it — nothing it doesn't already say. */
   .cmp2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-  .cmp2-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 28px 26px; }
-  .cmp2-card--brand { background: #F0F6FA; border-color: rgba(34,211,238,.45); box-shadow: 0 20px 44px rgba(14,116,144,.14); }
-  .cmp2-card--brand::before { content: ''; position: absolute; inset-block-start: -1.5px; inset-inline: 22px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #0EA5E9, #22D3EE); }
-  .cmp2-badge { align-self: flex-start; display: inline-flex; align-items: center; background: linear-gradient(135deg, #4A38C9, #6B4CF0); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 100px; margin-block-end: 16px; box-shadow: 0 6px 16px rgba(74,56,201,.35); }
+  .cmp2-card { position: relative; display: flex; flex-direction: column; background: var(--mx-paper-surface-1); border: 1px solid var(--mx-paper-border-1); border-radius: 18px; padding: 28px 26px; }
+  .cmp2-card--brand { background: var(--mx-paper-surface-2); border-color: var(--mx-paper-tint-1); box-shadow: 0 20px 44px var(--mx-paper-shadow-1); }
+  .cmp2-card--brand::before { content: ''; position: absolute; inset-block-start: -1.5px; inset-inline: 22px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); }
+  .cmp2-badge { align-self: flex-start; display: inline-flex; align-items: center; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-3), var(--mx-fixed-accent-fill-4)); color: var(--mx-fixed-on-accent-1); font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 100px; margin-block-end: 16px; box-shadow: 0 6px 16px var(--mx-fixed-shadow-1); }
   .cmp2-head { display: flex; align-items: flex-start; gap: 12px; }
   .cmp2-head-icon { flex-shrink: 0; display: flex; margin-block-start: 2px; }
-  .cmp2-name { margin: 0; font-size: 18px; font-weight: 700; color: #0F172A; }
-  .cmp2-name-sub { display: block; margin-block-start: 3px; font-size: 13px; font-weight: 500; color: #64748B; }
-  .cmp2-card--brand .cmp2-name-sub { color: #5B6B80; }
+  .cmp2-name { margin: 0; font-size: 18px; font-weight: 700; color: var(--mx-paper-text-1); }
+  .cmp2-name-sub { display: block; margin-block-start: 3px; font-size: 13px; font-weight: 500; color: var(--mx-paper-text-faint-1); }
+  .cmp2-card--brand .cmp2-name-sub { color: var(--mx-paper-text-faint-2); }
   .cmp2-meter { display: flex; align-items: center; gap: 10px; margin: 18px 0 20px; }
   .cmp2-meter-track { flex: 1; display: flex; gap: 4px; }
-  .cmp2-meter-track i { flex: 1; height: 5px; border-radius: 3px; background: #E2E8F0; font-style: normal; }
-  .cmp2-meter-track i.is-filled { background: linear-gradient(90deg, #0EA5E9, #22D3EE); }
-  .cmp2-card--brand .cmp2-meter-track i.is-filled { box-shadow: 0 0 8px rgba(34,211,238,.55); }
-  .cmp2-meter-score { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; color: #64748B; direction: ltr; }
-  .cmp2-card--brand .cmp2-meter-score { color: #0E7490; font-weight: 600; }
+  .cmp2-meter-track i { flex: 1; height: 5px; border-radius: 3px; background: var(--mx-paper-border-2); font-style: normal; }
+  .cmp2-meter-track i.is-filled { background: linear-gradient(90deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); }
+  .cmp2-card--brand .cmp2-meter-track i.is-filled { box-shadow: 0 0 8px var(--mx-paper-tint-2); }
+  .cmp2-meter-score { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; color: var(--mx-paper-text-faint-1); direction: ltr; }
+  .cmp2-card--brand .cmp2-meter-score { color: var(--mx-paper-accent-text-1); font-weight: 600; }
   .cmp2-list { margin: 0; padding: 0; }
-  .cmp2-list dt { display: flex; align-items: center; gap: 10px; margin: 0; padding-block-start: 14px; font-size: 14.5px; font-weight: 600; color: #0F172A; }
+  .cmp2-list dt { display: flex; align-items: center; gap: 10px; margin: 0; padding-block-start: 14px; font-size: 14.5px; font-weight: 600; color: var(--mx-paper-text-1); }
   .cmp2-list dt:first-of-type { padding-block-start: 0; }
-  .cmp2-list dd { margin: 3px 0 0; padding-block-end: 14px; padding-inline-start: 30px; border-block-end: 1px solid #EEF2F6; font-size: 13px; line-height: 1.55; color: #64748B; }
-  .cmp2-card--brand .cmp2-list dd { color: #5B6B80; border-block-end-color: rgba(34,211,238,.18); }
+  .cmp2-list dd { margin: 3px 0 0; padding-block-end: 14px; padding-inline-start: 30px; border-block-end: 1px solid var(--mx-paper-border-3); font-size: 13px; line-height: 1.55; color: var(--mx-paper-text-faint-1); }
+  .cmp2-card--brand .cmp2-list dd { color: var(--mx-paper-text-faint-2); border-block-end-color: var(--mx-paper-tint-3); }
   .cmp2-list dd:last-of-type { border-block-end: none; padding-block-end: 0; }
   .cmp2-icon { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .cmp2-icon--yes { background: #0E7490; }
-  .cmp2-card--brand .cmp2-icon--yes { background: linear-gradient(135deg, #0EA5E9, #22D3EE); box-shadow: 0 0 0 3px rgba(34,211,238,.16); }
-  .cmp2-icon--no { border: 1.5px solid #94A3B8; color: #64748B; font-size: 12px; line-height: 1; } /* dash #64748B: 4.8:1 on #fff, 4.5:1 on #F8FAFC */
+  .cmp2-icon--yes { background: var(--mx-fixed-accent-fill-5); }
+  .cmp2-card--brand .cmp2-icon--yes { background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); box-shadow: 0 0 0 3px var(--mx-paper-tint-4); }
+  .cmp2-icon--no { border: 1.5px solid var(--mx-paper-border-control-1); color: var(--mx-paper-text-faint-1); font-size: 12px; line-height: 1; } /* dash #64748B: 4.8:1 on #fff, 4.5:1 on #F8FAFC */
 
   /* ===== Comparison — mobile compact strip =====
      Stacked cards read as three separate profiles once you can only see one
@@ -293,27 +294,27 @@
      media query — exactly how #how already keeps .loop-ring (desktop) and
      .loop-ribbon (mobile) as two different layouts, not a shrunk copy. */
   .cmp3-panel { display: none; }
-  .cmp3-score { display: flex; gap: 8px; padding: 18px 16px; border-bottom: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 15px 15px 0 0; }
+  .cmp3-score { display: flex; gap: 8px; padding: 18px 16px; border-bottom: 1px solid var(--mx-paper-border-1); background: var(--mx-paper-surface-3); border-radius: 15px 15px 0 0; }
   .cmp3-score-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .cmp3-score-label { font-size: 11px; font-weight: 700; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  .cmp3-score-col--brand .cmp3-score-label { color: #0E7490; }
+  .cmp3-score-label { font-size: 11px; font-weight: 700; color: var(--mx-paper-text-faint-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .cmp3-score-col--brand .cmp3-score-label { color: var(--mx-paper-accent-text-1); }
   .cmp3-score-col .cmp2-meter-track { flex: none; width: 100%; }
-  .cmp3-score-value { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: #64748B; direction: ltr; }
-  .cmp3-score-col--brand .cmp3-score-value { color: #0E7490; font-weight: 600; }
-  .cmp3-row { padding: 16px; border-bottom: 1px solid #E2E8F0; }
+  .cmp3-score-value { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: var(--mx-paper-text-faint-1); direction: ltr; }
+  .cmp3-score-col--brand .cmp3-score-value { color: var(--mx-paper-accent-text-1); font-weight: 600; }
+  .cmp3-row { padding: 16px; border-bottom: 1px solid var(--mx-paper-border-1); }
   .cmp3-row:last-child { border-bottom: none; }
-  .cmp3-row-title { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #0F172A; }
+  .cmp3-row-title { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--mx-paper-text-1); }
   .cmp3-row-cells { display: flex; gap: 8px; }
-  .cmp3-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 5px; padding: 10px 5px; border-radius: 12px; background: #F8FAFC; }
-  .cmp3-cell--brand { background: #F0F6FA; box-shadow: inset 0 0 0 1.5px rgba(34,211,238,.4); }
-  .cmp3-cell-tag { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #5B6B80; } /* #94A3B8 was 2.45:1 on #F8FAFC; #5B6B80 is 5.2:1 */
-  .cmp3-cell--brand .cmp3-cell-tag { color: #0E7490; }
-  .cmp3-cell-verdict { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #334155; line-height: 1.3; }
-  .cmp3-cell--brand .cmp3-cell-verdict { color: #0F172A; }
-  .cmp3-cell--brand .cmp2-icon--yes { background: linear-gradient(135deg, #0EA5E9, #22D3EE); box-shadow: 0 0 0 3px rgba(34,211,238,.16); }
+  .cmp3-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 5px; padding: 10px 5px; border-radius: 12px; background: var(--mx-paper-surface-3); }
+  .cmp3-cell--brand { background: var(--mx-paper-surface-2); box-shadow: inset 0 0 0 1.5px var(--mx-paper-tint-5); }
+  .cmp3-cell-tag { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--mx-paper-text-faint-2); } /* #94A3B8 was 2.45:1 on #F8FAFC; #5B6B80 is 5.2:1 */
+  .cmp3-cell--brand .cmp3-cell-tag { color: var(--mx-paper-accent-text-1); }
+  .cmp3-cell-verdict { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--mx-paper-text-muted-1); line-height: 1.3; }
+  .cmp3-cell--brand .cmp3-cell-verdict { color: var(--mx-paper-text-1); }
+  .cmp3-cell--brand .cmp2-icon--yes { background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); box-shadow: 0 0 0 3px var(--mx-paper-tint-4); }
   @media (max-width: 900px) {
     .cmp2-grid { display: none; }
-    .cmp3-panel { display: block; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; }
+    .cmp3-panel { display: block; background: var(--mx-paper-surface-1); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; overflow: hidden; }
   }
 
   @media (max-width: 900px) {
@@ -365,17 +366,17 @@
   }
   /* The headline's first line names what the page sells (Stage A prep), then
      the campaign line. Part of the h1, so it is also what the heading says. */
-  .hero-stage { display: block; font-size: .5em; font-weight: 600; line-height: 1.3; color: #67E8F9; margin-bottom: .3em; letter-spacing: 0; }
+  .hero-stage { display: block; font-size: .5em; font-weight: 600; line-height: 1.3; color: var(--mx-ink-accent-text-4); margin-bottom: .3em; letter-spacing: 0; }
   [data-mq-burger] { display: none; }
   @media (max-width: 1140px) { [data-mq-hide] { display: none !important; } [data-mq-burger] { display: flex !important; } }
   html { scroll-behavior: smooth; }
   header[data-mq-hero], section[data-mq-section], .sci-section { scroll-margin-top: 80px; }
-  .nav-link { color:#B8D4EA; font-size:15px; font-weight:500; transition:color .15s; }
-  .nav-link:hover { color:#22D3EE; }
-  .m-link { color:#B8D4EA; font-size:17px; font-weight:500; padding:12px 8px; border-radius:8px; transition:color .15s,background .15s; }
-  .m-link:hover { color:#22D3EE; background:rgba(34,211,238,.06); }
-  .foot-link { color:#7DA2C4; font-size:14px; transition:color .15s; }
-  .foot-link:hover { color:#22D3EE; }
+  .nav-link { color:var(--mx-ink-text-muted-1); font-size:15px; font-weight:500; transition:color .15s; }
+  .nav-link:hover { color:var(--mx-ink-accent-text-5); }
+  .m-link { color:var(--mx-ink-text-muted-1); font-size:17px; font-weight:500; padding:12px 8px; border-radius:8px; transition:color .15s,background .15s; }
+  .m-link:hover { color:var(--mx-ink-accent-text-5); background:var(--mx-ink-tint-13); }
+  .foot-link { color:var(--mx-ink-text-faint-1); font-size:14px; transition:color .15s; }
+  .foot-link:hover { color:var(--mx-ink-accent-text-5); }
   /* Small links keep their look but get a ~44px tap area: an invisible
      ::after around each one, sized so neighbours' areas never overlap. */
   .foot-link, [data-mq-lang], .sci-refs a { position: relative; }
@@ -390,25 +391,25 @@
      CSS cannot interpolate between two gradients, so transitioning `background`
      directly snaps instead of easing. Both hover stops sit one notch down the
      violet scale so the state reads at a glance. */
-  .btn-action { position:relative; z-index:0; overflow:hidden; background:linear-gradient(135deg,#4A38C9,#6B4CF0); color:#fff; transition:box-shadow .15s ease; }
-  .btn-action::after { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:linear-gradient(135deg,#3A2CA8,#4A38C9); opacity:0; transition:opacity .15s ease; }
+  .btn-action { position:relative; z-index:0; overflow:hidden; background:linear-gradient(135deg,var(--mx-fixed-accent-fill-3),var(--mx-fixed-accent-fill-4)); color:var(--mx-fixed-on-accent-1); transition:box-shadow .15s ease; }
+  .btn-action::after { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; background:linear-gradient(135deg,var(--mx-fixed-accent-fill-6),var(--mx-fixed-accent-fill-3)); opacity:0; transition:opacity .15s ease; }
   .btn-action:hover::after { opacity:1; }
   /* The global a:hover above is (0,1,1) and outweighs .btn-action (0,1,0), so
      without this the label would flip back to cyan mid-hover. Inline colour
      used to shield it; the class does not. */
-  .btn-action:hover, .btn-action:focus { color:#fff; }
+  .btn-action:hover, .btn-action:focus { color:var(--mx-fixed-on-accent-1); }
   /* Focus. One ring for every control on the page, in the light violet of
      focus on the dark ground (#C4B5FD: 10.2:1 on #061225) and the deep brand
      violet on the white and pale sections (#4A38C9: 7.8:1 on #fff, 7.1:1 on
      #F0F6FA). A filled violet button gets two rings, the ground's colour and
      then the focus colour, so the ring never touches the button's own violet. */
-  :root { --focus-ring: #C4B5FD; --focus-gap: #061225; }
-  #features, #compare, #faq, #pilot { --focus-ring: #4A38C9; --focus-gap: #fff; }
-  #ai { --focus-ring: #4A38C9; --focus-gap: #F0F6FA; }
+  :root { --focus-ring: var(--mx-ink-focus-2); --focus-gap: var(--mx-ink-bg-3); }
+  #features, #compare, #faq, #pilot { --focus-ring: var(--mx-paper-focus-1); --focus-gap: var(--mx-paper-bg-alt-1); }
+  #ai { --focus-ring: var(--mx-paper-focus-1); --focus-gap: var(--mx-paper-bg-1); }
   :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .btn-action:focus-visible { outline:none; box-shadow:0 0 0 3px var(--focus-gap), 0 0 0 5px var(--focus-ring); }
-  .btn-action-md { box-shadow:0 6px 20px rgba(74,56,201,.45); }
-  .btn-action-lg { box-shadow:0 10px 34px rgba(74,56,201,.5); }
+  .btn-action-md { box-shadow:0 6px 20px var(--mx-fixed-shadow-2); }
+  .btn-action-lg { box-shadow:0 10px 34px var(--mx-fixed-shadow-3); }
   /* Forced colours drop the gradient fill: an outline keeps the button a button. */
   @media (forced-colors: active) { .btn-action { border: 1px solid ButtonText; } .btn-action:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
 
@@ -421,11 +422,11 @@
      is 3.5:1, under AA for the 14px bullets, where #A78BFA is 5.7:1. The
      ownership split is unchanged — violet still marks the AI-tutor step, cyan
      the learner's own data. */
-  .loop-section { background: #061225; }
+  .loop-section { background: var(--mx-ink-bg-4); }
   .loop-grid { display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 40px; align-items: center; }
-  .loop-node, .loop-pill, .loop-panel { --acc: #22D3EE; --acc-soft: #67E8F9; --acc-fill: linear-gradient(135deg, #0EA5E9, #22D3EE); --acc-wash: rgba(34,211,238,.16); --acc-edge: rgba(34,211,238,.5); }
-  .loop-section [data-accent="violet"] { --acc: #A78BFA; --acc-soft: #C4B5FD; --acc-fill: linear-gradient(135deg, #7C5CFF, #A78BFA); --acc-wash: rgba(124,92,255,.16); --acc-edge: rgba(124,92,255,.5); }
-  .loop-section [data-accent="soon"] { --acc: #7DA2C4; --acc-soft: #5B87A8; --acc-fill: #0B2545; --acc-wash: rgba(125,162,196,.14); --acc-edge: #1E4A6E; }
+  .loop-node, .loop-pill, .loop-panel { --acc: var(--mx-ink-accent-text-6); --acc-soft: var(--mx-ink-accent-text-7); --acc-fill: linear-gradient(135deg, var(--mx-fixed-accent-fill-7), var(--mx-fixed-accent-fill-8)); --acc-wash: var(--mx-ink-tint-14); --acc-edge: var(--mx-ink-tint-15); }
+  .loop-section [data-accent="violet"] { --acc: var(--mx-ink-ai-text-3); --acc-soft: var(--mx-ink-ai-text-4); --acc-fill: linear-gradient(135deg, var(--mx-fixed-accent-fill-9), var(--mx-fixed-accent-fill-10)); --acc-wash: var(--mx-ink-tint-16); --acc-edge: var(--mx-ink-tint-17); }
+  .loop-section [data-accent="soon"] { --acc: var(--mx-ink-text-faint-2); --acc-soft: var(--mx-ink-text-faint-3); --acc-fill: var(--mx-ink-surface-3); --acc-wash: var(--mx-ink-tint-18); --acc-edge: var(--mx-ink-border-control-3); }
 
   .loop-ring { position: relative; width: 520px; height: 480px; margin: 0 auto; }
   .loop-ring > svg { position: absolute; inset: 0; }
@@ -434,55 +435,55 @@
      other motion on this page already stops for prefers-reduced-motion. */
   @keyframes loopComet { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1100; } }
   .loop-comet { stroke-dasharray: 46 1054; animation: loopComet 16s linear infinite; }
-  .loop-center { position: absolute; left: 260px; top: 215px; transform: translate(-50%, -50%); width: 186px; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 18px 14px; border-radius: 16px; border: 1px solid #1E4A6E; background: rgba(8,29,58,.92); box-shadow: 0 20px 50px rgba(2,8,20,.55); }
-  .loop-center-label { font-size: 13px; font-weight: 600; color: #7DA2C4; }
-  .loop-center-value { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 34px; font-weight: 500; color: #22D3EE; line-height: 1; direction: ltr; }
-  .loop-center-caption { font-size: 12px; color: #7DA2C4; text-align: center; }
+  .loop-center { position: absolute; left: 260px; top: 215px; transform: translate(-50%, -50%); width: 186px; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 18px 14px; border-radius: 16px; border: 1px solid var(--mx-ink-border-1); background: var(--mx-ink-surface-4); box-shadow: 0 20px 50px var(--mx-ink-shadow-2); }
+  .loop-center-label { font-size: 13px; font-weight: 600; color: var(--mx-ink-text-faint-1); }
+  .loop-center-value { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 34px; font-weight: 500; color: var(--mx-ink-accent-text-5); line-height: 1; direction: ltr; }
+  .loop-center-caption { font-size: 12px; color: var(--mx-ink-text-faint-1); text-align: center; }
   .loop-heat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; width: 100%; }
-  .loop-heat i { height: 12px; border-radius: 3px; background: #5EEAD4; }
-  .loop-heat i.warm { background: #F59E0B; }
+  .loop-heat i { height: 12px; border-radius: 3px; background: var(--mx-ink-ok-text-3); }
+  .loop-heat i.warm { background: var(--mx-ink-soon-text-1); }
   .loop-nodes { position: absolute; inset: 0; pointer-events: none; }
 
   .loop-node { position: absolute; transform: translate(-50%, -22px); width: 150px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; background: transparent; border: none; font: inherit; cursor: pointer; pointer-events: auto; }
-  .loop-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 16px; font-weight: 500; direction: ltr; border: 1px solid var(--acc); background: #0B2545; color: var(--acc-soft); transition: background .25s, color .25s, border-color .25s, box-shadow .25s; }
-  .loop-label { font-size: 15px; font-weight: 600; text-align: center; color: #B9D4E8; transition: color .25s; }
+  .loop-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 16px; font-weight: 500; direction: ltr; border: 1px solid var(--acc); background: var(--mx-ink-surface-5); color: var(--acc-soft); transition: background .25s, color .25s, border-color .25s, box-shadow .25s; }
+  .loop-label { font-size: 15px; font-weight: 600; text-align: center; color: var(--mx-ink-text-muted-3); transition: color .25s; }
   /* The side nodes sit on the ring line, so their label needs an opaque chip or
      the circle is drawn straight through the word. */
-  .loop-label.chip { background: rgba(6,18,37,.88); border-radius: 8px; padding: 3px 12px; }
-  .loop-soon { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 11px; color: #7DA2C4; border: 1px solid #1E4A6E; border-radius: 100px; padding: 4px 11px; background: rgba(6,18,37,.88); }
-  .loop-node[aria-selected="true"] .loop-dot { background: var(--acc-fill); color: #062033; box-shadow: 0 0 0 5px var(--acc-wash); }
-  .loop-node[aria-selected="true"] .loop-label { color: #F1F7FC; }
+  .loop-label.chip { background: var(--mx-ink-veil-7); border-radius: 8px; padding: 3px 12px; }
+  .loop-soon { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 11px; color: var(--mx-ink-text-faint-1); border: 1px solid var(--mx-ink-border-1); border-radius: 100px; padding: 4px 11px; background: var(--mx-ink-veil-7); }
+  .loop-node[aria-selected="true"] .loop-dot { background: var(--acc-fill); color: var(--mx-fixed-on-accent-2); box-shadow: 0 0 0 5px var(--acc-wash); }
+  .loop-node[aria-selected="true"] .loop-label { color: var(--mx-ink-text-2); }
   /* Step 04 is roadmap, not shipped: it never takes the gradient fill, however
      selected it is. */
-  .loop-node[data-accent="soon"] .loop-dot { border-color: #1E4A6E; color: #7DA2C4; }
-  .loop-node[data-accent="soon"] .loop-label { color: #7DA2C4; }
-  .loop-node[data-accent="soon"][aria-selected="true"] .loop-dot { background: #0B2545; border-color: #7DA2C4; color: #B9D4E8; }
-  .loop-node[data-accent="soon"][aria-selected="true"] .loop-label { color: #B9D4E8; }
+  .loop-node[data-accent="soon"] .loop-dot { border-color: var(--mx-ink-border-control-1); color: var(--mx-ink-text-faint-1); }
+  .loop-node[data-accent="soon"] .loop-label { color: var(--mx-ink-text-faint-1); }
+  .loop-node[data-accent="soon"][aria-selected="true"] .loop-dot { background: var(--mx-ink-surface-5); border-color: var(--mx-ink-border-control-4); color: var(--mx-ink-text-muted-3); }
+  .loop-node[data-accent="soon"][aria-selected="true"] .loop-label { color: var(--mx-ink-text-muted-3); }
   /* The selected state already owns box-shadow, so focus takes the outline. */
   .loop-node:focus-visible { outline: none; }
   .loop-node:focus-visible .loop-dot { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 
   .loop-ribbon { display: none; gap: 8px; align-items: center; margin-bottom: 4px; }
-  .loop-ribbon > i { width: 14px; height: 2px; background: #1E4A6E; flex-shrink: 0; }
-  .loop-pill { flex: 1; min-height: 44px; cursor: pointer; border: 1px solid var(--acc); background: #0B2545; color: var(--acc-soft); border-radius: 100px; padding: 10px 6px; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 12px; font-weight: 600; text-align: center; transition: background .25s, color .25s, border-color .25s; }
-  .loop-pill[aria-selected="true"] { background: var(--acc-fill); color: #062033; }
-  .loop-pill[data-accent="soon"] { border-color: #1E4A6E; color: #7DA2C4; }
-  .loop-pill[data-accent="soon"][aria-selected="true"] { background: #0B2545; border-color: #7DA2C4; color: #B9D4E8; }
+  .loop-ribbon > i { width: 14px; height: 2px; background: var(--mx-ink-border-3); flex-shrink: 0; }
+  .loop-pill { flex: 1; min-height: 44px; cursor: pointer; border: 1px solid var(--acc); background: var(--mx-ink-surface-5); color: var(--acc-soft); border-radius: 100px; padding: 10px 6px; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 12px; font-weight: 600; text-align: center; transition: background .25s, color .25s, border-color .25s; }
+  .loop-pill[aria-selected="true"] { background: var(--acc-fill); color: var(--mx-fixed-on-accent-2); }
+  .loop-pill[data-accent="soon"] { border-color: var(--mx-ink-border-control-1); color: var(--mx-ink-text-faint-1); }
+  .loop-pill[data-accent="soon"][aria-selected="true"] { background: var(--mx-ink-surface-5); border-color: var(--mx-ink-border-control-4); color: var(--mx-ink-text-muted-3); }
   .loop-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
   .loop-panels { display: flex; flex-direction: column; gap: 20px; }
-  .loop-panel { box-sizing: border-box; background: #0B2545; border: 1px solid var(--acc-edge); border-radius: 20px; padding: 28px; box-shadow: 0 30px 80px rgba(2,8,20,.6); display: flex; flex-direction: column; gap: 18px; transition: border-color .25s; }
+  .loop-panel { box-sizing: border-box; background: var(--mx-ink-surface-5); border: 1px solid var(--acc-edge); border-radius: 20px; padding: 28px; box-shadow: 0 30px 80px var(--mx-ink-shadow-3); display: flex; flex-direction: column; gap: 18px; transition: border-color .25s; }
   .loop-panel[hidden] { display: none; }
   .loop-panel:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .loop-panel-top { display: flex; align-items: center; gap: 12px; }
   .loop-tag { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 11px; color: var(--acc); }
-  .loop-rule { flex-grow: 1; height: 1px; background: #153650; }
-  .loop-status { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 11px; border-radius: 100px; padding: 5px 12px; color: #5EEAD4; border: 1px solid rgba(94,234,212,.4); white-space: nowrap; }
-  .loop-panel[data-accent="soon"] .loop-status { color: #7DA2C4; border-color: #1E4A6E; }
-  .loop-panel h3 { margin: 0; font-size: 28px; font-weight: 600; color: #F1F7FC; line-height: 1.3; }
-  .loop-lead { margin: 0; font-size: 16px; line-height: 1.75; color: #B9D4E8; }
+  .loop-rule { flex-grow: 1; height: 1px; background: var(--mx-ink-border-4); }
+  .loop-status { font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 11px; border-radius: 100px; padding: 5px 12px; color: var(--mx-ink-ok-text-4); border: 1px solid var(--mx-ink-tint-19); white-space: nowrap; }
+  .loop-panel[data-accent="soon"] .loop-status { color: var(--mx-ink-text-faint-1); border-color: var(--mx-ink-border-1); }
+  .loop-panel h3 { margin: 0; font-size: 28px; font-weight: 600; color: var(--mx-ink-text-2); line-height: 1.3; }
+  .loop-lead { margin: 0; font-size: 16px; line-height: 1.75; color: var(--mx-ink-text-muted-3); }
   .loop-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .loop-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; color: #9CC3DF; }
+  .loop-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.7; color: var(--mx-ink-text-muted-4); }
   .loop-points li::before { content: ''; width: 6px; height: 6px; border-radius: 2px; margin-top: 8px; flex-shrink: 0; background: var(--acc); }
 
   /* Only while the panel stands beside the ring: without a floor, step 02 (the
@@ -518,33 +519,33 @@
      the live track's commit button. */
 
   .hero-tracks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: -6px; }
-  .hero-tracks-label { font-size: 14px; color: #7DA2C4; margin-inline-end: 4px; }
+  .hero-tracks-label { font-size: 14px; color: var(--mx-ink-text-faint-4); margin-inline-end: 4px; }
   .hero-track { display: inline-flex; align-items: center; gap: .35em; min-height: 40px; box-sizing: border-box; padding: 8px 16px; border-radius: 100px; font-size: 14.5px; font-weight: 600;
-                color: #B8D4EA; background: rgba(34,211,238,.05); border: 1px solid #1E4A6E; transition: border-color .15s, color .15s, background .15s; }
-  .hero-track--live { color: #5EEAD4; border-color: rgba(94,234,212,.4); background: rgba(94,234,212,.07); }
-  .hero-track-soon { color: #7DA2C4; font-weight: 500; }
-  .hero-track:hover { color: #E2F4FD; border-color: #22D3EE; background: rgba(34,211,238,.1); }
+                color: var(--mx-ink-text-muted-1); background: var(--mx-ink-tint-20); border: 1px solid var(--mx-ink-border-control-1); transition: border-color .15s, color .15s, background .15s; }
+  .hero-track--live { color: var(--mx-ink-ok-text-4); border-color: var(--mx-ink-tint-19); background: var(--mx-ink-tint-4); }
+  .hero-track-soon { color: var(--mx-ink-text-faint-4); font-weight: 500; }
+  .hero-track:hover { color: var(--mx-ink-text-1); border-color: var(--mx-ink-accent-fill-1); background: var(--mx-ink-tint-11); }
   .hero-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-  .tracks { position: relative; background: #061225; border-top: 1px solid #153650; padding: 96px 32px; }
+  .tracks { position: relative; background: var(--mx-ink-bg-5); border-top: 1px solid var(--mx-ink-border-5); padding: 96px 32px; }
   .tracks-in { max-width: 1200px; margin: 0 auto; }
   .tracks-head { display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin-bottom: 44px; }
-  .tracks-head h2 { margin: 0; font-size: 40px; font-weight: 700; color: #fff; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
-  .tracks-head p { margin: 0; font-size: 18px; line-height: 1.7; color: #B8D4EA; max-width: 62ch; }
+  .tracks-head h2 { margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-ink-text-3); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+  .tracks-head p { margin: 0; font-size: 18px; line-height: 1.7; color: var(--mx-ink-text-muted-1); max-width: 62ch; }
   .tracks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 
-  .track { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 20px; background: #081D3A; border: 1px solid #1E4A6E;
+  .track { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 20px; background: var(--mx-ink-surface-6); border: 1px solid var(--mx-ink-border-1);
            scroll-margin-top: 96px; transition: border-color .2s ease, box-shadow .25s var(--ease), translate .25s var(--ease); }
-  .track--live { background: #0B2545; border-color: rgba(34,211,238,.45); box-shadow: 0 24px 60px rgba(2,8,20,.55); }
+  .track--live { background: var(--mx-ink-surface-5); border-color: var(--mx-ink-tint-21); box-shadow: 0 24px 60px var(--mx-ink-shadow-2); }
   /* The #compare brand card's cyan top rule, so the open track reads as ours. */
-  .track--live::after { content: ''; position: absolute; inset-block-start: -1.5px; inset-inline: 26px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #0EA5E9, #22D3EE); pointer-events: none; }
+  .track--live::after { content: ''; position: absolute; inset-block-start: -1.5px; inset-inline: 26px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); pointer-events: none; }
   /* Specialty icons (scripts/icons, Health Icons CC0): a tinted tile on the
      card, a small glyph on the hero chip. Decorative: the name is beside them. */
   .track-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .track-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
-                color: #67E8F9; background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.28); }
+                color: var(--mx-ink-accent-text-1); background: var(--mx-ink-tint-22); border: 1px solid var(--mx-ink-tint-23); }
   .track-icon-svg { width: 34px; height: 34px; }
-  .track--live .track-icon { color: #5EEAD4; background: rgba(94,234,212,.09); border-color: rgba(94,234,212,.4); }
+  .track--live .track-icon { color: var(--mx-ink-ok-text-4); background: var(--mx-ink-tint-24); border-color: var(--mx-ink-tint-19); }
   .hero-track-icon { width: 20px; height: 20px; flex-shrink: 0; margin-inline-start: -4px; }
   /* Specialty icon motion and pack label.
      Entrance (once, with the card reveal): the tile rises out of a light blur
@@ -563,8 +564,8 @@
   .track-icon::after, .hero-track::after {
     content: attr(data-pack); position: absolute; inset-inline-start: 0; bottom: calc(100% + 8px); z-index: 3;
     white-space: nowrap; pointer-events: none; font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0;
-    color: #E2F4FD; background: #0B2545; border: 1px solid rgba(34,211,238,.45); border-radius: 8px; padding: 7px 10px;
-    box-shadow: 0 8px 24px rgba(2,8,20,.5);
+    color: var(--mx-ink-text-1); background: var(--mx-ink-surface-5); border: 1px solid var(--mx-ink-tint-21); border-radius: 8px; padding: 7px 10px;
+    box-shadow: 0 8px 24px var(--mx-ink-shadow-1);
     opacity: 0; translate: 0 4px; scale: .97; transform-origin: 0 100%;
     transition: opacity .12s ease-out, translate .12s ease-out, scale .12s ease-out; }
   [dir="rtl"] .track-icon::after, [dir="rtl"] .hero-track::after { transform-origin: 100% 100%; }
@@ -587,12 +588,12 @@
     .track-icon::after, .hero-track::after { translate: none; scale: none; }
   }
   .track-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .track-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1; color: #7DA2C4; border: 1px solid #1E4A6E; border-radius: 100px; padding: 6px 12px; }
-  .track-pill--live { color: #5EEAD4; border-color: rgba(94,234,212,.4); background: rgba(94,234,212,.07); }
-  .track-name { margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 26px; font-weight: 700; line-height: 1.2; color: #F1F7FC; }
-  .track-stage { font-size: 14px; font-weight: 600; color: #7DA2C4; }
-  .track-blurb { margin: 0; font-size: 15px; line-height: 1.7; color: #9CC3DF; max-width: 46ch; }
-  .track--live .track-blurb { color: #B8D4EA; }
+  .track-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1; color: var(--mx-ink-text-faint-1); border: 1px solid var(--mx-ink-border-1); border-radius: 100px; padding: 6px 12px; }
+  .track-pill--live { color: var(--mx-ink-ok-text-4); border-color: var(--mx-ink-tint-19); background: var(--mx-ink-tint-4); }
+  .track-name { margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-2); }
+  .track-stage { font-size: 14px; font-weight: 600; color: var(--mx-ink-text-faint-1); }
+  .track-blurb { margin: 0; font-size: 15px; line-height: 1.7; color: var(--mx-ink-text-muted-4); max-width: 46ch; }
+  .track--live .track-blurb { color: var(--mx-ink-text-muted-1); }
   /* The whole card is the link's hit area: one tab stop per card. Stretched
      with ::before on the plain <a>, never on .btn-action, which already owns
      ::after (its hover fade) and clips with overflow: hidden. */
@@ -604,14 +605,14 @@
   @supports selector(:has(a)) { .track-link:focus-visible { outline: none; } }
   .track:has(.track-link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .track-btn { display: inline-block; border-radius: 12px; padding: 13px 28px; font-size: 16px; font-weight: 700; }
-  .track-soon-btn { display: inline-flex; align-items: center; gap: 8px; color: #7DD3FC; font-size: 15px; font-weight: 600; border: 1.5px solid #1E4A6E; border-radius: 12px; padding: 10px 16px; }
+  .track-soon-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--mx-ink-accent-text-3); font-size: 15px; font-weight: 600; border: 1.5px solid var(--mx-ink-border-control-1); border-radius: 12px; padding: 10px 16px; }
   .track-arrow { transition: transform .2s var(--ease); }
   [dir="rtl"] .track-arrow { transform: scaleX(-1); }
   @media (hover: hover) and (pointer: fine) {
-    .track:hover { translate: 0 -2px; border-color: rgba(34,211,238,.45); }
-    .track--live:hover { border-color: rgba(34,211,238,.7); box-shadow: 0 28px 70px rgba(2,8,20,.6); }
+    .track:hover { translate: 0 -2px; border-color: var(--mx-ink-tint-21); }
+    .track--live:hover { border-color: var(--mx-ink-tint-25); box-shadow: 0 28px 70px var(--mx-ink-shadow-3); }
     .track:hover .btn-action::after { opacity: 1; }
-    .track:hover .track-soon-btn { border-color: #22D3EE; color: #E2F4FD; }
+    .track:hover .track-soon-btn { border-color: var(--mx-ink-accent-fill-1); color: var(--mx-ink-text-1); }
     .track:hover .track-arrow { transform: translateX(3px); }
     [dir="rtl"] .track:hover .track-arrow { transform: scaleX(-1) translateX(3px); }
   }
@@ -621,16 +622,16 @@
      marks a card; the hover lift rides on `translate`, which composes with it. */
   .rv-on .track.rv-card { transition: opacity .9s var(--ease), transform 1.1s var(--ease), filter .9s var(--ease), translate .25s var(--ease), border-color .2s ease, box-shadow .25s var(--ease); transition-delay: var(--d, 0ms); }
   /* Clock = "coming soon" on phones, where the words are screen-reader only. */
-  .hero-track-clock { display: none; flex-shrink: 0; color: #7DA2C4; }
+  .hero-track-clock { display: none; flex-shrink: 0; color: var(--mx-ink-text-faint-4); }
   /* A chip jump lands on its card: mark which one, since several look alike. */
-  .track:target { border-color: #22D3EE; box-shadow: 0 0 0 3px rgba(34,211,238,.3), 0 24px 60px rgba(2,8,20,.55); }
-  .track--live:target { border-color: #67E8F9; }
-  .tracks-more { margin: 28px 0 0; font-size: 15px; color: #9CC3DF; }
+  .track:target { border-color: var(--mx-ink-accent-fill-1); box-shadow: 0 0 0 3px var(--mx-ink-tint-26), 0 24px 60px var(--mx-ink-shadow-2); }
+  .track--live:target { border-color: var(--mx-ink-accent-fill-2); }
+  .tracks-more { margin: 28px 0 0; font-size: 15px; color: var(--mx-ink-text-muted-4); }
   .tracks-more a, .pilot-tracks a { text-decoration: underline; text-underline-offset: 3px; }
-  .tracks-more a { color: #7DD3FC; }
-  .tracks-more a:hover { color: #22D3EE; }
-  .pilot-tracks { margin: 0; font-size: 15px; line-height: 1.6; color: #475569; }
-  .pilot-tracks a { color: #0E7490; font-weight: 600; white-space: nowrap; }
+  .tracks-more a { color: var(--mx-ink-accent-text-3); }
+  .tracks-more a:hover { color: var(--mx-ink-accent-text-5); }
+  .pilot-tracks { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mx-paper-text-muted-2); }
+  .pilot-tracks a { color: var(--mx-paper-accent-text-1); font-weight: 600; white-space: nowrap; }
   /* Last-row soon cards widened by scripts/render-tracks.mjs (fillSpans) so
      the 4-column grid ends without empty cells; the narrower grids reset them. */
   .track--span2 { grid-column: span 2; }
@@ -679,9 +680,9 @@
 
   /* Off-screen until focused, so the first Tab press offers a way past the nav
      instead of walking the whole menu. Targets the <main> below. */
-  .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: #04101E; color: #fff;
+  .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: var(--mx-ink-bg-6); color: var(--mx-ink-text-3);
           padding: 12px 20px; border-radius: 0 0 10px 10px; font-size: 15px; font-weight: 600; text-decoration: none; }
-  .skip:focus { inset-inline-start: 0; color: #fff; }
+  .skip:focus { inset-inline-start: 0; color: var(--mx-ink-text-3); }
 
   /* ── Motion ──────────────────────────────────────────────────────────────
      One curve for the whole site (the family medicine page uses the same).
@@ -763,9 +764,9 @@
   /* Reading progress under the nav, driven by the scroll itself. */
   @supports (animation-timeline: scroll()) {
     .motion nav::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; pointer-events: none;
-                         background: linear-gradient(270deg, #38BDF8, #22D3EE); transform-origin: 100% 50%; transform: scaleX(0);
+                         background: linear-gradient(270deg, var(--mx-fixed-accent-fill-11), var(--mx-fixed-accent-fill-2)); transform-origin: 100% 50%; transform: scaleX(0);
                          animation: hp-progress linear both; animation-timeline: scroll(root); }
-    .motion:not([dir="rtl"]) nav::after { transform-origin: 0 50%; background: linear-gradient(90deg, #38BDF8, #22D3EE); }
+    .motion:not([dir="rtl"]) nav::after { transform-origin: 0 50%; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-11), var(--mx-fixed-accent-fill-2)); }
     @keyframes hp-progress { to { transform: scaleX(1); } }
   }
   /* Reduced motion switched on after load, or printing: whatever the script
@@ -782,30 +783,30 @@
     @starting-style { #mobileMenu { transform: none; } }
   }
   /* #ai (connect your AI): outline secondary CTA + stacked mobile buttons */
-  .btn-outline { display:inline-block; border-radius:12px; padding:12.5px 26.5px; font-size:17px; font-weight:600; color:#0E7490; border:1.5px solid #0E7490; background:#fff; transition:background-color .15s ease; }
-  .btn-outline:hover, .btn-outline:focus { color:#0E7490; background:#E6F4F8; }
-  .btn-outline:focus-visible { outline:2px solid #0E7490; outline-offset:3px; }
+  .btn-outline { display:inline-block; border-radius:12px; padding:12.5px 26.5px; font-size:17px; font-weight:600; color:var(--mx-paper-accent-text-1); border:1.5px solid var(--mx-paper-accent-fill-1); background:var(--mx-paper-surface-1); transition:background-color .15s ease; }
+  .btn-outline:hover, .btn-outline:focus { color:var(--mx-paper-accent-text-1); background:var(--mx-paper-tint-6); }
+  .btn-outline:focus-visible { outline:2px solid var(--mx-paper-focus-2); outline-offset:3px; }
   .ai-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   .ai-grid { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap:56px; align-items:center; }
   .ai-points { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
-  .ai-points li { display:flex; gap:12px; align-items:flex-start; font-size:16px; color:#334155; line-height:1.6; }
-  .ai-points li::before { content:''; flex-shrink:0; width:10px; height:10px; margin-top:8px; border-radius:3px; background:linear-gradient(135deg,#0EA5E9,#22D3EE); }
-  .ai-chat { background:#fff; border:1px solid #E2E8F0; border-radius:20px; padding:20px 22px 16px; box-shadow:0 18px 50px rgba(15,23,42,.10); display:flex; flex-direction:column; gap:14px; font-size:15px; }
-  .ai-chat-head { display:flex; align-items:center; gap:8px; padding-bottom:12px; border-bottom:1px solid #F1F5F9; font-size:14px; font-weight:600; color:#0F172A; }
-  .ai-chat-head small { font-weight:400; color:#64748B; font-size:13px; }
-  .ai-msg { line-height:1.65; color:#1E293B; }
-  .ai-msg.me { align-self:flex-end; max-width:80%; background:#F1F5F9; border-radius:18px; padding:9px 15px; }
+  .ai-points li { display:flex; gap:12px; align-items:flex-start; font-size:16px; color:var(--mx-paper-text-muted-1); line-height:1.6; }
+  .ai-points li::before { content:''; flex-shrink:0; width:10px; height:10px; margin-top:8px; border-radius:3px; background:linear-gradient(135deg,var(--mx-fixed-accent-fill-1),var(--mx-fixed-accent-fill-2)); }
+  .ai-chat { background:var(--mx-paper-surface-1); border:1px solid var(--mx-paper-border-1); border-radius:20px; padding:20px 22px 16px; box-shadow:0 18px 50px var(--mx-paper-shadow-2); display:flex; flex-direction:column; gap:14px; font-size:15px; }
+  .ai-chat-head { display:flex; align-items:center; gap:8px; padding-bottom:12px; border-bottom:1px solid var(--mx-paper-border-4); font-size:14px; font-weight:600; color:var(--mx-paper-text-1); }
+  .ai-chat-head small { font-weight:400; color:var(--mx-paper-text-faint-1); font-size:13px; }
+  .ai-msg { line-height:1.65; color:var(--mx-paper-text-2); }
+  .ai-msg.me { align-self:flex-end; max-width:80%; background:var(--mx-paper-surface-4); border-radius:18px; padding:9px 15px; }
   .ai-msg.bot { align-self:stretch; }
   .ai-msg ol { margin:8px 0 0; padding-inline-start:22px; display:flex; flex-direction:column; gap:2px; }
-  .ai-tool { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:13px; color:#64748B; margin-bottom:-6px; }
-  .ai-tool::before { content:''; width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,#0EA5E9,#22D3EE); }
+  .ai-tool { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--mx-paper-text-faint-1); margin-bottom:-6px; }
+  .ai-tool::before { content:''; width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,var(--mx-fixed-accent-fill-1),var(--mx-fixed-accent-fill-2)); }
   .ai-tool::after { content:'›'; font-size:15px; line-height:1; }
-  .ai-ok { color:#0F766E; font-weight:700; }
-  .ai-compose { margin-top:4px; display:flex; align-items:center; gap:10px; border:1px solid #E2E8F0; border-radius:16px; padding:9px 12px; color:#64748B; font-size:14px; }
-  .ai-compose span:first-child { font-size:20px; line-height:1; color:#64748B; }
+  .ai-ok { color:var(--mx-paper-ok-text-1); font-weight:700; }
+  .ai-compose { margin-top:4px; display:flex; align-items:center; gap:10px; border:1px solid var(--mx-paper-border-1); border-radius:16px; padding:9px 12px; color:var(--mx-paper-text-faint-1); font-size:14px; }
+  .ai-compose span:first-child { font-size:20px; line-height:1; color:var(--mx-paper-text-faint-1); }
   .ai-compose span:nth-child(2) { flex:1; }
-  .ai-compose i { width:30px; height:30px; border-radius:50%; background:#0F172A; display:inline-flex; align-items:center; justify-content:center; }
-  .ai-cap { margin:10px 0 0; font-size:13px; color:#475569; text-align:center; }
+  .ai-compose i { width:30px; height:30px; border-radius:50%; background:var(--mx-paper-text-3); display:inline-flex; align-items:center; justify-content:center; }
+  .ai-cap { margin:10px 0 0; font-size:13px; color:var(--mx-paper-text-muted-2); text-align:center; }
   /* Sample chat: the conversation plays out in order once the section is seen.
      Every message keeps its space from the start (opacity and translate only),
      so nothing around it moves. The tool chip pulses while the tool "works". */
@@ -817,69 +818,69 @@
   @media (max-width: 480px) { #ai .ai-ctas > a, #ai .ai-ctas > div { flex:1 1 100%; text-align:center; } #ai .ai-ctas > div > a { display:block; } }
   /* #faq: native <details>, so it opens with keyboard and screen readers and
      without script. Each row is a 56px+ tap target; the chevron turns on open. */
-  .faq { background: #fff; border-bottom: 1px solid #E2E8F0; padding: 96px 32px; }
+  .faq { background: var(--mx-paper-bg-alt-2); border-bottom: 1px solid var(--mx-paper-border-1); padding: 96px 32px; }
   .faq-wrap { max-width: 820px; margin: 0 auto; }
-  .faq h2 { margin: 0 0 40px; font-size: 40px; font-weight: 700; color: #0F172A; line-height: 1.2; text-align: center; text-wrap: balance; }
-  .faq-list { border-top: 1px solid #E2E8F0; }
-  .faq-item { border-bottom: 1px solid #E2E8F0; }
+  .faq h2 { margin: 0 0 40px; font-size: 40px; font-weight: 700; color: var(--mx-paper-text-1); line-height: 1.2; text-align: center; text-wrap: balance; }
+  .faq-list { border-top: 1px solid var(--mx-paper-border-1); }
+  .faq-item { border-bottom: 1px solid var(--mx-paper-border-1); }
   .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-                      box-sizing: border-box; min-height: 56px; padding: 18px 4px; font-size: 19px; font-weight: 600; line-height: 1.45; color: #0F172A;
+                      box-sizing: border-box; min-height: 56px; padding: 18px 4px; font-size: 19px; font-weight: 600; line-height: 1.45; color: var(--mx-paper-text-1);
                       border-radius: 8px; transition: color .15s ease; }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:hover { color: #0E7490; }
-  .faq-item summary:focus-visible { outline: 2px solid #0E7490; outline-offset: 2px; }
-  .faq-item summary svg { flex-shrink: 0; color: #0E7490; transition: transform .25s cubic-bezier(.22,.8,.25,1); }
+  .faq-item summary:hover { color: var(--mx-paper-accent-text-1); }
+  .faq-item summary:focus-visible { outline: 2px solid var(--mx-paper-focus-2); outline-offset: 2px; }
+  .faq-item summary svg { flex-shrink: 0; color: var(--mx-paper-accent-text-1); transition: transform .25s cubic-bezier(.22,.8,.25,1); }
   .faq-item[open] summary svg { transform: rotate(180deg); }
   .faq-a { padding: 0 4px 22px; }
-  .faq-a p { margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.75; color: #475569; }
-  .faq-a a { color: #0E7490; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .faq-a a:hover { color: #155E75; }
+  .faq-a p { margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.75; color: var(--mx-paper-text-muted-2); }
+  .faq-a a { color: var(--mx-paper-accent-text-1); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .faq-a a:hover { color: var(--mx-paper-accent-text-3); }
   @media (max-width: 600px) { .faq-item summary { font-size: 17px; padding: 16px 2px; } .faq-a p { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { .faq-item summary svg { transition: none; } }
 
   /* ===== Team section ===== */
-  .team-sec { position: relative; overflow: hidden; background: linear-gradient(180deg, #061225 0%, #091D3A 100%); padding: 96px 32px; border-top: 1px solid rgba(34,211,238,.14); }
-  .team-sec::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 42% at 50% 0%, rgba(34,211,238,.14), transparent 70%); }
+  .team-sec { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--mx-ink-bg-7) 0%, var(--mx-ink-bg-alt-2) 100%); padding: 96px 32px; border-top: 1px solid var(--mx-ink-tint-27); }
+  .team-sec::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 42% at 50% 0%, var(--mx-ink-tint-28), transparent 70%); }
   .team-wrap { position: relative; max-width: 1180px; margin-inline: auto; }
   .team-head { text-align: center; max-width: 680px; margin-inline: auto; margin-block-end: 52px; }
-  .team-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.28); color: #67E8F9; font-size: 13px; font-weight: 600; margin-block-end: 16px; }
-  .team-head h2 { margin: 0 0 14px; font-size: 40px; font-weight: 700; color: #F1F5F9; line-height: 1.2; text-wrap: balance; }
-  .team-head p { margin: 0; font-size: 17px; line-height: 1.7; color: #9CC0DC; }
+  .team-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--mx-ink-tint-11); border: 1px solid var(--mx-ink-tint-23); color: var(--mx-ink-accent-text-1); font-size: 13px; font-weight: 600; margin-block-end: 16px; }
+  .team-head h2 { margin: 0 0 14px; font-size: 40px; font-weight: 700; color: var(--mx-ink-text-4); line-height: 1.2; text-wrap: balance; }
+  .team-head p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--mx-ink-text-muted-5); }
   .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
-  .team-card { flex: 1 1 240px; max-width: 274px; min-inline-size: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(11,37,69,.82), rgba(7,22,44,.94)); border: 1px solid #1B3E63; border-radius: 20px; padding: 18px; box-shadow: 0 20px 44px rgba(2,8,20,.42); transition: transform .2s ease, border-color .2s ease; }
-  .team-card:hover { transform: translateY(-3px); border-color: rgba(34,211,238,.45); }
-  .team-avatar { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: #0B2545; border: 1px solid rgba(34,211,238,.22); margin-block-end: 16px; }
-  .team-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.24); color: #67E8F9; font-size: 12px; font-weight: 600; margin-block-end: 10px; }
+  .team-card { flex: 1 1 240px; max-width: 274px; min-inline-size: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--mx-ink-surface-7), var(--mx-ink-surface-8)); border: 1px solid var(--mx-ink-border-6); border-radius: 20px; padding: 18px; box-shadow: 0 20px 44px var(--mx-ink-shadow-4); transition: transform .2s ease, border-color .2s ease; }
+  .team-card:hover { transform: translateY(-3px); border-color: var(--mx-ink-tint-21); }
+  .team-avatar { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: var(--mx-ink-surface-5); border: 1px solid var(--mx-ink-tint-29); margin-block-end: 16px; }
+  .team-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--mx-ink-tint-30); border: 1px solid var(--mx-ink-tint-31); color: var(--mx-ink-accent-text-1); font-size: 12px; font-weight: 600; margin-block-end: 10px; }
   .team-badge svg { flex-shrink: 0; }
-  .team-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; color: #F1F5F9; line-height: 1.3; }
-  .team-role { margin: 0; font-size: 14px; line-height: 1.55; color: #9CC0DC; }
+  .team-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; color: var(--mx-ink-text-4); line-height: 1.3; }
+  .team-role { margin: 0; font-size: 14px; line-height: 1.55; color: var(--mx-ink-text-muted-5); }
   @media (max-width: 600px) { .team-card { max-width: 100%; flex-basis: 100%; } .team-head { margin-block-end: 36px; } }
   @media (prefers-reduced-motion: reduce) { .team-card { transition: none; } .team-card:hover { transform: none; } }
 
   /* ===== Contact section ===== */
-  .contact-sec { position: relative; background: linear-gradient(180deg, #091D3A 0%, #061225 100%); padding: 88px 32px; border-top: 1px solid rgba(34,211,238,.14); }
+  .contact-sec { position: relative; background: linear-gradient(180deg, var(--mx-ink-bg-alt-3) 0%, var(--mx-ink-bg-8) 100%); padding: 88px 32px; border-top: 1px solid var(--mx-ink-tint-27); }
   .contact-wrap { max-width: 1060px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 44px; align-items: center; }
-  .contact-eyebrow { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.26); color: #67E8F9; font-size: 13px; font-weight: 600; margin-block-end: 16px; }
-  .contact-copy h2 { margin: 0 0 14px; font-size: 38px; font-weight: 700; color: #F1F5F9; line-height: 1.2; text-wrap: balance; }
-  .contact-copy p { margin: 0 0 24px; font-size: 16.5px; line-height: 1.7; color: #9CC0DC; max-width: 44ch; }
-  .contact-direct { display: inline-flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(11,37,69,.78); border: 1px solid #1E4A6E; }
-  .contact-mail { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 14.5px; font-weight: 600; color: #67E8F9; text-decoration: none; padding-inline: 6px; direction: ltr; }
+  .contact-eyebrow { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; background: var(--mx-ink-tint-11); border: 1px solid var(--mx-ink-tint-32); color: var(--mx-ink-accent-text-1); font-size: 13px; font-weight: 600; margin-block-end: 16px; }
+  .contact-copy h2 { margin: 0 0 14px; font-size: 38px; font-weight: 700; color: var(--mx-ink-text-4); line-height: 1.2; text-wrap: balance; }
+  .contact-copy p { margin: 0 0 24px; font-size: 16.5px; line-height: 1.7; color: var(--mx-ink-text-muted-5); max-width: 44ch; }
+  .contact-direct { display: inline-flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--mx-ink-surface-9); border: 1px solid var(--mx-ink-border-1); }
+  .contact-mail { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 14.5px; font-weight: 600; color: var(--mx-ink-accent-text-1); text-decoration: none; padding-inline: 6px; direction: ltr; }
   .contact-phone { margin-block-start: 10px; margin-inline-start: 8px; }
-  .contact-mail:hover { color: #A5F3FC; text-decoration: underline; text-underline-offset: 3px; }
-  .contact-copy-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(34,211,238,.28); background: rgba(34,211,238,.09); color: #E2F4FD; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
-  .contact-copy-btn:hover { background: rgba(34,211,238,.18); border-color: rgba(34,211,238,.5); }
-  .contact-card { position: relative; background: linear-gradient(180deg, rgba(11,37,69,.86), rgba(7,22,44,.95)); border: 1px solid #1B3E63; border-radius: 20px; padding: 28px; box-shadow: 0 24px 52px rgba(2,8,20,.45); }
-  .contact-card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline: 28px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #0EA5E9, #22D3EE); }
+  .contact-mail:hover { color: var(--mx-ink-accent-text-2); text-decoration: underline; text-underline-offset: 3px; }
+  .contact-copy-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--mx-ink-tint-23); background: var(--mx-ink-tint-33); color: var(--mx-ink-text-1); font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+  .contact-copy-btn:hover { background: var(--mx-ink-tint-34); border-color: var(--mx-ink-tint-35); }
+  .contact-card { position: relative; background: linear-gradient(180deg, var(--mx-ink-surface-10), var(--mx-ink-surface-11)); border: 1px solid var(--mx-ink-border-6); border-radius: 20px; padding: 28px; box-shadow: 0 24px 52px var(--mx-ink-shadow-5); }
+  .contact-card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline: 28px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); }
   .contact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .contact-field { display: flex; flex-direction: column; gap: 6px; margin-block-end: 16px; }
-  .contact-field label { font-size: 13.5px; font-weight: 600; color: #CBD5E1; }
-  .contact-field input, .contact-field textarea { font: inherit; font-size: max(1rem, 1em); line-height: 1.5; color: #F1F5F9; background: rgba(6,18,37,.78); border: 1.5px solid #1E4A6E; border-radius: 12px; padding: 10px 14px; min-height: 46px; box-sizing: border-box; inline-size: 100%; transition: border-color .15s ease, background .15s ease; }
+  .contact-field label { font-size: 13.5px; font-weight: 600; color: var(--mx-ink-text-muted-6); }
+  .contact-field input, .contact-field textarea { font: inherit; font-size: max(1rem, 1em); line-height: 1.5; color: var(--mx-ink-text-4); background: var(--mx-ink-bg-9); border: 1.5px solid var(--mx-ink-border-control-1); border-radius: 12px; padding: 10px 14px; min-height: 46px; box-sizing: border-box; inline-size: 100%; transition: border-color .15s ease, background .15s ease; }
   .contact-field textarea { min-height: 108px; resize: vertical; }
-  .contact-field input:focus, .contact-field textarea:focus { background: #061225; border-color: #22D3EE; outline: none; }
-  .contact-field input:user-invalid, .contact-field textarea:user-invalid { border-color: #F87171; }
+  .contact-field input:focus, .contact-field textarea:focus { background: var(--mx-ink-bg-10); border-color: var(--mx-ink-focus-1); outline: none; }
+  .contact-field input:user-invalid, .contact-field textarea:user-invalid { border-color: var(--mx-ink-bad-text-1); }
   .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-block-start: 4px; }
   .contact-submit { min-height: 46px; padding: 11px 26px; border: none; border-radius: 12px; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
-  .contact-status { margin: 0; font-size: 13.5px; color: #67E8F9; font-weight: 500; }
+  .contact-status { margin: 0; font-size: 13.5px; color: var(--mx-ink-accent-text-1); font-weight: 500; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 860px) { .contact-wrap { grid-template-columns: 1fr; gap: 28px; } }
   @media (max-width: 600px) { .contact-row { grid-template-columns: 1fr; gap: 0; } .contact-card { padding: 22px 18px; } }
@@ -898,20 +899,20 @@
 
 <a class="skip" href="#main">דילוג לתוכן העמוד</a>
 
-<div dir="rtl" style="background: #F0F6FA; min-height: 100vh;">
+<div dir="rtl" style="background: var(--mx-paper-bg-2); min-height: 100vh;">
 
   <!-- NAV -->
-  <nav style="position: sticky; top: 0; z-index: 50; background: rgba(6,18,37,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(34,211,238,.15);">
+  <nav style="position: sticky; top: 0; z-index: 50; background: var(--mx-ink-veil-8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--mx-ink-tint-36);">
     <div data-mq-nav style="max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between;">
       <div data-mq-logo style="display: flex; align-items: center; gap: 12px;">
         <svg width="36" height="36" viewBox="0 0 96 96" fill="none">
-          <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
-          <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="3"></rect>
-          <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="6" stroke-linecap="round" fill="none"></path>
-          <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"></path>
-          <circle cx="48" cy="48" r="9" fill="#22D3EE"></circle>
+          <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+          <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+          <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+          <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+          <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
         </svg>
-        <span data-mq-logo-text style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 21px; color: #22D3EE;">.ai</span></span>
+        <span data-mq-logo-text style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 21px; font-weight: 700; color: var(--mx-ink-text-3); letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 21px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
       </div>
       <div data-mq-navright style="display: flex; align-items: center; gap: 26px;">
         <a data-mq-hide class="nav-link" href="#tracks">התמחויות</a>
@@ -922,14 +923,14 @@
         <a data-mq-hide class="nav-link" href="#compare">השוואה</a>
         <a data-mq-hide class="nav-link" href="#team">הצוות</a>
         <a data-mq-hide class="nav-link" href="#contact">צור קשר</a>
-        <a data-mq-lang href="/en" style="color: #7DD3FC; font-size: 14px; font-weight: 600; border: 1px solid #1E4A6E; border-radius: 8px; padding: 7px 14px; direction: ltr;">EN</a>
+        <a data-mq-lang href="/en" style="color: var(--mx-ink-accent-text-3); font-size: 14px; font-weight: 600; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; padding: 7px 14px; direction: ltr;">EN</a>
         <a data-mq-cta class="btn-action btn-action-md" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-cta="nav" style="border-radius: 10px; padding: 10px 22px; font-size: 15px; font-weight: 700;">התחילו ללמוד</a>
-        <button data-mq-burger onclick="toggleMenu()" aria-label="תפריט" aria-expanded="false" aria-controls="mobileMenu" style="background: transparent; border: 1px solid #1E4A6E; border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5 H 17 M 3 10 H 17 M 3 15 H 17" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"></path></svg>
+        <button data-mq-burger onclick="toggleMenu()" aria-label="תפריט" aria-expanded="false" aria-controls="mobileMenu" style="background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5 H 17 M 3 10 H 17 M 3 15 H 17" stroke="#7DD3FC" data-mx-stroke="mx-ink-accent-text-8" stroke-width="2" stroke-linecap="round"></path></svg>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" style="display: none; background: rgba(6,18,37,.98); border-bottom: 1px solid rgba(34,211,238,.15); flex-direction: column; padding: 12px 24px 20px; gap: 4px;">
+    <div id="mobileMenu" style="display: none; background: var(--mx-ink-veil-9); border-bottom: 1px solid var(--mx-ink-tint-36); flex-direction: column; padding: 12px 24px 20px; gap: 4px;">
       <a class="m-link" href="#tracks" onclick="closeMenu()">התמחויות</a>
       <a class="m-link" href="/academy">Academy</a>
       <a class="m-link" href="#science" onclick="closeMenu()">מדע הלמידה</a>
@@ -944,7 +945,7 @@
   <main id="main">
 
   <!-- HERO -->
-  <header data-mq-hero style="background: linear-gradient(165deg, #061225 0%, #0A1F3D 85%, #0C2A4E 100%); padding: 88px 32px 100px; position: relative; overflow: hidden;">
+  <header data-mq-hero style="background: linear-gradient(165deg, var(--mx-ink-bg-11) 0%, var(--mx-ink-bg-alt-4) 85%, var(--mx-ink-bg-alt-5) 100%); padding: 88px 32px 100px; position: relative; overflow: hidden;">
     <div class="hero-bg">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="/hero-mobile.webm" type="video/webm" media="(max-width: 600px) and (orientation: portrait)">
@@ -963,19 +964,19 @@
     <!-- The X mark: on phones only, and only when the video is not playing
          (autoplay blocked, Low Power Mode, reduced motion). See .hero-mark. -->
     <svg class="hero-mark" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-      <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
-      <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+      <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+      <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
     </svg>
     <!-- flex-start, not center: the demo card grows as it is answered, and a
          centred row would push the headline down with it. -->
     <div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: flex; gap: 64px; align-items: flex-start; flex-wrap: wrap;">
       <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 26px;">
-        <span data-mq-eyebrow style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.3); color: #67E8F9; border-radius: 100px; padding: 7px 18px; font-size: 14px; font-weight: 600;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22D3EE; display: inline-block;"></span> למידה מבוססת-מדע · בעזרת AI</span>
-        <h1 data-mq-hero-title style="margin: 0; font-size: 54px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -0.01em;"><span class="hero-stage">הכנה לשלב א׳<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">:</span></span>הבחינה לא השתנתה.<br><span style="background: linear-gradient(90deg, #38BDF8, #22D3EE); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">הדרך להתכונן אליה, כן.</span></h1>
-        <p data-mq-hero-sub style="margin: 0; font-size: 20px; color: #B8D4EA; line-height: 1.65; max-width: 540px;">פתרון בחינות עבר מראה מה נכון. <span class="hero-sub-why">כאן גם מבינים למה<span class="hero-sub-more">: כל הסבר מגובה בציטוט מהמקור, מורה AI סוקרטי מכוון אתכם, ומה שפספסתם חוזר לשינון ממוקד</span>.</span></p>
+        <span data-mq-eyebrow style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--mx-ink-tint-22); border: 1px solid var(--mx-ink-tint-37); color: var(--mx-ink-accent-text-4); border-radius: 100px; padding: 7px 18px; font-size: 14px; font-weight: 600;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--mx-ink-accent-fill-3); display: inline-block;"></span> למידה מבוססת-מדע · בעזרת AI</span>
+        <h1 data-mq-hero-title style="margin: 0; font-size: 54px; font-weight: 700; color: var(--mx-ink-text-3); line-height: 1.15; letter-spacing: -0.01em;"><span class="hero-stage">הכנה לשלב א׳<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">:</span></span>הבחינה לא השתנתה.<br><span style="background: linear-gradient(90deg, var(--mx-ink-accent-text-9), var(--mx-ink-accent-text-10)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">הדרך להתכונן אליה, כן.</span></h1>
+        <p data-mq-hero-sub style="margin: 0; font-size: 20px; color: var(--mx-ink-text-muted-1); line-height: 1.65; max-width: 540px;">פתרון בחינות עבר מראה מה נכון. <span class="hero-sub-why">כאן גם מבינים למה<span class="hero-sub-more">: כל הסבר מגובה בציטוט מהמקור, מורה AI סוקרטי מכוון אתכם, ומה שפספסתם חוזר לשינון ממוקד</span>.</span></p>
         <div data-mq-hero-actions style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
           <a class="btn-action btn-action-lg" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-cta="hero" style="border-radius: 12px; padding: 16px 34px; font-size: 18px; font-weight: 700;">התחילו ללמוד — חינם</a>
-          <a href="#how" data-mq-secondary style="color: #7DD3FC; border: 1.5px solid #1E4A6E; border-radius: 12px; padding: 15px 34px; font-size: 18px; font-weight: 600;">איך זה עובד</a>
+          <a href="#how" data-mq-secondary style="color: var(--mx-ink-accent-text-11); border: 1.5px solid var(--mx-ink-border-control-1); border-radius: 12px; padding: 15px 34px; font-size: 18px; font-weight: 600;">איך זה עובד</a>
         </div>
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
@@ -1000,13 +1001,13 @@
            line for the option they picked, and may send one message to the live
            tutor behind /api/tutor. Wired up at the bottom of the page. -->
       <div style="flex: 1 1 420px; max-width: 520px;">
-        <div class="qcard" data-mq-demo style="background: #0B2545; border: 1px solid #1E4A6E; border-radius: 20px; padding: 26px; box-shadow: 0 30px 80px rgba(2,8,20,.6); display: flex; flex-direction: column; gap: 16px;">
+        <div class="qcard" data-mq-demo style="background: var(--mx-ink-surface-5); border: 1px solid var(--mx-ink-border-1); border-radius: 20px; padding: 26px; box-shadow: 0 30px 80px var(--mx-ink-shadow-3); display: flex; flex-direction: column; gap: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; color: #7DA2C4; direction: ltr;" lang="en">Q-1838 · AKI</span>
-            <span style="font-size: 13px; font-weight: 600; color: #5EEAD4;">חזרה מתוזמנת · יום 6</span>
+            <span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; color: var(--mx-ink-text-faint-1); direction: ltr;" lang="en">Q-1838 · AKI</span>
+            <span style="font-size: 13px; font-weight: 600; color: var(--mx-ink-ok-text-4);">חזרה מתוזמנת · יום 6</span>
           </div>
 
-          <div data-mq-demo-q style="font-size: 18px; font-weight: 600; color: #E2F4FD; line-height: 1.6;">בן 67 עם CKD על רקע סוכרת עובר צנתור כלילי. קראטינין לפני הפרוצדורה <span class="ltr-iso">1.5</span> מ״ג/ד״ל, ויומיים אחרי — <span class="ltr-iso">1.77</span> מ״ג/ד״ל. לפי קריטריוני KDIGO, מה נכון?</div>
+          <div data-mq-demo-q style="font-size: 18px; font-weight: 600; color: var(--mx-ink-text-1); line-height: 1.6;">בן 67 עם CKD על רקע סוכרת עובר צנתור כלילי. קראטינין לפני הפרוצדורה <span class="ltr-iso">1.5</span> מ״ג/ד״ל, ויומיים אחרי — <span class="ltr-iso">1.77</span> מ״ג/ד״ל. לפי קריטריוני KDIGO, מה נכון?</div>
 
           <div data-mq-demo-opts style="display: flex; flex-direction: column; gap: 10px;">
             <div class="qopt" role="button" tabindex="0" data-correct="1" data-tutor="בדיוק — על פי הקראטינין. עלייה של 0.27 מ״ג/ד״ל אינה מגיעה לסף המוחלט (0.3), ויחס של 1.18 מהבסיס אינו מגיע ל-1.5. אבל KDIGO מאבחן ומדרג AKI לפי שני פרמטרים — איזה נתון נוסף חסר לנו כדי לשלול AKI בביטחון?" data-review="התשובה הנכונה, על פי הקראטינין: עלייה של 0.27 מ״ג/ד״ל אינה חוצה את סף ה-0.3, ויחס של 1.18 מהבסיס אינו מגיע ל-1.5. תפוקת השתן, פרמטר עצמאי לאבחנה, לא נמסרה במקרה."><span>אינו עומד בקריטריונים ל-AKI</span><span class="mark"></span></div>
@@ -1016,54 +1017,54 @@
           </div>
 
           <div class="qreveal" style="display: flex; flex-direction: column; gap: 16px;">
-            <div class="qhint" style="font-size: 12px; color: #7DA2C4;">בחרו תשובה ←</div>
+            <div class="qhint" style="font-size: 12px; color: var(--mx-ink-text-faint-1);">בחרו תשובה ←</div>
             <!-- Replaces the hint once the verdict is in, so that options which
                  no longer move the ✓ do not read as broken. Kept short enough to
                  hold one line down to a 320px phone. -->
-            <div class="qhint-review" style="font-size: 12px; color: #7DA2C4;">לחצו על תשובה כדי לקרוא את ההסבר</div>
+            <div class="qhint-review" style="font-size: 12px; color: var(--mx-ink-text-faint-1);">לחצו על תשובה כדי לקרוא את ההסבר</div>
 
-            <div class="qtutor" aria-live="polite" style="background: rgba(124,92,255,.09); border: 1px solid rgba(124,92,255,.28); border-radius: 12px; padding: 14px 16px; gap: 12px; align-items: flex-start;">
-              <img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async" style="flex-shrink: 0; box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(124,92,255,.4);">
-              <div style="font-size: 14px; color: #9CC3DF; line-height: 1.6;"><span style="color: #C9BCFF; font-weight: 600;">המורה:</span> <span class="t-msg"></span><span class="ltr-iso" lang="en" style="display: block; margin-top: 6px; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: #7DA2C4;">[KDIGO staging]</span></div>
+            <div class="qtutor" aria-live="polite" style="background: var(--mx-ink-tint-38); border: 1px solid var(--mx-ink-tint-39); border-radius: 12px; padding: 14px 16px; gap: 12px; align-items: flex-start;">
+              <img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async" style="flex-shrink: 0; box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--mx-ink-tint-40);">
+              <div style="font-size: 14px; color: var(--mx-ink-text-muted-4); line-height: 1.6;"><span style="color: var(--mx-ink-ai-text-5); font-weight: 600;">המורה:</span> <span class="t-msg"></span><span class="ltr-iso" lang="en" style="display: block; margin-top: 6px; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: var(--mx-ink-text-faint-1);">[KDIGO staging]</span></div>
             </div>
 
             <div class="qchat" style="flex-direction: column; gap: 10px;">
               <div class="qthread" aria-live="polite" style="display: flex; flex-direction: column; gap: 10px;"></div>
               <div class="qreplies" style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center;">
-                <span style="font-size: 12px; color: #7DA2C4;">תשובתכם:</span>
+                <span style="font-size: 12px; color: var(--mx-ink-text-faint-1);">תשובתכם:</span>
                 <div class="qreply" role="button" tabindex="0">תפוקת שתן</div>
                 <div class="qreply" role="button" tabindex="0">רמת אוריאה בדם</div>
                 <div class="qreply" role="button" tabindex="0">eGFR מחושב</div>
               </div>
-              <div class="qinput-row" style="display: flex; align-items: center; gap: 8px; background: #08203D; border: 1px solid #1E4A6E; border-radius: 12px; padding: 8px 13px;">
-                <input class="qchat-input" aria-label="השיבו למורה" placeholder="השיבו למורה, או שאלו כל דבר על המקרה…" maxlength="240" style="flex: 1; background: transparent; border: none; color: #E2F4FD; font-family: inherit; font-size: 14px;">
-                <div class="qsend" role="button" tabindex="0" aria-label="שליחה" style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #0EA5E9, #22D3EE);">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="transform: scaleX(-1);"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="#04263C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="qinput-row" style="display: flex; align-items: center; gap: 8px; background: var(--mx-ink-surface-12); border: 1px solid var(--mx-ink-border-control-1); border-radius: 12px; padding: 8px 13px;">
+                <input class="qchat-input" aria-label="השיבו למורה" placeholder="השיבו למורה, או שאלו כל דבר על המקרה…" maxlength="240" style="flex: 1; background: transparent; border: none; color: var(--mx-ink-text-1); font-family: inherit; font-size: 14px;">
+                <div class="qsend" role="button" tabindex="0" aria-label="שליחה" style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2));">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="transform: scaleX(-1);"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="#04263C" data-mx-stroke="mx-fixed-on-accent-3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </div>
               </div>
             </div>
 
-            <div class="qexp-btn" role="button" tabindex="0" aria-expanded="false" style="align-self: flex-start; align-items: center; gap: 8px; cursor: pointer; color: #7DD3FC; font-size: 14px; font-weight: 600; border: 1px solid #1E4A6E; border-radius: 10px; padding: 9px 14px;">
+            <div class="qexp-btn" role="button" tabindex="0" aria-expanded="false" style="align-self: flex-start; align-items: center; gap: 8px; cursor: pointer; color: var(--mx-ink-accent-text-3); font-size: 14px; font-weight: 600; border: 1px solid var(--mx-ink-border-control-1); border-radius: 10px; padding: 9px 14px;">
               <span>הרחיבו את ההסבר · דרגות AKI</span>
-              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" style="transition: transform .18s ease;"><path d="M2 4.5 L6 8.5 L10 4.5" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" style="transition: transform .18s ease;"><path d="M2 4.5 L6 8.5 L10 4.5" stroke="#7DD3FC" data-mx-stroke="mx-ink-accent-text-8" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
             </div>
           </div>
 
-          <div class="qexp" style="flex-direction: column; gap: 11px; background: rgba(34,211,238,.05); border: 1px solid rgba(34,211,238,.2); border-radius: 12px; padding: 16px;">
-            <div style="font-size: 14px; font-weight: 700; color: #E2F4FD;">דרגות AKI לפי KDIGO (2012)</div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #9CC3DF; line-height: 1.55;">
-              <div><span style="color: #67E8F9; font-weight: 600;">אבחנה:</span> עליית קראטינין ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל תוך <span class="ltr-iso">48</span> שעות, או ≥<span class="ltr-iso">1.5</span>× מהבסיס תוך <span class="ltr-iso">7</span> ימים, או תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6</span> שעות.</div>
-              <div><span style="color: #67E8F9; font-weight: 600;">דרגה 1:</span> ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל או <span class="ltr-iso">1.5–1.9</span>× מהבסיס, <span style="color:#5EEAD4;">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6–12</span> שעות.</div>
-              <div><span style="color: #67E8F9; font-weight: 600;">דרגה 2:</span> <span class="ltr-iso">2.0–2.9</span>× מהבסיס, <span style="color:#5EEAD4;">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">12</span> שעות.</div>
-              <div><span style="color: #67E8F9; font-weight: 600;">דרגה 3:</span> ≥<span class="ltr-iso">3.0</span>× מהבסיס, או קראטינין ≥<span class="ltr-iso">4.0</span> מ״ג/ד״ל, או התחלת דיאליזה, <span style="color:#5EEAD4;">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.3</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">24</span> שעות, או אנוריה ≥<span class="ltr-iso">12</span> שעות.</div>
+          <div class="qexp" style="flex-direction: column; gap: 11px; background: var(--mx-ink-tint-20); border: 1px solid var(--mx-ink-tint-41); border-radius: 12px; padding: 16px;">
+            <div style="font-size: 14px; font-weight: 700; color: var(--mx-ink-text-1);">דרגות AKI לפי KDIGO (2012)</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--mx-ink-text-muted-4); line-height: 1.55;">
+              <div><span style="color: var(--mx-ink-accent-text-1); font-weight: 600;">אבחנה:</span> עליית קראטינין ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל תוך <span class="ltr-iso">48</span> שעות, או ≥<span class="ltr-iso">1.5</span>× מהבסיס תוך <span class="ltr-iso">7</span> ימים, או תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6</span> שעות.</div>
+              <div><span style="color: var(--mx-ink-accent-text-1); font-weight: 600;">דרגה 1:</span> ≥<span class="ltr-iso">0.3</span> מ״ג/ד״ל או <span class="ltr-iso">1.5–1.9</span>× מהבסיס, <span style="color:var(--mx-ink-ok-text-4);">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך <span class="ltr-iso">6–12</span> שעות.</div>
+              <div><span style="color: var(--mx-ink-accent-text-1); font-weight: 600;">דרגה 2:</span> <span class="ltr-iso">2.0–2.9</span>× מהבסיס, <span style="color:var(--mx-ink-ok-text-4);">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.5</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">12</span> שעות.</div>
+              <div><span style="color: var(--mx-ink-accent-text-1); font-weight: 600;">דרגה 3:</span> ≥<span class="ltr-iso">3.0</span>× מהבסיס, או קראטינין ≥<span class="ltr-iso">4.0</span> מ״ג/ד״ל, או התחלת דיאליזה, <span style="color:var(--mx-ink-ok-text-4);">או</span> תפוקת שתן &lt;<span class="ltr-iso">0.3</span> מל/ק״ג/שעה למשך ≥<span class="ltr-iso">24</span> שעות, או אנוריה ≥<span class="ltr-iso">12</span> שעות.</div>
             </div>
-            <div style="border-top: 1px solid rgba(34,211,238,.18); padding-top: 10px; font-size: 13.5px; color: #B8D4EA; line-height: 1.55;"><span style="color: #5EEAD4; font-weight: 600;">במקרה הזה:</span> הפרש של <span class="ltr-iso">0.27</span> מ״ג/ד״ל (מתחת ל-<span class="ltr-iso">0.3</span>) ויחס של <span class="ltr-iso">1.18</span>× (מתחת ל-<span class="ltr-iso">1.5</span>) — שני ספי הקראטינין לא נחצו. תפוקת השתן לא נמסרה, ובלעדיה אי אפשר לשלול AKI בביטחון.</div>
-            <div class="ltr-iso" lang="en" style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: #7DA2C4;">KDIGO CPG for AKI · Section 2.1</div>
+            <div style="border-top: 1px solid var(--mx-ink-tint-42); padding-top: 10px; font-size: 13.5px; color: var(--mx-ink-text-muted-1); line-height: 1.55;"><span style="color: var(--mx-ink-ok-text-4); font-weight: 600;">במקרה הזה:</span> הפרש של <span class="ltr-iso">0.27</span> מ״ג/ד״ל (מתחת ל-<span class="ltr-iso">0.3</span>) ויחס של <span class="ltr-iso">1.18</span>× (מתחת ל-<span class="ltr-iso">1.5</span>) — שני ספי הקראטינין לא נחצו. תפוקת השתן לא נמסרה, ובלעדיה אי אפשר לשלול AKI בביטחון.</div>
+            <div class="ltr-iso" lang="en" style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: var(--mx-ink-text-faint-1);">KDIGO CPG for AKI · Section 2.1</div>
           </div>
 
           <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="flex: 1; height: 6px; background: #153650; border-radius: 3px; overflow: hidden;"><div style="width: 68%; height: 100%; background: linear-gradient(90deg, #0EA5E9, #22D3EE);"></div></div>
-            <span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: #7DA2C4; direction: ltr;">17/25</span>
+            <div style="flex: 1; height: 6px; background: var(--mx-ink-border-4); border-radius: 3px; overflow: hidden;"><div style="width: 68%; height: 100%; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2));"></div></div>
+            <span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 12px; color: var(--mx-ink-text-faint-1); direction: ltr;">17/25</span>
           </div>
         </div>
       </div>
@@ -1147,51 +1148,51 @@
     <div class="sci-bg-scrim"></div>
     <div style="position: relative; max-width: 1200px; margin: 0 auto;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 48px;">
-        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: #fff;">למידה שמבוססת על איך שהמוח באמת עובד</h2>
-        <p style="margin: 0; font-size: 18px; color: #B8D4EA; max-width: 640px; line-height: 1.65;">MeduXa בנויה על תשעה עקרונות למידה מבוססי-ראיות — עם שכבת AI שמסתגלת לכל מתמחה.</p>
+        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-ink-text-3);">למידה שמבוססת על איך שהמוח באמת עובד</h2>
+        <p style="margin: 0; font-size: 18px; color: var(--mx-ink-text-muted-1); max-width: 640px; line-height: 1.65;">MeduXa בנויה על תשעה עקרונות למידה מבוססי-ראיות — עם שכבת AI שמסתגלת לכל מתמחה.</p>
       </div>
       <ul class="sci-grid" role="list">
-        <li class="sci-card" style="--texture:radial-gradient(circle at center, rgba(56,189,248,0.62) 0 1px, transparent 1.7px) 0 0/17px 17px;">
+        <li class="sci-card" style="--texture:radial-gradient(circle at center, var(--mx-ink-tint-43) 0 1px, transparent 1.7px) 0 0/17px 17px;">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-1" aria-label="מקור 1 ברשימת המקורות">[1]</a></div>
           <h3>היזכרות פעילה</h3>
           <p class="sci-desc">הלמידה נבנית משליפה מהזיכרון, לא מקריאה חוזרת. כל סשן מחייב שליפה.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, rgba(56,189,248,0.53) 0 2px, transparent 2px 14px), repeating-linear-gradient(90deg, transparent 0 140px, rgba(34,211,238,0.38) 140px 142px, transparent 142px 190px);">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, var(--mx-ink-tint-44) 0 2px, transparent 2px 14px), repeating-linear-gradient(90deg, transparent 0 140px, var(--mx-ink-tint-45) 140px 142px, transparent 142px 190px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-2" aria-label="מקור 2 ברשימת המקורות">[2]</a></div>
           <h3>חזרה מרווחת</h3>
           <p class="sci-desc">החזרות מתוזמנות נגד עקומת השכחה — שאלות צצות מחדש בדיוק כשהזיכרון דועך.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(45deg, rgba(56,189,248,0.38) 0 1px, transparent 1px 15px), repeating-linear-gradient(-45deg, rgba(34,211,238,0.34) 0 1px, transparent 1px 15px);">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(45deg, var(--mx-ink-tint-46) 0 1px, transparent 1px 15px), repeating-linear-gradient(-45deg, var(--mx-ink-tint-47) 0 1px, transparent 1px 15px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-3" aria-label="מקור 3 ברשימת המקורות">[3]</a></div>
           <h3>תרגול משולב</h3>
           <p class="sci-desc">נושאים מעורבבים, לא בבלוקים. המעבר בין נושאים מכריח את המוח להבחין — כמו בבחינה האמיתית.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-radial-gradient(circle at 80% 20%, rgba(34,211,238,0.48) 0 1px, transparent 1px 17px);">
+        <li class="sci-card" style="--texture:repeating-radial-gradient(circle at 80% 20%, var(--mx-ink-tint-48) 0 1px, transparent 1px 17px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-4" aria-label="מקור 4 ברשימת המקורות">[4]</a></div>
           <h3>תרגול ממוקד</h3>
           <p class="sci-desc">זמן הלמידה זורם קודם לנושאים החלשים ביותר — אף פעם לא מפוזר שווה על חומר שכבר שולטים בו.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, rgba(56,189,248,0.29) 0 1px, transparent 1px 24px), repeating-linear-gradient(180deg, rgba(56,189,248,0.29) 0 1px, transparent 1px 24px), repeating-linear-gradient(135deg, rgba(34,211,238,0.48) 0 2px, transparent 2px 26px);">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, var(--mx-ink-tint-49) 0 1px, transparent 1px 24px), repeating-linear-gradient(180deg, var(--mx-ink-tint-49) 0 1px, transparent 1px 24px), repeating-linear-gradient(135deg, var(--mx-ink-tint-48) 0 2px, transparent 2px 26px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-5" aria-label="מקור 5 ברשימת המקורות">[5]</a></div>
           <h3>למידה מטעויות</h3>
           <p class="sci-desc">השאלות שפספסתם — וגם אלה שהייתם בטוחים בהן וטעיתם — חוזרות כחפיסה ממוקדת לתרגול.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(180deg, rgba(56,189,248,0.43) 0 1px, transparent 1px 21px);">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(180deg, var(--mx-ink-tint-50) 0 1px, transparent 1px 21px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-6" aria-label="מקור 6 ברשימת המקורות">[6]</a></div>
           <h3>הסבר עצמי</h3>
           <p class="sci-desc">לפני שהתשובה נפתחת, אתם מסבירים את ההיגיון במילים שלכם — הפעולה שמעמיקה הבנה יותר מכול.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, rgba(34,211,238,0.53) 0 5px, transparent 5px 19px);">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(90deg, var(--mx-ink-tint-51) 0 5px, transparent 5px 19px);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-7" aria-label="מקור 7 ברשימת המקורות">[7]</a></div>
           <h3>כיול ביטחון</h3>
           <p class="sci-desc">דרגו כמה אתם בטוחים לפני כל תשובה. האפליקציה חושפת איפה אתם בטוחים אבל טועים — הפער המסוכן ביותר.</p>
         </li>
-        <li class="sci-card" style="--texture:conic-gradient(from 200deg at 22% 82%, rgba(34,211,238,0.53), transparent 38%), conic-gradient(from 20deg at 84% 16%, rgba(56,189,248,0.43), transparent 34%);">
+        <li class="sci-card" style="--texture:conic-gradient(from 200deg at 22% 82%, var(--mx-ink-tint-51), transparent 38%), conic-gradient(from 20deg at 84% 16%, var(--mx-ink-tint-50), transparent 34%);">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span><a class="sci-cite" href="#sci-ref-8" aria-label="מקור 8 ברשימת המקורות">[8]</a></div>
           <h3>גילוי מודרך</h3>
           <p class="sci-desc">מורה AI סוקרטי שולף מכם את התשובה בשאלות במקום למסור אותה — המאמץ של החשיבה הוא מה שמקבע.</p>
         </li>
-        <li class="sci-card" style="--texture:repeating-linear-gradient(180deg, rgba(56,189,248,0.38) 0 1px, transparent 1px 13px), linear-gradient(180deg, transparent 52%, rgba(34,211,238,0.29));">
+        <li class="sci-card" style="--texture:repeating-linear-gradient(180deg, var(--mx-ink-tint-46) 0 1px, transparent 1px 13px), linear-gradient(180deg, transparent 52%, var(--mx-ink-tint-52));">
           <div class="sci-card-top"><span class="sci-eyebrow">עיקרון</span></div>
           <h3>אמת מעוגנת-מקור</h3>
           <p class="sci-desc">כל הסבר מגובה בציטוט מילה במילה מהספר. כל טענה ניתנת לבדיקה מול המקור.</p>
@@ -1214,44 +1215,44 @@
   </section>
 
   <!-- FEATURES — 8 (4x2 on desktop) -->
-  <section id="features" data-mq-section style="background: #fff; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; padding: 96px 32px;">
+  <section id="features" data-mq-section style="background: var(--mx-paper-bg-alt-2); border-top: 1px solid var(--mx-paper-border-1); border-bottom: 1px solid var(--mx-paper-border-1); padding: 96px 32px;">
     <div style="max-width: 1200px; margin: 0 auto;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 52px;">
-        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: #0F172A;">כל מה שצריך כדי לעבור — בלי מה שלא</h2>
-        <p style="margin: 0; font-size: 18px; color: #475569; max-width: 620px; line-height: 1.65;">פלטפורמה אחת לשאלות, חזרות, מורה AI סוקרטי ומעקב התקדמות. בלי לתמרן בין אפליקציות.</p>
+        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-paper-text-1);">כל מה שצריך כדי לעבור — בלי מה שלא</h2>
+        <p style="margin: 0; font-size: 18px; color: var(--mx-paper-text-muted-2); max-width: 620px; line-height: 1.65;">פלטפורמה אחת לשאלות, חזרות, מורה AI סוקרטי ומעקב התקדמות. בלי לתמרן בין אפליקציות.</p>
       </div>
       <div data-mq-cards style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>בנק שאלות מוקפד</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">אלפי שאלות ברמת הבחינה שנבנו על בסיס בחינות עבר, כל אחת עוברת ביקורת מומחה לפני שהיא מגיעה אליכם.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>בנק שאלות מוקפד</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">אלפי שאלות ברמת הבחינה שנבנו על בסיס בחינות עבר, כל אחת עוברת ביקורת מומחה לפני שהיא מגיעה אליכם.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="28" height="28" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle;">מורה AI סוקרטי לכל שאלה</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">נתקעתם? המורה מנחה אתכם בשאלות במקום למסור את התשובה — בזמן אמת.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="28" height="28" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle;">מורה AI סוקרטי לכל שאלה</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">נתקעתם? המורה מנחה אתכם בשאלות במקום למסור את התשובה — בזמן אמת.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>מפת חום נושאים</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">ראו אילו נושאים אדומים, צהובים או ירוקים. דעו בדיוק איפה להתמקד לפני יום הבחינה.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>מפת חום נושאים</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">ראו אילו נושאים אדומים, צהובים או ירוקים. דעו בדיוק איפה להתמקד לפני יום הבחינה.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>מצבי תרגול + בחינה</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">תרגול רגוע עם רמזים, או סימולציית בחינה מלאה עם טיימר — בחרו מצב לכל סשן.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>מצבי תרגול + בחינה</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">תרגול רגוע עם רמזים, או סימולציית בחינה מלאה עם טיימר — בחרו מצב לכל סשן.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>מעקב התקדמות</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">רצפים, תגים והיסטוריה מלאה של הניסיונות והשיפור שלכם — במבט אחד בדשבורד.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>מעקב התקדמות</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">רצפים, תגים והיסטוריה מלאה של הניסיונות והשיפור שלכם — במבט אחד בדשבורד.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>טבלת מובילים ודו-קרבות</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">טפסו בטבלת דירוג מול מתמחים אחרים — עם דו-קרבות ראש-בראש בזמן אמת, בקרוב.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>טבלת מובילים ודו-קרבות</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">טפסו בטבלת דירוג מול מתמחים אחרים — עם דו-קרבות ראש-בראש בזמן אמת, בקרוב.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #A5E3F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>ספרייה רפואית חכמה</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">שיעורים מסודרים לפי נושאים ותתי-נושאים, מעוגנים בספרי המקור — קראו על הנושא, קפצו ישירות לשאלות שלו, ושוחחו עם סוקרטס על מה שלא ברור.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-5); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>ספרייה רפואית חכמה</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">שיעורים מסודרים לפי נושאים ותתי-נושאים, מעוגנים בספרי המקור — קראו על הנושא, קפצו ישירות לשאלות שלו, ושוחחו עם סוקרטס על מה שלא ברור.</p>
         </div>
-        <div style="background: #F0F6FA; border: 1px solid #A5E3F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, #0EA5E9, #22D3EE); display: inline-block; flex-shrink: 0;"></span>לוח למידה חכם</h3>
-          <p style="margin: 0; font-size: 15px; color: #475569; line-height: 1.65;">בחרו תאריך בחינה וכמה שעות ביום יש לכם, וקבלו לו״ז יום אחר יום עד הבחינה: קריאה, תרגול שאלות, חזרה מרווחת ומבחני הדמיה, לפי משקל כל נושא בבחינות עבר.</p>
+        <div style="background: var(--mx-paper-surface-2); border: 1px solid var(--mx-paper-border-5); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--mx-paper-text-1); display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-1), var(--mx-fixed-accent-fill-2)); display: inline-block; flex-shrink: 0;"></span>לוח למידה חכם</h3>
+          <p style="margin: 0; font-size: 15px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">בחרו תאריך בחינה וכמה שעות ביום יש לכם, וקבלו לו״ז יום אחר יום עד הבחינה: קריאה, תרגול שאלות, חזרה מרווחת ומבחני הדמיה, לפי משקל כל נושא בבחינות עבר.</p>
         </div>
       </div>
     </div>
@@ -1261,8 +1262,8 @@
   <section id="how" data-mq-section class="loop-section" style="padding: 96px 32px;">
     <div style="max-width: 1200px; margin: 0 auto;">
       <div style="text-align: center; margin-bottom: 48px;">
-        <h2 data-mq-h2 style="margin: 0; font-size: 42px; font-weight: 700; color: #F1F7FC; line-height: 1.25;">לולאה אחת — מקסימום זיכרון</h2>
-        <p style="margin: 16px auto 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: #B9D4E8;">בנק שאלות, מורה AI סוקרטי, דשבורד והסבר במילים שלכם הם לא ארבעה מוצרים נפרדים. כאן זו מערכת אחת שמזינה את עצמה — כל סיבוב מדייק את מודל המוכנות שלכם.</p>
+        <h2 data-mq-h2 style="margin: 0; font-size: 42px; font-weight: 700; color: var(--mx-ink-text-2); line-height: 1.25;">לולאה אחת — מקסימום זיכרון</h2>
+        <p style="margin: 16px auto 0; max-width: 660px; font-size: 17px; line-height: 1.7; color: var(--mx-ink-text-muted-3);">בנק שאלות, מורה AI סוקרטי, דשבורד והסבר במילים שלכם הם לא ארבעה מוצרים נפרדים. כאן זו מערכת אחת שמזינה את עצמה — כל סיבוב מדייק את מודל המוכנות שלכם.</p>
       </div>
 
       <div class="loop-grid">
@@ -1280,11 +1281,11 @@
 
         <div class="loop-ring">
           <svg viewBox="0 0 520 480" width="520" height="480" aria-hidden="true" focusable="false">
-            <circle cx="260" cy="215" r="175" fill="none" stroke="#14395C" stroke-width="2"></circle>
+            <circle cx="260" cy="215" r="175" fill="none" stroke="#14395C" data-mx-stroke="mx-ink-border-7" stroke-width="2"></circle>
             <!-- קו מלא במקום שבו הלולאה כבר עלתה (01→03), מקווקו במקום שלא (03→04→01). -->
-            <path d="M 260 40 A 175 175 0 0 0 260 390" fill="none" stroke="#22D3EE" stroke-width="2.5"></path>
-            <path d="M 260 390 A 175 175 0 0 0 260 40" fill="none" stroke="#1E4A6E" stroke-width="2" stroke-dasharray="6 9"></path>
-            <path class="loop-comet" d="M 260 40 A 175 175 0 0 0 260 390 A 175 175 0 0 0 260 40" fill="none" stroke="#8CF0FF" stroke-width="3.5" stroke-linecap="round" opacity=".95"></path>
+            <path d="M 260 40 A 175 175 0 0 0 260 390" fill="none" stroke="#22D3EE" data-mx-stroke="mx-ink-accent-fill-4" stroke-width="2.5"></path>
+            <path d="M 260 390 A 175 175 0 0 0 260 40" fill="none" stroke="#1E4A6E" data-mx-stroke="mx-ink-border-8" stroke-width="2" stroke-dasharray="6 9"></path>
+            <path class="loop-comet" d="M 260 40 A 175 175 0 0 0 260 390 A 175 175 0 0 0 260 40" fill="none" stroke="#8CF0FF" data-mx-stroke="mx-ink-accent-fill-5" stroke-width="3.5" stroke-linecap="round" opacity=".95"></path>
           </svg>
 
           <div class="loop-center">
@@ -1359,11 +1360,11 @@
   </section>
 
   <!-- COMPARISON -->
-  <section id="compare" data-mq-section style="background: #fff; border-bottom: 1px solid #E2E8F0; padding: 96px 32px;">
+  <section id="compare" data-mq-section style="background: var(--mx-paper-bg-alt-2); border-bottom: 1px solid var(--mx-paper-border-1); padding: 96px 32px;">
     <div style="max-width: 1100px; margin: 0 auto;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 44px;">
-        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: #0F172A;">לא מאגר שאלות. לא כלי AI כללי.</h2>
-        <p style="margin: 0; font-size: 18px; color: #475569; max-width: 680px; line-height: 1.65;">מאגר שאלות נותן לכם תרגול בלי הכוונה. כלי AI כללי נותן לכם הכוונה — רק אחרי שתאספו לבד את כל המקורות ותבנו לו את ההקשר. MeduXa בנויה מראש סביב בחינת ההתמחות הישראלית, עם שניהם יחד.</p>
+        <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-paper-text-1);">לא מאגר שאלות. לא כלי AI כללי.</h2>
+        <p style="margin: 0; font-size: 18px; color: var(--mx-paper-text-muted-2); max-width: 680px; line-height: 1.65;">מאגר שאלות נותן לכם תרגול בלי הכוונה. כלי AI כללי נותן לכם הכוונה — רק אחרי שתאספו לבד את כל המקורות ותבנו לו את ההקשר. MeduXa בנויה מראש סביב בחינת ההתמחות הישראלית, עם שניהם יחד.</p>
       </div>
 
       <div class="cmp2-grid">
@@ -1372,15 +1373,15 @@
           <div class="cmp2-head">
             <span class="cmp2-head-icon">
               <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
-                <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="3"></rect>
-                <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="6" stroke-linecap="round" fill="none"></path>
-                <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"></path>
-                <circle cx="48" cy="48" r="9" fill="#22D3EE"></circle>
+                <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+                <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+                <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+                <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+                <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
               </svg>
             </span>
             <div>
-              <h3 class="cmp2-name">MeduXa<span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; color: #0E7490;">.ai</span></h3>
+              <h3 class="cmp2-name">MeduXa<span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; color: var(--mx-paper-accent-text-1);">.ai</span></h3>
               <span class="cmp2-name-sub">בנויה מראש סביב הבחינה</span>
             </div>
           </div>
@@ -1389,21 +1390,21 @@
             <span class="cmp2-meter-score">8/8</span>
           </div>
           <dl class="cmp2-list">
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שאלות ברמת הבחינה</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שאלות ברמת הבחינה</dt>
             <dd>אלפי שאלות, עם ביקורת מומחה</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מקור מצוטט ומאומת</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מקור מצוטט ומאומת</dt>
             <dd>ציטוט מדויק מהמקור, לכל שאלה</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>ביקורת רפואית</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>ביקורת רפואית</dt>
             <dd>נבדק על ידי רופאים</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="18" height="18" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle; margin-inline-end:6px;">מורה AI סוקרטי</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="18" height="18" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle; margin-inline-end:6px;">מורה AI סוקרטי</dt>
             <dd>מובנה בכל שאלה, בזמן אמת</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>ספרייה רפואית חכמה</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>ספרייה רפואית חכמה</dt>
             <dd>שיעורים מסודרים לפי נושאים ומקורות</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>איתור חולשות + חזרה מרווחת</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>איתור חולשות + חזרה מרווחת</dt>
             <dd>מפת חום + אלגוריתם חזרה מבוסס-מדע</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>סימולציית בחינה מלאה</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>סימולציית בחינה מלאה</dt>
             <dd>יש, בפורמט הבחינה האמיתי</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מוכן לשימוש מיידי</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מוכן לשימוש מיידי</dt>
             <dd>יש</dd>
           </dl>
         </div>
@@ -1412,10 +1413,10 @@
           <div class="cmp2-head">
             <span class="cmp2-head-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="#7DA2C4" stroke-width="1.6"></rect>
-                <line x1="7.5" y1="9" x2="16.5" y2="9" stroke="#7DA2C4" stroke-width="1.6" stroke-linecap="round"></line>
-                <line x1="7.5" y1="13" x2="16.5" y2="13" stroke="#7DA2C4" stroke-width="1.6" stroke-linecap="round"></line>
-                <line x1="7.5" y1="17" x2="13" y2="17" stroke="#7DA2C4" stroke-width="1.6" stroke-linecap="round"></line>
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="#7DA2C4" data-mx-stroke="mx-paper-text-faint-3" stroke-width="1.6"></rect>
+                <line x1="7.5" y1="9" x2="16.5" y2="9" stroke="#7DA2C4" data-mx-stroke="mx-paper-text-faint-3" stroke-width="1.6" stroke-linecap="round"></line>
+                <line x1="7.5" y1="13" x2="16.5" y2="13" stroke="#7DA2C4" data-mx-stroke="mx-paper-text-faint-3" stroke-width="1.6" stroke-linecap="round"></line>
+                <line x1="7.5" y1="17" x2="13" y2="17" stroke="#7DA2C4" data-mx-stroke="mx-paper-text-faint-3" stroke-width="1.6" stroke-linecap="round"></line>
               </svg>
             </span>
             <div>
@@ -1428,7 +1429,7 @@
             <span class="cmp2-meter-score">2/8</span>
           </div>
           <dl class="cmp2-list">
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שאלות ברמת הבחינה</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שאלות ברמת הבחינה</dt>
             <dd>יש</dd>
             <dt><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>מקור מצוטט ומאומת</dt>
             <dd>לרוב לא</dd>
@@ -1442,7 +1443,7 @@
             <dd>אין</dd>
             <dt><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>סימולציית בחינה מלאה</dt>
             <dd>משתנה בין מאגרים</dd>
-            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מוכן לשימוש מיידי</dt>
+            <dt><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מוכן לשימוש מיידי</dt>
             <dd>יש — אך סטטי, בלי AI</dd>
           </dl>
         </div>
@@ -1451,7 +1452,7 @@
           <div class="cmp2-head">
             <span class="cmp2-head-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9.5l-4 3.5v-3.5h-1.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" stroke="#7DA2C4" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9.5l-4 3.5v-3.5h-1.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" stroke="#7DA2C4" data-mx-stroke="mx-paper-text-faint-3" stroke-width="1.6" stroke-linejoin="round"></path>
               </svg>
             </span>
             <div>
@@ -1506,8 +1507,8 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">שאלות ברמת הבחינה</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>אלפי שאלות</span></div>
-            <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>יש</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>אלפי שאלות</span></div>
+            <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>יש</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>תלוי בכם</span></div>
           </div>
         </div>
@@ -1515,7 +1516,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">מקור מצוטט ומאומת</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>בכל שאלה</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>בכל שאלה</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>לרוב לא</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>תלוי בכם</span></div>
           </div>
@@ -1524,7 +1525,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">ביקורת רפואית</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>נבדק ע״י רופאים</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>נבדק ע״י רופאים</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>משתנה</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
           </div>
@@ -1533,7 +1534,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title" style="display:flex; align-items:center; gap:8px;"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="24" height="24" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle;">מורה AI סוקרטי</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>בזמן אמת</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>בזמן אמת</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>רק אם תבנו</span></div>
           </div>
@@ -1542,7 +1543,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">ספרייה רפואית חכמה</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שיעורים ומקורות</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>שיעורים ומקורות</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
           </div>
@@ -1551,7 +1552,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">חולשות + חזרה מרווחת</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מבוסס-מדע</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>מבוסס-מדע</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
           </div>
@@ -1560,7 +1561,7 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">סימולציית בחינה מלאה</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן, מלאה</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן, מלאה</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>משתנה</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>אין</span></div>
           </div>
@@ -1569,29 +1570,29 @@
         <div class="cmp3-row">
           <h3 class="cmp3-row-title">מוכן לשימוש מיידי</h3>
           <div class="cmp3-row-cells">
-            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן</span></div>
-            <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן, סטטי</span></div>
+            <div class="cmp3-cell cmp3-cell--brand"><span class="cmp3-cell-tag">MeduXa</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן</span></div>
+            <div class="cmp3-cell"><span class="cmp3-cell-tag">מאגר</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--yes" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.4L9.5 3.8" stroke="#fff" data-mx-stroke="mx-fixed-on-accent-4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>כן, סטטי</span></div>
             <div class="cmp3-cell"><span class="cmp3-cell-tag">AI כללי</span><span class="cmp3-cell-verdict"><span class="cmp2-icon cmp2-icon--no" aria-hidden="true">–</span>עליכם</span></div>
           </div>
         </div>
       </div>
 
-      <p style="margin: 24px 0 0; font-size: 13px; color: #64748B; text-align: center;">ההשוואה מתייחסת לקטגוריות כלליות של פתרונות נפוצים, לא למוצר מסחרי מסוים.</p>
+      <p style="margin: 24px 0 0; font-size: 13px; color: var(--mx-paper-text-faint-1); text-align: center;">ההשוואה מתייחסת לקטגוריות כלליות של פתרונות נפוצים, לא למוצר מסחרי מסוים.</p>
     </div>
   </section>
 
   <!-- AI CONNECT (MCP) -->
-  <section id="ai" data-mq-section aria-labelledby="ai-title" style="background: #F0F6FA; border-bottom: 1px solid #E2E8F0; padding: 96px 32px;">
+  <section id="ai" data-mq-section aria-labelledby="ai-title" style="background: var(--mx-paper-bg-2); border-bottom: 1px solid var(--mx-paper-border-1); padding: 96px 32px;">
     <div class="ai-grid" style="max-width: 1200px; margin: 0 auto;">
       <div>
-        <h2 id="ai-title" data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: #0F172A; line-height: 1.2;">תרגלו גם מתוך Claude ו-ChatGPT</h2>
-        <p style="margin: 16px 0 28px; font-size: 18px; color: #475569; line-height: 1.65;">מחברים פעם אחת את החשבון שלכם ב-MeduXa לכלי ה-AI שאתם כבר משתמשים בו, ומתרגלים בשיחה.</p>
+        <h2 id="ai-title" data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-paper-text-1); line-height: 1.2;">תרגלו גם מתוך Claude ו-ChatGPT</h2>
+        <p style="margin: 16px 0 28px; font-size: 18px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">מחברים פעם אחת את החשבון שלכם ב-MeduXa לכלי ה-AI שאתם כבר משתמשים בו, ומתרגלים בשיחה.</p>
         <ul class="ai-points"><li>שאלות מהחבילה שלכם, לפי נושא, בלי התשובה הנכונה מראש.</li><li>בדיקה מיידית של התשובה, ובשאלות שאושרו לכך גם הסבר ומקור.</li><li>שואלים בשיחה איך אתם מתקדמים בכל נושא ואילו כרטיסי חזרה הגיע מועדם.</li></ul>
         <div class="ai-ctas" style="display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 14px; margin-top: 32px;">
         <a class="btn-action btn-action-md" href="https://claude.ai/directory/meduxa" target="_blank" rel="noopener" data-cta="ai-claude" style="border-radius: 12px; padding: 14px 28px; font-size: 17px; font-weight: 700;">הוספה ל-Claude<span class="ai-sr"> (נפתח בכרטיסייה חדשה)</span></a>
         <a href="/connect" class="btn-outline" data-cta="ai-guide">איך מתחברים</a>
       </div>
-        <p style="margin: 16px 0 0; font-size: 14px; color: #475569; max-width: 520px; line-height: 1.6;">החיבור לא משנה את הנתונים שלכם באפליקציה אלא אם בחרתם בכך, ואפשר לנתק אותו בכל רגע. דורש חבילת לימוד פעילה. ב-ChatGPT החיבור זמין כרגע דרך מצב המפתחים (Developer mode).</p>
+        <p style="margin: 16px 0 0; font-size: 14px; color: var(--mx-paper-text-muted-2); max-width: 520px; line-height: 1.6;">החיבור לא משנה את הנתונים שלכם באפליקציה אלא אם בחרתם בכך, ואפשר לנתק אותו בכל רגע. דורש חבילת לימוד פעילה. ב-ChatGPT החיבור זמין כרגע דרך מצב המפתחים (Developer mode).</p>
       </div>
         <div>
           <figure style="margin: 0;" aria-label="המחשה של שיחת תרגול ב-Claude עם MeduXa">
@@ -1603,7 +1604,7 @@
               <div class="ai-msg me">א</div>
               <span class="ai-tool">השתמש ב-MeduXa · בדיקת תשובה</span>
               <div class="ai-msg bot"><span class="ai-ok">נכון.</span> עלייה של <span class="ltr-iso">0.27</span> מ״ג/ד״ל אינה חוצה את סף ה-<span class="ltr-iso">0.3</span>, ויחס של <span class="ltr-iso">1.18</span> מהבסיס אינו מגיע ל-<span class="ltr-iso">1.5</span>.</div>
-              <div class="ai-compose" aria-hidden="true"><span>+</span><span>השב ל-Claude…</span><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 11.5V2.5M3 6.5l4-4 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+              <div class="ai-compose" aria-hidden="true"><span>+</span><span>השב ל-Claude…</span><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 11.5V2.5M3 6.5l4-4 4 4" stroke="#fff" data-mx-stroke="mx-paper-on-accent-1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
             </div>
             <figcaption class="ai-cap">המחשה. הניסוח בשיחה משתנה לפי כלי ה-AI.</figcaption>
           </figure>
@@ -1661,17 +1662,17 @@
   </section>
 
   <!-- PILOT CTA -->
-  <section id="pilot" data-mq-section style="background: #fff; padding: 96px 32px;">
+  <section id="pilot" data-mq-section style="background: var(--mx-paper-bg-alt-2); padding: 96px 32px;">
     <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;">
       <svg width="72" height="72" viewBox="0 0 96 96" fill="none">
-        <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
-        <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="2"></rect>
-        <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="5" stroke-linecap="round" fill="none"></path>
-        <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
-        <circle cx="48" cy="48" r="7" fill="#22D3EE"></circle>
+        <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+        <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="2"></rect>
+        <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="5" stroke-linecap="round" fill="none"></path>
+        <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
+        <circle cx="48" cy="48" r="7" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
       </svg>
-      <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: #0F172A;">מוכנים ללמוד חכם יותר?</h2>
-      <p style="margin: 0; font-size: 18px; color: #475569; line-height: 1.65;">הצטרפו למתמחים שמתכוננים לבחינות בשיטה מבוססת מדע.</p>
+      <h2 data-mq-h2 style="margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-paper-text-1);">מוכנים ללמוד חכם יותר?</h2>
+      <p style="margin: 0; font-size: 18px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">הצטרפו למתמחים שמתכוננים לבחינות בשיטה מבוססת מדע.</p>
       <a class="btn-action btn-action-lg" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing" data-cta="closing" style="border-radius: 12px; padding: 16px 34px; font-size: 18px; font-weight: 700; margin-top: 8px;">התחילו ללמוד — חינם</a>
       <!-- tracks:closing -->
       <p class="pilot-tracks">מתכוננים לבחינה בגריאטריה, בפסיכיאטריה, בהרדמה, במיילדות וגינקולוגיה או באורתופדיה? <a href="#tracks">לפרטים ולהרשמה לעדכון</a></p>
@@ -1780,9 +1781,9 @@
   </main>
 
   <!-- FOOTER -->
-  <footer style="background: #04101E; padding: 36px 32px;">
+  <footer style="background: var(--mx-ink-bg-12); padding: 36px 32px;">
     <div data-mq-footer style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 17px; font-weight: 700; color: #7DA2C4;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 17px; color: #22D3EE;">.ai</span></span>
+      <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 17px; font-weight: 700; color: var(--mx-ink-text-faint-5);">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 17px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
       <span style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center;">
         <a class="foot-link" href="/exams">מועדי בחינות</a>
         <a class="foot-link" href="/academy">MeduXa Academy</a>
@@ -1794,7 +1795,7 @@
         <a class="foot-link" href="mailto:hello@meduxa.ai" dir="ltr">hello@meduxa.ai</a>
         <a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a>
       </span>
-      <span style="font-size: 14px; color: #6B95B5;">© 2026 MeduXa · מדוקסה · ללמוד חכם יותר לבחינות ההתמחות · כל הזכויות שמורות · נובד איי בע״מ, ח.פ. 515348134</span>
+      <span style="font-size: 14px; color: var(--mx-ink-text-faint-6);">© 2026 MeduXa · מדוקסה · ללמוד חכם יותר לבחינות ההתמחות · כל הזכויות שמורות · נובד איי בע״מ, ח.פ. 515348134</span>
     </div>
   </footer>
 </div>
@@ -1824,16 +1825,16 @@
     function bubble(kind, text) {
       var el = document.createElement('div');
       if (kind === 'user') {
-        el.style.cssText = 'align-self:flex-start; max-width:88%; background:#12395A; border:1px solid #1E4A6E; border-radius:12px 12px 12px 4px; padding:10px 13px; font-size:14px; color:#D6EBF8; line-height:1.55;';
+        el.style.cssText = 'align-self:flex-start; max-width:88%; background:var(--mx-ink-surface-13); border:1px solid var(--mx-ink-border-1); border-radius:12px 12px 12px 4px; padding:10px 13px; font-size:14px; color:var(--mx-ink-text-5); line-height:1.55;';
         el.textContent = text;
         return el;
       }
-      el.style.cssText = 'display:flex; gap:12px; align-items:flex-start; background:rgba(124,92,255,.09); border:1px solid rgba(124,92,255,.28); border-radius:12px; padding:14px 16px;';
+      el.style.cssText = 'display:flex; gap:12px; align-items:flex-start; background:var(--mx-ink-tint-38); border:1px solid var(--mx-ink-tint-39); border-radius:12px; padding:14px 16px;';
       el.innerHTML = '<svg width="22" height="22" viewBox="0 0 96 96" fill="none" style="flex-shrink:0; margin-top:2px;">'
-        + '<path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" fill="none"></path>'
-        + '<circle cx="48" cy="48" r="11" fill="#22D3EE"></circle></svg>'
-        + '<div style="font-size:14px; color:#9CC3DF; line-height:1.6; white-space:pre-line;">'
-        + '<span style="color:#C9BCFF; font-weight:600;">המורה:</span> <span class="t-live"></span></div>';
+        + '<path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="8" stroke-linecap="round" fill="none"></path>'
+        + '<circle cx="48" cy="48" r="11" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle></svg>'
+        + '<div style="font-size:14px; color:var(--mx-ink-text-muted-4); line-height:1.6; white-space:pre-line;">'
+        + '<span style="color:var(--mx-ink-ai-text-5); font-weight:600;">המורה:</span> <span class="t-live"></span></div>';
       var slot = el.querySelector('.t-live');
       // null text = still waiting, show the typing dots
       if (text === null) slot.innerHTML = '<span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>';
