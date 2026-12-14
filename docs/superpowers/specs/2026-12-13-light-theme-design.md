@@ -30,7 +30,8 @@ color changes, plus one new control.
 ## Non-goals
 
 No layout, copy, type, spacing or motion changes. No new fonts, libraries or build step.
-No third "system" button state. No syncing the choice with the app. No new OG images.
+No third "system" button state. No new OG images.
+Added 2026-12-14: links into the app carry the theme (see README).
 
 ## Behaviour
 
