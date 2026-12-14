@@ -357,14 +357,9 @@ test('CLI: ratchet counts raw literals per site file and fails when one is added
   assert.match(result.stdout, /clean\.html.*1.*0/);
 });
 
-// Owner decision 2026-12-13: a raw color above its count only warns until PR 4. A file the scanner
-// cannot read still fails. PR 4 turns this back into `assert.equal(result.status, 0, ...)`.
-test('the site scans clean; raw colors above theme-ratchet.json only warn until PR 4', (t) => {
+test('the site scans clean and no file is above theme-ratchet.json', () => {
   const result = spawnSync(process.execPath, [join(root, 'scripts/theme-tokenize.mjs'), 'ratchet'], { encoding: 'utf8' });
-  if (result.status === 0) return;
-  const lines = result.stdout.trim().split('\n');
-  assert.ok(result.stderr === '' && lines.every((line) => line.startsWith('RAW ')), result.stdout + result.stderr);
-  for (const line of lines) t.diagnostic(`WARNING ${line}`);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
 });
 
 test('a color a script compares or searches for is not rewritten as CSS', () => {
@@ -910,6 +905,31 @@ test('theme.css defines no token that no site file uses', () => {
   assert.deepEqual(unusedTokens(readFileSync(join(root, 'theme.css'), 'utf8'), realSite()), []);
   assert.deepEqual(unusedTokens(':root{\n  --mx-ink-text-1:#FFFFFF;\n  --mx-ink-text-2:#000000;\n}', { a: 'var(--mx-ink-text-1)' }),
     ['mx-ink-text-2']);
+});
+
+// Every page Vercel serves, with how often it links /theme.css. The templates and design-system/ are
+// not deployed (.vercelignore). A page without the link also gets no tokens for /consent.js.
+function themeLinkCounts(site) {
+  return Object.entries(site)
+    .filter(([file]) => file.endsWith('.html') && !file.endsWith('.template.html'))
+    .map(([file, text]) => [file, text.replace(/<!--[\s\S]*?-->/g, '').match(new RegExp(THEME_LINK, 'g'))?.length ?? 0]);
+}
+
+test('every served page links /theme.css exactly once', () => {
+  const counts = themeLinkCounts(realSite());
+  assert.ok(counts.length >= 36, `only ${counts.length} pages found`);
+  assert.deepEqual(counts.filter(([, n]) => n !== 1), []);
+  const link = '<link rel="stylesheet" href="/theme.css">';
+  assert.deepEqual(themeLinkCounts({ 'a.html': `<!-- ${link} -->`, 'b.html': link + link, 'c.template.html': '', 'd.js': '' }),
+    [['a.html', 0], ['b.html', 2]]);
+});
+
+// Raw literals a site file may hold, as { file: count }. Empty: every color, the logo marks and brand
+// gradients included, is a token (the `fixed` band). `ratchet --write` must leave nothing else.
+const RAW_ALLOWED = {};
+
+test('ratchet file lists only allowlisted literals', () => {
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'scripts/theme-ratchet.json'), 'utf8')), RAW_ALLOWED);
 });
 
 test('tilesFor cuts a page into tiles of at most 4000px that cover it exactly once', () => {
