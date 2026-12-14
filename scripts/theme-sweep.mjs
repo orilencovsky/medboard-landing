@@ -2,9 +2,11 @@
 // can be shown to have changed nothing.
 //
 //   node scripts/theme-sweep.mjs capture --root <dir> --out <dir> [--pages a,b] [--theme none|light|dark]
-//        [--saved light|dark] [--no-js] [--block <path>] [--jobs n]
-//   node scripts/theme-sweep.mjs compare <outA> <outB> [--ignore "<selector>"] [--subset]
-//   node scripts/theme-sweep.mjs shots --root <dir> --out <dir> [--pages a,b] [--theme ...]   needs ffmpeg
+//        [--force-theme light|dark] [--saved light|dark] [--no-js] [--block <path>] [--jobs n]
+//   node scripts/theme-sweep.mjs compare <outA> <outB> [--ignore "<selector>"] [--subset] [--accept-block]
+//   node scripts/theme-sweep.mjs first-frame --root <dir> [--pages a,b] [--theme light|dark] [--saved light|dark|none]
+//   node scripts/theme-sweep.mjs shots --root <dir> --out <dir> [--pages a,b] [--theme ...] [--force-theme ...] [--block <path>]   needs ffmpeg
+//   node scripts/theme-sweep.mjs contrast --root <dir> (--theme light|dark | --force-theme light|dark) [--pages a,b]
 //   node scripts/theme-sweep.mjs shots-diff <outA> <outB>      needs ffmpeg
 //
 // capture writes one file per page x width x motion x state. A line is
@@ -14,6 +16,12 @@
 // compare wants two different directories, captured with the same options, of the
 // same pages (--subset: the pages both have). manifest.json is written last: no manifest, no capture.
 //
+// --accept-block: the only way to compare a --block capture with an unblocked
+// one. Only the block option may differ, and compare says that it did.
+//
+// first-frame records data-theme in the page's first animation frame, for every
+// device appearance x saved choice, and checks it against theme.js's resolve.
+//
 // Before reading, each page is scrolled to its end and back, so that every
 // reveal-on-scroll block is in its shown state.
 //
@@ -21,7 +29,18 @@
 // does not answer 200, a same-origin file that is missing, a scripted state that
 // did not happen, or two snapshots 250 ms apart that differ.
 //
-// Exit: 0 ok, 1 compare found a difference, 2 the tool could not do its job.
+// --force-theme sets <html data-theme> before any script of the page runs, so the
+// themed CSS can be looked at without theme.js. It is recorded like --theme.
+//
+// contrast reads, for every visible element with text of its own, its computed
+// color against the ground its ancestors' background-colors make, at every width
+// (and, on the homepages, in every scripted state). A ratio under 4.5 (3.0 for
+// large text: 24px, or 18.66px and bold) is printed as `page | width | domPath |
+// fg | bg | ratio | text`. Text over a gradient, an image or a video, or itself
+// painted with a gradient, has no single ground: it is listed as `manual` to be
+// judged on a screenshot.
+//
+// Exit: 0 ok, 1 compare found a difference, contrast a ratio or first-frame a mismatch, 2 the tool could not do its job.
 // Plain Node 22+, no dependencies; Google Chrome from CHROME_PATH or /Applications.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync,
@@ -30,6 +49,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { parseArgs as nodeParseArgs } from 'node:util';
 
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -56,14 +76,18 @@ const SMALL_PAGES = { '404.html': 180, 'contact.html': 300, 'en/contact.html': 3
 
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
-  const needs = { capture: ['root', 'out'], compare: [], shots: ['root', 'out'], 'shots-diff': [] };
+  const needs = { capture: ['root', 'out'], compare: [], shots: ['root', 'out'], 'shots-diff': [], contrast: ['root'],
+    'first-frame': ['root'] };
   if (!Object.hasOwn(needs, command)) throw new Error(`usage: theme-sweep.mjs ${Object.keys(needs).join('|')} ...`);
   const text = { type: 'string' };
   const flag = { type: 'boolean' };
   const options = {
-    capture: { root: text, out: text, pages: text, theme: text, saved: text, 'no-js': flag, block: text, jobs: text },
-    compare: { ignore: text, subset: flag },
-    shots: { root: text, out: text, pages: text, theme: text, jobs: text },
+    capture: { root: text, out: text, pages: text, theme: text, 'force-theme': text, saved: text, 'no-js': flag, block: text,
+      jobs: text },
+    compare: { ignore: text, subset: flag, 'accept-block': flag },
+    'first-frame': { root: text, pages: text, theme: text, saved: text, jobs: text },
+    shots: { root: text, out: text, pages: text, theme: text, 'force-theme': text, block: text, jobs: text },
+    contrast: { root: text, pages: text, theme: text, 'force-theme': text, jobs: text },
     'shots-diff': {},
   }[command];
   const { values, positionals } = nodeParseArgs({ args: rest, options, allowPositionals: true, strict: true });
@@ -74,15 +98,20 @@ export function parseArgs(argv) {
     if (values[name] !== undefined && !allowed.includes(values[name]))
       throw new Error(`--${name} is one of ${allowed.join(', ')}`);
   };
-  oneOf('theme', ['none', 'light', 'dark']);
-  oneOf('saved', ['light', 'dark']);
+  oneOf('theme', command === 'first-frame' ? ['light', 'dark'] : ['none', 'light', 'dark']);
+  oneOf('saved', command === 'first-frame' ? ['light', 'dark', 'none'] : ['light', 'dark']);
+  oneOf('force-theme', ['light', 'dark']);
+  if (command === 'contrast' && [values.theme ?? 'none', values['force-theme'] ?? 'none'].filter((v) => v !== 'none').length !== 1)
+    throw new Error('contrast: give exactly one of --theme light|dark and --force-theme light|dark');
   const jobs = Number(values.jobs ?? 4);
   if (!Number.isInteger(jobs) || jobs < 1) throw new Error('--jobs is a positive integer');
   const pages = values.pages?.split(',').map((page) => page.trim()).filter(Boolean);
   if (pages && !pages.length) throw new Error('--pages is empty');
-  return { command, positionals, root: values.root, out: values.out, pages, theme: values.theme ?? 'none',
-    saved: values.saved, noJs: values['no-js'] ?? false, block: values.block, jobs, ignore: values.ignore,
-    subset: values.subset ?? false };
+  return { command, positionals, root: values.root, out: values.out, pages,
+    // first-frame runs both appearances unless one is named.
+    theme: command === 'first-frame' ? values.theme : values.theme ?? 'none',
+    forceTheme: values['force-theme'], saved: values.saved, noJs: values['no-js'] ?? false, block: values.block, jobs, ignore: values.ignore,
+    subset: values.subset ?? false, acceptBlock: values['accept-block'] ?? false };
 }
 
 // --- Pages and the static server -------------------------------------------
@@ -223,6 +252,15 @@ async function withChrome(work) {
   }
 }
 
+// Runs before the page's own scripts, when the document may not have its <html>
+// yet: then the attribute is set the moment the parser creates it.
+export const forceThemeScript = (theme) => `(() => {
+  const set = () => { document.documentElement.dataset.theme = ${JSON.stringify(theme)}; };
+  if (document.documentElement) return set();
+  const watch = new MutationObserver(() => { if (document.documentElement) { watch.disconnect(); set(); } });
+  watch.observe(document, { childList: true });
+})();`;
+
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 // Opens one page in a profile of its own (so consent and storage are fresh),
@@ -265,7 +303,11 @@ async function withPage(cdp, server, options, job, work) {
     // so `none` is light, the web's default, on any machine at any hour.
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: job.motion },
       { name: 'prefers-color-scheme', value: options.theme === 'dark' ? 'dark' : 'light' }] });
+    if (options.forceTheme)
+      await send('Page.addScriptToEvaluateOnNewDocument',
+        { source: forceThemeScript(options.forceTheme) });
     if (options.noJs) await send('Emulation.setScriptExecutionDisabled', { value: true });
+    if (options.initScript) await send('Page.addScriptToEvaluateOnNewDocument', { source: options.initScript });
     if (options.block) {
       await send('Network.enable');
       await send('Network.setBlockedURLs', { urls: [options.block.startsWith('*') ? options.block : `*${options.block}`] });
@@ -413,7 +455,7 @@ async function runJobs(options, jobs, work) {
         while (!failed && at < jobs.length) {
           const job = jobs[at++];
           try {
-            const done = await withPage(cdp, server, options, job, (tab) => work(tab, job));
+            const done = await withPage(cdp, server, { ...options, ...job.options }, job, (tab) => work(tab, job));
             blocked += done.blocked;
           } catch (error) {
             failed = true;
@@ -446,9 +488,9 @@ async function capture(options) {
     files[name] = job.page;
     if (++done % 50 === 0 || done === jobs.length) console.log(`captured ${done}/${jobs.length}`);
   });
-  const { theme, saved, noJs, block } = options;
+  const { theme, forceTheme, saved, noJs, block } = options;
   writeFileSync(join(options.out, 'manifest.json'),
-    JSON.stringify({ pages, files, options: { theme, saved, noJs, block } }, null, 1) + '\n');
+    JSON.stringify({ pages, files, options: { theme, forceTheme, saved, noJs, block } }, null, 1) + '\n');
   console.log(`${jobs.length} files of ${pages.length} pages in ${options.out}`);
 }
 
@@ -489,6 +531,210 @@ async function shots(options) {
     await screenshot(tab, job.width, join(options.out, `${fileStem(job)}.png`));
   });
   console.log(`${jobs.length} screenshots in ${options.out}`);
+}
+
+// --- contrast ---------------------------------------------------------------
+
+// WCAG 2 contrast of two opaque [r, g, b] colors.
+export function contrastRatio(a, b) {
+  const lum = (rgb) => {
+    const [r, g, b2] = rgb.map((c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b2;
+  };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+
+// [r, g, b, a] of a computed color, or null for one this does not read.
+export function parseColor(text) {
+  const m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/.exec(String(text).trim());
+  if (!m) return null;
+  const alpha = m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : Number(m[4]);
+  return [Number(m[1]), Number(m[2]), Number(m[3]), alpha];
+}
+
+// `over` composited onto the opaque `under`.
+export function composite(over, under) {
+  const a = over[3];
+  return [0, 1, 2].map((i) => over[i] * a + under[i] * (1 - a));
+}
+
+// The least ratio text of this size and weight needs.
+export const neededRatio = (fontSize, fontWeight) => (fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700) ? 3 : 4.5);
+
+// In the page: every visible element with text of its own, its color, and the
+// grounds behind it from the nearest ancestor out, or why it has none.
+function readText() {
+  const out = [];
+  const docWidth = document.documentElement.scrollWidth;
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+  for (const el of document.body.querySelectorAll('*')) {
+    if (['script', 'style', 'noscript', 'template', 'svg', 'title', 'option'].includes(el.localName) || el.closest('svg')) continue;
+    const text = ownText(el);
+    if (!text) continue;
+    const rect = el.getBoundingClientRect();
+    if (!el.getClientRects().length || rect.width <= 1 || rect.height <= 1) continue;
+    if (rect.bottom + scrollY <= 0 || rect.right <= 0 || rect.left >= docWidth) continue;
+    const style = getComputedStyle(el);
+    if (style.visibility !== 'visible') continue;
+    let opacity = 1;
+    for (let a = el; a; a = a.parentElement) opacity *= Number(getComputedStyle(a).opacity);
+    if (opacity === 0) continue;
+    const grounds = [];
+    let manual = null;
+    let veil = null;
+    if (style.backgroundClip === 'text' || style.webkitBackgroundClip === 'text') manual = 'gradient text';
+    for (let a = el; a && !manual; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (a.matches('[data-mq-hero], .hero') && a.querySelector('.hero-overlay')) {
+        // The video is behind the hero's overlay: the overlay's stops are the
+        // ground, over whatever frame plays. judge takes the worst frame.
+        manual = 'hero';
+        veil = getComputedStyle(a.querySelector('.hero-overlay') ?? a).backgroundImage;
+        break;
+      }
+      // A gradient of colors is a ground: each of its stops is judged.
+      if (s.backgroundImage !== 'none' && !/url\(|image-set|element\(/.test(s.backgroundImage)) {
+        grounds.push({ gradient: s.backgroundImage });
+        grounds.push(s.backgroundColor);
+        continue;
+      }
+      if (s.backgroundImage !== 'none') {
+        const name = a === el ? 'itself' : a.localName + (typeof a.className === 'string' && a.className.trim() ? '.' + a.className.trim().split(/\s+/)[0] : '');
+        manual = `${name} has a background-image`;
+        break;
+      }
+      if (['video', 'img', 'canvas'].includes(a.localName)) { manual = 'media'; break; }
+      grounds.push(s.backgroundColor);
+      // An opaque ground hides everything behind it.
+      if (/^rgb\(/.test(s.backgroundColor)) break;
+    }
+    out.push({ path: domPathOf(el), text: text.replace(/\s+/g, ' ').slice(0, 40), color: style.color,
+      fill: style.webkitTextFillColor, fontSize: parseFloat(style.fontSize), fontWeight: Number(style.fontWeight) || 400,
+      opacity, grounds, manual, veil, scheme: getComputedStyle(document.documentElement).colorScheme });
+  }
+  return out;
+}
+
+// The finding for one element read by readText, or null when it passes.
+export function judge(item) {
+  const fg = parseColor(item.fill && parseColor(item.fill)?.[3] !== 0 ? item.fill : item.color);
+  if (item.manual && item.manual !== 'hero') return { manual: item.manual };
+  if (!fg) return { manual: `unread color ${item.color}` };
+  // Every ground the text can stand on: a gradient layer multiplies them by its stops.
+  const ratioOn = (under) => {
+    let candidates = [under];
+    for (const layer of [...item.grounds].reverse()) {
+      const layers = typeof layer === 'string' ? [layer]
+        : [...layer.gradient.matchAll(/rgba?\([^)]*\)|transparent/g)].map((m) => (m[0] === 'transparent' ? 'rgba(0, 0, 0, 0)' : m[0]));
+      const colors = layers.map(parseColor);
+      if (!colors.length || colors.some((c) => !c)) return null;
+      const next = new Map();
+      for (const ground of candidates)
+        for (const color of colors) {
+          const mixed = color[3] > 0 ? composite(color, ground) : ground;
+          next.set(mixed.map(Math.round).join(','), mixed);
+        }
+      candidates = [...next.values()];
+    }
+    let worst = null;
+    for (const ground of candidates) {
+      const text = composite([fg[0], fg[1], fg[2], fg[3] * item.opacity], ground);
+      const ratio = contrastRatio(text, ground);
+      if (!worst || ratio < worst.ratio) worst = { ratio, text, ground };
+    }
+    return worst;
+  };
+  const needed = neededRatio(item.fontSize, item.fontWeight);
+  if (item.manual === 'hero') {
+    // Each veil stop over a black and over a white frame; the dot grid and other
+    // faint layers (alpha under 0.5) are texture, not ground.
+    const stops = [...String(item.veil).matchAll(/rgba?\([^)]*\)/g)].map((m) => parseColor(m[0])).filter((c) => c && c[3] >= 0.5);
+    if (!stops.length) return { manual: 'hero (no veil read)' };
+    const worst = Math.min(...stops.flatMap((stop) => [[0, 0, 0], [255, 255, 255]].map((frame) => ratioOn(composite(stop, frame))?.ratio ?? 0)));
+    const hex = '#' + fg.slice(0, 3).map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+    return { manual: `hero, ${hex}${fg[3] < 1 ? `@${fg[3]}` : ''}${item.opacity < 1 ? ` opacity ${item.opacity}` : ''}, worst frame ${Math.round(worst * 100) / 100}${worst < needed ? ` < ${needed} LOW` : ''}` };
+  }
+  // The canvas, under everything: dark when the page says color-scheme dark.
+  const canvas = /dark/.test(item.scheme ?? '') && !/light/.test(item.scheme ?? '') ? [18, 18, 18] : [255, 255, 255];
+  const found = ratioOn(canvas);
+  if (!found) return { manual: `unread ground ${JSON.stringify(item.grounds)}` };
+  if (found.ratio >= needed) return null;
+  const hex = (rgb) => '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+  return { fg: hex(found.text), bg: hex(found.ground), ratio: Math.round(found.ratio * 100) / 100, needed };
+}
+
+async function contrast(options) {
+  const pages = pagesOf(options);
+  const jobs = pages.flatMap((page) => Object.keys(WIDTHS).map(Number).flatMap((width) =>
+    statesFor(page, width, false).map((state) => ({ page, width, motion: 'reduce', state }))));
+  const failures = new Map();
+  const manual = new Map();
+  await runJobs(options, jobs, async (tab, job) => {
+    const act = STATES[job.state];
+    if (act && !(await tab.evaluate(`eval(${JSON.stringify(act)})`))) throw new Error(`${job.state} did not happen`);
+    await tab.evaluate(`(${finishAnimations})()`);
+    await pause(300);
+    const items = await tab.evaluate(`(() => { ${domPathOf}; return (${readText})(); })()`);
+    for (const item of items) {
+      const found = judge(item);
+      if (!found) continue;
+      const where = `${job.page} | ${job.width}${job.state === 'idle' ? '' : ` ${job.state}`} | ${item.path}`;
+      if (found.manual) {
+        const key = `${job.page}|${item.path}`;
+        if (!manual.has(key)) manual.set(key, `manual   ${where} | ${found.manual} | ${item.text}`);
+      } else {
+        const key = `${job.page}|${item.path}|${found.fg}|${found.bg}`;
+        if (!failures.has(key))
+          failures.set(key, `${where} | ${found.fg} | ${found.bg} | ${found.ratio} < ${found.needed} | ${item.text}`);
+      }
+    }
+  });
+  for (const line of [...manual.values()].sort()) console.log(line);
+  for (const line of [...failures.values()].sort()) console.log(line);
+  console.log(`${failures.size} ratio findings, ${manual.size} manual, ${jobs.length} views of ${pages.length} pages`);
+  return failures.size ? 1 : 0;
+}
+
+// --- first-frame ------------------------------------------------------------
+
+// Registered before the page's own scripts, so it is the first callback of the
+// first frame: what data-theme says then is what is painted first.
+const FIRST_FRAME = `requestAnimationFrame(() => {
+  window.__firstFrame = document.documentElement.dataset.theme ?? 'unset';
+});`;
+
+// theme.js's own resolve, loaded against an empty page.
+function themeResolver(source) {
+  const document = { readyState: 'loading', documentElement: { lang: 'he', dataset: {} }, querySelector: () => null,
+    querySelectorAll: () => [], getElementById: () => null, addEventListener() {} };
+  const window = { addEventListener() {} };
+  vm.runInNewContext(source, { window, document });
+  return window.MeduxaTheme.resolve;
+}
+
+export function firstFrameCases(source, { theme, saved }) {
+  const resolveTheme = themeResolver(source);
+  return (theme ? [theme] : ['light', 'dark']).flatMap((device) => (saved ? [saved] : ['none', 'light', 'dark'])
+    .map((value) => ({ device, saved: value, expected: resolveTheme(value === 'none' ? null : value, device === 'dark') })));
+}
+
+async function firstFrame(options) {
+  const cases = firstFrameCases(readFileSync(join(options.root, 'theme.js'), 'utf8'), options);
+  const jobs = pagesOf(options).flatMap((page) => cases.map((one) => ({ page, width: 1440, motion: 'no-preference', ...one,
+    options: { theme: one.device, saved: one.saved === 'none' ? undefined : one.saved, initScript: FIRST_FRAME } })));
+  const lines = [];
+  let mismatches = 0;
+  await runJobs(options, jobs, async (tab, job) => {
+    const got = (await tab.evaluate('window.__firstFrame')) ?? 'no frame';
+    if (got !== job.expected) mismatches++;
+    lines[jobs.indexOf(job)] =
+      `${job.page} | ${job.device} | ${job.saved} | ${job.expected} | ${got}${got === job.expected ? '' : '   MISMATCH'}`;
+  });
+  console.log('page | device | saved | expected | got');
+  for (const line of lines) console.log(line);
+  console.log(`${mismatches} mismatches in ${jobs.length} loads`);
+  return mismatches ? 1 : 0;
 }
 
 // --- compare ----------------------------------------------------------------
@@ -546,11 +792,12 @@ function comparedLines(text, ignored) {
 }
 
 // The options that change what is captured. `none` is captured as light.
-const capturedAs = ({ theme, saved, noJs, block } = {}) =>
-  ({ theme: theme === 'dark' ? 'dark' : 'light', saved: saved ?? null, noJs: !!noJs, block: block ?? null });
+const capturedAs = ({ theme, forceTheme, saved, noJs, block } = {}) =>
+  ({ theme: theme === 'dark' ? 'dark' : 'light', forceTheme: forceTheme ?? null, saved: saved ?? null, noJs: !!noJs,
+    block: block ?? null });
 
 // Every reason two captures are not proven equal. Empty means equal.
-export function compareCaptures(dirA, dirB, { ignore, subset = false, floors = SMALL_PAGES } = {}) {
+export function compareCaptures(dirA, dirB, { ignore, subset = false, acceptBlock = false, floors = SMALL_PAGES } = {}) {
   const ignored = ignore ? selectorMatcher(ignore) : null;
   const read = (dir) => {
     const path = join(dir, 'manifest.json');
@@ -563,8 +810,10 @@ export function compareCaptures(dirA, dirB, { ignore, subset = false, floors = S
   const wrong = (file, reason) => problems.push({ file, reason });
   if (realpathSync(dirA) === realpathSync(dirB)) wrong(dirA, 'the same directory twice proves nothing');
   const [how, other] = [a, b].map((manifest) => capturedAs(manifest.options));
+  let accepted = false;
   for (const key of Object.keys(how))
-    if (how[key] !== other[key]) wrong('manifest.json', `${key} differs: ${how[key]} and ${other[key]}`);
+    if (how[key] !== other[key] && key === 'block' && acceptBlock) accepted = true;
+    else if (how[key] !== other[key]) wrong('manifest.json', `${key} differs: ${how[key]} and ${other[key]}`);
   const pages = a.pages.filter((page) => b.pages.includes(page));
   const alone = [...a.pages, ...b.pages].filter((page) => !pages.includes(page));
   if (alone.length && !subset)
@@ -594,7 +843,7 @@ export function compareCaptures(dirA, dirB, { ignore, subset = false, floors = S
     first ??= size;
     problems.push({ file: name, reason: `${count} lines differ`, count, example: [left[first], right[first]] });
   }
-  return { problems, files: names.length, pages: pages.length, skipped: alone.length };
+  return { problems, files: names.length, pages: pages.length, skipped: alone.length, accepted };
 }
 
 // The first line says where; then only the properties that differ.
@@ -609,8 +858,9 @@ function describe([left, right]) {
 }
 
 function compare(options) {
-  const { problems, files, pages, skipped } = compareCaptures(...options.positionals,
-    { ignore: options.ignore, subset: options.subset });
+  const { problems, files, pages, skipped, accepted } = compareCaptures(...options.positionals,
+    { ignore: options.ignore, subset: options.subset, acceptBlock: options.acceptBlock });
+  if (accepted) console.log('block differs (accepted)');
   for (const [index, problem] of problems.entries()) {
     console.log(`DIFFERS  ${problem.file}: ${problem.reason}`);
     if (problem.example && index < 10) console.log(describe(problem.example));
@@ -654,6 +904,8 @@ async function main() {
   const options = parseArgs(argv);
   if (options.command === 'compare') return compare(options);
   if (options.command === 'shots-diff') return shotsDiff(options);
+  if (options.command === 'contrast') return contrast(options);
+  if (options.command === 'first-frame') return firstFrame(options);
   await (options.command === 'capture' ? capture(options) : shots(options));
   return 0;
 }

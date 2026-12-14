@@ -330,6 +330,8 @@ test('toggle: hidden removed, aria-label in Hebrew on lang="he" and English othe
 
 ### Task 9: Themed values, contrast, light hero
 
+**From Task 7:** give explicit dark values to `mx-paper-on-accent-2`, `mx-paper-shadow-3`, `-4`, and keep the warm legal warning card warm in dark. The consent banner must stay readable if `theme.css` fails to load (Task 11 Step 3 screenshots it).
+
 **From Task 6:** exams and sources pages share the specialty tokens, so the hero-text light values apply to them too; `mx-ink-veil-11` (Academy top bar) needs an explicit light value. Academy calendar chips are `fixed`.
 
 **From Task 5:** (a) specialty pages take section grounds from `var(--ink)` / `var(--deep)`, so in light `.features` and its cards would both be white: give them separate light values or a border. (b) The specialty hero gets the homepage light wash, so its text needs hero-scoped light values too, not only the homepages'. (c) `mx-ink-on-accent-1`, `mx-ink-tint-61` and `-62` need explicit light values.

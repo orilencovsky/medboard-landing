@@ -22,6 +22,7 @@ en/index.html            English landing page — a full translation, not a wrap
 privacy.html, terms.html, accessibility.html          Legal pages, Hebrew (/privacy, /terms, /accessibility)
 en/privacy.html, en/terms.html, en/accessibility.html Legal pages, English (under /en)
 404.html                 Not-found page — one bilingual file for every missing path
+theme.js                 Picks light or dark before the first paint and runs the theme button; see "Colors and themes"
 theme.css                GENERATED color tokens (`--mx-*`), linked by every page that uses one; never edit by hand.
                          See "Colors and themes"
 scripts/theme-tokens.json    the source of theme.css: one entry per color token (value and role)
@@ -581,8 +582,56 @@ Tokenized: every served page (homepages, the nine specialty pages through `speci
 `/exams` through `exams.template.html`, all the sources pages and `build-sources-page.mjs`'s own styles, the
 Academy pages and stylesheets, the legal, contact and connect pages, `404.html`) and the shared scripts that
 set colors (`answer-counter.js`, `consent.js`). So every page links `/theme.css`, and
-`scripts/theme-ratchet.json` is empty: a raw color in any of these files fails the tests. There is no
-light/dark switching yet: every token holds today's color.
+`scripts/theme-ratchet.json` is empty: a raw color in any of these files fails the tests. `:root` holds
+the dark-design colors the site had before theming; `theme.js` sets `<html data-theme>` on every page.
+
+**Light and dark.** Every page loads `/theme.js` as a blocking script right after `<meta charset>`, so the
+theme is set before the first paint. No page writes `data-theme` in its markup.
+
+- **Default:** a saved choice wins (`localStorage.mx_theme`, `light` or `dark`); else the device
+  (`prefers-color-scheme`), and light where the browser cannot say. A device change is followed live only
+  while nothing is saved.
+- **Toggle:** one `[data-theme-toggle]` button per page (44x44, moon in light, sun in dark, the label names
+  the action in the page's language); `404.html` has no header and no button. Choosing the device's own
+  theme removes the saved key, so the visitor follows the device again. With storage blocked the choice
+  holds for the open page only. Other tabs and the back/forward cache pick the choice up.
+- **Narrow screens:** under 440px the homepages move the button to the top of the mobile menu (their
+  header row has no room). Under 420px the specialty, sources and exams headers take the homepage's phone
+  sizes. Legal pages wrap their header links to a second row somewhat earlier than without the button.
+- **No JavaScript, or `theme.js` blocked:** `data-theme` is not set and the button stays `hidden`, so the
+  page is the pre-theme design.
+- **Rollback:** revert the pull request that added `theme.js` and the button (the theme-on stage). The
+  color tokens underneath then hold the same values as before, and a saved `mx_theme` key is ignored.
+
+**Themed values.** `theme.css` also has `html[data-theme="light"]` (every **ink** token) and
+`html[data-theme="dark"]` (every **paper** token); **fixed** tokens get neither. A themed value comes from,
+in order: the token's own `light` (ink) or `dark` (paper) field; the role rule (`rules.tint` maps a tint's
+hue; an ink shadow becomes a quarter-strength slate shadow; an ink veil becomes `rgba(240,246,250,a)`); the
+`palette` value for the role, keeping the token's alpha. A token with none of these stops the build and
+is named; so does a `light` on a paper token or a `dark` on an ink token. Focus and on-accent tokens
+always need an explicit value.
+
+**Checking contrast in a theme** (`--force-theme` sets it without `theme.js`):
+
+```sh
+node scripts/theme-sweep.mjs contrast --root . --force-theme light   # exit 1 on any ratio finding
+node scripts/theme-sweep.mjs shots --root . --out "$TMPDIR/sl" --force-theme light --pages index.html
+```
+
+`contrast` measures text against the grounds of its ancestors (gradients at their worst stop). Text over an
+image, a video or the hero is listed as `manual`: the hero line gives the worst ratio over a black and a
+white frame, and ends in `LOW` when that is under 4.5 (3 for large text).
+
+**Checking the theme switch itself:**
+
+```sh
+# data-theme in the first painted frame, for device light/dark x saved none/light/dark. Exit 1 on a mismatch.
+node scripts/theme-sweep.mjs first-frame --root . --pages index.html,nephrology.html,privacy.html,academy.html
+# With theme.js blocked (or --no-js) the page is the pre-theme design. --accept-block lets only the block
+# option differ; --ignore drops the toggle button and its icons.
+node scripts/theme-sweep.mjs capture --root . --out "$TMPDIR/blocked" --block "*/theme.js"
+node scripts/theme-sweep.mjs compare "$TMPDIR/a" "$TMPDIR/blocked" --ignore "[data-theme-toggle]" --accept-block
+```
 
 A token is `mx-{ink|paper|fixed}-{role}-{n}`. The band says what ground the element sits on today:
 **ink** (dark), **paper** (light), **fixed** (the same in both themes: the violet button, brand gradients,
