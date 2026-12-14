@@ -41,7 +41,7 @@ jobs:
           node scripts/render-exams.mjs --check
           node scripts/render-tracks.mjs --check
           node scripts/theme-build.mjs --check
-          for id in obgyn pediatrics psychiatry anesthesia; do
+          for id in obgyn pediatrics psychiatry anesthesia orthopedics; do
             node scripts/build-sources-page.mjs "$id" --check
           done
 

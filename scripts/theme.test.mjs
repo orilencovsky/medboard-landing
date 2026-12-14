@@ -403,6 +403,56 @@ test('CLI: verify never passes on nothing, a wrong file name, or a link that doe
   assert.equal(verify('page.html').stdout, 'same     page.html\n');
 });
 
+test('a minified page can link /theme.css inside a line, and verify adds or removes nothing else', (t) => {
+  const page = (link, color) => `<p>x</p><meta name="a">${link}<style>.a{color:${color}}</style>\n`;
+  const { write, run } = repo(t, {
+    'page.html': page('', '#fff'), 'scripts/theme-tokens.json': tokensJson(TOKENS),
+  });
+  const link = '<link rel="stylesheet" href="/theme.css">';
+  const verify = () => run('theme-tokenize.mjs', 'verify', '--base', 'HEAD', 'page.html').stdout;
+  write('page.html', page(link, 'var(--mx-ink-text-1)'));
+  run('theme-build.mjs');
+  assert.equal(verify(), 'same     page.html\n');
+  write('page.html', page(`\n${link}`, 'var(--mx-ink-text-1)'));
+  assert.match(verify(), /^DIFFERS/, 'an added line break is a change');
+  write('page.html', page(link.replace('>', ' media="print">'), 'var(--mx-ink-text-1)'));
+  assert.match(verify(), /^DIFFERS/, 'a print-only link loads nothing on screen');
+  write('page.html', page(`<!-- ${link} -->`, 'var(--mx-ink-text-1)'));
+  assert.match(verify(), /^DIFFERS/, 'a commented link loads nothing');
+});
+
+test('a theme.css link that is not a tag of the page does not load, and verify does not remove it', (t) => {
+  const page = (color, script = '', style = '', json = '') =>
+    `<p>x</p>\n<script>var a = '${script}';</script>\n<script type="application/ld+json">"${json}"</script>\n<style>${style}.a{color:${color}}</style>\n`;
+  const { write, run } = repo(t, { 'page.html': page('#fff'), 'scripts/theme-tokens.json': tokensJson(TOKENS) });
+  const link = '<link rel="stylesheet" href="/theme.css">';
+  const token = 'var(--mx-ink-text-1)';
+  const verify = () => run('theme-tokenize.mjs', 'verify', '--base', 'HEAD', 'page.html').stdout;
+  write('page.html', `${link}\n${page(token)}`);
+  run('theme-build.mjs');
+  assert.equal(verify(), 'same     page.html\n');
+  for (const [where, text] of Object.entries({
+    'a script string': page(token, link),
+    'a script, on its own line': page(token, `\\\n${link}\n`),
+    'a <style>': page(token, '', link),
+    'a <style>, on its own line': page(token, '', `\n${link}\n`),
+    'a data script': page(token, '', '', link),
+  })) {
+    write('page.html', text);
+    assert.match(verify(), /^DIFFERS/, where);
+  }
+});
+
+test('verify names the changed line after a theme.css link inside a line, and after one on its own line', (t) => {
+  const link = '<link rel="stylesheet" href="/theme.css">';
+  const { write, run } = repo(t, { 'page.html': '<p>x</p>\n<i></i>\n<p>a</p>\n<p>b</p>\n', 'scripts/theme-tokens.json': tokensJson(TOKENS) });
+  const verify = () => run('theme-tokenize.mjs', 'verify', '--base', 'HEAD', 'page.html').stdout;
+  write('page.html', `<p>x</p>\n<i></i>${link}\n<p>a</p>\n<p>B</p>\n`);
+  assert.equal(verify(), 'DIFFERS  page.html:4\n');
+  write('page.html', `<p>x</p>\n<i></i>\n${link}\n<p>a</p>\n<p>B</p>\n`);
+  assert.equal(verify(), 'DIFFERS  page.html:5\n');
+});
+
 test('the file name decides between script and stylesheet', (t) => {
   for (const source of ["(() => { chart.draw({ color: '#fff' }); })();", "window.CFG = { color: '#fff' };"]) {
     assert.throws(() => scan(source, TOKENS, 'chart.js'), /line 1.*unknown property/, source);

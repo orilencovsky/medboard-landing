@@ -330,6 +330,10 @@ test('toggle: hidden removed, aria-label in Hebrew on lang="he" and English othe
 
 ### Task 9: Themed values, contrast, light hero
 
+**From Task 6:** exams and sources pages share the specialty tokens, so the hero-text light values apply to them too; `mx-ink-veil-11` (Academy top bar) needs an explicit light value. Academy calendar chips are `fixed`.
+
+**From Task 5:** (a) specialty pages take section grounds from `var(--ink)` / `var(--deep)`, so in light `.features` and its cards would both be white: give them separate light values or a border. (b) The specialty hero gets the homepage light wash, so its text needs hero-scoped light values too, not only the homepages'. (c) `mx-ink-on-accent-1`, `mx-ink-tint-61` and `-62` need explicit light values.
+
 **Owner, 2026-12-13: the light hero copies the app's sign-in screen** (`src/Auth.jsx`, `.mbauth-bg::after`; same video clip). It replaces the earlier "0.90 to 0.93 veil" in every place. Dark hero stays as it is today. Keep the existing two-copy crossfade and the reduced-motion rule.
 
 The app's value is `radial-gradient(color-mix(in srgb,#0e7490 14%,transparent) 1px,transparent 1.4px) 0 0/22px 22px, linear-gradient(165deg,rgba(240,246,250,.955) 0%,rgba(240,246,250,.93) 60%,rgba(240,246,250,.965) 100%)`. Here it is written with tokens, because the scanner rejects `color-mix()` and raw literals are ratcheted: `color-mix(in srgb,#0e7490 14%,transparent)` is exactly `rgba(14,116,144,0.14)`. Rule, added to both homepages' `<style>` directly after the `.hero-overlay` rule:

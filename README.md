@@ -564,7 +564,7 @@ token, no secrets and no network beyond checkout. It runs the same commands as b
 
 - every `scripts/*.test.mjs` with `node --test`;
 - the drift guards: `render-specialties.mjs`, `render-exams.mjs` and `render-tracks.mjs` with
-  `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry and anesthesia;
+  `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry, anesthesia and orthopedics;
 - `node scripts/theme-build.mjs --check` (theme.css matches `theme-tokens.json`); the color ratchet and the
   token invariants run with the unit tests (`theme.test.mjs`, see "Colors and themes");
 - `node scripts/check-crawler-exemption.mjs --table` (see "Language routing").
@@ -577,7 +577,10 @@ two quick merges are both checked. The daily exam-date workflow (`ima-dates.yml`
 
 Colors live in `scripts/theme-tokens.json`, not in the pages. A tokenized page writes
 `var(--mx-ink-text-1)` and links `/theme.css` (generated from that file) before any other stylesheet.
-So far only the two homepages are tokenized; the other files still hold literals, counted in
+Tokenized so far: both homepages, the nine specialty pages (through `specialty.template.html`),
+`answer-counter.js`, `/exams` (through `exams.template.html`), all the sources pages (and
+`build-sources-page.mjs`'s own styles), `academy.css`, `academy/medical-finals.css` and the four Academy
+pages. The legal, contact and connect pages, `404.html` and `consent.js` still hold literals, counted in
 `scripts/theme-ratchet.json`. There is no light/dark switching yet: every token holds today's color.
 
 A token is `mx-{ink|paper|fixed}-{role}-{n}`. The band says what ground the element sits on today:
@@ -591,9 +594,13 @@ the logo). `role` is one of the list in `theme-build.mjs` and must match the ent
 2. Add the token to `theme-tokens.json` (or pick one with the same band, role and value).
 3. Map it in `theme-map.json`: `defaults` by `"group|LITERAL"`, `overrides` by id where one literal plays two
    parts (`node scripts/theme-tokenize.mjs scan <file>` prints id, line, group and literal).
-   `en/index.html` extends `index.html`. An id is shared by repeated identical markup, so an override
+   A file can extend another's entry (`en/index.html` extends `index.html`; the exams and hand-built
+   sources pages extend `specialty.template.html`). An id is shared by repeated identical markup, so an override
    applies to every one of those occurrences.
-4. `node scripts/theme-tokenize.mjs apply index.html en/index.html && node scripts/theme-build.mjs`
+4. `node scripts/theme-tokenize.mjs apply <file...> && node scripts/theme-build.mjs`, then re-render the
+   pages generated from a changed template or renderer. A new page also needs the `theme.css` link: on
+   its own line, or, in a minified one-line page, exactly `<link rel="stylesheet" href="/theme.css">`
+   with no line break added.
 5. An SVG `fill=` / `stroke=` / `stop-color=` keeps its literal and gets `data-mx-*` from `apply`;
    change both together (the tests check the pair).
 
@@ -608,7 +615,8 @@ side's file as it is and run `apply` and `theme-build` again. New literals stop 
 
 ```sh
 # 1. The source, with tokens turned back into literals, equals the base commit.
-node scripts/theme-tokenize.mjs verify --base origin/main index.html en/index.html
+#    With no file list: every mapped file and every page generated from one.
+node scripts/theme-tokenize.mjs verify --base origin/main
 # 2. Chrome computes the same colors (idle and scripted states, 375/768/1440, with and without motion).
 node scripts/theme-sweep.mjs capture --root <checkout of the base> --out "$TMPDIR/a" --pages index.html,en/index.html
 node scripts/theme-sweep.mjs capture --root . --out "$TMPDIR/b" --pages index.html,en/index.html
