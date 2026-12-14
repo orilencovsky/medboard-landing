@@ -350,5 +350,113 @@
       "text|#E2F4FD": "mx-ink-text-7",
       "ground|#22D3EE": "mx-ink-accent-fill-6"
     }
+  },
+  "exams.template.html": {
+    "extends": "specialty.template.html",
+    "defaults": {
+      "line|rgba(34,211,238,0.32)": "mx-ink-tint-68",
+      "ground|rgba(11,37,69,0.65)": "mx-ink-surface-23"
+    }
+  },
+  "scripts/build-sources-page.mjs": {
+    "extends": "specialty.template.html"
+  },
+  "cardiology/sources.html": {
+    "extends": "specialty.template.html"
+  },
+  "nephrology/sources.html": {
+    "extends": "specialty.template.html"
+  },
+  "family-medicine/sources.html": {
+    "extends": "specialty.template.html"
+  },
+  "geriatrics/sources.html": {
+    "extends": "specialty.template.html"
+  },
+  "academy.css": {
+    "defaults": {
+      "var:--ink|#061225": "mx-ink-bg-15",
+      "var:--deep|#0A1F3D": "mx-ink-bg-alt-8",
+      "var:--line|#1E4A6E": "mx-ink-border-1",
+      "var:--text|#F1F7FC": "mx-ink-text-2",
+      "var:--muted|#B8D4EA": "mx-ink-text-muted-1",
+      "var:--cyan|#67E8F9": "mx-ink-accent-text-1",
+      "var:--violet|#A78BFA": "mx-ink-ai-text-3",
+      "text|#FFFFFF": "mx-ink-text-3",
+      "text|#061225": "mx-paper-text-4",
+      "ground|#FFFFFF": "mx-paper-surface-5",
+      "ground|#4A38C9": "mx-fixed-accent-fill-3",
+      "ground|#6B4CF0": "mx-fixed-accent-fill-4",
+      "ground|#3A2CA8": "mx-fixed-accent-fill-6",
+      "shadow|rgba(74,56,201,0.32)": "mx-fixed-shadow-5",
+      "line|#FFFFFF": "mx-fixed-on-accent-1",
+      "ground|#061225": "mx-ink-bg-16",
+      "ground|#0C2A4E": "mx-ink-bg-alt-9",
+      "ground|#04101E": "mx-ink-bg-17",
+      "ground|rgba(6,18,37,0.96)": "mx-ink-veil-11",
+      "line|rgba(34,211,238,0.12)": "mx-ink-tint-30",
+      "ground|#0B2545": "mx-ink-surface-20",
+      "ground|#081D3A": "mx-ink-surface-21",
+      "line|#1E4A6E": "mx-ink-border-1",
+      "line|#C4B5FD": "mx-ink-focus-2",
+      "text|#22D3EE": "mx-ink-accent-text-5",
+      "text|#67E8F9": "mx-ink-accent-text-1",
+      "text|#9CC3DF": "mx-ink-text-muted-4",
+      "text|#B8D4EA": "mx-ink-text-muted-1",
+      "text|#F1F7FC": "mx-ink-text-2",
+      "text|#D6E6F2": "mx-ink-text-muted-9",
+      "ground|#7DA2C4": "mx-ink-text-faint-1",
+      "ground|#67E8F9": "mx-ink-accent-fill-2",
+      "ground|#A78BFA": "mx-ink-ai-text-3",
+      "ground|#5EEAD4": "mx-ink-ok-text-3",
+      "ground|#FBBF24": "mx-ink-soon-text-2",
+      "ground|#1A3950": "mx-fixed-accent-fill-19",
+      "ground|#14536A": "mx-fixed-accent-fill-20",
+      "ground|#433987": "mx-fixed-accent-fill-21",
+      "ground|#145747": "mx-fixed-accent-fill-22",
+      "ground|#704D13": "mx-fixed-accent-fill-23",
+      "ground|#203951": "mx-fixed-accent-fill-24",
+      "text|#D9E8F2": "mx-fixed-on-accent-9"
+    },
+    "overrides": {
+      "4da0d4d9": "mx-fixed-on-accent-1",
+      "d591784c": "mx-fixed-on-accent-1",
+      "5d6383e7": "mx-fixed-on-accent-1",
+      "cc27b2b0": "mx-fixed-on-accent-1",
+      "77a99858": "mx-fixed-on-accent-8",
+      "01c4a8d0": "mx-ink-surface-6",
+      "eb977bab": "mx-ink-border-control-4"
+    }
+  },
+  "academy/medical-finals.css": {
+    "extends": "academy.css",
+    "defaults": {
+      "ground|#FFFFFF": "mx-fixed-bg-1",
+      "text|#000000": "mx-fixed-text-1",
+      "var:--text|#102236": "mx-fixed-text-2",
+      "var:--muted|#34495D": "mx-fixed-text-muted-1",
+      "var:--cyan|#144E74": "mx-fixed-accent-text-1",
+      "var:--line|#A6B4C0": "mx-fixed-border-1"
+    },
+    "overrides": {
+      "c064006c": "mx-ink-surface-22"
+    }
+  },
+  "academy.html": {
+    "defaults": {
+      "svg|#0B2545": "mx-fixed-accent-fill-12",
+      "svg|#22D3EE": "mx-fixed-accent-fill-13",
+      "svg|#1E4A6E": "mx-fixed-accent-fill-14",
+      "svg|#38BDF8": "mx-fixed-accent-fill-15"
+    }
+  },
+  "academy/medical-finals.html": {
+    "extends": "academy.html"
+  },
+  "academy/study-plan.html": {
+    "extends": "academy.html"
+  },
+  "academy/wellbeing.html": {
+    "extends": "academy.html"
   }
 }

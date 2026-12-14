@@ -614,7 +614,7 @@
   .crumbs li { display: inline-flex; align-items: center; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .src-group + .src-group { margin-top: 40px; }
-  .src-group h3.src-group-title { margin: 0 0 16px; font-size: 20px; font-weight: 700; color: #fff; }
+  .src-group h3.src-group-title { margin: 0 0 16px; font-size: 20px; font-weight: 700; color: var(--mx-ink-text-3); }
   /* Cards fill the row: three sit side by side on wide screens, any other
      count fills the row with auto-fit; one column on phones. */
   .src-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -622,18 +622,18 @@
   .src-detail li { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-content: start; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px 22px; }
   .src-detail .ph { grid-row: span 2; font-size: 24px; color: var(--cyan); margin-top: 2px; }
   .src-detail li:not(:has(p)) .ph { grid-row: auto; }
-  .src-detail :is(h3, h4) { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45; color: #fff; overflow-wrap: anywhere; }
+  .src-detail :is(h3, h4) { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--mx-ink-text-3); overflow-wrap: anywhere; }
   .src-detail p { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--t2); }
   .sec.cite-ex { padding-block: 0 80px; background: var(--ink); }
   .sec.cite-ex + .sec { border-top: 1px solid var(--line); }
-  .cite-line { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; max-width: 760px; margin: 0; border-inline-start: 3px solid var(--cyan); background: rgba(34,211,238,.06); border-radius: var(--r-sm); padding: 18px 20px; }
+  .cite-line { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; max-width: 760px; margin: 0; border-inline-start: 3px solid var(--cyan); background: var(--mx-ink-tint-13); border-radius: var(--r-sm); padding: 18px 20px; }
   .cite-line .ph { grid-row: span 2; font-size: 24px; color: var(--cyan); margin-top: 2px; }
   .cite-topic { font-size: 14px; color: var(--t3); }
-  .cite-line cite { font-style: normal; font-size: 16px; line-height: 1.6; color: #DDEBF7; overflow-wrap: anywhere; }
+  .cite-line cite { font-style: normal; font-size: 16px; line-height: 1.6; color: var(--mx-ink-text-6); overflow-wrap: anywhere; }
   .cite-ex .src-more { margin: 18px 0 0; }
   .facts { display: grid; gap: 16px; max-width: 760px; }
   .facts p { margin: 0; font-size: 17px; line-height: 1.75; color: var(--t2); }
-  .facts strong { color: #fff; font-weight: 600; }
+  .facts strong { color: var(--mx-ink-text-3); font-weight: 600; }
   .facts a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
   .facts .src-more { margin: 4px 0 0; }
   @media (max-width: 900px) { .src-detail.n3 { grid-template-columns: 1fr; } }

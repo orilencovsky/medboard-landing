@@ -34,7 +34,11 @@ const OTHER_SYNTAX = String.raw`(?<![\w-])(?:[rR][gG][bB][aA](?=\([^()]*\()|(?:r
 const NAME = String.raw`(?<![\w.#$-])(?:[wW]hite|[bB]lack)(?![\w(-])`;
 const COLOR = new RegExp(`${HEX}|${SIMPLE_RGBA}|${OTHER_SYNTAX}|(${NAME})`, 'g');
 const VAR = /var\(--(mx-[a-z0-9-]+)\)/g;
-const LINK = /^[ \t]*<link rel="stylesheet" href="\/theme\.css"\s*\/?>[ \t]*(?:\r?\n|$)/gm;
+// The link added for theme.css: a whole line, or, in a minified page, exactly the tag inside one.
+// The pattern is only for ids; what detokenize removes is decided by themeLinks.
+const LINE_LINK = /^<link rel="stylesheet" href="\/theme\.css"\s*\/?>$/;
+const INLINE_LINK = '<link rel="stylesheet" href="/theme.css">';
+const LINK = /^[ \t]*<link rel="stylesheet" href="\/theme\.css"\s*\/?>[ \t]*(?:\r?\n|$)|<link rel="stylesheet" href="\/theme\.css">/gm;
 const SVG_PAIR = /(?<=\s)(fill|stroke|stop-color)=(\\?["'])([^"'\\<>]*)\2 data-mx-(fill|stroke|stop)=\2(mx-[a-z0-9-]+)\2/g;
 const SVG_ATTRS = ['fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color', 'color'];
 const MX_ATTR = { fill: 'fill', stroke: 'stroke', 'stop-color': 'stop' };
@@ -135,6 +139,7 @@ function parse(text, file) {
   const comment = new Uint8Array(text.length);
   const string = new Uint8Array(text.length);
   const regions = [];
+  const links = []; // the <link> tags of a page: not those a comment, a script, a style or an attribute holds
   const region = (kind, start, end, extra) => {
     regions.push({ kind, start, end, ...extra });
     if (kind !== 'attr') lex(text, start, end, kind === 'js', comment, string);
@@ -148,6 +153,7 @@ function parse(text, file) {
       if (tag.startsWith('<!--')) { comment.fill(1, m.index, m.index + tag.length); continue; }
       const element = /^<([\w-]+)/.exec(tag)?.[1].toLowerCase();
       if (!element) continue;
+      if (element === 'link') links.push({ start: m.index, end: m.index + tag.length });
       const attrs = /(?<=[\s"'/])([^\s"'=<>/]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/dg;
       for (let a; (a = attrs.exec(tag));) {
         const [from, to] = a.indices[2] ?? a.indices[3] ?? a.indices[4];
@@ -172,7 +178,7 @@ function parse(text, file) {
   // split('') and the masks both count UTF-16 units.
   for (let i = 0; i < chars.length; i++) if (comment[i] && chars[i] !== '\n') chars[i] = ' ';
   const code = chars.join('');
-  return { code, string, regions, data: dataUris(code, string) };
+  return { code, string, regions, links, data: dataUris(code, string) };
 }
 
 // Where each data: URI starts and ends. A color inside one belongs to an image,
@@ -419,6 +425,18 @@ function varRefs(text, parsed) {
   });
 }
 
+// What of the text is there only to load theme.css: a real tag of the page, with
+// its line if it has one to itself. In a minified page, exactly the tag.
+function themeLinks(text, parsed) {
+  return parsed.links.flatMap(({ start, end }) => {
+    const tag = text.slice(start, end);
+    const from = text.lastIndexOf('\n', start) + 1;
+    const rest = /^[ \t]*(?:\r?\n|$)/.exec(text.slice(end));
+    if (LINE_LINK.test(tag) && rest && /^[ \t]*$/.test(text.slice(from, start))) return [{ start: from, end: end + rest[0].length }];
+    return tag === INLINE_LINK ? [{ start, end }] : [];
+  });
+}
+
 export function detokenize(text, tokens, file) {
   const parsed = parse(text, file);
   let out = text;
@@ -433,7 +451,8 @@ export function detokenize(text, tokens, file) {
     try { same = MX_ATTR[attr] === kind && canonicalColor(value) === tokens[name]?.base; } catch {}
     return same ? `${attr}=${q}${value}${q}` : all;
   });
-  return out.replace(LINK, '');
+  for (const { start, end } of themeLinks(out, parse(out, file)).reverse()) out = out.slice(0, start) + out.slice(end);
+  return out;
 }
 
 function canonicalText(text, file) {
@@ -507,8 +526,8 @@ function unserved(file, text, tokens) {
   if (!uses.length) return null;
   const css = existsSync(path('theme.css')) ? readFileSync(path('theme.css'), 'utf8') : '';
   const rootBlock = /:root\{([^}]*)\}/.exec(css)?.[1] ?? '';
-  // Only the exact line detokenize removes: a media="print" link loads nothing on screen.
-  const linked = !file.endsWith('.html') || new RegExp(LINK.source, 'm').test(parsed.code);
+  // Only a link detokenize removes: a media="print" link loads nothing on screen.
+  const linked = !file.endsWith('.html') || themeLinks(text, parsed).length > 0;
   for (const { at, name, kind } of uses) {
     const base = tokens[name]?.base;
     let why = null;
@@ -554,7 +573,9 @@ function verify(rev, files, map) {
     if (i < was.length || i < is.length) {
       // Count back in the theme.css link lines that detokenize removed.
       let line = i + 1;
-      for (const link of text.matchAll(LINK)) if (lineOf(text, link.index) <= line) line++;
+      for (const { start, end } of themeLinks(text, parse(text, file))) {
+        if (text[end - 1] === '\n' && lineOf(text, start) <= line) line++;
+      }
       report(file, line);
       continue;
     }

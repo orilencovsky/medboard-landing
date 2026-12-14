@@ -1250,6 +1250,156 @@
       "base": "#E6F4F8",
       "role": "tint",
       "note": "outline button hover"
+    },
+    "mx-ink-bg-15": {
+      "base": "#061225",
+      "role": "bg",
+      "note": "academy base ground (--ink)"
+    },
+    "mx-ink-bg-16": {
+      "base": "#061225",
+      "role": "bg",
+      "note": "academy hero ground"
+    },
+    "mx-ink-bg-17": {
+      "base": "#04101E",
+      "role": "bg",
+      "note": "academy footer ground"
+    },
+    "mx-ink-bg-alt-8": {
+      "base": "#0A1F3D",
+      "role": "bg-alt",
+      "note": "academy alternate ground (--deep)"
+    },
+    "mx-ink-bg-alt-9": {
+      "base": "#0C2A4E",
+      "role": "bg-alt",
+      "note": "academy hero gradient end"
+    },
+    "mx-ink-veil-11": {
+      "base": "rgba(6,18,37,0.96)",
+      "role": "veil",
+      "note": "academy top bar"
+    },
+    "mx-ink-surface-20": {
+      "base": "#0B2545",
+      "role": "surface",
+      "note": "academy card"
+    },
+    "mx-ink-surface-21": {
+      "base": "#081D3A",
+      "role": "surface",
+      "note": "academy calendar head and scrollbar track"
+    },
+    "mx-ink-surface-22": {
+      "base": "#0B2545",
+      "role": "surface",
+      "note": "academy finals table head"
+    },
+    "mx-ink-text-muted-9": {
+      "base": "#D6E6F2",
+      "role": "text-muted",
+      "note": "academy calendar cell detail"
+    },
+    "mx-ink-soon-text-2": {
+      "base": "#FBBF24",
+      "role": "soon-text",
+      "note": "academy calendar key, mock exam"
+    },
+    "mx-paper-surface-5": {
+      "base": "#FFFFFF",
+      "role": "surface",
+      "note": "academy skip link ground"
+    },
+    "mx-paper-text-4": {
+      "base": "#061225",
+      "role": "text",
+      "note": "academy skip link text"
+    },
+    "mx-fixed-shadow-5": {
+      "base": "rgba(74,56,201,0.32)",
+      "role": "shadow",
+      "note": "violet button glow"
+    },
+    "mx-fixed-accent-fill-19": {
+      "base": "#1A3950",
+      "role": "accent-fill",
+      "note": "academy calendar chip, default"
+    },
+    "mx-fixed-accent-fill-20": {
+      "base": "#14536A",
+      "role": "accent-fill",
+      "note": "academy calendar chip, reading"
+    },
+    "mx-fixed-accent-fill-21": {
+      "base": "#433987",
+      "role": "accent-fill",
+      "note": "academy calendar chip, practice"
+    },
+    "mx-fixed-accent-fill-22": {
+      "base": "#145747",
+      "role": "accent-fill",
+      "note": "academy calendar chip, review"
+    },
+    "mx-fixed-accent-fill-23": {
+      "base": "#704D13",
+      "role": "accent-fill",
+      "note": "academy calendar chip, mock exam"
+    },
+    "mx-fixed-accent-fill-24": {
+      "base": "#203951",
+      "role": "accent-fill",
+      "note": "academy calendar chip, rest"
+    },
+    "mx-fixed-on-accent-8": {
+      "base": "#F1F7FC",
+      "role": "on-accent",
+      "note": "academy calendar chip label"
+    },
+    "mx-fixed-on-accent-9": {
+      "base": "#D9E8F2",
+      "role": "on-accent",
+      "note": "academy calendar rest chip label"
+    },
+    "mx-fixed-bg-1": {
+      "base": "#FFFFFF",
+      "role": "bg",
+      "note": "academy finals print ground"
+    },
+    "mx-fixed-text-1": {
+      "base": "#000000",
+      "role": "text",
+      "note": "academy finals print text"
+    },
+    "mx-fixed-text-2": {
+      "base": "#102236",
+      "role": "text",
+      "note": "academy finals print --text"
+    },
+    "mx-fixed-text-muted-1": {
+      "base": "#34495D",
+      "role": "text-muted",
+      "note": "academy finals print --muted"
+    },
+    "mx-fixed-accent-text-1": {
+      "base": "#144E74",
+      "role": "accent-text",
+      "note": "academy finals print --cyan"
+    },
+    "mx-fixed-border-1": {
+      "base": "#A6B4C0",
+      "role": "border",
+      "note": "academy finals print --line"
+    },
+    "mx-ink-tint-68": {
+      "base": "rgba(34,211,238,0.32)",
+      "role": "tint",
+      "note": "exams page share button and next-exam card frame"
+    },
+    "mx-ink-surface-23": {
+      "base": "rgba(11,37,69,0.65)",
+      "role": "surface",
+      "note": "exams page share button ground"
     }
   }
 }
