@@ -2,6 +2,7 @@
 <html data-page="obgyn" lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8" />
+<script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
 <script defer src="/consent.js"></script>
@@ -601,6 +602,16 @@
     .cmp .cmp-brand .word i { display: none; }
     .cmp td:not(.us) .mk .ph { display: none; }
   }
+  /* Phones, once theme.js has shown the theme button (html[data-theme]): the
+     header takes the homepage's phone sizes so that it stays one row at 360px. */
+  @media (max-width: 419px) {
+    html[data-theme] nav .logo { gap: 8px; }
+    html[data-theme] nav .logo svg { width: 30px; height: 30px; }
+    html[data-theme] nav .word b, html[data-theme] nav .word i { font-size: 18px; }
+    html[data-theme] nav .nav-in, html[data-theme] nav .nav-r { gap: 8px; }
+    html[data-theme] nav .nav-cta { padding: 8px 12px; font-size: 13px; }
+  }
+  @media (max-width: 350px) { html[data-theme] nav .word { display: none; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -622,6 +633,7 @@
     </a>
     <div class="nav-r">
       <a class="nav-link" href="/" data-obgyn-cta="nav">לעמוד הבית</a>
+      <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
       <a class="btn nav-cta" href="#signup">הרשמה לעדכון</a>
     </div>
   </div>

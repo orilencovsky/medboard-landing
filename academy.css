@@ -28,6 +28,8 @@
 @media(max-width:700px){.top .wrap{width:calc(100% - 32px);min-height:60px;flex-direction:row;align-items:center;padding:0}.brand svg{width:32px;height:32px}.brand-name,.brand-name span{font-size:18px}.nav{gap:8px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{font-size:14px;padding:8px 14px}.hero{padding:60px 0 56px}.article-toc{padding:20px}.article-toc ul{grid-template-columns:1fr}.article h2{scroll-margin-top:78px}}
 @media(forced-colors:active){.nav .nav-cta,.button{border:1px solid ButtonText}a:focus-visible{outline:2px solid Highlight}}
 .brand .brand-name{color:var(--mx-ink-text-3)}
+/* The theme button sits beside the links; on phones it ends the brand row. */
+.top [data-theme-toggle]{margin-inline-start:auto}.top [data-theme-toggle]:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 .skip:focus{z-index:30}#main{scroll-margin-top:68px}
 @media(max-width:700px){#main{scroll-margin-top:60px}}
 .personal-method{margin:64px 0;padding:24px 28px;background:var(--mx-ink-surface-20);border:1px solid var(--mx-ink-border-1);border-radius:16px}.article .personal-method h2{margin:0 0 16px}.personal-method p:last-child{margin-bottom:0}@media(max-width:700px){.personal-method{margin:48px 0;padding:20px}}

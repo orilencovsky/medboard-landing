@@ -33,6 +33,21 @@
       "soon-text": "#FCD34D"
     }
   },
+  "rules": {
+    "tint": {
+      "light": {
+        "34,211,238": "14,116,144",
+        "56,189,248": "14,116,144",
+        "124,92,255": "74,56,201",
+        "94,234,212": "15,118,110",
+        "248,113,113": "185,28,28",
+        "125,162,196": "71,85,105"
+      },
+      "dark": {
+        "34,211,238": "34,211,238"
+      }
+    }
+  },
   "tokens": {
     "mx-fixed-accent-fill-1": {
       "base": "#0EA5E9",
@@ -211,7 +226,8 @@
     },
     "mx-ink-accent-text-1": {
       "base": "#67E8F9",
-      "role": "accent-text"
+      "role": "accent-text",
+      "light": "#155E75"
     },
     "mx-ink-accent-text-2": {
       "base": "#A5F3FC",
@@ -224,6 +240,7 @@
     "mx-ink-accent-text-4": {
       "base": "#67E8F9",
       "role": "accent-text",
+      "light": "#155E75",
       "note": "hero"
     },
     "mx-ink-accent-text-5": {
@@ -248,21 +265,25 @@
     "mx-ink-accent-text-9": {
       "base": "#38BDF8",
       "role": "accent-text",
+      "light": "#0369A1",
       "note": "hero headline gradient"
     },
     "mx-ink-accent-text-10": {
       "base": "#22D3EE",
       "role": "accent-text",
+      "light": "#0E7490",
       "note": "hero headline gradient"
     },
     "mx-ink-accent-text-11": {
       "base": "#7DD3FC",
       "role": "accent-text",
+      "light": "#155E75",
       "note": "hero"
     },
     "mx-ink-accent-text-12": {
       "base": "#22D3EE",
       "role": "accent-text",
+      "light": "#155E75",
       "note": "live counter, hero"
     },
     "mx-ink-ai-text-1": {
@@ -464,11 +485,13 @@
     },
     "mx-ink-focus-1": {
       "base": "#22D3EE",
-      "role": "focus"
+      "role": "focus",
+      "light": "#0E7490"
     },
     "mx-ink-focus-2": {
       "base": "#C4B5FD",
-      "role": "focus"
+      "role": "focus",
+      "light": "#4A38C9"
     },
     "mx-ink-ok-text-1": {
       "base": "#5EEAD4",
@@ -478,7 +501,8 @@
     "mx-ink-ok-text-2": {
       "base": "#CFFAFE",
       "role": "ok-text",
-      "note": "revealed key"
+      "light": "#0B3B38",
+      "note": "hero question card key option; dimmed to 0.7 once answered, so light needs a darker ink"
     },
     "mx-ink-ok-text-3": {
       "base": "#5EEAD4",
@@ -497,6 +521,7 @@
     "mx-ink-on-accent-1": {
       "base": "#062033",
       "role": "on-accent",
+      "light": "#FFFFFF",
       "note": "letter on the --teal key; ink, so needs an explicit light value"
     },
     "mx-ink-shadow-1": {
@@ -659,6 +684,7 @@
     "mx-ink-text-faint-4": {
       "base": "#7DA2C4",
       "role": "text-faint",
+      "light": "#475569",
       "note": "hero"
     },
     "mx-ink-text-faint-5": {
@@ -998,11 +1024,13 @@
     "mx-ink-tint-61": {
       "base": "rgba(167,139,250,0.7)",
       "role": "tint",
+      "light": "rgba(74,56,201,0.7)",
       "note": "specialty tutor tile hover; hue has no rule, needs an explicit light value"
     },
     "mx-ink-tint-62": {
       "base": "rgba(167,139,250,0.4)",
       "role": "tint",
+      "light": "rgba(74,56,201,0.4)",
       "note": "specialty style chips; hue has no rule, needs an explicit light value"
     },
     "mx-ink-tint-63": {
@@ -1013,6 +1041,7 @@
     "mx-ink-tint-64": {
       "base": "rgba(124,92,255,0.34)",
       "role": "tint",
+      "light": "rgba(74,56,201,0.12)",
       "note": "specialty tutor tile glow"
     },
     "mx-ink-tint-65": {
@@ -1033,16 +1062,19 @@
     "mx-ink-veil-1": {
       "base": "rgba(6,18,37,0.88)",
       "role": "veil",
+      "light": "rgba(240,246,250,0.955)",
       "note": "hero video veil"
     },
     "mx-ink-veil-2": {
       "base": "rgba(10,31,61,0.84)",
       "role": "veil",
+      "light": "rgba(240,246,250,0.93)",
       "note": "hero video veil"
     },
     "mx-ink-veil-3": {
       "base": "rgba(12,42,78,0.82)",
       "role": "veil",
+      "light": "rgba(240,246,250,0.965)",
       "note": "hero video veil"
     },
     "mx-ink-veil-4": {
@@ -1144,11 +1176,13 @@
     },
     "mx-paper-focus-1": {
       "base": "#4A38C9",
-      "role": "focus"
+      "role": "focus",
+      "dark": "#A78BFA"
     },
     "mx-paper-focus-2": {
       "base": "#0E7490",
-      "role": "focus"
+      "role": "focus",
+      "dark": "#22D3EE"
     },
     "mx-paper-ok-text-1": {
       "base": "#0F766E",
@@ -1157,15 +1191,18 @@
     "mx-paper-on-accent-1": {
       "base": "#FFFFFF",
       "role": "on-accent",
+      "dark": "#061225",
       "note": "arrow on the compose button"
     },
     "mx-paper-shadow-1": {
       "base": "rgba(14,116,144,0.14)",
-      "role": "shadow"
+      "role": "shadow",
+      "dark": "rgba(0,0,0,0.14)"
     },
     "mx-paper-shadow-2": {
       "base": "rgba(15,23,42,0.1)",
-      "role": "shadow"
+      "role": "shadow",
+      "dark": "rgba(0,0,0,0.1)"
     },
     "mx-paper-surface-1": {
       "base": "#FFFFFF",
@@ -1249,6 +1286,7 @@
     "mx-paper-tint-6": {
       "base": "#E6F4F8",
       "role": "tint",
+      "dark": "rgba(34,211,238,0.1)",
       "note": "outline button hover"
     },
     "mx-ink-bg-15": {
@@ -1279,6 +1317,7 @@
     "mx-ink-veil-11": {
       "base": "rgba(6,18,37,0.96)",
       "role": "veil",
+      "light": "#FFFFFF",
       "note": "academy top bar"
     },
     "mx-ink-surface-20": {
@@ -1469,17 +1508,38 @@
     "mx-paper-on-accent-2": {
       "base": "#FFFFFF",
       "role": "on-accent",
+      "dark": "#061225",
       "note": "consent banner accept label"
     },
     "mx-paper-shadow-3": {
       "base": "rgba(15,23,42,0.16)",
       "role": "shadow",
+      "dark": "rgba(0,0,0,0.4)",
       "note": "consent banner, phone bar"
     },
     "mx-paper-shadow-4": {
       "base": "rgba(15,23,42,0.18)",
       "role": "shadow",
+      "dark": "rgba(0,0,0,0.45)",
       "note": "consent banner, card"
+    },
+    "mx-ink-ok-text-6": {
+      "base": "#5EEAD4",
+      "role": "ok-text",
+      "light": "#115E59",
+      "note": "hero live-track chip text; own token so the light hero can darken it"
+    },
+    "mx-ink-tint-69": {
+      "base": "rgba(14,116,144,0.14)",
+      "role": "tint",
+      "light": "rgba(14,116,144,0.14)",
+      "note": "light hero dot grid; used only under html[data-theme=light]"
+    },
+    "mx-ink-text-muted-11": {
+      "base": "#B8D4EA",
+      "role": "text-muted",
+      "light": "#1E293B",
+      "note": "hero question card options; dimmed to 0.7 once answered, so light needs a darker ink"
     }
   }
 }

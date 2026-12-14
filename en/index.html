@@ -9,6 +9,7 @@
 <noscript><style>[data-mx-live] { display: none; }</style></noscript>
 
 <meta charset="UTF-8" />
+<script src="/theme.js"></script>
 <script>
   (function () {
     try {
@@ -116,10 +117,11 @@
             mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
   .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: opacity 1s linear; }
   .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(165deg, var(--mx-ink-veil-1) 0%, var(--mx-ink-veil-2) 85%, var(--mx-ink-veil-3) 100%); }
+  html[data-theme="light"] .hero-overlay { background: radial-gradient(var(--mx-ink-tint-69) 1px, transparent 1.4px) 0 0/22px 22px, linear-gradient(165deg, var(--mx-ink-veil-1) 0%, var(--mx-ink-veil-2) 60%, var(--mx-ink-veil-3) 100%); }
   @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 
   /* ===== Hero demo card (interactive) ===== */
-  .qopt { border: 1px solid var(--mx-ink-border-control-1); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--mx-ink-text-muted-1); display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+  .qopt { border: 1px solid var(--mx-ink-border-control-1); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--mx-ink-text-muted-11); display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: border-color .15s, background .15s; }
   .qopt:hover { border-color: var(--mx-ink-border-control-2); background: var(--mx-ink-tint-1); }
   .qopt .mark { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 13px; opacity: 0; }
   .qopt.sel { border: 1.5px solid var(--mx-ink-ai-text-1); background: var(--mx-ink-tint-2); color: var(--mx-ink-text-1); font-weight: 600; }
@@ -527,7 +529,7 @@
   .hero-tracks-label { font-size: 14px; color: var(--mx-ink-text-faint-4); margin-inline-end: 4px; }
   .hero-track { display: inline-flex; align-items: center; gap: .35em; min-height: 40px; box-sizing: border-box; padding: 8px 16px; border-radius: 100px; font-size: 14.5px; font-weight: 600;
                 color: var(--mx-ink-text-muted-1); background: var(--mx-ink-tint-20); border: 1px solid var(--mx-ink-border-control-1); transition: border-color .15s, color .15s, background .15s; }
-  .hero-track--live { color: var(--mx-ink-ok-text-4); border-color: var(--mx-ink-tint-19); background: var(--mx-ink-tint-4); }
+  .hero-track--live { color: var(--mx-ink-ok-text-6); border-color: var(--mx-ink-tint-19); background: var(--mx-ink-tint-4); }
   .hero-track-soon { color: var(--mx-ink-text-faint-4); font-weight: 500; }
   .hero-track:hover { color: var(--mx-ink-text-1); border-color: var(--mx-ink-accent-fill-1); background: var(--mx-ink-tint-11); }
   .hero-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -709,6 +711,9 @@
      closes instantly: the system answering, not the visitor deciding. */
   #mobileMenu { transition: opacity .2s ease, transform .25s var(--ease); }
   @starting-style { #mobileMenu { opacity: 0; transform: translateY(-8px); } }
+  #mobileMenu [data-theme-toggle] { align-self: flex-start; }
+  /* The English links are longer and stay down to 901px: close them up so that the theme button fits. */
+  @media (min-width: 901px) and (max-width: 1060px) { html[data-theme] [data-mq-navright] { gap: 10px !important; } }
 
   /* The hero is never hidden: headline, line and buttons are painted at once,
      and the demo card only tilts into place. For the one layout in which the
@@ -930,6 +935,7 @@
         <a data-mq-hide class="nav-link" href="#team">Team</a>
         <a data-mq-hide class="nav-link" href="#contact">Contact</a>
         <a data-mq-lang href="/?lang=he" style="color: var(--mx-ink-accent-text-3); font-size: 14px; font-weight: 600; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; padding: 7px 14px;">עברית</a>
+        <button type="button" data-theme-toggle hidden aria-label="Switch to dark mode" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
         <a data-mq-cta class="btn-action btn-action-md" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-cta="nav" style="border-radius: 10px; padding: 10px 22px; font-size: 15px; font-weight: 700;">Start studying</a>
         <button data-mq-burger onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" style="background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5 H 17 M 3 10 H 17 M 3 15 H 17" stroke="#7DD3FC" data-mx-stroke="mx-ink-accent-text-8" stroke-width="2" stroke-linecap="round"></path></svg>

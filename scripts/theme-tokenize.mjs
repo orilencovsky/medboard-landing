@@ -510,7 +510,8 @@ function siteFiles() {
   return git('ls-files', '-z', '--', '*.html', '*.css', '*.js',
     'scripts/render-specialties.mjs', 'scripts/render-exams.mjs', 'scripts/render-tracks.mjs', 'scripts/build-sources-page.mjs')
     .toString('utf8').split('\0')
-    .filter((file) => file && file !== 'theme.css' && !/^(docs|design-system|\.design-sync)\//.test(file))
+    // theme.css holds the token values; theme.js holds the two <meta name="theme-color"> values, which cannot be var().
+    .filter((file) => file && file !== 'theme.css' && file !== 'theme.js' && !/^(docs|design-system|\.design-sync)\//.test(file))
     .filter((file) => !file.startsWith('scripts/') || file.endsWith('.mjs'))
     .filter((file) => existsSync(path(file)));
 }
