@@ -154,6 +154,11 @@
       "role": "on-accent",
       "note": "announce bar"
     },
+    "mx-fixed-on-accent-7": {
+      "base": "rgba(255,255,255,0.35)",
+      "role": "on-accent",
+      "note": "spinner track on the violet button"
+    },
     "mx-fixed-shadow-1": {
       "base": "rgba(74,56,201,0.35)",
       "role": "shadow",
@@ -166,6 +171,11 @@
     },
     "mx-fixed-shadow-3": {
       "base": "rgba(74,56,201,0.5)",
+      "role": "shadow",
+      "note": "violet button glow"
+    },
+    "mx-fixed-shadow-4": {
+      "base": "rgba(74,56,201,0.4)",
       "role": "shadow",
       "note": "violet button glow"
     },
@@ -193,6 +203,11 @@
       "base": "#8CF0FF",
       "role": "accent-fill",
       "note": "loop ring"
+    },
+    "mx-ink-accent-fill-6": {
+      "base": "#22D3EE",
+      "role": "accent-fill",
+      "note": "live counter, hero"
     },
     "mx-ink-accent-text-1": {
       "base": "#67E8F9",
@@ -244,6 +259,11 @@
       "base": "#7DD3FC",
       "role": "accent-text",
       "note": "hero"
+    },
+    "mx-ink-accent-text-12": {
+      "base": "#22D3EE",
+      "role": "accent-text",
+      "note": "live counter, hero"
     },
     "mx-ink-ai-text-1": {
       "base": "#7C5CFF",
@@ -339,6 +359,16 @@
       "role": "bg",
       "note": "footer ground"
     },
+    "mx-ink-bg-13": {
+      "base": "#061225",
+      "role": "bg",
+      "note": "specialty base ground (--ink)"
+    },
+    "mx-ink-bg-14": {
+      "base": "#04101E",
+      "role": "bg",
+      "note": "specialty footer and skip link ground (--foot)"
+    },
     "mx-ink-bg-alt-1": {
       "base": "#0A1F3D",
       "role": "bg-alt",
@@ -363,6 +393,16 @@
       "base": "#0C2A4E",
       "role": "bg-alt",
       "note": "hero ground"
+    },
+    "mx-ink-bg-alt-6": {
+      "base": "#0A1F3D",
+      "role": "bg-alt",
+      "note": "specialty alternate ground (--deep)"
+    },
+    "mx-ink-bg-alt-7": {
+      "base": "#0C2A4E",
+      "role": "bg-alt",
+      "note": "specialty gradient end (--navy2)"
     },
     "mx-ink-border-1": {
       "base": "#1E4A6E",
@@ -417,6 +457,11 @@
       "base": "#7DA2C4",
       "role": "border-control"
     },
+    "mx-ink-border-control-5": {
+      "base": "#4E6F8E",
+      "role": "border-control",
+      "note": "specialty email field frame"
+    },
     "mx-ink-focus-1": {
       "base": "#22D3EE",
       "role": "focus"
@@ -444,6 +489,16 @@
       "base": "#5EEAD4",
       "role": "ok-text"
     },
+    "mx-ink-ok-text-5": {
+      "base": "#CCFBF1",
+      "role": "ok-text",
+      "note": "specialty sign-up success"
+    },
+    "mx-ink-on-accent-1": {
+      "base": "#062033",
+      "role": "on-accent",
+      "note": "letter on the --teal key; ink, so needs an explicit light value"
+    },
     "mx-ink-shadow-1": {
       "base": "rgba(2,8,20,0.5)",
       "role": "shadow"
@@ -463,6 +518,11 @@
     "mx-ink-shadow-5": {
       "base": "rgba(2,8,20,0.45)",
       "role": "shadow"
+    },
+    "mx-ink-shadow-6": {
+      "base": "rgba(255,255,255,0.04)",
+      "role": "shadow",
+      "note": "specialty card inner highlight"
     },
     "mx-ink-soon-text-1": {
       "base": "#F59E0B",
@@ -522,6 +582,36 @@
       "base": "#12395A",
       "role": "surface"
     },
+    "mx-ink-surface-14": {
+      "base": "#0B2545",
+      "role": "surface",
+      "note": "specialty card (--card)"
+    },
+    "mx-ink-surface-15": {
+      "base": "#081D3A",
+      "role": "surface",
+      "note": "specialty input and table head ground (--tint)"
+    },
+    "mx-ink-surface-16": {
+      "base": "rgba(6,18,37,0.5)",
+      "role": "surface",
+      "note": "specialty answer option"
+    },
+    "mx-ink-surface-17": {
+      "base": "rgba(11,37,69,0.62)",
+      "role": "surface",
+      "note": "specialty method group"
+    },
+    "mx-ink-surface-18": {
+      "base": "#10204A",
+      "role": "surface",
+      "note": "specialty tutor tile gradient"
+    },
+    "mx-ink-surface-19": {
+      "base": "rgba(8,29,58,0.5)",
+      "role": "surface",
+      "note": "specialty comparison row head"
+    },
     "mx-ink-text-1": {
       "base": "#E2F4FD",
       "role": "text"
@@ -541,6 +631,16 @@
     "mx-ink-text-5": {
       "base": "#D6EBF8",
       "role": "text"
+    },
+    "mx-ink-text-6": {
+      "base": "#DDEBF7",
+      "role": "text",
+      "note": "specialty question option and quote"
+    },
+    "mx-ink-text-7": {
+      "base": "#E2F4FD",
+      "role": "text",
+      "note": "live counter, hero"
     },
     "mx-ink-text-faint-1": {
       "base": "#7DA2C4",
@@ -575,6 +675,11 @@
       "base": "#6B95B5",
       "role": "text-faint"
     },
+    "mx-ink-text-faint-8": {
+      "base": "#4E6F8E",
+      "role": "text-faint",
+      "note": "specialty comparison no icon"
+    },
     "mx-ink-text-muted-1": {
       "base": "#B8D4EA",
       "role": "text-muted"
@@ -598,6 +703,16 @@
     "mx-ink-text-muted-6": {
       "base": "#CBD5E1",
       "role": "text-muted"
+    },
+    "mx-ink-text-muted-7": {
+      "base": "#B8D4EA",
+      "role": "text-muted",
+      "note": "live counter, hero"
+    },
+    "mx-ink-text-muted-8": {
+      "base": "#9FBBD3",
+      "role": "text-muted",
+      "note": "live counter, hero"
     },
     "mx-ink-tint-1": {
       "base": "rgba(34,211,238,0.04)",
@@ -840,6 +955,81 @@
       "role": "tint",
       "note": "science card texture"
     },
+    "mx-ink-tint-53": {
+      "base": "rgba(34,211,238,0.55)",
+      "role": "tint",
+      "note": "specialty hover hairline"
+    },
+    "mx-ink-tint-54": {
+      "base": "rgba(94,234,212,0.08)",
+      "role": "tint",
+      "note": "specialty right answer and success wash"
+    },
+    "mx-ink-tint-55": {
+      "base": "rgba(248,113,113,0.7)",
+      "role": "tint",
+      "note": "specialty wrong answer frame"
+    },
+    "mx-ink-tint-56": {
+      "base": "rgba(248,113,113,0.07)",
+      "role": "tint",
+      "note": "specialty wrong answer wash"
+    },
+    "mx-ink-tint-57": {
+      "base": "rgba(124,92,255,0.1)",
+      "role": "tint",
+      "note": "specialty tutor wash"
+    },
+    "mx-ink-tint-58": {
+      "base": "rgba(248,113,113,0.45)",
+      "role": "tint",
+      "note": "specialty why-wrong frame"
+    },
+    "mx-ink-tint-59": {
+      "base": "rgba(56,189,248,0.14)",
+      "role": "tint",
+      "note": "specialty method grid"
+    },
+    "mx-ink-tint-60": {
+      "base": "rgba(34,211,238,0.4)",
+      "role": "tint",
+      "note": "specialty tile hover"
+    },
+    "mx-ink-tint-61": {
+      "base": "rgba(167,139,250,0.7)",
+      "role": "tint",
+      "note": "specialty tutor tile hover; hue has no rule, needs an explicit light value"
+    },
+    "mx-ink-tint-62": {
+      "base": "rgba(167,139,250,0.4)",
+      "role": "tint",
+      "note": "specialty style chips; hue has no rule, needs an explicit light value"
+    },
+    "mx-ink-tint-63": {
+      "base": "rgba(124,92,255,0.45)",
+      "role": "tint",
+      "note": "specialty tutor tile frame"
+    },
+    "mx-ink-tint-64": {
+      "base": "rgba(124,92,255,0.34)",
+      "role": "tint",
+      "note": "specialty tutor tile glow"
+    },
+    "mx-ink-tint-65": {
+      "base": "rgba(34,211,238,0.07)",
+      "role": "tint",
+      "note": "specialty comparison our column"
+    },
+    "mx-ink-tint-66": {
+      "base": "rgba(124,92,255,0.18)",
+      "role": "tint",
+      "note": "specialty sign-up glow"
+    },
+    "mx-ink-tint-67": {
+      "base": "rgba(94,234,212,0.45)",
+      "role": "tint",
+      "note": "specialty success frame"
+    },
     "mx-ink-veil-1": {
       "base": "rgba(6,18,37,0.88)",
       "role": "veil",
@@ -884,6 +1074,11 @@
       "base": "rgba(6,18,37,0.98)",
       "role": "veil",
       "note": "nav and menu"
+    },
+    "mx-ink-veil-10": {
+      "base": "rgba(6,18,37,0.86)",
+      "role": "veil",
+      "note": "specialty nav"
     },
     "mx-paper-accent-fill-1": {
       "base": "#0E7490",
