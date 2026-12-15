@@ -37,8 +37,9 @@
     "full": "כל שאלה עוברת ביקורת מומחה"
   },
   "app": {
-    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero",
-    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_closing"
+    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero&bundle=family",
+    "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_nav&bundle=family",
+    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_closing&bundle=family"
   },
   "questions": [
     {
