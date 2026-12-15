@@ -38,5 +38,35 @@
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_hero",
     "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_closing"
   },
-  "questions": []
+  "questions": [
+    {
+      "topic": "מחלות מסתמיות",
+      "stem": "לפי הנחיות {{ESC/EACTS 2025}} למחלות מסתמיות, באיזה מהמטופלים הבאים עם דליפה אאורטלית ({{AR}}) יש המלצה בדרגה {{I}} לניתוח של המסתם האאורטלי? בכל המטופלים אין התוויה אחרת לניתוח לב או אאורטה.",
+      "options": [
+        {
+          "key": "a",
+          "text": "דליפה קשה ללא תסמינים, עם {{LVESDi}} של {{27 mm/m²}}",
+          "right": true
+        },
+        {
+          "key": "b",
+          "text": "דליפה קשה ללא תסמינים, עם {{LVESD}} של {{42 mm}} ו-{{LVESDi}} של {{21 mm/m²}}",
+          "tutor": "שני הנתונים כאן מתארים אותו ממד, פעם כערך מוחלט ופעם ביחס לשטח הגוף. מהו הסף של כל אחד מהם, והאם אחד מהם נחצה?"
+        },
+        {
+          "key": "c",
+          "text": "דליפה בינונית ללא תסמינים, עם {{LVESD}} של {{52 mm}}",
+          "tutor": "הקוטר אכן עובר את הסף. אבל לאיזו דרגת חומרה של הדליפה מתייחסת ההמלצה?"
+        },
+        {
+          "key": "d",
+          "text": "דליפה קשה ללא תסמינים, עם {{LVEF}} של {{56%}}",
+          "tutor": "מאיזה מקטע פליטה ומטה מומלצת התערבות? האם <span class=\"ltr-iso\">56%</span> מעל הסף או מתחתיו?"
+        }
+      ],
+      "explanationHtml": "<p><strong>נכון.</strong> בדליפה אאורטלית קשה ללא תסמינים, ניתוח מומלץ כשהקוטר הסוף-סיסטולי של החדר השמאלי, מתוקנן לשטח הגוף (<span class=\"ltr-iso\">LVESDi</span>), עולה על <span class=\"ltr-iso\">25 mm/m²</span>. הערך <span class=\"ltr-iso\">27 mm/m²</span> עובר את הסף.</p><p><strong>ב.</strong> הקוטר המוחלט, <span class=\"ltr-iso\">42 mm</span>, נמוך מהסף של <span class=\"ltr-iso\">50 mm</span>, וגם הערך המתוקנן, <span class=\"ltr-iso\">21 mm/m²</span>, נמוך מהסף של <span class=\"ltr-iso\">25 mm/m²</span>.</p><p><strong>ג.</strong> ההמלצה חלה על דליפה קשה. דליפה בינונית אינה עומדת בה, גם כשהחדר מורחב.</p><p><strong>ד.</strong> מקטע פליטה של <span class=\"ltr-iso\">56%</span> גבוה מ-<span class=\"ltr-iso\">50%</span>. ההמלצה חלה על מקטע פליטה של <span class=\"ltr-iso\">50%</span> ומטה.</p>",
+      "quote": "{{AV surgery is recommended in asymptomatic patients with severe AR and LVESD >50 mm or LVESDi >25 mm/m² [especially in patients with small body size (BSA <1.68 m²)] or resting LVEF ≤50%.}}",
+      "citation": "{{2025 ESC/EACTS Guidelines for the management of valvular heart disease, Recommendation Table 3}}"
+    }
+  ]
 }

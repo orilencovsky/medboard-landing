@@ -179,7 +179,7 @@ test('sources speak in the future tense on a page with no questions yet', () => 
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -343,8 +343,8 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
   assert.ok(!out.includes('waitlist'));
   assert.ok(!s.includes('בקרוב:'));
   assert.ok(s.includes('פתוח עכשיו: קרדיולוגיה, מקצוע-על'));
-  // The sample-question script ships only with a question; cardiology has none yet, so it is absent until one is added.
-  assert.ok(!out.includes('_sample_question'));
+  // The sample-question script ships only with a question; cardiology has one, so it is present.
+  assert.ok(out.includes('cardio_sample_question'));
   assert.ok(s.includes(examDay('cardiology')));
   assert.ok(s.includes(track('cardiology').exam.nameHe));
   assert.ok(s.includes('Braunwald'));
@@ -352,7 +352,7 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
   assert.ok(!out.includes('הנחה קבוצתית'));
   assert.ok(!out.includes('שלב א׳'), 'IMA name for cardiology is the sub-specialty part, never stage A');
   assert.ok(!out.includes('landing_fm') && !out.includes('landing_peds'));
-  assert.ok(!out.includes('class="q-opt"'), 'no sample question yet');
+  assert.ok((out.match(/data-k="[a-d]"/g) || []).length === 4, 'one sample question with four options');
   assert.ok(!out.includes('ביקורת מומחה'), 'no expert-review claim for cardiology');
   assert.ok(out.includes('<link rel="canonical" href="https://meduxa.ai/cardiology" />'));
   assert.ok(out.includes('https://meduxa.ai/og-cardiology.png?v=2'));
@@ -382,7 +382,7 @@ test('approved questions render with the rights note', () => {
     assert.ok(!html.includes(NOTE), id);
   }
   assert.ok(!served(neph).includes(ONE));
-  assert.throws(() => validatePage({ ...page('cardiology'), examBased: true }, track('cardiology')), /examBased needs questions/);
+  assert.throws(() => validatePage({ ...page('cardiology'), questions: [], examBased: true }, track('cardiology')), /examBased needs questions/);
   assert.throws(() => validatePage({ ...page('nephrology'), examBased: 'yes' }, track('nephrology')), /examBased must be true or absent/);
 });
 
@@ -460,13 +460,13 @@ test('board-exam guide serves the Part B date and official reading above the fol
   }
 });
 
-test('nephrology points to existing public practice; cardiology never promises a public sample', () => {
+test('nephrology and cardiology point to their on-page sample questions; geriatrics has no exam guide', () => {
   const neph = served(render('nephrology'));
   const cardio = served(render('cardiology'));
   assert.match(neph, /href="#q-title">שאלות לדוגמה ללא הרשמה/);
   assert.ok(neph.includes('id="q-title"'));
-  assert.ok(!cardio.includes('href="#q-title"') && !cardio.includes('ללא הרשמה'));
-  assert.match(cardio, /href="#start">תרגול באפליקציה/);
+  assert.match(cardio, /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+  assert.ok(cardio.includes('id="q-title"'));
   assert.ok(cardio.includes('id="start"'));
   assert.ok(!served(render('geriatrics')).includes('ספרות לבחינה באתר הר״י'));
 });
@@ -486,10 +486,10 @@ test('the exam guide requires an actual sources page and a live track', () => {
 test('cardiology discloses the account requirement before both signup links and in the exam guide', () => {
   const out = served(render('cardiology'));
   assert.match(out, /data-cardio-cta="hero">כניסה או הצטרפות עם קוד/);
-  assert.ok(out.includes('href="#start">תרגול באפליקציה (נדרש חשבון)'));
+  assert.ok(out.includes('href="#q-title">שאלות לדוגמה ללא הרשמה'));
   assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
   assert.match(out, /data-cardio-cta="closing">כניסה או הצטרפות עם קוד/);
-  assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם|ללא הרשמה/);
+  assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם/);
   assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
 });
 
