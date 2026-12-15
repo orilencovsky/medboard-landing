@@ -244,6 +244,8 @@ test('validatePage rejects a soon page without signup and a live page without ap
   const live = page('geriatrics'); live.mode = 'live'; delete live.signup;
   assert.throws(() => validatePage(live, track('geriatrics')), /app/);
   live.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero' };
+  assert.throws(() => validatePage(live, track('geriatrics')), /hrefNav/);
+  live.app.hrefNav = 'https://app.meduxa.ai/?signup=1&src=landing&pl=nav';
   assert.throws(() => validatePage(live, track('geriatrics')), /hrefClosing/);
 });
 
@@ -267,9 +269,11 @@ test('a live page gets the app links and no sign-up form or script', () => {
   const out = render('family-medicine', (p) => {
     p.mode = 'live';
     delete p.signup;
-    p.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero', hrefClosing: 'https://app.meduxa.ai/?signup=1&src=landing&pl=closing' };
+    p.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero', hrefNav: 'https://app.meduxa.ai/?signup=1&src=landing&pl=nav', hrefClosing: 'https://app.meduxa.ai/?signup=1&src=landing&pl=closing' };
   });
-  assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-fm-cta="hero"'));
+  // The nav "start learning" button is a sign-up link, never an in-page #start anchor.
+  assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-fm-cta="nav_start">התחילו ללמוד</a>'));
+  assert.ok(!out.includes('href="#start">התחילו ללמוד'));  assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-fm-cta="hero"'));
   assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing" data-fm-cta="closing"'));
   assert.ok(!out.includes('id="notifyForm"'));
   assert.ok(!out.includes('waitlist'));

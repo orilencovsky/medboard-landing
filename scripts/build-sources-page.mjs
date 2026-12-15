@@ -387,8 +387,8 @@ ${extraCss(c)}</style>`);
 
   const body0 = src.slice(src.indexOf('</head>'), src.indexOf('<main id="main">'));
   const isLive = track.status === 'live' && spec.app;
-  // The nav button points at the sign-up form (or #start for live tracks) on /<track>.
-  const navCta = isLive ? '<a class="btn nav-cta" href="#start">' : '<a class="btn nav-cta" href="#signup">';
+  // The nav button points at the sign-up form on /<track>, or at app sign-up (with the bundle) for live tracks.
+  const navCta = isLive ? `<a class="btn nav-cta" href="${esc(spec.app.hrefNav)}" ${cta}="nav_start">` : '<a class="btn nav-cta" href="#signup">';
   if (!body0.includes(navCta)) throw new Error('nav cta marker');
   const navTarget = isLive ? spec.app.hrefHero : `${href}#signup`;
   const nav = body0.replace('<nav>', '<nav aria-label="ניווט ראשי">')

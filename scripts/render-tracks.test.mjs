@@ -40,13 +40,18 @@ test('validate rejects a bad status, a duplicate id, a non-slug id and a missing
   assert.throws(() => validate(m), /en\.blurb/);
 });
 
-test('cards: live spans, soon gets the notify link, nephrology links to its own page', () => {
+test('cards: a live card is a start-learning button into app sign-up with its bundle; soon cards keep their page link', () => {
   const out = render(real, page(ALL), 'he', 'x');
   assert.match(out, /<article class="track track--live" id="track-nephrology">/);
-  assert.match(out, /href="\/nephrology" data-track="nephrology" data-track-via="card" aria-describedby="track-nephrology-name"/);
+  assert.match(out, /href="https:\/\/app\.meduxa\.ai\/\?signup=1&amp;src=landing&amp;pl=card&amp;bundle=nephrology" data-track="nephrology" data-track-via="card" aria-describedby="track-nephrology-name"/);
   assert.doesNotMatch(out, /data-cta=/);
   assert.match(out, /<article class="track track--live" id="track-pediatrics">/);
-  assert.match(out, /href="\/pediatrics" data-track="pediatrics" data-track-via="card" aria-describedby="track-pediatrics-name"/);
+  // The app's course id, not the landing slug.
+  assert.match(out, /pl=card&amp;bundle=peds" data-track="pediatrics"/);
+  assert.match(out, /pl=card&amp;bundle=cardio" data-track="cardiology"/);
+  assert.match(out, /pl=card&amp;bundle=family" data-track="family-medicine"/);
+  assert.doesNotMatch(out, /href="\/(nephrology|pediatrics|cardiology|family-medicine)" data-track="[a-z-]+" data-track-via="card"/);
+  assert.match(out, /href="\/geriatrics" data-track="geriatrics"/);
   assert.match(out, /<article class="track track--live" id="track-family-medicine">/);
   assert.match(out, /<article class="track track--soon" id="track-geriatrics">/);
 });
@@ -59,10 +64,26 @@ test('/en marks Hebrew destination pages, in the pill and in the link descriptio
 
 test('/en sends the nephrology card straight to the app, not to the Hebrew-only page', () => {
   const out = render(real, page(ALL), 'en', 'x');
-  assert.match(out, /<a class="track-link" href="https:\/\/app\.meduxa\.ai\/\?signup=1&amp;src=landing&amp;pl=hero" data-track="nephrology" data-track-via="card" data-cta="hero" aria-describedby="track-nephrology-name">/);
+  assert.match(out, /<a class="track-link" href="https:\/\/app\.meduxa\.ai\/\?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=nephrology" data-track="nephrology" data-track-via="card" data-cta="hero" aria-describedby="track-nephrology-name">/);
   // The override drops pageLang for that card: no pill, no hreflang.
   assert.doesNotMatch(out, /id="track-nephrology-lang"/);
   assert.doesNotMatch(out, /data-track="nephrology" data-track-via="card"[^>]*hreflang/);
+});
+
+test('validate: a live track must name its app bundle', () => {
+  const b = clone(); delete b.tracks[0].bundle;
+  assert.throws(() => validate(b), /bundle/);
+  const bad = clone(); bad.tracks[0].bundle = 'Nephro Logy';
+  assert.throws(() => validate(bad), /bundle/);
+});
+
+test('/en live cards also go to app sign-up with the bundle (no Hebrew-page pill)', () => {
+  const out = render(real, page(ALL), 'en', 'x');
+  // en keeps per-track placements (cardio_card, peds_hero, ...); every one names its bundle.
+  for (const [id, bundle] of [['nephrology', 'nephrology'], ['pediatrics', 'peds'], ['cardiology', 'cardio'], ['family-medicine', 'family']]) {
+    assert.match(out, new RegExp(`bundle=${bundle}" data-track="${id}" data-track-via="card"`), id);
+  }
+  assert.doesNotMatch(out, /id="track-cardiology-lang"/);
 });
 
 test('Hebrew page never shows the language pill', () => {
@@ -165,7 +186,7 @@ test('the shipped list has the nine tracks, IMA dates and the nephrology page li
   assert.equal(by.pediatrics.exam.nameHe, 'בחינת שלב א׳');
   assert.equal(by.nephrology.href, '/nephrology');
   assert.equal(by.nephrology.cta, undefined);
-  assert.equal(by.nephrology.en.href, 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero');
+  assert.equal(by.nephrology.en.href, 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology');
   assert.equal(by.nephrology.en.cta, 'hero');
   assert.equal(by.cardiology.status, 'live');
   for (const id of ['cardiology', 'nephrology']) {

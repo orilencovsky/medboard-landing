@@ -35,8 +35,9 @@
   },
   "app": {
     "accountRequired": true,
-    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_hero",
-    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_closing"
+    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_hero&bundle=cardio",
+    "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_nav&bundle=cardio",
+    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_closing&bundle=cardio"
   },
   "questions": [
     {

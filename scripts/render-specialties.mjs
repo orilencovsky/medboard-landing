@@ -84,9 +84,9 @@ export function validatePage(page, track) {
       if (typeof p === 'string' ? !p : !p || !p.html || !/^[a-z-]+$/.test(p.icon || '')) fail('a perk is an HTML string or { icon, html }');
     }
   } else {
-    if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefClosing)');
+    if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefNav, app.hrefClosing)');
     if (page.app.accountRequired !== undefined && typeof page.app.accountRequired !== 'boolean') fail('app.accountRequired must be a boolean');
-    for (const k of ['hrefHero', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
+    for (const k of ['hrefHero', 'hrefNav', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
   }
   if (!Array.isArray(page.questions)) fail('questions must be a list (empty for none)');
   if (page.questions.length > MAX_QUESTIONS) fail(`at most ${MAX_QUESTIONS} questions`);

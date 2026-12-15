@@ -32,6 +32,7 @@
     {
       "id": "nephrology",
       "status": "live",
+      "bundle": "nephrology",
       "icon": "nephrology",
       "href": "/nephrology",
       "pageLang": "he",
@@ -48,7 +49,7 @@
         "stage": "Sub-specialty, part A",
         "blurb": "Exam-style questions, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
         "action": "Start studying free",
-        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology",
         "cta": "hero"
       },
       "exam": {
@@ -115,6 +116,7 @@
     {
       "id": "pediatrics",
       "status": "live",
+      "bundle": "peds",
       "icon": "pediatrics",
       "href": "/pediatrics",
       "pageLang": "he",
@@ -131,7 +133,7 @@
         "stage": "Stage A",
         "blurb": "Questions checked by a pediatrics specialist, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
         "action": "Start studying free",
-        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero&bundle=peds",
         "cta": "hero"
       },
       "exam": {
@@ -161,6 +163,7 @@
     {
       "id": "cardiology",
       "status": "live",
+      "bundle": "cardio",
       "icon": "cardiology",
       "href": "/cardiology",
       "pageLang": "he",
@@ -177,7 +180,7 @@
         "stage": "Sub-specialty, parts A and B",
         "blurb": "Exam-style questions for parts A and B, answers explained with a quote from the source, and a Socratic {{AI}} tutor.",
         "action": "Start studying free",
-        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_card",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_card&bundle=cardio",
         "cta": "hero"
       },
       "exam": {
@@ -216,6 +219,7 @@
     {
       "id": "family-medicine",
       "status": "live",
+      "bundle": "family",
       "icon": "family-medicine",
       "href": "/family-medicine",
       "pageLang": "he",
@@ -232,7 +236,7 @@
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
         "action": "Start studying free",
-        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero&bundle=family",
         "cta": "hero"
       },
       "exam": {
