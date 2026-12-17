@@ -286,3 +286,9 @@ test('linked cardiology and nephrology sources pages also disclose the invitatio
     assert.match(html, /data-\w+-cta="sources_closing">כניסה או הצטרפות עם קוד/);
   }
 });
+
+test('obgyn/sources is live: it ends on the app start link, not the waitlist', () => {
+  const html = read('obgyn/sources.html');
+  assert.ok(!visible(html).includes('הרשמה לעדכון'));
+  assert.match(html, /<a class="btn hero-cta" href="https:\/\/app\.meduxa\.ai\/\?signup=1&src=landing&pl=closing" data-obgyn-cta="sources_closing">כניסה או הצטרפות עם קוד/);
+});

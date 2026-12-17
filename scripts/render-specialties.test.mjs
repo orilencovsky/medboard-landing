@@ -544,3 +544,25 @@ test('a page with a tour wraps its sample question in tabs, with real-size scree
   assert.throws(() => validatePage({ ...page('obgyn'), tour: [{ label: 'x', img: 'https://x/y.png', w: 1, h: 1, alt: 'a', caption: 'c' }] }, track('obgyn')), /tour img/);
   assert.throws(() => validatePage({ ...page('cardiology'), tour: page('obgyn').tour }, track('cardiology')), /tour needs a sample question/);
 });
+
+test('feature tiles show real app screens only where the page lists them', () => {
+  const s = served(render('obgyn'));
+  const shots = page('obgyn').shots;
+  assert.equal(s.split('class="tile-shot"').length - 1, Object.keys(shots).length);
+  for (const t of Object.values(shots)) {
+    assert.ok(s.includes(`src="${t.img}" width="${t.w}" height="${t.h}"`), t.img);
+    assert.ok(existsSync(new URL('..' + t.img, import.meta.url)), `${t.img} is in the repo`);
+  }
+  assert.ok(s.includes('class="shots-note"'), 'the page says the learner data is an example');
+  const peds = served(render('pediatrics'));
+  assert.ok(!peds.includes('class="tile-shot"') && !peds.includes('class="shots-note"') && !peds.includes('{{{shot_'));
+  assert.throws(() => validatePage({ ...page('obgyn'), shots: { board: shots.dash } }, track('obgyn')), /unknown tile/);
+  assert.throws(() => validatePage({ ...page('obgyn'), shots: { dash: { ...shots.dash, alt: '' } } }, track('obgyn')), /needs alt/);
+});
+
+test('a live page with a sample question offers a jump to it under the start button; others do not', () => {
+  const out = render('obgyn');
+  assert.ok(out.includes('<a class="try-q enter" style="--i:4" href="#q-title" data-obgyn-cta="try_question">'));
+  assert.ok(out.includes('id="q-title"'), 'the jump has a target');
+  assert.ok(!render('cardiology').includes('class="try-q'), 'no sample question, no jump');
+});

@@ -145,6 +145,8 @@
   .nav-r { display: flex; align-items: center; gap: 24px; }
   .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
   .nav-link:hover { color: var(--cyan); text-decoration: none; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; inset: -13px -8px; }
   /* The nav's start link stays quiet (an outline), so the hero button is the
      page's one filled action. */
   .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; background: transparent; color: var(--cyan-soft);
@@ -194,6 +196,13 @@
   .lead { margin: 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 30ch; }
   .lead strong { color: #fff; font-weight: 600; }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
+  /* Phones and narrow tablets stack the sample question far below the button:
+     a quiet jump to it, for a visitor who wants to try before signing up. */
+  .try-q { display: none; }
+  @media (max-width: 899px) {
+    .try-q { display: inline-flex; align-items: center; gap: 6px; align-self: center; min-height: 44px; margin-top: 4px; font-size: 15.5px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+    .try-q:hover { color: var(--cyan-soft); }
+  }
   /* A page with no sample questions: the copy takes the whole row. The grid
      is a flex item of .hero, so it is told to fill it, or it would shrink to
      the copy and sit in the middle. */
@@ -223,9 +232,9 @@
      light app surface they are. */
   .tour-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
   .tour-tabs::-webkit-scrollbar { display: none; }
-  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 0 0 auto;
+  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 1 1 auto;
               border-radius: var(--pill); border: 1px solid var(--border); background: rgba(6,18,37,.55); color: var(--t3);
-              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; justify-content: center;
               transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
   .tour-tab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px;
                 font-family: var(--mono); border: 1px solid currentColor; }
@@ -238,12 +247,21 @@
   .tour-panel:not([hidden]) { animation: tourIn .25s ease both; }
   @keyframes tourIn { from { opacity: 0; transform: translateY(4px); } }
   @media (prefers-reduced-motion: reduce) { .tour-panel:not([hidden]) { animation: none; } }
+  /* The tabs share the row at every width (a scrolling strip hides tab 3);
+     where the row gets tight the step numbers go, and on a phone labels may wrap. */
+  @media (max-width: 1024px) { .tour-tab b { display: none; } }
+  @media (max-width: 600px) {
+    .tour-tabs { overflow: visible; }
+    .tour-tab { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 13.5px; white-space: normal; text-align: center; line-height: 1.25; }
+  }
 
   /* SAMPLE QUESTION: a real, working component, not a picture of one. */
   .q { background: rgba(11,37,69,.78); border: 1px solid rgba(34,211,238,.22); border-radius: var(--r-xl); padding: 24px;
        box-shadow: 0 30px 80px rgba(2,8,20,.55), inset 0 1px 0 rgba(255,255,255,.04); }
   .q-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .q-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--t4); }
+  /* Jump target (the hero's "try a question" link): clear the sticky nav. */
+  #q-title { scroll-margin-top: 84px; }
   .q-topic { font-size: 13px; font-weight: 600; color: var(--cyan-soft); border: 1px solid rgba(34,211,238,.3); border-radius: var(--pill); padding: 3px 12px; }
   .q-stem { margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: var(--t1); }
   .q-opts { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -403,6 +421,14 @@
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
   .t-builder { grid-area: builder; }
   .t-builder p { max-width: 62ch; }
+  /* A real app screen inside a tile: its top, flush to the tile's edges, fading out. */
+  .tile-shot { margin: auto -26px -26px; padding: 14px 14px 0; height: 236px; overflow: hidden; border-top: 1px solid var(--border);
+               background: linear-gradient(180deg, rgba(34,211,238,.07), transparent 70%);
+               -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .tile-shot img { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; border-radius: 14px 14px 0 0;
+                   box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .t-builder .tile-shot { height: 300px; }
+  .shots-note { margin: 14px 0 0; font-size: 13.5px; color: var(--t4); }
   .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
   .later .ph { font-size: 18px; color: var(--t4); flex: none; }
   .later strong { color: var(--t1); }
@@ -598,7 +624,8 @@
   }
 
   @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .tour { max-width: 560px; }
     .hero { min-height: 0; }
     .lead { max-width: 40ch; }
     .q { max-width: 560px; }
@@ -609,6 +636,12 @@
              grid-template-areas: "tutor tutor" "quote quote" "exam filter" "map dash" "board report" "library library" "builder builder"; }
     .t-tutor { min-height: 320px; }
   }
+  @media (min-width: 900px) and (max-width: 1024px) {
+    .hero-grid:has(.q) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .hero-grid:has(.q) .lead { max-width: none; }
+  }
+  /* The narrowest phones: the status chip stays on one line. */
+  @media (max-width: 360px) { .chip { font-size: 12.5px; gap: 8px; padding-inline: 12px; } }
   @media (max-width: 767px) {
     .wrap { padding: 0 16px; }
     .nav-in { height: 60px; }

@@ -105,7 +105,20 @@
     return changed ? u.toString() : href;
   }
 
-  var api = { VIAS: VIAS, TABLES: { HOST_SUFFIXES: HOST_SUFFIXES, ALIASES: ALIASES, INTERNAL_HOSTS: INTERNAL_HOSTS, GOOGLE_RE: GOOGLE_RE }, viaOfHost: viaOfHost, viaOfUtm: viaOfUtm, firstTouch: firstTouch, decorate: decorate, current: function () { return null; } };
+  // A join code (?invite=) in this page's URL also follows the visitor to our own pages
+  // (/obgyn -> /obgyn/sources -> back), so it still reaches the app link there. Only a plain
+  // site path ("/x/y", optional #hash); never another host, a protocol-relative link or a file.
+  function carryInvite(href, invite) {
+    var inv = typeof invite === 'string' ? invite.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : '';
+    if (!/^[A-Z0-9]{4,32}$/.test(inv)) return href;
+    var m = /^(\/(?!\/)[a-z0-9\/-]*)(\?[^#]*)?(#.*)?$/.exec(typeof href === 'string' ? href : '');
+    if (!m || /\.[a-z0-9]+$/i.test(m[1])) return href;
+    var q = m[2] || '';
+    if (/[?&]invite=/.test(q)) return href;
+    return m[1] + (q ? q + '&' : '?') + 'invite=' + inv + (m[3] || '');
+  }
+
+  var api = { VIAS: VIAS, carryInvite: carryInvite, TABLES: { HOST_SUFFIXES: HOST_SUFFIXES, ALIASES: ALIASES, INTERNAL_HOSTS: INTERNAL_HOSTS, GOOGLE_RE: GOOGLE_RE }, viaOfHost: viaOfHost, viaOfUtm: viaOfUtm, firstTouch: firstTouch, decorate: decorate, current: function () { return null; } };
   root.MeduxaAttribution = api;
 
   if (typeof document === 'undefined') return;
@@ -123,6 +136,8 @@
     if (!href) return;
     var invite = null;
     try { invite = new URL(root.location.href).searchParams.get('invite'); } catch (e) { invite = null; }
+    var page = carryInvite(href, invite);
+    if (page !== href) { el.setAttribute('href', page); return; }
     var next = decorate(el.href, document.documentElement.getAttribute('data-page'), via, invite);
     if (next !== el.href) el.setAttribute('href', next);
   }

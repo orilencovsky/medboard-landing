@@ -273,3 +273,14 @@ test('ChatGPT search links preserve the exact referral through exams to specialt
   }
   assert.equal(A.viaOfUtm('unrelated.chatgpt.com'), 'other');
 });
+
+test('a shared ?invite= code follows plain site links, and nothing else', () => {
+  assert.equal(A.carryInvite('/obgyn/sources', 'ABCD1234'), '/obgyn/sources?invite=ABCD1234');
+  assert.equal(A.carryInvite('/obgyn#signup', 'abcd-1234'), '/obgyn?invite=ABCD1234#signup');
+  assert.equal(A.carryInvite('/exams?x=1', 'ABCD1234'), '/exams?x=1&invite=ABCD1234');
+  assert.equal(A.carryInvite('/obgyn?invite=ZZZZ', 'ABCD1234'), '/obgyn?invite=ZZZZ');
+  for (const h of ['https://example.com/x', '//evil.com/x', '#q-title', 'mailto:a@b.c', '/og-obgyn.png', '/privacy.pdf', '']) {
+    assert.equal(A.carryInvite(h, 'ABCD1234'), h, h);
+  }
+  for (const bad of ['', 'ab', '<>', null, undefined]) assert.equal(A.carryInvite('/obgyn', bad), '/obgyn', String(bad));
+});
