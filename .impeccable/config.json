@@ -1,0 +1,27 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "cardiology.html"
+        ],
+        "createdAt": "2026-12-13T09:14:07.169Z",
+        "reason": "Claude, evidence: .cmp-wrap is an overflow:hidden table wrapper; its cells carry 16px 18px padding (11px 8px on mobile), so text is not flush"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "anesthesia.html"
+        ],
+        "createdAt": "2026-12-13T09:14:07.209Z",
+        "reason": "Claude, evidence: .cmp-wrap is an overflow:hidden table wrapper; its cells carry 16px 18px padding (11px 8px on mobile), so text is not flush"
+      }
+    ]
+  }
+}

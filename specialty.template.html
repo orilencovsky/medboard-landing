@@ -28,16 +28,19 @@
   }, true);
 <!-- /if:soon -->
 <!-- if:live -->
-  // {{prefix}}_app_click: which of the two "start" links (hero / closing) sent a
+  // {{prefix}}_app_click: which "start" link (hero / sample / closing) sent a
   // visitor to the app. {{prefix}}_home_click: which link (logo / nav) sent them to
   // the homepage. Cookieless like the rest of Vercel Analytics, so both count
-  // regardless of the GA4/Clarity consent choice.
+  // regardless of the GA4/Clarity consent choice. An app click is also sent to GA4
+  // as landing_app_click (only once the visitor consented, since gtag exists only
+  // then), so a campaign's clicks show next to its utm source in GA.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-{{prefix}}-cta]') : null;
     if (!a) return;
     var placement = a.getAttribute('data-{{prefix}}-cta');
-    var toApp = placement === 'hero' || placement === 'closing';
+    var toApp = /^https:\/\/app\.meduxa\.ai\//.test(a.href || '');
     window.va('event', { name: toApp ? '{{prefix}}_app_click' : '{{prefix}}_home_click', data: { placement: placement } });
+    if (toApp && typeof window.gtag === 'function') window.gtag('event', 'landing_app_click', { page: '{{prefix}}', placement: placement });
   }, true);
 <!-- /if:live -->
 </script>
@@ -106,8 +109,9 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   i.ph { line-height: 1; }
 
-  /* Violet commit button: the hover gradient cross-fades on a pseudo-element,
-     since CSS cannot interpolate between two gradients. */
+  /* The one commit button: solid brand cyan with navy text (#062033 on
+     #22D3EE is 10.6:1), no glow. Hover lifts to the softer cyan, faded in on
+     a pseudo-element. */
   .btn { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
          border: none; cursor: pointer; background: linear-gradient(135deg, var(--violet), var(--mx-fixed-accent-fill-4)); color: var(--mx-fixed-on-accent-1); font-weight: 700;
          border-radius: var(--r-md); white-space: nowrap; box-shadow: 0 10px 30px var(--mx-fixed-shadow-4);
@@ -116,11 +120,11 @@
                 background: linear-gradient(135deg, var(--violet-deep), var(--violet)); opacity: 0; transition: opacity .15s ease; }
   .btn:hover, .btn:focus { color: var(--mx-fixed-on-accent-1); text-decoration: none; }
   .btn:active { transform: scale(.97); }
-  /* Two rings: the ground's colour, then the light violet (#C4B5FD: 10.2:1 on
-     --ink), so the ring never touches the button's own violet. */
-  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--violet-on-soft); }
+  /* Two rings: the ground's colour, then near-white, so the ring never
+     touches the button's own cyan. */
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--t1); }
   .btn:disabled { opacity: .7; cursor: default; }
-  /* Forced colours drop the gradient fill: an outline keeps the button a button. */
+  /* Forced colours drop the fill: an outline keeps the button a button. */
   @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
   .btn .ph { font-size: 18px; transition: transform .2s var(--ease); }
   /* Hover only where there is a real pointer: a tap on a phone would leave
@@ -146,6 +150,8 @@
   .nav-r { display: flex; align-items: center; gap: 24px; }
   .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
   .nav-link:hover { color: var(--cyan); text-decoration: none; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; inset: -13px -8px; }
   .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; box-shadow: 0 6px 18px var(--mx-fixed-shadow-4); }
 
   /* HERO: copy on the start side, a working sample question on the end side. */
@@ -186,10 +192,17 @@
   h1 { margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--mx-ink-text-3); text-wrap: balance; }
   .nw { white-space: nowrap; }
   .slogan { margin: -8px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.4; color: var(--t2); }
-  .slogan .grad { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .slogan .grad { color: var(--cyan-soft); }
   .lead { margin: 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 30ch; }
   .lead strong { color: var(--mx-ink-text-3); font-weight: 600; }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
+  /* Phones and narrow tablets stack the sample question far below the button:
+     a quiet jump to it, for a visitor who wants to try before signing up. */
+  .try-q { display: none; }
+  @media (max-width: 899px) {
+    .try-q { display: inline-flex; align-items: center; gap: 6px; align-self: center; min-height: 44px; margin-top: 4px; font-size: 15.5px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+    .try-q:hover { color: var(--cyan-soft); }
+  }
   /* A page with no sample questions: the copy takes the whole row. The grid
      is a flex item of .hero, so it is told to fill it, or it would shrink to
      the copy and sit in the middle. */
@@ -214,11 +227,41 @@
   .cd-note a { position: relative; display: inline-block; max-width: 100%; }
   .cd-note a::after { content: ''; position: absolute; inset: -15px 0; z-index: -1; }
 
+  /* TOUR: tabs over the sample question. Tab 1 is the working question; the
+     others are screenshots of the same question in the app, framed as the
+     light app surface they are. */
+  .tour-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 1 1 auto;
+              border-radius: var(--pill); border: 1px solid var(--border); background: var(--mx-ink-surface-16); color: var(--t3);
+              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; justify-content: center;
+              transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+  .tour-tab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px;
+                font-family: var(--mono); border: 1px solid currentColor; }
+  .tour-tab[aria-selected="true"] { color: var(--cyan-soft); border-color: var(--mx-ink-tint-53); background: var(--mx-ink-tint-22); }
+  @media (hover: hover) and (pointer: fine) { .tour-tab:hover:not([aria-selected="true"]) { color: var(--t1); border-color: var(--mx-ink-tint-60); } }
+  .tour-shot { margin: 0; background: var(--mx-ink-surface-9); border: 1px solid var(--mx-ink-tint-29); border-radius: var(--r-xl); padding: 16px;
+               box-shadow: 0 30px 80px var(--mx-ink-shadow-2), inset 0 1px 0 var(--mx-ink-shadow-6); }
+  .tour-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--mx-fixed-bg-1); }
+  .tour-shot figcaption { margin: 14px 4px 2px; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .tour-panel:not([hidden]) { animation: tourIn .25s ease both; }
+  @keyframes tourIn { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .tour-panel:not([hidden]) { animation: none; } }
+  /* The tabs share the row at every width (a scrolling strip hides tab 3);
+     where the row gets tight the step numbers go, and on a phone labels may wrap. */
+  @media (max-width: 1024px) { .tour-tab b { display: none; } }
+  @media (max-width: 600px) {
+    .tour-tabs { overflow: visible; }
+    .tour-tab { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 13.5px; white-space: normal; text-align: center; line-height: 1.25; }
+  }
+
   /* SAMPLE QUESTION: a real, working component, not a picture of one. */
   .q { background: var(--mx-ink-surface-9); border: 1px solid var(--mx-ink-tint-29); border-radius: var(--r-xl); padding: 24px;
        box-shadow: 0 30px 80px var(--mx-ink-shadow-2), inset 0 1px 0 var(--mx-ink-shadow-6); }
   .q-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .q-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--t4); }
+  /* Jump target (the hero's "try a question" link): clear the sticky nav. */
+  #q-title { scroll-margin-top: 84px; }
   .q-topic { font-size: 13px; font-weight: 600; color: var(--cyan-soft); border: 1px solid var(--mx-ink-tint-37); border-radius: var(--pill); padding: 3px 12px; }
   .q-stem { margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: var(--t1); }
   .q-opts { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -260,6 +303,23 @@
                        border: 1px solid var(--mx-ink-tint-40); }
   .q-tutor p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--violet-on-soft); }
   .q-tutor b { color: var(--mx-ink-text-3); }
+  /* The rest of a right answer's explanation (the other options and their
+     quotes) waits behind one disclosure, so the answer and its deciding
+     source read first. */
+  .q-more { border-top: 1px solid var(--line); padding-top: 4px; }
+  .q-more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+                    font-size: 15px; font-weight: 600; color: var(--cyan-soft); }
+  .q-more summary::-webkit-details-marker { display: none; }
+  .q-more summary .ph { font-size: 16px; transition: transform .2s var(--ease); }
+  .q-more[open] summary .ph { transform: rotate(-90deg); }
+  .q-more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .q-more-in { display: grid; gap: 12px; padding-top: 8px; }
+  /* After any answer: the next step, in the card, where the visitor already is. */
+  .q-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+            border-top: 1px solid var(--line); padding-top: 16px; }
+  .q-next p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .q-next .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+  @media (max-width: 600px) { .q-next .btn { flex: 1 1 100%; } }
   /* A wrong answer without a tutor line: why it is wrong. */
   .q-why { display: flex; gap: 12px; align-items: flex-start; background: var(--mx-ink-tint-56); border: 1px solid var(--mx-ink-tint-58);
            border-radius: var(--r-md); padding: 12px 14px; animation: swap-in .3s var(--ease) both; }
@@ -362,6 +422,14 @@
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
   .t-builder { grid-area: builder; background: radial-gradient(90% 140% at 100% 0%, var(--mx-ink-tint-14), transparent 60%), var(--card); }
   .t-builder p { max-width: 62ch; }
+  /* A real app screen inside a tile: its top, flush to the tile's edges, fading out. */
+  .tile-shot { margin: auto -26px -26px; padding: 14px 14px 0; height: 236px; overflow: hidden; border-top: 1px solid var(--border);
+               background: linear-gradient(180deg, var(--mx-ink-tint-65), transparent 70%);
+               -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .tile-shot img { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; border-radius: 14px 14px 0 0;
+                   box-shadow: 0 10px 30px var(--mx-ink-shadow-4); }
+  .t-builder .tile-shot { height: 300px; }
+  .shots-note { margin: 14px 0 0; font-size: 13.5px; color: var(--t4); }
   .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
   .later .ph { font-size: 18px; color: var(--t4); flex: none; }
   .later strong { color: var(--t1); }
@@ -481,9 +549,6 @@
                     transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
                     transition-delay: calc(var(--wi) * 55ms + var(--d, 0ms)); }
     .rv-on .split.seen .w, .rv-on [data-reveal].seen .split .w { opacity: 1; transform: none; filter: none; }
-    /* The gradient words carry their own gradient: a clipped background on a
-       parent does not follow children that move on their own layer. */
-    .rv-on .split .grad .w { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; }
     /* A split heading's block does not fade as a whole; the words do the
        entrance, and the paragraph follows the last word. */
     .rv-on [data-reveal].has-split { opacity: 1; transform: none; }
@@ -560,7 +625,8 @@
   }
 
   @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .tour { max-width: 560px; }
     .hero { min-height: 0; }
     .lead { max-width: 40ch; }
     .q { max-width: 560px; }
@@ -571,6 +637,12 @@
              grid-template-areas: "tutor tutor" "quote quote" "exam filter" "map dash" "board report" "library library" "builder builder"; }
     .t-tutor { min-height: 320px; }
   }
+  @media (min-width: 900px) and (max-width: 1024px) {
+    .hero-grid:has(.q) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .hero-grid:has(.q) .lead { max-width: none; }
+  }
+  /* The narrowest phones: the status chip stays on one line. */
+  @media (max-width: 360px) { .chip { font-size: 12.5px; gap: 8px; padding-inline: 12px; } }
   @media (max-width: 767px) {
     .wrap { padding: 0 16px; }
     .nav-in { height: 60px; }
@@ -686,6 +758,9 @@
 <!-- /if:soon -->
 <!-- if:live -->
         <a class="btn hero-cta enter" style="--i:4" href="{{app.hrefHero}}" data-{{prefix}}-cta="hero">{{liveCta}}<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+<!-- if:questions -->
+        <a class="try-q enter" style="--i:4" href="#q-title" data-{{prefix}}-cta="try_question">או נסו שאלה בלי להירשם</a>
+<!-- /if:questions -->
 <!-- /if:live -->
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
@@ -696,6 +771,12 @@
       <!-- A working sample question, in the app's own shape: answer it and the
            explanation opens with its source, or the tutor asks a question back. -->
       {{{questions}}}
+<!-- if:live -->
+      <template class="q-next-src"><div class="q-next"><p>רוצים עוד שאלות כמו זו, עם הסבר ומקור?</p><a class="btn" href="{{sampleHref}}" data-{{prefix}}-cta="sample">{{liveCta}}<i class="ph ph-arrow-left" aria-hidden="true"></i></a></div></template>
+<!-- /if:live -->
+<!-- if:soon -->
+      <template class="q-next-src"><div class="q-next"><p>רוצים לדעת כשההכנה תיפתח?</p><a class="btn" href="#signup">הרשמה לעדכון<i class="ph ph-arrow-left" aria-hidden="true"></i></a></div></template>
+<!-- /if:soon -->
 <!-- /if:questions -->
     </div>
   </header>
@@ -777,6 +858,7 @@
           <i class="ph ph-timer" aria-hidden="true"></i>
           <h3>סימולציית בחינה</h3>
           <p>בוחרים מספר שאלות, עם טיימר. בסוף מקבלים ציון, וכל שאלה נפתחת עם התשובה וההסבר.</p>
+          {{{shot_exam}}}
         </article>
         <article class="tile t-filter" data-reveal style="--i:3">
           <i class="ph ph-funnel" aria-hidden="true"></i>
@@ -787,11 +869,13 @@
           <i class="ph ph-tree-structure" aria-hidden="true"></i>
           <h3>מפת שאלות לפי נושאים</h3>
           <p>כל נושא ותת-נושא: מה תרגלתם, מה נכון ומה שגוי. שאלה שרוצים לחזור אליה מסמנים בסימנייה.</p>
+          {{{shot_map}}}
         </article>
         <article class="tile t-dash" data-reveal style="--i:1">
           <i class="ph ph-squares-four" aria-hidden="true"></i>
           <h3>דשבורד יומי</h3>
           <p>רצף ימים, תגים, המלצה מה לתרגל היום, והנושאים שהכי דורשים טיפול.</p>
+          {{{shot_dash}}}
         </article>
         <article class="tile t-board" data-reveal style="--i:2">
           <i class="ph ph-ranking" aria-hidden="true"></i>
@@ -815,8 +899,12 @@
           <ul class="styles" aria-label="מה הלוח לוקח בחשבון">
             <li>תאריך הבחינה</li><li>שעות ביום</li><li>משקל נושא בבחינות עבר</li><li>סגנון למידה</li>
           </ul>
+          {{{shot_builder}}}
         </article>
       </div>
+<!-- if:shots -->
+      <p class="shots-note">צילומי המסך מהאפליקציה עצמה, עם נתוני לומד לדוגמה.</p>
+<!-- /if:shots -->
 <!-- if:soon -->
       <p class="later"><i class="ph ph-clock" aria-hidden="true"></i><span><strong>בהמשך, לא ביום הפתיחה:</strong> דו-קרבות בין מתמחים.</span></p>
 <!-- /if:soon -->
@@ -891,7 +979,7 @@
         <h2 id="t-start">מוכנים להתחיל?</h2>
         <p class="signup-for"><strong>{{heroStage}}</strong> פתוחה עכשיו באפליקציה.</p>
 <!-- if:accountRequired -->
-        <p class="signup-for">לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות.</p>
+        <p class="signup-for" data-code-note>לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות.</p>
 <!-- /if:accountRequired -->
         <a class="btn hero-cta" href="{{app.hrefClosing}}" data-{{prefix}}-cta="closing">{{liveCta}}<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
@@ -913,6 +1001,62 @@
   </div>
 </footer>
 
+<!-- if:tour -->
+<script>
+  // The hero tour: an ARIA tablist with roving focus. In this RTL page the
+  // left arrow moves to the next tab. A tab switch is counted (cookieless) so we
+  // can see whether visitors look past the question.
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.tour-tab'));
+    if (!tabs.length) return;
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (typeof window.va === 'function') window.va('event', { name: '{{prefix}}_tour_tab', data: { tab: i + 1 } });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') show(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, to = null;
+        if (e.key === 'ArrowLeft') to = (i + 1) % n;
+        else if (e.key === 'ArrowRight') to = (i - 1 + n) % n;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = n - 1;
+        if (to !== null) { e.preventDefault(); show(to, true); }
+      });
+    });
+  })();
+</script>
+<!-- /if:tour -->
+<!-- if:accountRequired -->
+<script>
+  // A campaign link that carries a join code (?invite=…, the same check as
+  // attribution.js, which forwards it to the app links) already holds the
+  // "free" part: the app redeems it at sign-up. So for that visitor the start
+  // links promise a free start instead of asking for a code. Runs before the
+  // sample-question script copies the q-next template, so that copy is changed too.
+  (function () {
+    var inv = '';
+    try { inv = (new URL(location.href).searchParams.get('invite') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); } catch (e) { return; }
+    if (!/^[A-Z0-9]{4,32}$/.test(inv)) return;
+    var label = 'התחילו ללמוד — חינם';
+    function relabel(root) {
+      var links = root.querySelectorAll('a[data-{{prefix}}-cta="hero"], a[data-{{prefix}}-cta="sample"], a[data-{{prefix}}-cta="closing"]');
+      for (var i = 0; i < links.length; i++) if (links[i].firstChild && links[i].firstChild.nodeType === 3) links[i].firstChild.nodeValue = label;
+    }
+    relabel(document);
+    var t = document.querySelector('.q-next-src');
+    if (t && t.content) relabel(t.content);
+    var note = document.querySelector('[data-code-note]');
+    if (note) note.textContent = 'קוד ההצטרפות כבר בקישור: נרשמים ומתחילים ללמוד.';
+  })();
+</script>
+<!-- /if:accountRequired -->
 <script>
   // Height tween for a box whose content is swapped: measure, swap, then
   // animate from the old height to the new one. WAAPI runs off the main
@@ -1063,6 +1207,23 @@
     var card = document.querySelector('.q');
     if (!card) return;
     var groups = Array.prototype.slice.call(card.querySelectorAll('.q-opts'));
+    var nextSrc = document.querySelector('.q-next-src');
+    var nextHtml = nextSrc ? nextSrc.innerHTML : '';
+    // A right answer's explanation: the verdict and the source quotes right
+    // after it stay open; everything after them (the other options, notes)
+    // goes behind one disclosure.
+    function shortExplain(html) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var kids = Array.prototype.slice.call(box.children);
+      var keep = 1;
+      while (keep < kids.length && kids[keep].classList.contains('q-src')) keep++;
+      var head = kids.slice(0, keep).map(function (k) { return k.outerHTML; }).join('');
+      var rest = kids.slice(keep).map(function (k) { return k.outerHTML; }).join('');
+      return '<div class="q-explain">' + head +
+        (rest ? '<details class="q-more"><summary><i class="ph ph-arrow-left" aria-hidden="true"></i>למה התשובות האחרות לא נכונות</summary><div class="q-more-in">' + rest + '</div></details>' : '') +
+        '</div>';
+    }
     groups.forEach(function (group, qi) {
       var opts = Array.prototype.slice.call(group.querySelectorAll('.q-opt'));
       var out = group.parentNode.querySelector('.q-out');
@@ -1078,7 +1239,7 @@
             o.setAttribute('aria-pressed', 'true');
             swapHeight(out, function () {
               if (right) {
-                out.innerHTML = '<div class="q-explain">' + explain.innerHTML + '</div>';
+                out.innerHTML = shortExplain(explain.innerHTML);
               } else if (o.hasAttribute('data-tutor')) {
                 out.innerHTML =
                   '<div class="q-tutor"><img class="q-avatar" src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 2x, /socrates-avatar-128.png 3x" width="32" height="32" alt="" decoding="async">' +
@@ -1088,6 +1249,7 @@
                   '<div class="q-why"><i class="ph ph-x-circle" aria-hidden="true"></i>' +
                     '<p><b>לא נכון.</b> ' + o.getAttribute('data-why') + '</p></div>';
               }
+              out.insertAdjacentHTML('beforeend', nextHtml);
             });
           }
           if (typeof gtag === 'function') gtag('event', '{{prefix}}_sample_question', { result: right ? 'right' : 'wrong', answer: o.getAttribute('data-k'), q: qi + 1 });

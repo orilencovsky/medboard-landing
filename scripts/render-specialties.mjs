@@ -105,6 +105,28 @@ export function validatePage(page, track) {
       if (!o.right && !o.tutor && !o.why) qfail(`wrong option ${o.key} needs a tutor line or a why`);
     }
   });
+  // tour: optional tabs beside the sample question, each a real app screenshot.
+  if (page.tour !== undefined) {
+    if (!page.questions.length) fail('tour needs a sample question (it is the first tab)');
+    if (!Array.isArray(page.tour) || !page.tour.length || page.tour.length > 3) fail('tour must list 1-3 screenshots');
+    for (const t of page.tour) {
+      if (!t.label || !t.alt || !t.caption) fail('every tour tab needs label, alt and caption');
+      if (!/^\/[a-z0-9-]+\.(webp|png|jpg)$/.test(t.img || '')) fail(`tour img must be a site path to an image: ${JSON.stringify(t.img)}`);
+      if (!(t.w > 0 && t.h > 0)) fail('tour w and h must be the image size in pixels');
+    }
+  }
+  // shots: optional real app screenshots shown inside feature tiles (dash, map, exam, builder).
+  if (page.shots !== undefined) {
+    const keys = Object.keys(page.shots || {});
+    if (!keys.length) fail('shots must name at least one tile');
+    for (const k of keys) {
+      const t = page.shots[k];
+      if (!SHOT_TILES.includes(k)) fail(`shots: unknown tile ${JSON.stringify(k)} (one of ${SHOT_TILES.join(', ')})`);
+      if (!t.alt) fail(`shots.${k} needs alt`);
+      if (!/^\/[a-z0-9-]+\.(webp|png|jpg)$/.test(t.img || '')) fail(`shots.${k}.img must be a site path to an image: ${JSON.stringify(t.img)}`);
+      if (!(t.w > 0 && t.h > 0)) fail(`shots.${k} w and h must be the image size in pixels`);
+    }
+  }
   // examBased: the questions are edited from past-exam topics, and the page says so.
   if (page.examBased !== undefined && page.examBased !== true) fail('examBased must be true or absent');
   if (page.examBased && !page.questions.length) fail('examBased needs questions');
@@ -236,6 +258,39 @@ function questions(qs, examBased) {
   ].join('\n');
 }
 
+const SHOT_TILES = ['dash', 'map', 'exam', 'builder'];
+
+// A feature tile's look into the app: the top of a real screen, faded at the
+// bottom so the tile keeps its size. Lazy: the bento sits far below the fold.
+function shot(t) {
+  if (!t) return '';
+  return `<figure class="tile-shot"><img src="${esc(t.img)}" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" loading="lazy" decoding="async"></figure>`;
+}
+
+// The hero's tabbed tour: tab 1 is the working sample question, the others are
+// screenshots of the same question in the app. A tablist with roving focus
+// (arrow keys in the template's script); panels other than the first start hidden.
+function tour(questionHtml, tabs) {
+  const all = [{ label: 'נסו שאלה' }, ...tabs];
+  const tabBtn = (t, i) => `<button type="button" role="tab" class="tour-tab" id="tour-t${i}" aria-controls="tour-p${i}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}><b>${i + 1}</b>${rich(t.label)}</button>`;
+  const shot = (t, i) => [
+    `<div class="tour-panel" role="tabpanel" id="tour-p${i + 1}" aria-labelledby="tour-t${i + 1}" hidden>`,
+    `  <figure class="tour-shot"><img src="${esc(t.img)}" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" fetchpriority="low" decoding="async"><figcaption>${rich(t.caption)}</figcaption></figure>`,
+    '</div>',
+  ].join('\n');
+  return [
+    '<div class="tour enter" style="--i:2">',
+    '  <div class="tour-tabs" role="tablist" aria-label="איך זה נראה באפליקציה">',
+    ...all.map((t, i) => '    ' + tabBtn(t, i)),
+    '  </div>',
+    '  <div class="tour-panel" role="tabpanel" id="tour-p0" aria-labelledby="tour-t0">',
+    questionHtml.replace('<section class="q enter" style="--i:2"', '<section class="q"'),
+    '  </div>',
+    ...tabs.map(shot),
+    '</div>',
+  ].join('\n');
+}
+
 const states = (list) => list.map((s) =>
   `<div class="state ${s.kind}"><i class="ph ph-${s.icon}" aria-hidden="true"></i><div><h3>${rich(s.title)}</h3><p>${rich(s.text)}</p></div></div>`).join('\n');
 
@@ -344,6 +399,9 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const view = {
     ...page,
     liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
+    // The link under an answered sample question: the hero's app link with its
+    // placement renamed (pl=peds_hero -> pl=peds_sample; pl=hero -> pl=sample).
+    sampleHref: page.app ? page.app.hrefHero.replace(/([?&]pl=[a-z_]*?)hero(?=&|$)/, '$1sample') : '',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd(page, track),
@@ -353,7 +411,8 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     countdown: countdown(track, page),
     nextDateText: page.examGuide && track.partB ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : 'מועד הבחינה הבא יפורסם בקרוב',
     sources: sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
-    questions: page.questions.length ? questions(page.questions, page.examBased) : '',
+    questions: !page.questions.length ? '' : page.tour ? tour(questions(page.questions, page.examBased), page.tour) : questions(page.questions, page.examBased),
+    ...Object.fromEntries(SHOT_TILES.map((k) => [`shot_${k}`, shot(page.shots?.[k])])),
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
     successJs: signup.successText ? jsStr(signup.successText) : '',
@@ -361,7 +420,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true };
+  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, tour: page.tour !== undefined, shots: page.shots !== undefined };
   return fill(keepBlocks(template, flags), view);
 }
 

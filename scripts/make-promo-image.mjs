@@ -30,7 +30,7 @@ const PAGES = {
   geri:   { slug: 'geriatrics',      h1: 'הכנה לשלב א׳<br>בגריאטריה',               pill: 'בקרוב',      offer: null },
   psych:  { slug: 'psychiatry',      h1: 'הכנה לשלב א׳<br>בפסיכיאטריה',             pill: 'בקרוב',      offer: null },
   anes:   { slug: 'anesthesia',      h1: 'הכנה לשלב א׳<br>בהרדמה',                  pill: 'בקרוב',      offer: null },
-  obgyn:  { slug: 'obgyn',           h1: 'הכנה לשלב א׳<br>במיילדות וגינקולוגיה',    pill: 'בקרוב',      offer: null },
+  obgyn:  { slug: 'obgyn',           h1: 'הכנה לשלב א׳<br>במיילדות וגינקולוגיה',    pill: 'פתוח עכשיו',     offer: null },
 };
 const PAGE = PAGES[process.argv[3] || 'fm'];
 

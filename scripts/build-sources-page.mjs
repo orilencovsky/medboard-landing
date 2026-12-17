@@ -69,10 +69,10 @@ const CONTENT = {
     pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד מיילדות וגינקולוגיה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה למיילדות וגינקולוגיה',
-    closingTitle: 'עדכון במייל כשההכנה תיפתח',
-    // `launch` is LAUNCH below when tracks.json gives the track a launchOffer, else ''.
-    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ במיילדות וגינקולוגיה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
-    closingButton: 'הרשמה לעדכון',
+    // The track is live: the page ends on the same start link and wording as /obgyn (liveCta).
+    closingTitle: 'מתחילים ללמוד באפליקציה',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ במיילדות וגינקולוגיה</strong> פתוחה עכשיו: שאלות בסגנון הבחינה, ולכל תשובה הסבר עם ציטוט מהמקורות שבעמוד הזה. נכנסים לחשבון קיים או נרשמים עם קוד הצטרפות.',
+    closingButton: 'כניסה או הצטרפות עם קוד',
   },
   pediatrics: {
     title: 'מקורות להכנה לשלב א׳ ברפואת ילדים | MeduXa.ai',

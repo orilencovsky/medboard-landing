@@ -461,7 +461,8 @@
     },
     {
       "id": "obgyn",
-      "status": "soon",
+      "status": "live",
+      "bundle": "obgyn",
       "icon": "obgyn",
       "href": "/obgyn",
       "pageLang": "he",
@@ -470,14 +471,16 @@
         "inline": "מיילדות וגינקולוגיה",
         "stage": "שלב א׳",
         "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Gabbe}}, {{Novak}} ו-{{Speroff}}.",
-        "action": "הרשמה לעדכון"
+        "action": "התחילו ללמוד"
       },
       "en": {
         "name": "Obstetrics and gynecology",
         "inline": "obstetrics and gynecology",
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from Gabbe, Novak and Speroff.",
-        "action": "Get notified"
+        "action": "Start studying",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-02",

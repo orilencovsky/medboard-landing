@@ -13,12 +13,12 @@
 - [Pediatrics (Stage A)](https://meduxa.ai/pediatrics) · [Sources](https://meduxa.ai/pediatrics/sources)
 - [Cardiology (Sub-specialty, Parts A & B)](https://meduxa.ai/cardiology) · [Sources](https://meduxa.ai/cardiology/sources)
 - [Family Medicine (Stage A)](https://meduxa.ai/family-medicine) · [Sources](https://meduxa.ai/family-medicine/sources)
+- [Obstetrics & Gynecology (Stage A)](https://meduxa.ai/obgyn) · [Sources](https://meduxa.ai/obgyn/sources)
 
 ## Upcoming Study Tracks (Early-Access Waitlist)
 - [Geriatrics (Stage A)](https://meduxa.ai/geriatrics) · [Sources](https://meduxa.ai/geriatrics/sources)
 - [Psychiatry (Stage A)](https://meduxa.ai/psychiatry) · [Sources](https://meduxa.ai/psychiatry/sources)
 - [Anesthesia (Stage A)](https://meduxa.ai/anesthesia) · [Sources](https://meduxa.ai/anesthesia/sources)
-- [Obstetrics & Gynecology (Stage A)](https://meduxa.ai/obgyn) · [Sources](https://meduxa.ai/obgyn/sources)
 - [Orthopedics (Stage A)](https://meduxa.ai/orthopedics) · [Sources](https://meduxa.ai/orthopedics/sources)
 
 ## Key Pages

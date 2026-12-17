@@ -96,8 +96,9 @@
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   i.ph { line-height: 1; }
 
-  /* Violet commit button: the hover gradient cross-fades on a pseudo-element,
-     since CSS cannot interpolate between two gradients. */
+  /* The one commit button: solid brand cyan with navy text (#062033 on
+     #22D3EE is 10.6:1), no glow. Hover lifts to the softer cyan, faded in on
+     a pseudo-element. */
   .btn { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
          border: none; cursor: pointer; background: linear-gradient(135deg, var(--violet), var(--mx-fixed-accent-fill-4)); color: var(--mx-fixed-on-accent-1); font-weight: 700;
          border-radius: var(--r-md); white-space: nowrap; box-shadow: 0 10px 30px var(--mx-fixed-shadow-4);
@@ -106,11 +107,11 @@
                 background: linear-gradient(135deg, var(--violet-deep), var(--violet)); opacity: 0; transition: opacity .15s ease; }
   .btn:hover, .btn:focus { color: var(--mx-fixed-on-accent-1); text-decoration: none; }
   .btn:active { transform: scale(.97); }
-  /* Two rings: the ground's colour, then the light violet (#C4B5FD: 10.2:1 on
-     --ink), so the ring never touches the button's own violet. */
-  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--violet-on-soft); }
+  /* Two rings: the ground's colour, then near-white, so the ring never
+     touches the button's own cyan. */
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--t1); }
   .btn:disabled { opacity: .7; cursor: default; }
-  /* Forced colours drop the gradient fill: an outline keeps the button a button. */
+  /* Forced colours drop the fill: an outline keeps the button a button. */
   @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
   .btn .ph { font-size: 18px; transition: transform .2s var(--ease); }
   /* Hover only where there is a real pointer: a tap on a phone would leave
@@ -136,6 +137,8 @@
   .nav-r { display: flex; align-items: center; gap: 24px; }
   .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
   .nav-link:hover { color: var(--cyan); text-decoration: none; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; inset: -13px -8px; }
   .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; box-shadow: 0 6px 18px var(--mx-fixed-shadow-4); }
 
   /* HERO: copy on the start side, a working sample question on the end side. */
@@ -176,10 +179,17 @@
   h1 { margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--mx-ink-text-3); text-wrap: balance; }
   .nw { white-space: nowrap; }
   .slogan { margin: -8px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.4; color: var(--t2); }
-  .slogan .grad { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .slogan .grad { color: var(--cyan-soft); }
   .lead { margin: 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 30ch; }
   .lead strong { color: var(--mx-ink-text-3); font-weight: 600; }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
+  /* Phones and narrow tablets stack the sample question far below the button:
+     a quiet jump to it, for a visitor who wants to try before signing up. */
+  .try-q { display: none; }
+  @media (max-width: 899px) {
+    .try-q { display: inline-flex; align-items: center; gap: 6px; align-self: center; min-height: 44px; margin-top: 4px; font-size: 15.5px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+    .try-q:hover { color: var(--cyan-soft); }
+  }
   /* A page with no sample questions: the copy takes the whole row. The grid
      is a flex item of .hero, so it is told to fill it, or it would shrink to
      the copy and sit in the middle. */
@@ -204,11 +214,41 @@
   .cd-note a { position: relative; display: inline-block; max-width: 100%; }
   .cd-note a::after { content: ''; position: absolute; inset: -15px 0; z-index: -1; }
 
+  /* TOUR: tabs over the sample question. Tab 1 is the working question; the
+     others are screenshots of the same question in the app, framed as the
+     light app surface they are. */
+  .tour-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+  .tour-tabs::-webkit-scrollbar { display: none; }
+  .tour-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; flex: 1 1 auto;
+              border-radius: var(--pill); border: 1px solid var(--border); background: var(--mx-ink-surface-16); color: var(--t3);
+              font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; justify-content: center;
+              transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+  .tour-tab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12.5px;
+                font-family: var(--mono); border: 1px solid currentColor; }
+  .tour-tab[aria-selected="true"] { color: var(--cyan-soft); border-color: var(--mx-ink-tint-53); background: var(--mx-ink-tint-22); }
+  @media (hover: hover) and (pointer: fine) { .tour-tab:hover:not([aria-selected="true"]) { color: var(--t1); border-color: var(--mx-ink-tint-60); } }
+  .tour-shot { margin: 0; background: var(--mx-ink-surface-9); border: 1px solid var(--mx-ink-tint-29); border-radius: var(--r-xl); padding: 16px;
+               box-shadow: 0 30px 80px var(--mx-ink-shadow-2), inset 0 1px 0 var(--mx-ink-shadow-6); }
+  .tour-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--mx-fixed-bg-1); }
+  .tour-shot figcaption { margin: 14px 4px 2px; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .tour-panel:not([hidden]) { animation: tourIn .25s ease both; }
+  @keyframes tourIn { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .tour-panel:not([hidden]) { animation: none; } }
+  /* The tabs share the row at every width (a scrolling strip hides tab 3);
+     where the row gets tight the step numbers go, and on a phone labels may wrap. */
+  @media (max-width: 1024px) { .tour-tab b { display: none; } }
+  @media (max-width: 600px) {
+    .tour-tabs { overflow: visible; }
+    .tour-tab { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 13.5px; white-space: normal; text-align: center; line-height: 1.25; }
+  }
+
   /* SAMPLE QUESTION: a real, working component, not a picture of one. */
   .q { background: var(--mx-ink-surface-9); border: 1px solid var(--mx-ink-tint-29); border-radius: var(--r-xl); padding: 24px;
        box-shadow: 0 30px 80px var(--mx-ink-shadow-2), inset 0 1px 0 var(--mx-ink-shadow-6); }
   .q-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .q-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--t4); }
+  /* Jump target (the hero's "try a question" link): clear the sticky nav. */
+  #q-title { scroll-margin-top: 84px; }
   .q-topic { font-size: 13px; font-weight: 600; color: var(--cyan-soft); border: 1px solid var(--mx-ink-tint-37); border-radius: var(--pill); padding: 3px 12px; }
   .q-stem { margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: var(--t1); }
   .q-opts { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -250,6 +290,23 @@
                        border: 1px solid var(--mx-ink-tint-40); }
   .q-tutor p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--violet-on-soft); }
   .q-tutor b { color: var(--mx-ink-text-3); }
+  /* The rest of a right answer's explanation (the other options and their
+     quotes) waits behind one disclosure, so the answer and its deciding
+     source read first. */
+  .q-more { border-top: 1px solid var(--line); padding-top: 4px; }
+  .q-more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+                    font-size: 15px; font-weight: 600; color: var(--cyan-soft); }
+  .q-more summary::-webkit-details-marker { display: none; }
+  .q-more summary .ph { font-size: 16px; transition: transform .2s var(--ease); }
+  .q-more[open] summary .ph { transform: rotate(-90deg); }
+  .q-more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .q-more-in { display: grid; gap: 12px; padding-top: 8px; }
+  /* After any answer: the next step, in the card, where the visitor already is. */
+  .q-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+            border-top: 1px solid var(--line); padding-top: 16px; }
+  .q-next p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--t2); }
+  .q-next .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+  @media (max-width: 600px) { .q-next .btn { flex: 1 1 100%; } }
   /* A wrong answer without a tutor line: why it is wrong. */
   .q-why { display: flex; gap: 12px; align-items: flex-start; background: var(--mx-ink-tint-56); border: 1px solid var(--mx-ink-tint-58);
            border-radius: var(--r-md); padding: 12px 14px; animation: swap-in .3s var(--ease) both; }
@@ -352,6 +409,14 @@
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
   .t-builder { grid-area: builder; background: radial-gradient(90% 140% at 100% 0%, var(--mx-ink-tint-14), transparent 60%), var(--card); }
   .t-builder p { max-width: 62ch; }
+  /* A real app screen inside a tile: its top, flush to the tile's edges, fading out. */
+  .tile-shot { margin: auto -26px -26px; padding: 14px 14px 0; height: 236px; overflow: hidden; border-top: 1px solid var(--border);
+               background: linear-gradient(180deg, var(--mx-ink-tint-65), transparent 70%);
+               -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .tile-shot img { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; border-radius: 14px 14px 0 0;
+                   box-shadow: 0 10px 30px var(--mx-ink-shadow-4); }
+  .t-builder .tile-shot { height: 300px; }
+  .shots-note { margin: 14px 0 0; font-size: 13.5px; color: var(--t4); }
   .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
   .later .ph { font-size: 18px; color: var(--t4); flex: none; }
   .later strong { color: var(--t1); }
@@ -471,9 +536,6 @@
                     transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
                     transition-delay: calc(var(--wi) * 55ms + var(--d, 0ms)); }
     .rv-on .split.seen .w, .rv-on [data-reveal].seen .split .w { opacity: 1; transform: none; filter: none; }
-    /* The gradient words carry their own gradient: a clipped background on a
-       parent does not follow children that move on their own layer. */
-    .rv-on .split .grad .w { background: linear-gradient(90deg, var(--sky-light), var(--cyan)); -webkit-background-clip: text; background-clip: text; }
     /* A split heading's block does not fade as a whole; the words do the
        entrance, and the paragraph follows the last word. */
     .rv-on [data-reveal].has-split { opacity: 1; transform: none; }
@@ -550,7 +612,8 @@
   }
 
   @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .tour { max-width: 560px; }
     .hero { min-height: 0; }
     .lead { max-width: 40ch; }
     .q { max-width: 560px; }
@@ -561,6 +624,12 @@
              grid-template-areas: "tutor tutor" "quote quote" "exam filter" "map dash" "board report" "library library" "builder builder"; }
     .t-tutor { min-height: 320px; }
   }
+  @media (min-width: 900px) and (max-width: 1024px) {
+    .hero-grid:has(.q) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .hero-grid:has(.q) .lead { max-width: none; }
+  }
+  /* The narrowest phones: the status chip stays on one line. */
+  @media (max-width: 360px) { .chip { font-size: 12.5px; gap: 8px; padding-inline: 12px; } }
   @media (max-width: 767px) {
     .wrap { padding: 0 16px; }
     .nav-in { height: 60px; }
