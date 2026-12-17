@@ -60,14 +60,14 @@
       "note": "cyan brand gradient"
     },
     "mx-fixed-accent-fill-3": {
-      "base": "#4A38C9",
+      "base": "#22D3EE",
       "role": "accent-fill",
-      "note": "violet button gradient"
+      "note": "brand cyan button fill (the logo cyan)"
     },
     "mx-fixed-accent-fill-4": {
-      "base": "#6B4CF0",
+      "base": "#22D3EE",
       "role": "accent-fill",
-      "note": "violet button gradient"
+      "note": "brand cyan button fill (the logo cyan)"
     },
     "mx-fixed-accent-fill-5": {
       "base": "#0E7490",
@@ -75,9 +75,9 @@
       "note": "comparison yes icon"
     },
     "mx-fixed-accent-fill-6": {
-      "base": "#3A2CA8",
+      "base": "#67E8F9",
       "role": "accent-fill",
-      "note": "violet button gradient"
+      "note": "brand cyan button hover"
     },
     "mx-fixed-accent-fill-7": {
       "base": "#0EA5E9",
@@ -140,9 +140,9 @@
       "note": "announce bar"
     },
     "mx-fixed-on-accent-1": {
-      "base": "#FFFFFF",
+      "base": "#062033",
       "role": "on-accent",
-      "note": "violet button label"
+      "note": "navy label on the cyan button (10.6:1)"
     },
     "mx-fixed-on-accent-2": {
       "base": "#062033",
@@ -175,24 +175,24 @@
       "note": "spinner track on the violet button"
     },
     "mx-fixed-shadow-1": {
-      "base": "rgba(74,56,201,0.35)",
+      "base": "rgba(2,8,20,0.18)",
       "role": "shadow",
-      "note": "violet button glow"
+      "note": "neutral button elevation"
     },
     "mx-fixed-shadow-2": {
-      "base": "rgba(74,56,201,0.45)",
+      "base": "rgba(2,8,20,0.18)",
       "role": "shadow",
-      "note": "violet button glow"
+      "note": "neutral button elevation"
     },
     "mx-fixed-shadow-3": {
-      "base": "rgba(74,56,201,0.5)",
+      "base": "rgba(2,8,20,0.18)",
       "role": "shadow",
-      "note": "violet button glow"
+      "note": "neutral button elevation"
     },
     "mx-fixed-shadow-4": {
-      "base": "rgba(74,56,201,0.4)",
+      "base": "rgba(2,8,20,0.18)",
       "role": "shadow",
-      "note": "violet button glow"
+      "note": "neutral button elevation"
     },
     "mx-ink-accent-fill-1": {
       "base": "#22D3EE",
@@ -1175,9 +1175,9 @@
       "role": "border-control"
     },
     "mx-paper-focus-1": {
-      "base": "#4A38C9",
+      "base": "#0E7490",
       "role": "focus",
-      "dark": "#A78BFA"
+      "dark": "#67E8F9"
     },
     "mx-paper-focus-2": {
       "base": "#0E7490",
@@ -1356,9 +1356,9 @@
       "note": "academy skip link text"
     },
     "mx-fixed-shadow-5": {
-      "base": "rgba(74,56,201,0.32)",
+      "base": "rgba(2,8,20,0.18)",
       "role": "shadow",
-      "note": "violet button glow"
+      "note": "neutral button elevation"
     },
     "mx-fixed-accent-fill-19": {
       "base": "#1A3950",
@@ -1496,9 +1496,9 @@
       "note": "404 links"
     },
     "mx-fixed-accent-fill-25": {
-      "base": "#6D4AFF",
+      "base": "#22D3EE",
       "role": "accent-fill",
-      "note": "404 home button gradient"
+      "note": "404 home button (the logo cyan)"
     },
     "mx-paper-accent-text-5": {
       "base": "#0369A1",
