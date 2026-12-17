@@ -12,7 +12,7 @@
 .finals-actions .button { margin: 0; min-block-size: 44px; display: inline-flex; align-items: center; }
 .finals-secondary { min-block-size: 44px; display: inline-flex; align-items: center; font-size: .94rem; font-weight: 600; }
 
-.finals-brief { border: 1px solid var(--line); background: #0b2545; border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
+.finals-brief { border: 1px solid var(--line); background: var(--mx-ink-surface-20); border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
 .finals-brief h2 { font-size: 1.18rem; margin: 0 0 12px; }
 .finals-brief a { display: grid; gap: 1px; padding: 13px 0; text-decoration: none; border-block-start: 1px solid var(--line); }
 .finals-brief a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
@@ -35,7 +35,7 @@
 
 .finals-table { border: 1px solid var(--line); border-radius: 16px; background: var(--deep); margin-block: 18px 14px; }
 .finals-table table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; }
-.finals-table thead { background: #0b2545; }
+.finals-table thead { background: var(--mx-ink-surface-22); }
 .finals-table th, .finals-table td { padding: 12px clamp(10px, 2.5vw, 26px); text-align: start; border-block-end: 1px solid var(--line); }
 .finals-table tr > :first-child { width: 42%; }
 .finals-table thead th:first-child { border-start-start-radius: 15px; }
@@ -79,8 +79,8 @@
 }
 @media print {
   .finals-guide, .finals-guide .hero, .finals-guide .finals-brief, .finals-guide .note,
-  .finals-guide .finals-table, .finals-guide .finals-table thead { background: white; color: black; }
-  .finals-guide { --text: #102236; --muted: #34495d; --cyan: #144e74; --line: #a6b4c0; }
+  .finals-guide .finals-table, .finals-guide .finals-table thead { background: var(--mx-fixed-bg-1); color: var(--mx-fixed-text-1); }
+  .finals-guide { --text: var(--mx-fixed-text-2); --muted: var(--mx-fixed-text-muted-1); --cyan: var(--mx-fixed-accent-text-1); --line: var(--mx-fixed-border-1); }
   .finals-guide .top, .finals-actions { display: none; }
   .finals-guide .section, .finals-guide .finals-hero { padding-block: 16px; }
   .finals-guide tr, .finals-guide .finals-weeks article { break-inside: avoid; }

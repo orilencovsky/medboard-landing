@@ -6,6 +6,7 @@
 <script defer src="/attribution.js"></script>
 
 <meta charset="UTF-8" />
+<script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>הדף לא נמצא — MeduXa.ai</title>
 <meta name="robots" content="noindex, follow" />
@@ -19,24 +20,25 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  body { margin: 0; background: #061225; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
-  a { color: #7DD3FC; text-decoration: none; }
-  a:hover, a:focus-visible { color: #22D3EE; text-decoration: underline; }
-  :focus-visible { outline: 2px solid #22D3EE; outline-offset: 3px; }
+  body { margin: 0; background: var(--mx-ink-bg-18); font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
+  a { color: var(--mx-ink-accent-text-3); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--mx-ink-accent-text-5); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--mx-ink-focus-1); outline-offset: 3px; }
   .wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
           gap: 20px; text-align: center; padding: 48px 24px;
-          background: linear-gradient(165deg, #061225 0%, #0A1F3D 100%); }
-  .code { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 15px; letter-spacing: .22em; color: #22D3EE; margin: 0; }
-  h1 { margin: 0; font-size: 40px; font-weight: 700; color: #fff; line-height: 1.2; }
-  p.lead { margin: 0; max-width: 460px; font-size: 17px; color: #B8D4EA; line-height: 1.7; }
-  .home { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; background: linear-gradient(135deg, #4A38C9, #6D4AFF);
-          color: #fff; border-radius: 12px; padding: 14px 28px; font-size: 16px; font-weight: 700; }
-  .home:hover, .home:focus-visible { color: #fff; text-decoration: none; }
+          background: linear-gradient(165deg, var(--mx-ink-bg-18) 0%, var(--mx-ink-bg-alt-10) 100%); }
+  .code { font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 15px; letter-spacing: .22em; color: var(--mx-ink-accent-text-5); margin: 0; }
+  h1 { margin: 0; font-size: 40px; font-weight: 700; color: var(--mx-ink-text-3); line-height: 1.2; }
+  p.lead { margin: 0; max-width: 460px; font-size: 17px; color: var(--mx-ink-text-muted-1); line-height: 1.7; }
+  .home { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-3), var(--mx-fixed-accent-fill-25));
+          color: var(--mx-fixed-on-accent-1); border-radius: 12px; padding: 14px 28px; font-size: 16px; font-weight: 700; }
+  .home:hover, .home:focus-visible { color: var(--mx-fixed-on-accent-1); text-decoration: none; }
   .links { margin: 10px 0 0; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
-           font-size: 14px; color: #5B87A8; }
-  .links a { color: #9FC3DE; }
+           font-size: 14px; color: var(--mx-ink-text-faint-9); }
+  .links a { color: var(--mx-ink-text-muted-10); }
   @media (max-width: 600px) { h1 { font-size: 30px; } p.lead { font-size: 16px; } }
 </style>
 </head>
@@ -57,11 +59,11 @@
 <div class="wrap">
   <a href="/" id="mark" aria-label="MeduXa.ai">
     <svg width="60" height="60" viewBox="0 0 96 96" fill="none" role="img" aria-hidden="true">
-      <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
-      <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="3"></rect>
-      <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="6" stroke-linecap="round" fill="none"></path>
-      <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"></path>
-      <circle cx="48" cy="48" r="9" fill="#22D3EE"></circle>
+      <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+      <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+      <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+      <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+      <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
     </svg>
   </a>
 

@@ -22,6 +22,15 @@ en/index.html            English landing page — a full translation, not a wrap
 privacy.html, terms.html, accessibility.html          Legal pages, Hebrew (/privacy, /terms, /accessibility)
 en/privacy.html, en/terms.html, en/accessibility.html Legal pages, English (under /en)
 404.html                 Not-found page — one bilingual file for every missing path
+theme.js                 Picks light or dark before the first paint and runs the theme button; see "Colors and themes"
+theme.css                GENERATED color tokens (`--mx-*`), linked by every page that uses one; never edit by hand.
+                         See "Colors and themes"
+scripts/theme-tokens.json    the source of theme.css: one entry per color token (value and role)
+scripts/theme-map.json       which color literal in which file becomes which token
+scripts/theme-ratchet.json   raw color literals a site file may still hold: none; the tests fail on any
+scripts/theme-build.mjs      writes theme.css (`--check` = drift guard)
+scripts/theme-tokenize.mjs   scan / apply / verify / ratchet
+scripts/theme-sweep.mjs      computed colors and screenshots from headless Chrome (tests of all of these: theme.test.mjs)
 fonts/                   Self-hosted IBM Plex: `fonts.css` (the @font-face rules every page links), the woff2
                          subsets, `OFL.txt` (the font license) and `README.md` (source, version, how to regenerate);
                          see "Fonts"
@@ -130,7 +139,7 @@ writes four places in **both** landing pages, between marker comments:
 | Marker | What | Notes |
 |---|---|---|
 | `tracks:cards` | the `#tracks` grid | a `live` card spans two of four columns; `soon` cards one |
-| `tracks:chips` | the hero chips under the main CTA | in-page jumps to `#track-<id>` |
+| `tracks:chips` | the hero chips under the main CTA | Hebrew: link to the specialty page (`href`). `/en`: in-page jumps to `#track-<id>` (no English specialty pages) |
 | `tracks:announce` | the top banner | optional. Currently removed from both pages (2026-11-17); to bring it back, re-add the marker pair + the `.announce` CSS to index.html. Hebrew only; lists the `soon` tracks with `"launchOffer": true`; omitted when there is none |
 | `tracks:closing` | the line under the `#pilot` CTA | lists every `soon` track |
 
@@ -556,12 +565,121 @@ token, no secrets and no network beyond checkout. It runs the same commands as b
 
 - every `scripts/*.test.mjs` with `node --test`;
 - the drift guards: `render-specialties.mjs`, `render-exams.mjs` and `render-tracks.mjs` with
-  `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry and anesthesia;
+  `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry, anesthesia and orthopedics;
+- `node scripts/theme-build.mjs --check` (theme.css matches `theme-tokens.json`); the color ratchet and the
+  token invariants run with the unit tests (`theme.test.mjs`, see "Colors and themes");
 - `node scripts/check-crawler-exemption.mjs --table` (see "Language routing").
 
 A newer push to the same pull request cancels the older run; a run on `main` is never cancelled, so
 two quick merges are both checked. The daily exam-date workflow (`ima-dates.yml`) is separate; see
 "Exam dates".
+
+## Colors and themes
+
+Colors live in `scripts/theme-tokens.json`, not in the pages. A tokenized page writes
+`var(--mx-ink-text-1)` and links `/theme.css` (generated from that file) before any other stylesheet.
+Tokenized: every served page (homepages, the nine specialty pages through `specialty.template.html`,
+`/exams` through `exams.template.html`, all the sources pages and `build-sources-page.mjs`'s own styles, the
+Academy pages and stylesheets, the legal, contact and connect pages, `404.html`) and the shared scripts that
+set colors (`answer-counter.js`, `consent.js`). So every page links `/theme.css`, and
+`scripts/theme-ratchet.json` is empty: a raw color in any of these files fails the tests. `:root` holds
+the dark-design colors the site had before theming; `theme.js` sets `<html data-theme>` on every page.
+
+**Light and dark.** Every page loads `/theme.js` as a blocking script right after `<meta charset>`, so the
+theme is set before the first paint. No page writes `data-theme` in its markup.
+
+- **Default:** a saved choice wins (`localStorage.mx_theme`, `light` or `dark`); else the device
+  (`prefers-color-scheme`), and light where the browser cannot say. A device change is followed live only
+  while nothing is saved.
+- **Toggle:** one `[data-theme-toggle]` button per page (44x44, moon in light, sun in dark, the label names
+  the action in the page's language); `404.html` has no header and no button. Choosing the device's own
+  theme removes the saved key, so the visitor follows the device again. With storage blocked the choice
+  holds for the open page only. Other tabs and the back/forward cache pick the choice up.
+- **Narrow screens:** under 440px the homepages move the button to the top of the mobile menu (their
+  header row has no room). Under 420px the specialty, sources and exams headers take the homepage's phone
+  sizes. Legal pages wrap their header links to a second row somewhat earlier than without the button.
+- **Into the app:** `app.meduxa.ai` is another origin and cannot read the key, so `theme.js` adds
+  `?mx_theme=light|dark` (the theme showing) to a link into the app as it is used. The app saves it as its
+  own choice, over an earlier one, and removes it from the address.
+- **No JavaScript, or `theme.js` blocked:** `data-theme` is not set and the button stays `hidden`, so the
+  page is the pre-theme design.
+- **Rollback:** revert the pull request that added `theme.js` and the button (the theme-on stage). The
+  color tokens underneath then hold the same values as before, and a saved `mx_theme` key is ignored.
+
+**Themed values.** `theme.css` also has `html[data-theme="light"]` (every **ink** token) and
+`html[data-theme="dark"]` (every **paper** token); **fixed** tokens get neither. A themed value comes from,
+in order: the token's own `light` (ink) or `dark` (paper) field; the role rule (`rules.tint` maps a tint's
+hue; an ink shadow becomes a quarter-strength slate shadow; an ink veil becomes `rgba(240,246,250,a)`); the
+`palette` value for the role, keeping the token's alpha. A token with none of these stops the build and
+is named; so does a `light` on a paper token or a `dark` on an ink token. Focus and on-accent tokens
+always need an explicit value.
+
+**Checking contrast in a theme** (`--force-theme` sets it without `theme.js`):
+
+```sh
+node scripts/theme-sweep.mjs contrast --root . --force-theme light   # exit 1 on any ratio finding
+node scripts/theme-sweep.mjs shots --root . --out "$TMPDIR/sl" --force-theme light --pages index.html
+```
+
+`contrast` measures text against the grounds of its ancestors (gradients at their worst stop). Text over an
+image, a video or the hero is listed as `manual`: the hero line gives the worst ratio over a black and a
+white frame, and ends in `LOW` when that is under 4.5 (3 for large text).
+
+**Checking the theme switch itself:**
+
+```sh
+# data-theme in the first painted frame, for device light/dark x saved none/light/dark. Exit 1 on a mismatch.
+node scripts/theme-sweep.mjs first-frame --root . --pages index.html,nephrology.html,privacy.html,academy.html
+# With theme.js blocked (or --no-js) the page is the pre-theme design. --accept-block lets only the block
+# option differ; --ignore drops the toggle button and its icons.
+node scripts/theme-sweep.mjs capture --root . --out "$TMPDIR/blocked" --block "*/theme.js"
+node scripts/theme-sweep.mjs compare "$TMPDIR/a" "$TMPDIR/blocked" --ignore "[data-theme-toggle]" --accept-block
+```
+
+A token is `mx-{ink|paper|fixed}-{role}-{n}`. The band says what ground the element sits on today:
+**ink** (dark), **paper** (light), **fixed** (the same in both themes: the violet button, brand gradients,
+the logo). `role` is one of the list in `theme-build.mjs` and must match the entry's `role` field.
+`note` says what the token is for; section grounds have one token each, so neighbours can differ in a theme.
+
+**Adding or changing a color in a tokenized file**
+
+1. Write the literal in the page as usual, or edit the `base` of an existing token.
+2. Add the token to `theme-tokens.json` (or pick one with the same band, role and value).
+3. Map it in `theme-map.json`: `defaults` by `"group|LITERAL"`, `overrides` by id where one literal plays two
+   parts (`node scripts/theme-tokenize.mjs scan <file>` prints id, line, group and literal).
+   A file can extend another's entry (`en/index.html` extends `index.html`; the exams and hand-built
+   sources pages extend `specialty.template.html`; the other legal, contact and connect pages extend
+   `privacy.html`). An id is shared by repeated identical markup, so an override
+   applies to every one of those occurrences.
+4. `node scripts/theme-tokenize.mjs apply <file...> && node scripts/theme-build.mjs`, then re-render the
+   pages generated from a changed template or renderer. A new page also needs the `theme.css` link: on
+   its own line, or, in a minified one-line page, exactly `<link rel="stylesheet" href="/theme.css">`
+   with no line break added.
+5. An SVG `fill=` / `stroke=` / `stop-color=` keeps its literal and gets `data-mx-*` from `apply`;
+   change both together (the tests check the pair).
+
+A token nothing uses fails the tests, and so does a raw color in any site file (`node
+scripts/theme-tokenize.mjs ratchet` lists them); map it as above. `ratchet --write` refuses to raise a count
+(`--allow-raise` overrides), but the tests also require the ratchet file to stay empty.
+
+**Rebase rule.** If a branch conflicts with a tokenized file, do not merge the colors by hand: take the other
+side's file as it is and run `apply` and `theme-build` again. New literals stop `apply` until they are mapped.
+
+**Proving that a tokenizing change changed no color**
+
+```sh
+# 1. The source, with tokens turned back into literals, equals the base commit.
+#    With no file list: every mapped file and every page generated from one.
+node scripts/theme-tokenize.mjs verify --base origin/main
+# 2. Chrome computes the same colors (idle and scripted states, 375/768/1440, with and without motion).
+node scripts/theme-sweep.mjs capture --root <checkout of the base> --out "$TMPDIR/a" --pages index.html,en/index.html
+node scripts/theme-sweep.mjs capture --root . --out "$TMPDIR/b" --pages index.html,en/index.html
+node scripts/theme-sweep.mjs compare "$TMPDIR/a" "$TMPDIR/b"
+# 3. Screenshots for a person to look at (not a gate; needs ffmpeg).
+node scripts/theme-sweep.mjs shots --root <checkout of the base> --out "$TMPDIR/sa" --pages index.html,en/index.html
+node scripts/theme-sweep.mjs shots --root . --out "$TMPDIR/sb" --pages index.html,en/index.html
+node scripts/theme-sweep.mjs shots-diff "$TMPDIR/sa" "$TMPDIR/sb"
+```
 
 ## Fonts
 
@@ -678,7 +796,9 @@ served by the platform, so it 404s on a local static server. Custom events, all 
   reaches the app through `/nephrology`'s own buttons, counted by `nephro_app_click` below.
 - `track_click` — `data.track` is the track `id` from `tracks.json` (`nephrology`,
   `family-medicine`, `pediatrics`, `cardiology`, `geriatrics`, `psychiatry`, `anesthesia`, `obgyn`), `data.via` is `card` (a `#tracks` card) or `chip`
-  (a hero chip). `via` is deliberately not called `placement`, so it is never joined with
+  (a hero chip). On the Hebrew page a `chip` click means the visitor went to the specialty page; on
+  `/en`, and on both pages before the chips were linked directly, it is a jump to the card, so do not
+  compare the two periods. `via` is deliberately not called `placement`, so it is never joined with
   `cta_click`'s.
 - The same buttons link to `app.meduxa.ai/?signup=1&src=landing&pl=<placement>`. The app reads
   `src`/`pl`, carries them through signup, and records one row per NEW account in its

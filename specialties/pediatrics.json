@@ -43,8 +43,9 @@
     "full": "כל שאלה עוברת ביקורת מומחה ברפואת ילדים"
   },
   "app": {
-    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero",
-    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_closing"
+    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero&bundle=peds",
+    "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_nav&bundle=peds",
+    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_closing&bundle=peds"
   },
   "questions": [
     {

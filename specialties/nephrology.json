@@ -39,8 +39,9 @@
   },
   "app": {
     "accountRequired": true,
-    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero",
-    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing"
+    "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology",
+    "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=nephrology",
+    "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=nephrology"
   },
   "questions": [
     {

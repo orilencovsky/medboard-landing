@@ -34,8 +34,9 @@
  },
  "app": {
   "accountRequired": true,
-  "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero",
-  "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing"
+  "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=obgyn",
+  "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=obgyn",
+  "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=obgyn"
  },
  "examBased": true,
  "questions": [

@@ -6,6 +6,7 @@
 <script defer src="/attribution.js"></script>
 
 <meta charset="UTF-8" />
+<script src="/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>חיבור כלי AI ל-MeduXa — MeduXa.ai</title>
 <link rel="canonical" href="https://meduxa.ai/connect" />
@@ -44,53 +45,54 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  body { margin: 0; background: #F0F6FA; font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
-  a { color: #0E7490; text-decoration: none; } a:hover { color: #0891B2; text-decoration: underline; }
+  body { margin: 0; background: var(--mx-paper-bg-3); font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; }
+  a { color: var(--mx-paper-accent-text-1); text-decoration: none; } a:hover { color: var(--mx-paper-accent-text-4); text-decoration: underline; }
   /* Latin terms and numerals inside Hebrew sentences, kept from reordering. */
   .ltr-iso { direction: ltr; unicode-bidi: isolate; }
   .doc { max-width: 820px; margin: 0 auto; padding: 56px 32px 88px; }
-  .doc h1 { margin: 0 0 8px; font-size: 38px; font-weight: 700; color: #0F172A; line-height: 1.25; }
-  .doc h2 { margin: 44px 0 14px; font-size: 22px; font-weight: 700; color: #0F172A; }
-  .doc h3 { margin: 26px 0 8px; font-size: 17px; font-weight: 600; color: #0F172A; }
-  .doc p, .doc li { font-size: 16px; color: #334155; line-height: 1.75; }
+  .doc h1 { margin: 0 0 8px; font-size: 38px; font-weight: 700; color: var(--mx-paper-text-1); line-height: 1.25; }
+  .doc h2 { margin: 44px 0 14px; font-size: 22px; font-weight: 700; color: var(--mx-paper-text-1); }
+  .doc h3 { margin: 26px 0 8px; font-size: 17px; font-weight: 600; color: var(--mx-paper-text-1); }
+  .doc p, .doc li { font-size: 16px; color: var(--mx-paper-text-muted-1); line-height: 1.75; }
   .doc ul, .doc ol { padding-inline-start: 22px; margin: 12px 0; }
   .doc li { margin-bottom: 8px; }
   /* In running text a link must not be told apart by colour alone (#0E7490 vs the
      body #334155 is 1.9:1, under WCAG 1.4.1's 3:1) — so it keeps its underline. */
   .doc p a, .doc li a, .doc td a { text-decoration: underline; text-underline-offset: 2px; }
   .doc table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-  .doc th, .doc td { border: 1px solid #E2E8F0; padding: 12px 14px; text-align: start; font-size: 15px; color: #334155; line-height: 1.65; vertical-align: top; }
-  .doc th { background: #E7F0F7; color: #0F172A; font-weight: 600; }
+  .doc th, .doc td { border: 1px solid var(--mx-paper-border-1); padding: 12px 14px; text-align: start; font-size: 15px; color: var(--mx-paper-text-muted-1); line-height: 1.65; vertical-align: top; }
+  .doc th { background: var(--mx-paper-bg-alt-3); color: var(--mx-paper-text-1); font-weight: 600; }
   /* #64748B on this background is 4.37:1 — under the 4.5:1 this page claims. */
-  .updated { font-size: 14px; font-weight: 500; color: #5B6B80; } /* the page font: IBM Plex Mono has no Hebrew letters */
-  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px 26px; margin: 22px 0; }
+  .updated { font-size: 14px; font-weight: 500; color: var(--mx-paper-text-faint-2); } /* the page font: IBM Plex Mono has no Hebrew letters */
+  .card { background: var(--mx-paper-surface-1); border: 1px solid var(--mx-paper-border-1); border-radius: 16px; padding: 22px 26px; margin: 22px 0; }
   .card p:first-child { margin-top: 0; } .card p:last-child { margin-bottom: 0; }
   .doc-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   /* Header links are tap targets: 44px tall, as on the rest of the site. */
   .doc-nav a { box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; }
-  .foot-link { color: #7DA2C4; font-size: 14px; transition: color .15s; }
-  .foot-link:hover { color: #22D3EE; text-decoration: none; }
+  .foot-link { color: var(--mx-ink-text-faint-5); font-size: 14px; transition: color .15s; }
+  .foot-link:hover { color: var(--mx-ink-accent-text-5); text-decoration: none; }
   /* A ~44px tap area around each small footer link, without changing its look
      (the same rule as the home page). */
   .foot-link { position: relative; }
   .foot-link::after { content: ''; position: absolute; inset: -13px -7px; }
-  .m-link { color: #B8D4EA; font-size: 15px; padding: 10px 4px; }
-  :focus-visible { outline: 2px solid #0E7490; outline-offset: 2px; }
-  .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: #04101E; color: #fff;
+  .m-link { color: var(--mx-ink-text-muted-1); font-size: 15px; padding: 10px 4px; }
+  :focus-visible { outline: 2px solid var(--mx-paper-focus-2); outline-offset: 2px; }
+  .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: var(--mx-ink-bg-19); color: var(--mx-ink-text-3);
           padding: 12px 20px; border-radius: 0 0 10px 10px; font-size: 15px; font-weight: 600; }
-  .skip:focus { inset-inline-start: 0; text-decoration: none; color: #fff; }
+  .skip:focus { inset-inline-start: 0; text-decoration: none; color: var(--mx-ink-text-3); }
   @media (max-width: 640px) {
     .doc { padding: 36px 20px 64px; }
     .doc h1 { font-size: 30px; }
     .doc h2 { font-size: 20px; }
     .doc table, .doc thead, .doc tbody, .doc tr, .doc th, .doc td { display: block; }
     .doc thead { display: none; }
-    .doc tr { border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 12px; background: #fff; }
-    .doc td { border: none; border-bottom: 1px solid #EEF2F6; }
+    .doc tr { border: 1px solid var(--mx-paper-border-1); border-radius: 12px; margin-bottom: 12px; background: var(--mx-paper-surface-1); }
+    .doc td { border: none; border-bottom: 1px solid var(--mx-paper-border-3); }
     .doc tr td:last-child { border-bottom: none; }
-    .doc td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: #0E7490; margin-bottom: 4px; }
+    .doc td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--mx-paper-accent-text-1); margin-bottom: 4px; }
     footer [data-mq-footer] { flex-direction: column !important; text-align: center !important; }
   }
 </style>
@@ -99,25 +101,26 @@
 
 <a class="skip" href="#main">דילוג לתוכן העמוד</a>
 
-<div dir="rtl" style="background: #F0F6FA; min-height: 100vh;">
+<div dir="rtl" style="background: var(--mx-paper-bg-3); min-height: 100vh;">
 
   <!-- NAV -->
-  <nav style="background: rgba(6,18,37,.96); border-bottom: 1px solid rgba(34,211,238,.15);">
+  <nav style="background: var(--mx-ink-veil-12); border-bottom: 1px solid var(--mx-ink-tint-36);">
     <div class="doc-nav" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 68px;">
       <a href="/" style="display: flex; align-items: center; gap: 12px;">
         <svg width="34" height="34" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545"></rect>
-          <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" stroke-width="3"></rect>
-          <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" stroke-width="6" stroke-linecap="round" fill="none"></path>
-          <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"></path>
-          <circle cx="48" cy="48" r="9" fill="#22D3EE"></circle>
+          <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+          <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+          <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+          <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+          <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
         </svg>
-        <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 20px; color: #22D3EE;">.ai</span></span>
+        <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 20px; font-weight: 700; color: var(--mx-ink-text-3); letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 20px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
       </a>
       <div style="display: flex; align-items: center; gap: 18px;">
-        <a href="/privacy" style="color: #B8D4EA; font-size: 14px;">מדיניות פרטיות</a>
-        <a href="/terms" style="color: #B8D4EA; font-size: 14px;">תנאי שימוש</a>
-        <a href="/en/connect" lang="en" style="color: #7DD3FC; font-size: 14px; font-weight: 600; border: 1px solid #1E4A6E; border-radius: 8px; padding: 6px 13px; direction: ltr;">EN</a>
+        <a href="/privacy" style="color: var(--mx-ink-text-muted-1); font-size: 14px;">מדיניות פרטיות</a>
+        <a href="/terms" style="color: var(--mx-ink-text-muted-1); font-size: 14px;">תנאי שימוש</a>
+        <a href="/en/connect" lang="en" style="color: var(--mx-ink-accent-text-3); font-size: 14px; font-weight: 600; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; padding: 6px 13px; direction: ltr;">EN</a>
+        <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
       </div>
     </div>
   </nav>
@@ -196,9 +199,9 @@
   </main>
 
   <!-- FOOTER -->
-  <footer style="background: #04101E; padding: 36px 32px;">
+  <footer style="background: var(--mx-ink-bg-19); padding: 36px 32px;">
     <div data-mq-footer style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 17px; font-weight: 700; color: #7DA2C4;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 17px; color: #22D3EE;">.ai</span></span>
+      <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 17px; font-weight: 700; color: var(--mx-ink-text-faint-5);">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 17px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
       <span style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
         <a class="foot-link" href="/exams">מועדי בחינות</a>
         <a class="foot-link" href="/privacy">מדיניות פרטיות</a>
@@ -207,7 +210,7 @@
         <a class="foot-link" href="/accessibility">הצהרת נגישות</a>
         <a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a>
       </span>
-      <span style="font-size: 14px; color: #5B87A8;">© 2026 MeduXa · מדוקסה · ללמוד חכם יותר לבחינות ההתמחות · כל הזכויות שמורות · נובד איי בע״מ, ח.פ. 515348134</span>
+      <span style="font-size: 14px; color: var(--mx-ink-text-faint-9);">© 2026 MeduXa · מדוקסה · ללמוד חכם יותר לבחינות ההתמחות · כל הזכויות שמורות · נובד איי בע״מ, ח.פ. 515348134</span>
     </div>
   </footer>
 </div>

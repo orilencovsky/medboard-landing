@@ -60,6 +60,8 @@ export function validate(data) {
     if (t.status !== 'live' && t.status !== 'soon') throw new Error(`${t.id}: status must be "live" or "soon"`);
     if (!/^[a-z0-9-]+$/.test(t.icon || '') || !existsSync(join(ICON_DIR, `${t.icon}.svg`))) throw new Error(`${t.id}: icon must name a file in scripts/icons/ (got ${JSON.stringify(t.icon)})`);
     if (!t.href) throw new Error(`${t.id}: href is required`);
+    // A live track names the app bundle (courses.id) its sign-up link preselects.
+    if (t.status === 'live' && !/^[a-z0-9_]{2,64}$/.test(t.bundle || '')) throw new Error(`${t.id}: a live track needs a bundle (the app course id)`);
     for (const loc of ['he', 'en']) for (const k of ['name', 'inline', 'stage', 'blurb', 'action']) {
       if (!t[loc] || !t[loc][k]) throw new Error(`${t.id}: ${loc}.${k} is required`);
     }
@@ -100,6 +102,12 @@ export function packLabel(ui, c) {
   return (ui.pack || '{name}').replace('{name}', c.name).replace('{stage}', c.stage);
 }
 
+// The app sign-up link for a live track. `pl=card` names the placement; `bundle` is the app
+// course id the onboarding wizard offers first (src/bundle in the app repo reads it).
+export function signupHref(t) {
+  return `https://app.meduxa.ai/?signup=1&src=landing&pl=card&bundle=${t.bundle}`;
+}
+
 function cards(data, locale) {
   const ui = data.ui[locale];
   const spans = fillSpans(data.tracks);
@@ -108,9 +116,12 @@ function cards(data, locale) {
     const nameId = `track-${t.id}-name`;
     // A locale may send its card elsewhere (en nephrology goes straight to the
     // app, since /nephrology is Hebrew-only); pageLang then no longer applies.
-    const href = c.href || t.href;
-    const cta = c.href ? c.cta : t.cta;
-    const otherLang = !c.href && t.pageLang && t.pageLang !== locale && ui.otherLang;
+    // A live card's button is a "start learning" button: it goes straight to app
+    // sign-up with this track's bundle preselected, not to the track's page.
+    const signup = t.status === 'live' ? signupHref(t) : null;
+    const href = c.href || signup || t.href;
+    const cta = c.href ? c.cta : signup ? undefined : t.cta;
+    const otherLang = !c.href && !signup && t.pageLang && t.pageLang !== locale && ui.otherLang;
     const langId = `track-${t.id}-lang`;
     const live = t.status === 'live';
     const pills = [
@@ -148,7 +159,10 @@ function chips(data, locale) {
     // Coming soon is never colour alone: the words on wide screens, a clock
     // where the row is too narrow for them (CSS swaps the two at 600px).
     const soon = t.status === 'soon' ? `${CLOCK}<span class="hero-track-soon">${esc(ui.chipSoon)}</span>` : '';
-    return `<a class="hero-track hero-track--${t.status}" href="#track-${t.id}" data-track="${t.id}" data-track-via="chip" data-pack="${esc(packLabel(ui, t[locale]))}">${icon(t.icon, 'hero-track-icon')}${esc(t[locale].name)}${soon}</a>`;
+    // Hebrew chips open the specialty page itself. /en has no specialty pages,
+    // so its chips jump to the card, which says where it leads.
+    const href = locale === 'he' ? t.he.href || t.href : `#track-${t.id}`;
+    return `<a class="hero-track hero-track--${t.status}" href="${esc(href)}" data-track="${t.id}" data-track-via="chip" data-pack="${esc(packLabel(ui, t[locale]))}">${icon(t.icon, 'hero-track-icon')}${esc(t[locale].name)}${soon}</a>`;
   }).join('\n');
 }
 
