@@ -37,7 +37,7 @@
 <meta property="og:image" content="https://meduxa.ai/og-image-he.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="MeduXa.ai: מועדי בחינות שלב א׳ ומקצוע-על" />
+<meta property="og:image:alt" content="מדוקסה: מועדי בחינות ההתמחות" />
 <meta property="og:locale" content="he_IL" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{title}}" />
@@ -630,6 +630,10 @@
   .next-when { font-size: 16px; color: var(--t2); }
   .next-days { font-weight: 600; color: var(--cyan-soft); }
   .page-hero .share-row { align-items: center; }
+  .exam-specialties { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
+  .exam-specialties a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--mx-ink-text-3); background: var(--card); text-decoration: none; }
+  .exam-specialties a:hover, .exam-specialties a:focus-visible { text-decoration: underline; }
+  #stage-b { scroll-margin-top: 96px; }
   .other-exams { margin: 16px 0 0; font-size: 15px; color: var(--t3); }
   .other-exams a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
   .crumbs { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--t3); }
@@ -704,7 +708,7 @@
             <li aria-current="page">מועדי בחינות</li>
           </ol>
         </div>
-        <h1 class="enter" style="--i:1">מועדי בחינות שלב א׳ ומקצוע-על <span class="ltr-iso" style="white-space: nowrap;">{{years}}</span></h1>
+        <h1 class="enter" style="--i:1">מועדי בחינות התמחות <span class="ltr-iso">{{year}}</span>: שלב א׳ ושלב ב׳</h1>
         <p class="lead enter" style="--i:2">{{lead}}</p>
         <!-- The nearest sitting, filled from the first dated row; the page script moves it on once that date passes. -->
         <div class="next-exam enter" style="--i:3" data-next-exam>
@@ -716,10 +720,19 @@
           <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-ex-cta="hero_app">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
           <a class="share-wa" href="https://wa.me/?text=%D7%9E%D7%95%D7%A2%D7%93%D7%99%20%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%D7%91%20%D7%90%D7%B3%20%D7%95%D7%9E%D7%A7%D7%A6%D7%95%D7%A2-%D7%A2%D7%9C%20%D7%91%D7%9E%D7%A7%D7%95%D7%9D%20%D7%90%D7%97%D7%93%3A%20https%3A%2F%2Fmeduxa.ai%2Fexams%3Futm_source%3Dwhatsapp" target="_blank" rel="noopener" data-ex-cta="share_whatsapp"><i class="ph ph-share-network" aria-hidden="true"></i>שתפו בוואטסאפ</a>
         </div>
-        <p class="other-exams enter" style="--i:5">מחפשים שלב ב׳, פנימית או מקצוע אחר? <a href="https://www.ima.org.il/Internship/Events.aspx" target="_blank" rel="noopener" data-ex-cta="hero_ima">כל המועדים בלוח הבחינות של הר״י</a></p>
+        <p class="other-exams enter" style="--i:5">מחפשים שלב ב׳, פנימית או מקצוע אחר? <a href="#stage-b" data-ex-cta="hero_stage_b">מועדי שלב ב׳ ורפואה פנימית</a></p>
       </div>
     </div>
   </header>
+
+  <section class="sec" aria-labelledby="t-specialties">
+    <div class="wrap">
+      <h2 id="t-specialties">מצאו את המקצוע שלכם</h2>
+      <ul class="exam-specialties">
+        {{{specialtyLinks}}}
+      </ul>
+    </div>
+  </section>
 
   <section class="sources" aria-labelledby="t-exams">
     <div class="wrap">
@@ -730,6 +743,15 @@
       <ol class="exam-list" data-reveal style="--i:1">
         {{{list}}}
       </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="stage-b">
+    <div class="wrap">
+      <h2 id="stage-b">מועדי שלב ב׳ {{year}} ברפואה פנימית ובמקצועות נוספים</h2>
+      <p>שלב ב׳ ברפואה פנימית הוא בחינת התמחות נפרדת מחלק ב׳ בבחינת מקצוע־על. לא מוצג כאן מועד לפנימית או ליתר בחינות שלב ב׳; ללוח המלא והעדכני:</p>
+      <p><a href="https://www.ima.org.il/Internship/Events.aspx" target="_blank" rel="noopener" data-ex-cta="stage_b_ima">לוח הבחינות של הר״י</a></p>
+      {{{stageB}}}
     </div>
   </section>
 

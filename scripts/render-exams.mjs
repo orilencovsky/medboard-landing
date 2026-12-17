@@ -137,21 +137,25 @@ export function snippetDates(sorted) {
 export function renderExams(template, data, srcOf = sourcesHref) {
   const tracks = data.tracks;
   const sorted = ordered(tracks);
-  const y = years(sorted);
+  const year = years(sorted).split('-').at(-1);
+  const stageB = tracks.filter((t) => t.partB?.date?.startsWith(year + '-'))
+    .map((t) => `<li><a href="${esc(t.href)}" data-ex-cta="stage_b_track" data-track="${esc(t.id)}">${esc(t.he.name)}</a>: ${esc(t.partB.nameHe)}, <time class="ltr-iso" datetime="${esc(t.partB.date)}">${esc(dateText(t.partB.date))}</time></li>`)
+    .join('\n');
   // Served fallback for the next-exam box (no-JS readers and crawlers): the first dated
   // sitting as rendered. The page script replaces it with the first one still upcoming.
   const next = sorted.find((t) => t.exam.date);
   const view = {
-    years: y,
-    // "שלב א" without the geresh: that is how people type it into Google.
-    title: `מועדי בחינות שלב א ומקצוע-על ${y} | MeduXa.ai`,
-    description: `${snippetDates(sorted)} לפי לוח הבחינות של הר״י.`,
+    year,
+    title: `מועדי בחינות התמחות ${year}: שלב א ושלב ב | מדוקסה`,
+    description: `מועדי בחינות התמחות ${year} לפי מקצוע: שלב א׳ וחלקי א׳ וב׳ במקצועות־על. לעמודי ההכנה וללוח הרשמי של הר״י למועדי שלב ב׳ ברפואה פנימית ובמקצועות נוספים.`,
+    specialtyLinks: tracks.map((t) => `<li><a href="${esc(t.href)}" data-ex-cta="specialty_index" data-track="${esc(t.id)}">${esc(t.he.name)}</a></li>`).join('\n'),
+    stageB: stageB ? `<p>מועדי חלק ב׳ במקצועות־על שמופיעים כאן:</p>\n<ul>\n${stageB}\n</ul>` : '',
     nextName: next.he.name,
     nextHref: next.href,
     nextTrack: next.id,
     nextExamName: next.exam.nameHe,
     nextDate: dateText(next.exam.date),
-    lead: `בחינות שלב א׳ ובחינות מקצוע-על ב-${tracks.length} המקצועות שיש להם הכנה ב-MeduXa, במקום אחד ולפי סדר התאריכים. כל מועד לקוח מלוח הבחינות של הר״י.`,
+    lead: `מועדי שלב א׳ ובחינות מקצועות־על לפי תאריך, עם קישורים ל-${tracks.length} דפי המקצוע של מדוקסה. למועדי שלב ב׳ ברפואה פנימית ובמקצועות נוספים, ראו את לוח הר״י.`,
     list: sorted.map((t) => row(t, data.ui.he, srcOf(t))).join('\n'),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),

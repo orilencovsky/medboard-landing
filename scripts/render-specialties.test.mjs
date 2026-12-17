@@ -438,7 +438,11 @@ test('the h1 is the page subject (heroStage); the campaign line is a <p>, and th
     const html = render(id);
     const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(h1s.length, 1, id);
-    assert.equal(h1s[0][1].replace(/<[^>]+>/g, ''), page(id).heroStage, id);
+    const currentYear = tracks.map((t) => t.exam.date?.slice(0, 4) || '').sort().at(-1);
+    const expectedYear = track(id).exam.date?.startsWith(currentYear + '-') ? ' ' + currentYear : '';
+    assert.equal(h1s[0][1].replace(/<[^>]+>/g, ''), page(id).heroStage + expectedYear, id);
+    if (expectedYear) assert.ok(html.match(/<title>(.*?)<\/title>/)?.[1].includes(currentYear), id);
+    else assert.equal(html.match(/<title>(.*?)<\/title>/)?.[1], page(id).title, id);
     assert.match(html, /<p class="slogan[^"]*"[^>]*>הבחינה לא השתנתה\.<br><span class="grad">הדרך להתכונן אליה, כן\.<\/span><\/p>/, id);
     assert.ok(!/<h[2-6][^>]*class="q-title"/.test(html), id);
   }
