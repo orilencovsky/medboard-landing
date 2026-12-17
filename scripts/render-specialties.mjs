@@ -341,15 +341,21 @@ function otherLive(track, prefix, allTracks) {
 export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   validatePage(page, track);
   const signup = page.signup || {};
+  const examYear = track.exam.date?.slice(0, 4);
+  const latestYear = allTracks.map((t) => t.exam.date?.slice(0, 4) || '').sort().at(-1);
+  // Keep older sittings in the published guide; do not imply a future sitting.
+  const label = examYear && examYear === latestYear ? `${page.heroStage} ${examYear}` : page.heroStage;
+  const title = label === page.heroStage ? page.title : `${label}${page.mode === 'soon' ? ', בקרוב' : ': שאלות ומועדים'} | מדוקסה`;
   const view = {
     ...page,
+    title,
     liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
-    jsonld: jsonLd(page, track),
+    jsonld: jsonLd({ ...page, title, heroStage: label }, track),
     leadHtml: rich(page.lead),
     // The h1: a hyphenated compound (מקצוע-על) never breaks at its hyphen.
-    heroStageHtml: esc(page.heroStage).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
+    heroStageHtml: esc(label).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
     countdown: countdown(track, page),
     nextDateText: page.examGuide && track.partB ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : 'מועד הבחינה הבא יפורסם בקרוב',
     sources: sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),

@@ -51,16 +51,16 @@ test('years() spans the dated exams', () => {
   assert.throws(() => years([{ exam: {} }]));
 });
 
-test('title, h1, og and twitter titles carry the years; title fits in 60 characters', () => {
-  const y = years(data.tracks);
+test('title, h1, og and twitter titles carry the latest year; title fits in 60 characters', () => {
+  const y = years(ordered(data.tracks)).split('-').at(-1);
   const title = page.match(/<title>(.*?)<\/title>/)[1];
   // "שלב א" without the geresh: the way it is typed into Google.
-  assert.equal(title, `מועדי בחינות שלב א ומקצוע-על ${y} | MeduXa.ai`);
+  assert.equal(title, `מועדי בחינות התמחות ${y}: שלב א ושלב ב | מדוקסה`);
   assert.ok(title.length <= 60, title.length);
   assert.ok(page.includes(`<meta property="og:title" content="${title}" />`));
   assert.ok(page.includes(`<meta name="twitter:title" content="${title}" />`));
-  // The year range is one isolated LTR run that never breaks at its hyphen.
-  assert.match(page, new RegExp(`<h1[^>]*>מועדי בחינות שלב א׳ ומקצוע-על <span class="ltr-iso" style="white-space: nowrap;">${y}</span></h1>`));
+  // The year is an isolated LTR run in the Hebrew heading.
+  assert.match(page, new RegExp(`<h1[^>]*>מועדי בחינות התמחות <span class="ltr-iso">${y}</span>: שלב א׳ ושלב ב׳</h1>`));
 });
 
 test('canonical, JSON-LD, OG dimensions, share link and sitemap point at /exams', () => {
@@ -174,24 +174,22 @@ test('next-exam box: hides when every sitting has passed, never names a past dat
   assert.equal(rows.box.parts['[data-next-link]'].textContent, 'served');
 });
 
-test('next-exam box: served with the first dated sitting, a signup button and the IMA link', () => {
+test('next-exam box: served with the first dated sitting, a signup button and a jump link to Stage B', () => {
   const out = served(page);
   const first = ordered(data.tracks).find((t) => t.exam.date);
   assert.ok(out.includes(`<a href="${first.href}" data-ex-cta="next" data-track="${first.id}" data-next-link>${first.he.name}</a>`));
   assert.ok(out.includes(`<span class="ltr-iso" data-next-date>${dotted(first.exam.date)}</span>`));
   assert.ok(out.includes('href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-ex-cta="hero_app"'));
-  assert.ok(out.includes('data-ex-cta="hero_ima"'));
+  assert.match(out, /href="#stage-b" data-ex-cta="hero_stage_b"/);
 });
 
-test('description lists the stage A and sub-specialty dates, earliest first, part B left out', () => {
+test('description reflects the 2027 scope and stays in sync with social metadata', () => {
   const d = page.match(/<meta name="description" content="([^"]*)"/)[1];
-  assert.ok(d.startsWith('שלב א׳: '), d);
-  for (const t of data.tracks.filter((x) => x.exam.date)) {
-    const [y, m, day] = t.exam.date.split('-');
-    assert.ok(d.includes(`${Number(day)}.${Number(m)}.${y}`), t.id);
-  }
-  assert.ok(!d.includes('חלק ב'));
+  const latest = years(ordered(data.tracks)).split('-').at(-1);
+  assert.ok(d.includes(latest) && d.includes('שלב א׳') && d.includes('שלב ב׳ ברפואה פנימית'));
+  assert.ok(!d.includes('לכל המקצועות'));
   assert.ok(page.includes(`<meta property="og:description" content="${d}" />`));
+  assert.ok(page.includes(`<meta name="twitter:description" content="${d}" />`));
 });
 
 test('countdown: future shows days, exam day says so, past swaps the line', () => {
