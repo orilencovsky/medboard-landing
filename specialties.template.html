@@ -633,6 +633,8 @@
   .exam-specialties { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
   .exam-specialties a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--mx-ink-text-3); background: var(--card); text-decoration: none; }
   .exam-specialties a:hover, .exam-specialties a:focus-visible { text-decoration: underline; }
+  .exam-specialties a { gap: 8px; flex-wrap: wrap; }
+  .track-status { color: var(--t2); font-size: 13px; white-space: nowrap; }
   #stage-b { scroll-margin-top: 96px; }
   .other-exams { margin: 16px 0 0; font-size: 15px; color: var(--t3); }
   .other-exams a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
@@ -660,7 +662,7 @@
   @media (max-width: 600px) { .hero.page-hero { padding-block: 112px 56px; } .src-detail li { padding: 16px; } }
   /* Phones, once theme.js has shown the theme button (html[data-theme]): the
      header takes the homepage's phone sizes so that it stays one row at 360px. */
-  @media (max-width: 419px) {
+  @media (max-width: 480px) {
     html[data-theme] nav .logo { gap: 8px; }
     html[data-theme] nav .word { display: none; }
     html[data-theme] nav .logo svg { width: 30px; height: 30px; }
@@ -711,7 +713,7 @@
         <h1 class="enter" style="--i:1">הכנה לבחינות ההתמחות: שלב א׳ ושלב ב׳ בכל המקצועות</h1>
         <p class="lead enter" style="--i:2">{{lead}}</p>
         <div class="share-row enter" style="--i:3">
-          <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-sp-cta="hero_app">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+          <a class="btn hero-cta" href="#t-featured" data-sp-cta="hero_tracks">בחירת מקצוע<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
           <a class="share-wa" href="/exams" data-sp-cta="hero_exams">לוח מועדי הבחינות<i class="ph ph-calendar-check" aria-hidden="true"></i></a>
         </div>
       </div>

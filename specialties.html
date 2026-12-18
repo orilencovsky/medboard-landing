@@ -641,6 +641,8 @@
   .exam-specialties { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
   .exam-specialties a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--mx-ink-text-3); background: var(--card); text-decoration: none; }
   .exam-specialties a:hover, .exam-specialties a:focus-visible { text-decoration: underline; }
+  .exam-specialties a { gap: 8px; flex-wrap: wrap; }
+  .track-status { color: var(--t2); font-size: 13px; white-space: nowrap; }
   #stage-b { scroll-margin-top: 96px; }
   .other-exams { margin: 16px 0 0; font-size: 15px; color: var(--t3); }
   .other-exams a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
@@ -668,7 +670,7 @@
   @media (max-width: 600px) { .hero.page-hero { padding-block: 112px 56px; } .src-detail li { padding: 16px; } }
   /* Phones, once theme.js has shown the theme button (html[data-theme]): the
      header takes the homepage's phone sizes so that it stays one row at 360px. */
-  @media (max-width: 419px) {
+  @media (max-width: 480px) {
     html[data-theme] nav .logo { gap: 8px; }
     html[data-theme] nav .word { display: none; }
     html[data-theme] nav .logo svg { width: 30px; height: 30px; }
@@ -717,9 +719,9 @@
           </ol>
         </div>
         <h1 class="enter" style="--i:1">הכנה לבחינות ההתמחות: שלב א׳ ושלב ב׳ בכל המקצועות</h1>
-        <p class="lead enter" style="--i:2">הכנה לבחינות ההתמחות של המועצה המדעית (הר״י) בכל מקצועות הבסיס ומקצועות־העל: שאלות בסגנון הבחינה, הסבר עם ציטוט מילה במילה מהמקור ומורה AI סוקרטי.</p>
+        <p class="lead enter" style="--i:2">גלו מסלולים הפתוחים לתרגול ומקצועות שההכנה אליהם מתוכננת. בכל עמוד תוכלו לראות מידע על הבחינה ועל האפשרויות הזמינות למקצוע שלכם.</p>
         <div class="share-row enter" style="--i:3">
-          <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero" data-sp-cta="hero_app">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+          <a class="btn hero-cta" href="#t-featured" data-sp-cta="hero_tracks">בחירת מקצוע<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
           <a class="share-wa" href="/exams" data-sp-cta="hero_exams">לוח מועדי הבחינות<i class="ph ph-calendar-check" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -733,15 +735,15 @@
         <p>מקצועות שכבר פתוחים לתרגול באפליקציה או נמצאים בבנייה פעילה.</p>
       </div>
       <ul class="exam-specialties" data-reveal style="--i:1">
-        <li><a href="/nephrology" data-sp-cta="featured">נפרולוגיה · מקצוע-על, חלק א׳</a></li>
-        <li><a href="/pediatrics" data-sp-cta="featured">רפואת ילדים · שלב א׳</a></li>
-        <li><a href="/cardiology" data-sp-cta="featured">קרדיולוגיה · מקצוע-על, חלקים א׳ וב׳</a></li>
-        <li><a href="/family-medicine" data-sp-cta="featured">רפואת משפחה · שלב א׳</a></li>
-        <li><a href="/geriatrics" data-sp-cta="featured">גריאטריה · שלב א׳</a></li>
-        <li><a href="/psychiatry" data-sp-cta="featured">פסיכיאטריה · שלב א׳</a></li>
-        <li><a href="/anesthesia" data-sp-cta="featured">הרדמה · שלב א׳</a></li>
-        <li><a href="/obgyn" data-sp-cta="featured">מיילדות וגינקולוגיה · שלב א׳</a></li>
-        <li><a href="/orthopedics" data-sp-cta="featured">אורתופדיה · שלב א׳</a></li>
+        <li><a href="/nephrology" data-sp-cta="featured">נפרולוגיה · מקצוע-על, חלק א׳ <span class="track-status">פתוח לתרגול</span></a></li>
+        <li><a href="/pediatrics" data-sp-cta="featured">רפואת ילדים · שלב א׳ <span class="track-status">פתוח לתרגול</span></a></li>
+        <li><a href="/cardiology" data-sp-cta="featured">קרדיולוגיה · מקצוע-על, חלקים א׳ וב׳ <span class="track-status">פתוח לתרגול</span></a></li>
+        <li><a href="/family-medicine" data-sp-cta="featured">רפואת משפחה · שלב א׳ <span class="track-status">פתוח לתרגול</span></a></li>
+        <li><a href="/geriatrics" data-sp-cta="featured">גריאטריה · שלב א׳ <span class="track-status">בבנייה</span></a></li>
+        <li><a href="/psychiatry" data-sp-cta="featured">פסיכיאטריה · שלב א׳ <span class="track-status">בבנייה</span></a></li>
+        <li><a href="/anesthesia" data-sp-cta="featured">הרדמה · שלב א׳ <span class="track-status">בבנייה</span></a></li>
+        <li><a href="/obgyn" data-sp-cta="featured">מיילדות וגינקולוגיה · שלב א׳ <span class="track-status">בבנייה</span></a></li>
+        <li><a href="/orthopedics" data-sp-cta="featured">אורתופדיה · שלב א׳ <span class="track-status">בבנייה</span></a></li>
       </ul>
     </div>
   </section>
@@ -753,28 +755,28 @@
         <p>בחרו מקצוע כדי לראות את המקורות הרשמיים ולהירשם לעדכון עם פתיחת ההכנה לשלב א׳ (בכתב) ולשלב ב׳ (בעל פה).</p>
       </div>
       <ul class="exam-specialties" data-reveal style="--i:1">
-        <li><a href="/internal-medicine" data-sp-cta="base">רפואה פנימית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/general-surgery" data-sp-cta="base">כירורגיה כללית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/neurology" data-sp-cta="base">נוירולוגיה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/emergency-medicine" data-sp-cta="base">רפואה דחופה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/ophthalmology" data-sp-cta="base">רפואת עיניים · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/ent" data-sp-cta="base">אף אוזן גרון וניתוחי ראש וצוואר · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/dermatology" data-sp-cta="base">רפואת עור ומין · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/radiology" data-sp-cta="base">רדיולוגיה אבחנתית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/oncology" data-sp-cta="base">אונקולוגיה רפואית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/radiation-oncology" data-sp-cta="base">רדיותרפיה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/urology" data-sp-cta="base">אורולוגיה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/neurosurgery" data-sp-cta="base">נוירוכירורגיה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/plastic-surgery" data-sp-cta="base">כירורגיה פלסטית ואסתטית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/cardiothoracic-surgery" data-sp-cta="base">כירורגיית לב וחזה · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/vascular-surgery" data-sp-cta="base">כירורגיית כלי דם · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/pediatric-surgery" data-sp-cta="base">כירורגיית ילדים · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/rehabilitation" data-sp-cta="base">רפואה פיזיקלית ושיקום · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/pathology" data-sp-cta="base">פתולוגיה אבחנתית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/nuclear-medicine" data-sp-cta="base">רפואה גרעינית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/public-health" data-sp-cta="base">בריאות הציבור · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/occupational-medicine" data-sp-cta="base">רפואה תעסוקתית · שלב א׳ ושלב ב׳</a></li>
-        <li><a href="/child-psychiatry" data-sp-cta="base">פסיכיאטריה של הילד והמתבגר · שלב א׳ ושלב ב׳</a></li>
+        <li><a href="/internal-medicine" data-sp-cta="base">רפואה פנימית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/general-surgery" data-sp-cta="base">כירורגיה כללית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/neurology" data-sp-cta="base">נוירולוגיה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/emergency-medicine" data-sp-cta="base">רפואה דחופה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/ophthalmology" data-sp-cta="base">רפואת עיניים · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/ent" data-sp-cta="base">אף אוזן גרון וניתוחי ראש וצוואר · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/dermatology" data-sp-cta="base">רפואת עור ומין · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/radiology" data-sp-cta="base">רדיולוגיה אבחנתית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/oncology" data-sp-cta="base">אונקולוגיה רפואית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/radiation-oncology" data-sp-cta="base">רדיותרפיה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/urology" data-sp-cta="base">אורולוגיה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/neurosurgery" data-sp-cta="base">נוירוכירורגיה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/plastic-surgery" data-sp-cta="base">כירורגיה פלסטית ואסתטית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/cardiothoracic-surgery" data-sp-cta="base">כירורגיית לב וחזה · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/vascular-surgery" data-sp-cta="base">כירורגיית כלי דם · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/pediatric-surgery" data-sp-cta="base">כירורגיית ילדים · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/rehabilitation" data-sp-cta="base">רפואה פיזיקלית ושיקום · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/pathology" data-sp-cta="base">פתולוגיה אבחנתית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/nuclear-medicine" data-sp-cta="base">רפואה גרעינית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/public-health" data-sp-cta="base">בריאות הציבור · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/occupational-medicine" data-sp-cta="base">רפואה תעסוקתית · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/child-psychiatry" data-sp-cta="base">פסיכיאטריה של הילד והמתבגר · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>
       </ul>
     </div>
   </section>
@@ -786,21 +788,21 @@
         <p>התמחויות־על לפי רשימת המועצה המדעית של הר״י. הירשמו לעדכון עם פתיחת המסלול.</p>
       </div>
       <ul class="exam-specialties" data-reveal style="--i:1">
-        <li><a href="/genetics" data-sp-cta="subspecialty">גנטיקה רפואית · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/gastroenterology" data-sp-cta="subspecialty">גסטרואנטרולוגיה ומחלות כבד · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/endocrinology" data-sp-cta="subspecialty">אנדוקרינולוגיה · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/hematology" data-sp-cta="subspecialty">המטולוגיה · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/rheumatology" data-sp-cta="subspecialty">ראומטולוגיה · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/pulmonology" data-sp-cta="subspecialty">מחלות ריאה · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/infectious-diseases" data-sp-cta="subspecialty">מחלות זיהומיות · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/intensive-care" data-sp-cta="subspecialty">טיפול נמרץ כללי · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/neonatology" data-sp-cta="subspecialty">ניאונטולוגיה · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/child-neurology" data-sp-cta="subspecialty">נוירולוגיית ילדים והתפתחות הילד · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/allergy-immunology" data-sp-cta="subspecialty">אלרגיה ואימונולוגיה קלינית · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/palliative-medicine" data-sp-cta="subspecialty">רפואה פליאטיבית · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/pediatric-cardiology" data-sp-cta="subspecialty">קרדיולוגיית ילדים · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/pediatric-hematology-oncology" data-sp-cta="subspecialty">המטולוגיה ואונקולוגיה ילדים · חלק א׳ וחלק ב׳</a></li>
-        <li><a href="/clinical-pharmacology" data-sp-cta="subspecialty">פרמקולוגיה קלינית · חלק א׳ וחלק ב׳</a></li>
+        <li><a href="/genetics" data-sp-cta="subspecialty">גנטיקה רפואית · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/gastroenterology" data-sp-cta="subspecialty">גסטרואנטרולוגיה ומחלות כבד · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/endocrinology" data-sp-cta="subspecialty">אנדוקרינולוגיה · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/hematology" data-sp-cta="subspecialty">המטולוגיה · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/rheumatology" data-sp-cta="subspecialty">ראומטולוגיה · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/pulmonology" data-sp-cta="subspecialty">מחלות ריאה · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/infectious-diseases" data-sp-cta="subspecialty">מחלות זיהומיות · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/intensive-care" data-sp-cta="subspecialty">טיפול נמרץ כללי · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/neonatology" data-sp-cta="subspecialty">ניאונטולוגיה · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/child-neurology" data-sp-cta="subspecialty">נוירולוגיית ילדים והתפתחות הילד · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/allergy-immunology" data-sp-cta="subspecialty">אלרגיה ואימונולוגיה קלינית · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/palliative-medicine" data-sp-cta="subspecialty">רפואה פליאטיבית · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/pediatric-cardiology" data-sp-cta="subspecialty">קרדיולוגיית ילדים · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/pediatric-hematology-oncology" data-sp-cta="subspecialty">המטולוגיה ואונקולוגיה ילדים · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
+        <li><a href="/clinical-pharmacology" data-sp-cta="subspecialty">פרמקולוגיה קלינית · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>
       </ul>
     </div>
   </section>

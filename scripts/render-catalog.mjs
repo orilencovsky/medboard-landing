@@ -115,7 +115,7 @@ export function buildSpecialtyInput(s) {
 export function renderSpecialtiesHub(template, tracks, catalog) {
   const title = 'כל מקצועות ההתמחות — שלב א׳ ושלב ב׳ | מדוקסה';
   const description = 'רשימת כל מקצועות ההתמחות בישראל (בסיס ומקצועות־על) להכנה לבחינות שלב א׳ ושלב ב׳ במדוקסה (MeduXa): שאלות, מקורות רשמיים והרשמה לעדכון.';
-  const lead = 'הכנה לבחינות ההתמחות של המועצה המדעית (הר״י) בכל מקצועות הבסיס ומקצועות־העל: שאלות בסגנון הבחינה, הסבר עם ציטוט מילה במילה מהמקור ומורה AI סוקרטי.';
+  const lead = 'גלו מסלולים הפתוחים לתרגול ומקצועות שההכנה אליהם מתוכננת. בכל עמוד תוכלו לראות מידע על הבחינה ועל האפשרויות הזמינות למקצוע שלכם.';
   const allItems = [
     ...tracks.map((t) => ({ name: `${t.he.name} (${t.he.stage})`, url: `${SITE}${t.href}` })),
     ...catalog.specialties.map((s) => ({
@@ -156,15 +156,15 @@ export function renderSpecialtiesHub(template, tracks, catalog) {
   ].map((b) => `<script type="application/ld+json">\n${JSON.stringify(b).replace(/</g, '\\u003c')}\n</script>`).join('\n');
 
   const featuredList = tracks
-    .map((t) => `<li><a href="${esc(t.href)}" data-sp-cta="featured">${esc(t.he.name)} · ${esc(t.he.stage)}</a></li>`)
+    .map((t) => `<li><a href="${esc(t.href)}" data-sp-cta="featured">${esc(t.he.name)} · ${esc(t.he.stage)} <span class="track-status">${t.status === 'live' ? 'פתוח לתרגול' : 'בבנייה'}</span></a></li>`)
     .join('\n');
   const baseList = catalog.specialties
     .filter((s) => s.kind === 'base')
-    .map((s) => `<li><a href="/${esc(s.id)}" data-sp-cta="base">${esc(s.nameHe)} · שלב א׳ ושלב ב׳</a></li>`)
+    .map((s) => `<li><a href="/${esc(s.id)}" data-sp-cta="base">${esc(s.nameHe)} · שלב א׳ ושלב ב׳ <span class="track-status">בתכנון</span></a></li>`)
     .join('\n');
   const subspecialtyList = catalog.specialties
     .filter((s) => s.kind === 'subspecialty')
-    .map((s) => `<li><a href="/${esc(s.id)}" data-sp-cta="subspecialty">${esc(s.nameHe)} · חלק א׳ וחלק ב׳</a></li>`)
+    .map((s) => `<li><a href="/${esc(s.id)}" data-sp-cta="subspecialty">${esc(s.nameHe)} · חלק א׳ וחלק ב׳ <span class="track-status">בתכנון</span></a></li>`)
     .join('\n');
 
   const view = { title, description, lead, jsonld, featuredList, baseList, subspecialtyList };

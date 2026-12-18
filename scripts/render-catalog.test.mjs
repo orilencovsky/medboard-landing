@@ -43,6 +43,19 @@ test('specialties.html is in sync and links to every specialty in tracks.json an
   }
 });
 
+test('specialty index identifies availability and leads visitors to choose a specialty', () => {
+  const html = renderSpecialtiesHub(read('specialties.template.html'), tracks, catalog);
+  assert.match(html, /href="#t-featured" data-sp-cta="hero_tracks">בחירת מקצוע/);
+  for (const track of tracks) {
+    const item = html.split(`href="${track.href}" data-sp-cta="featured"`)[1]?.split('</a>')[0];
+    assert.ok(item?.includes(track.status === 'live' ? 'פתוח לתרגול' : 'בבנייה'), track.id);
+  }
+  for (const specialty of catalog.specialties) {
+    const item = html.split(`href="/${specialty.id}" data-sp-cta="${specialty.kind === 'base' ? 'base' : 'subspecialty'}"`)[1]?.split('</a>')[0];
+    assert.ok(item?.includes('בתכנון'), specialty.id);
+  }
+});
+
 test('sitemap.xml includes /specialties and every catalog specialty URL', () => {
   const sm = read('sitemap.xml');
   assert.equal(sm, updateSitemap(sm, catalog), 'sitemap.xml is not normalized');
