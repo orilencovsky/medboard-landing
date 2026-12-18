@@ -51,3 +51,12 @@ test('sitemap.xml includes /specialties and every catalog specialty URL', () => 
     assert.ok(sm.includes(`<loc>https://meduxa.ai/${s.id}</loc>`), `sitemap.xml missing /${s.id}`);
   }
 });
+
+test('sitemap preserves existing single-line and multiline entries and remains idempotent', () => {
+  const single = '  <url><loc>https://meduxa.ai/academy</loc></url>';
+  const multi = '  <url>\n    <loc>https://meduxa.ai/contact</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="https://meduxa.ai/en/contact"/>\n  </url>';
+  const out = updateSitemap(`<urlset>\n${single}\n${multi}\n</urlset>`, catalog);
+  assert.ok(out.includes(single));
+  assert.ok(out.includes(multi));
+  assert.equal(updateSitemap(out, catalog), out);
+});
