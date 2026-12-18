@@ -75,6 +75,8 @@ test('exam reading highlights name the source and link clearly to home and offic
   assert.match(endocrinology, /class="src-more"><a href="https:\/\/www\.ima\.org\.il\/Internship\/StaticPage/);
   assert.match(make('internal-medicine'), /Harrison&#39;s Principles of Internal Medicine, 22nd edition/);
   assert.match(make('gastroenterology'), /Gastrointestinal and Liver Disease, 12th edition/);
+  assert.match(make('gastroenterology'), /class="ph ph-book-open" aria-hidden="true"><\/i><bdi dir="auto">Sleisenger/);
+  assert.match(make('gastroenterology'), /class="ph ph-file-text" aria-hidden="true"><\/i><bdi dir="auto">הנחיות עדכניות/);
   assert.match(make('ophthalmology'), /2026–2027/);
   assert.match(make('pediatric-surgery'), /פרקים 52–57/);
   assert.match(make('intensive-care'), /Intensive Care Medicine, 9th edition/);

@@ -403,6 +403,16 @@ const IMA_BOOK_HIGHLIGHTS = {
   'palliative-medicine': { scope: 'בחינת סיום התמחות, מסמך P019-2026', items: ['Oxford Textbook of Palliative Medicine, 6th edition', 'Palliative Care in Pediatric Oncology', 'Textbook of Interdisciplinary Pediatric Palliative Care', 'Palliative Care Formulary (PCF6)', 'חוקים, הנחיות ומאמרים — לפי המסמך המלא'] },
   'pediatric-hematology-oncology': { scope: 'בחינת סיום התמחות, מסמך P045-2026', items: ['Pizzo and Poplack: Principles and Practice of Pediatric Oncology, 8th edition', "Nathan and Oski's Hematology of Infancy and Childhood, 8th edition", 'פרוטוקולים ומאמרים נבחרים — לפי המסמך המלא'] },
 };
+// Entries that represent guidelines, legislation, journals or articles rather
+// than books. Keep the source text intact, and use the same icons as live tracks.
+const IMA_DOCUMENT_ITEMS = {
+  'endocrinology': [1], 'rheumatology': [1], 'hematology': [3],
+  'emergency-medicine': [1], 'allergy-immunology': [2], 'genetics': [0],
+  'internal-medicine': [1], 'ent': [2], 'cardiothoracic-surgery': [1],
+  'public-health': [0, 3], 'child-psychiatry': [3], 'gastroenterology': [1],
+  'pulmonology': [1], 'intensive-care': [1], 'neonatology': [1, 2],
+  'palliative-medicine': [4], 'pediatric-hematology-oncology': [2],
+};
 function officialExamInfo(kind, dual, id) {
   const upper = kind === 'subspecialty';
   const url = upper
@@ -414,7 +424,7 @@ function officialExamInfo(kind, dual, id) {
   const doc = IMA_READING[id];
   const highlights = IMA_BOOK_HIGHLIGHTS[id];
   const books = highlights
-    ? `<p>דוגמאות מתוך המסמך המקושר בהר״י (${esc(highlights.scope)}):</p><ul class="src-list">${highlights.items.map((item) => `<li><bdi dir="auto">${esc(item)}</bdi></li>`).join('')}</ul>`
+    ? `<p>דוגמאות מתוך המסמך המקושר בהר״י (${esc(highlights.scope)}):</p><ul class="src-list src-list--reading">${highlights.items.map((item, index) => `<li><i class="ph ${IMA_DOCUMENT_ITEMS[id]?.includes(index) ? 'ph-file-text' : 'ph-book-open'}" aria-hidden="true"></i><bdi dir="auto">${esc(item)}</bdi></li>`).join('')}</ul>`
     : '<p>לא הצגנו כאן שמות ספרים שלא אומתו. את הרשימה למקצוע אפשר למצוא באתר הר״י בקישור למטה.</p>';
   const readingLink = doc ? `<p class="src-more"><a href="${esc(doc)}">למסמך הספרות שמצאנו בהר״י ↗</a></p>` : '';
   const upperLink = dual ? '<p class="src-more"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">לספרות והודעות להתמחות על באתר הר״י ↗</a></p>' : '';

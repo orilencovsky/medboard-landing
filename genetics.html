@@ -289,6 +289,11 @@
   /* A title is a left-to-right run, so its own start is the left; the card's
      start is the right, by the icon. Align to that, wrapped or not. */
   .src-list .ltr-iso { text-align: end; }
+  .src-list--reading { display: block; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .src-list--reading li { align-items: flex-start; gap: 14px; padding: 16px 20px; border: 0; border-radius: 0; background: transparent; }
+  .src-list--reading li + li { border-top: 1px solid var(--border); }
+  .src-list--reading .ph { font-size: 21px; margin-top: 2px; }
+  .src-list--reading bdi { flex: 1; min-width: 0; text-align: right; overflow-wrap: anywhere; }
   .src-more { margin: 22px 0 0; }
   .src-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 4px; }
   .src-more a:hover { color: var(--mx-ink-text-3); }
@@ -681,7 +686,7 @@
     </div>
   </header>
 
-  <section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>בחינות במקצועות העל כוללות בדרך כלל חלק בכתב וחלק בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.</p><h3>ספרות לבחינה*</h3><p>דוגמאות מתוך המסמך המקושר בהר״י (חלק א׳ וחלק ב׳, מסמך P0053-2025):</p><ul class="src-list"><li><bdi dir="auto">מאמרים והנחיות נבחרים בגנטיקה רפואית — לפי המסמך המלא</bdi></li></ul><p>* רשימת הספרות, המהדורות, הפרקים והמאמרים עשויים להשתנות בין מועדי הבחינה. זו אינה רשימה מלאה; יש לבדוק את הפרסום העדכני של הר״י למקצוע, למסלול ולמועד שלכם.</p><p class="src-more"><a href="https://ima-contentfiles.s3.amazonaws.com/P0053-2025.pdf">למסמך הספרות שמצאנו בהר״י ↗</a></p><p class="src-more"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">לרשימת הספרות וההודעות באתר הר״י ↗</a></p><p class="src-more"><a href="https://www.ima.org.il/Internship/Events.aspx">ללוח מועדי הבחינות של הר״י ↗</a></p><p class="src-more"><a href="/">לעמוד הבית של MeduXa ←</a></p><p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>
+  <section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>בחינות במקצועות העל כוללות בדרך כלל חלק בכתב וחלק בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.</p><h3>ספרות לבחינה*</h3><p>דוגמאות מתוך המסמך המקושר בהר״י (חלק א׳ וחלק ב׳, מסמך P0053-2025):</p><ul class="src-list src-list--reading"><li><i class="ph ph-file-text" aria-hidden="true"></i><bdi dir="auto">מאמרים והנחיות נבחרים בגנטיקה רפואית — לפי המסמך המלא</bdi></li></ul><p>* רשימת הספרות, המהדורות, הפרקים והמאמרים עשויים להשתנות בין מועדי הבחינה. זו אינה רשימה מלאה; יש לבדוק את הפרסום העדכני של הר״י למקצוע, למסלול ולמועד שלכם.</p><p class="src-more"><a href="https://ima-contentfiles.s3.amazonaws.com/P0053-2025.pdf">למסמך הספרות שמצאנו בהר״י ↗</a></p><p class="src-more"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">לרשימת הספרות וההודעות באתר הר״י ↗</a></p><p class="src-more"><a href="https://www.ima.org.il/Internship/Events.aspx">ללוח מועדי הבחינות של הר״י ↗</a></p><p class="src-more"><a href="/">לעמוד הבית של MeduXa ←</a></p><p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>
 
   <section class="status" aria-labelledby="t-status">
     <h2 id="t-status" class="sr">מה כבר קיים ומה נבנה עכשיו</h2>

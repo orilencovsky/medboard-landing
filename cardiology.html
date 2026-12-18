@@ -293,6 +293,11 @@
   /* A title is a left-to-right run, so its own start is the left; the card's
      start is the right, by the icon. Align to that, wrapped or not. */
   .src-list .ltr-iso { text-align: end; }
+  .src-list--reading { display: block; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .src-list--reading li { align-items: flex-start; gap: 14px; padding: 16px 20px; border: 0; border-radius: 0; background: transparent; }
+  .src-list--reading li + li { border-top: 1px solid var(--border); }
+  .src-list--reading .ph { font-size: 21px; margin-top: 2px; }
+  .src-list--reading bdi { flex: 1; min-width: 0; text-align: right; overflow-wrap: anywhere; }
   .src-more { margin: 22px 0 0; }
   .src-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 4px; }
   .src-more a:hover { color: var(--mx-ink-text-3); }
