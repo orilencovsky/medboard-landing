@@ -371,6 +371,7 @@ const IMA_READING = {
   'child-psychiatry': 'https://www.ima.org.il/File.aspx?usf=0e1875cc-1b41-4899-9ab2-a717a09c8ec1',
   'pediatric-surgery': 'https://www.ima.org.il/File.aspx?usf=77576e3b-b72a-4268-a66d-98ed84ab35fa',
   'cardiothoracic-surgery': 'https://www.ima.org.il/File.aspx?usf=d30cd694-ec9d-43b7-b936-9ead4bc99a11',
+  'internal-medicine': 'https://www.ima.org.il/File.aspx?usf=30cb0d3b-cff7-44a2-b711-d926fb054c32',
 };
 // These highlights come from the linked IMA documents and are not complete
 // reading lists or claims about the sources used by MeduXa.
@@ -387,6 +388,20 @@ const IMA_BOOK_HIGHLIGHTS = {
   'allergy-immunology': { scope: 'חלק א׳, מסמך P0025-2022', items: ["Middleton's Allergy: Principles and Practice — מהדורה אחרונה", 'Abbas: Cellular and Molecular Immunology — מהדורה אחרונה', 'נושאים מספרים נוספים ומאמרים נבחרים — לפי המסמך המלא'] },
   'dermatology': { scope: 'שלב א׳, מסמך P111-2020', items: ['Bolognia: Dermatology, 4th edition', 'לבר, מהדורה 11 — פרקים 1–5'] },
   'genetics': { scope: 'חלק א׳ וחלק ב׳, מסמך P0053-2025', items: ['מאמרים והנחיות נבחרים בגנטיקה רפואית — לפי המסמך המלא'] },
+  'internal-medicine': { scope: 'שלב א׳, מסמך P063-2026', items: ["Harrison's Principles of Internal Medicine, 22nd edition — למעט פרקים המפורטים במסמך", 'חוק החולה הנוטה למות וחוק זכויות החולה'] },
+  'ophthalmology': { scope: 'שלב א׳, מסמך P054-2026', items: ['American Academy of Ophthalmology BCSC, מהדורת 2026–2027 — כרכים 1–13'] },
+  'ent': { scope: 'שלב א׳, מסמך P041-2026', items: ['Cummings Otolaryngology Head and Neck Surgery, 8th edition', 'AJCC Cancer Staging, 8th edition', 'הנחיות NCCN לסרטן — הגרסה שפורסמה חצי שנה לפני הבחינה'] },
+  'urology': { scope: 'שלב א׳, מסמך P037-2026; מוצג באתר הר״י למועד 2027', items: ['Sabiston Textbook of Surgery, 22nd edition — פרקים נבחרים', 'Campbell, 13th edition — פרקים אי־זוגיים מתוך הטווחים שבמסמך'] },
+  'cardiothoracic-surgery': { scope: 'שלב א׳, מסמך P046-2026', items: ['STS Textbook of Cardiothoracic Surgery — ספר מקוון', 'מאמרים שיפורסמו כחלק מהסילבוס'] },
+  'pediatric-surgery': { scope: 'שלב א׳ וחלק א׳ על, מסמך P065-2026', items: ['Holcomb and Ashcraft: Pediatric Surgery, 8th edition — למעט פרקים 52–57', 'Sabiston Textbook of Surgery, 21st edition — פרקים 3–6'] },
+  'public-health': { scope: 'שלב א׳, מסמך P066-2026', items: ['חקיקה, חוזרים ותדריכים — לפי הפירוט במסמך', 'Gordis: Epidemiology, 6th edition', 'Westreich: Epidemiology by Design', 'מקורות נוספים ומאמרים — לפי המסמך המלא'] },
+  'child-psychiatry': { scope: 'שלב א׳, מסמך P024-2026; מוצג באתר הר״י למועד 2027', items: ["Dulcan's Textbook of Child and Adolescent Psychiatry, 3rd edition", 'DSM-5, ICD-11, DC:0–5', 'Synopsis of Psychiatry, 12th edition — פרקים נבחרים', 'חקיקה — לפי הפירוט במסמך'] },
+  'gastroenterology': { scope: 'חלק א׳ וחלק ב׳ על, מסמך P0035-2026', items: ["Sleisenger and Fordtran's Gastrointestinal and Liver Disease, 12th edition — בהתאם להערות לגבי פרקים 90 ו־96", 'הנחיות עדכניות ומאמרי מפתח — לפי הפרסום המלא'] },
+  'pulmonology': { scope: 'בחינת סיום התמחות, מסמך P0033-2026', items: ["Murray and Nadel's Textbook of Respiratory Medicine, 7th edition — למעט פרקים המפורטים במסמך", 'GOLD 2026 והנחיות ומאמרים נבחרים נוספים — לפי המסמך המלא'] },
+  'intensive-care': { scope: 'בחינת סיום התמחות, מסמך P049-2026', items: ["Irwin and Rippe's Intensive Care Medicine, 9th edition — כולל פרקים אלקטרוניים ווידאו; למעט פרקים המפורטים במסמך", 'מאמרים, הנחיות וחוקים — לפי המסמך המלא'] },
+  'neonatology': { scope: 'בחינת סיום התמחות, מסמך P038-2026', items: ['Fanaroff — מהדורה 12', 'מאמרי סקירה מ־NeoReviews לתקופה יולי 2025 עד יולי 2026', 'הנחיות האיגוד הנאונטולוגי, NRP ומאמרים נבחרים — לפי המסמך המלא'] },
+  'palliative-medicine': { scope: 'בחינת סיום התמחות, מסמך P019-2026', items: ['Oxford Textbook of Palliative Medicine, 6th edition', 'Palliative Care in Pediatric Oncology', 'Textbook of Interdisciplinary Pediatric Palliative Care', 'Palliative Care Formulary (PCF6)', 'חוקים, הנחיות ומאמרים — לפי המסמך המלא'] },
+  'pediatric-hematology-oncology': { scope: 'בחינת סיום התמחות, מסמך P045-2026', items: ['Pizzo and Poplack: Principles and Practice of Pediatric Oncology, 8th edition', "Nathan and Oski's Hematology of Infancy and Childhood, 8th edition", 'פרוטוקולים ומאמרים נבחרים — לפי המסמך המלא'] },
 };
 function officialExamInfo(kind, dual, id) {
   const upper = kind === 'subspecialty';

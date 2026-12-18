@@ -73,5 +73,12 @@ test('exam reading highlights name the source and link clearly to home and offic
   assert.match(endocrinology, /זו אינה רשימה מלאה/);
   assert.match(endocrinology, /class="src-more"><a href="\/">לעמוד הבית של MeduXa/);
   assert.match(endocrinology, /class="src-more"><a href="https:\/\/www\.ima\.org\.il\/Internship\/StaticPage/);
-  assert.match(make('internal-medicine'), /לא הצגנו כאן שמות ספרים שלא אומתו/);
+  assert.match(make('internal-medicine'), /Harrison&#39;s Principles of Internal Medicine, 22nd edition/);
+  assert.match(make('gastroenterology'), /Gastrointestinal and Liver Disease, 12th edition/);
+  assert.match(make('ophthalmology'), /2026–2027/);
+  assert.match(make('pediatric-surgery'), /פרקים 52–57/);
+  assert.match(make('intensive-care'), /Intensive Care Medicine, 9th edition/);
+  assert.match(make('neonatology'), /Fanaroff — מהדורה 12/);
+  assert.match(make('urology'), /פרקים אי־זוגיים/);
+  assert.match(make('radiology'), /לא הצגנו כאן שמות ספרים שלא אומתו/);
 });
