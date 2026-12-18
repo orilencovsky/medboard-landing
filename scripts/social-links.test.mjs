@@ -17,7 +17,10 @@ for (const [path, label] of [
     const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
     const nav = footer?.match(/<nav\b[^>]*aria-label="([^"]+)"[^>]*>([\s\S]*?)<\/nav>/);
     assert.equal(nav?.[1], label, 'footer social navigation is present and localized');
-    const links = Array.from(nav[2].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g));
-    assert.deepEqual(links.map(([, url, name]) => [name, url]), Object.entries(profiles));
+    const links = Array.from(nav[2].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g));
+    assert.deepEqual(links.map(([, url, markup]) => [markup.replace(/<[^>]*>/g, '').trim(), url]), Object.entries(profiles));
+    for (const [, , markup] of links) {
+      assert.match(markup, /<svg\b[^>]*aria-hidden="true"[^>]*focusable="false"/);
+    }
   });
 }
