@@ -356,6 +356,21 @@ const IMA_READING = {
   'emergency-medicine': 'https://ima-contentfiles.s3.amazonaws.com/P002-2026.pdf',
   'plastic-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0078-2024.pdf',
   'allergy-immunology': 'https://ima-contentfiles.s3.amazonaws.com/P0025-2022.pdf',
+  'genetics': 'https://ima-contentfiles.s3.amazonaws.com/P0053-2025.pdf',
+  'dermatology': 'https://www.ima.org.il/userfiles/image/SyllabusPhaseAUpdatedskinandvenerealdiseases.pdf',
+  'gastroenterology': 'https://www.ima.org.il/File.aspx?usf=cc170c59-cf12-4e21-9081-64eb8d953944',
+  'pediatric-hematology-oncology': 'https://www.ima.org.il/File.aspx?usf=c3303dbf-8a1d-49b1-bb13-3fe833abd676',
+  'intensive-care': 'https://www.ima.org.il/File.aspx?usf=59c1bbc8-e56d-494b-b856-488abd2c125b',
+  'pulmonology': 'https://www.ima.org.il/File.aspx?usf=5945ec10-3500-4447-bcf6-a72b00daa991',
+  'neonatology': 'https://www.ima.org.il/File.aspx?usf=0a652940-8ec0-476c-82eb-75692fdd07e5',
+  'palliative-medicine': 'https://www.ima.org.il/File.aspx?usf=36952fa9-a893-4838-8f97-b6eec9bd8d6a',
+  'ophthalmology': 'https://www.ima.org.il/File.aspx?usf=74df6a7a-7b74-4521-9997-f82e7ca20dee',
+  'ent': 'https://www.ima.org.il/File.aspx?usf=e52ec911-80f6-4052-9131-6b6a9243ea69',
+  'public-health': 'https://www.ima.org.il/File.aspx?usf=74d2865a-a0b4-46c9-8076-01373e52aa5b',
+  'urology': 'https://www.ima.org.il/File.aspx?usf=976696a0-9a26-415f-ab4b-0a0a78608e08',
+  'child-psychiatry': 'https://www.ima.org.il/File.aspx?usf=0e1875cc-1b41-4899-9ab2-a717a09c8ec1',
+  'pediatric-surgery': 'https://www.ima.org.il/File.aspx?usf=77576e3b-b72a-4268-a66d-98ed84ab35fa',
+  'cardiothoracic-surgery': 'https://www.ima.org.il/File.aspx?usf=d30cd694-ec9d-43b7-b936-9ead4bc99a11',
 };
 // These highlights come from the linked IMA documents and are not complete
 // reading lists or claims about the sources used by MeduXa.
@@ -370,6 +385,8 @@ const IMA_BOOK_HIGHLIGHTS = {
   'pathology': { scope: 'שלב א׳, מסמך P103-2020', items: ['Pathologic Basis of Disease, 10th edition — ספרות מומלצת'] },
   'emergency-medicine': { scope: 'שלב א׳ וחלק א׳ על, מסמך P002-2026', items: ["Rosen's Emergency Medicine: Concepts and Clinical Practice, 10th edition", 'מאמרים נבחרים — לפי המסמך המלא'] },
   'allergy-immunology': { scope: 'חלק א׳, מסמך P0025-2022', items: ["Middleton's Allergy: Principles and Practice — מהדורה אחרונה", 'Abbas: Cellular and Molecular Immunology — מהדורה אחרונה', 'נושאים מספרים נוספים ומאמרים נבחרים — לפי המסמך המלא'] },
+  'dermatology': { scope: 'שלב א׳, מסמך P111-2020', items: ['Bolognia: Dermatology, 4th edition', 'לבר, מהדורה 11 — פרקים 1–5'] },
+  'genetics': { scope: 'חלק א׳ וחלק ב׳, מסמך P0053-2025', items: ['מאמרים והנחיות נבחרים בגנטיקה רפואית — לפי המסמך המלא'] },
 };
 function officialExamInfo(kind, dual, id) {
   const upper = kind === 'subspecialty';
