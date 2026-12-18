@@ -357,6 +357,20 @@ const IMA_READING = {
   'plastic-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0078-2024.pdf',
   'allergy-immunology': 'https://ima-contentfiles.s3.amazonaws.com/P0025-2022.pdf',
 };
+// These highlights come from the linked IMA documents and are not complete
+// reading lists or claims about the sources used by MeduXa.
+const IMA_BOOK_HIGHLIGHTS = {
+  'general-surgery': { scope: 'שלב א׳, מסמך P0079-2025', items: ['Sabiston Textbook of Surgery, 22nd edition — פרקים נבחרים'] },
+  'endocrinology': { scope: 'בחינת ינואר 2026', items: ['Williams Textbook of Endocrinology, 15th edition', 'הנחיות ומאמרים נבחרים — לפי המסמך המלא'] },
+  'clinical-pharmacology': { scope: 'מסמך P0016-2022', items: ["Rowland and Tozer's Clinical Pharmacokinetics and Pharmacodynamics", "Atkinson's Principles of Clinical Pharmacology", "Goldfrank's Toxicologic Emergencies"] },
+  'rheumatology': { scope: 'חלק א׳, מסמך P069-2021', items: ["Hochberg's Rheumatology, 7th edition", 'מאמרים נבחרים — לפי המסמך המלא'] },
+  'hematology': { scope: 'חלק א׳, מסמך p051-2021', items: ['Hematology: Basic Principles and Practice (Hoffman)', 'Williams Hematology', "Wintrobe's Clinical Hematology", 'כתבי עת נבחרים — לפי המסמך המלא'] },
+  'pediatric-cardiology': { scope: 'חלק א׳, מסמך P067-2021', items: ["Moss & Adams' Heart Disease in Infants, Children, and Adolescents, 10th edition", "Anderson's Pediatric Cardiology, 4th edition", 'Congenital Diseases of the Heart (Rudolph), 3rd edition'] },
+  'neurology': { scope: 'שלב א׳, מסמך P0050-2025', items: ["Bradley and Daroff's Neurology in Clinical Practice, 8th edition — גרסה דיגיטלית מורחבת ופרקים נבחרים"] },
+  'pathology': { scope: 'שלב א׳, מסמך P103-2020', items: ['Pathologic Basis of Disease, 10th edition — ספרות מומלצת'] },
+  'emergency-medicine': { scope: 'שלב א׳ וחלק א׳ על, מסמך P002-2026', items: ["Rosen's Emergency Medicine: Concepts and Clinical Practice, 10th edition", 'מאמרים נבחרים — לפי המסמך המלא'] },
+  'allergy-immunology': { scope: 'חלק א׳, מסמך P0025-2022', items: ["Middleton's Allergy: Principles and Practice — מהדורה אחרונה", 'Abbas: Cellular and Molecular Immunology — מהדורה אחרונה', 'נושאים מספרים נוספים ומאמרים נבחרים — לפי המסמך המלא'] },
+};
 function officialExamInfo(kind, dual, id) {
   const upper = kind === 'subspecialty';
   const url = upper
@@ -365,9 +379,14 @@ function officialExamInfo(kind, dual, id) {
   const format = upper
     ? 'בחינות במקצועות העל כוללות בדרך כלל חלק בכתב וחלק בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.'
     : 'בחינות התמחות בסיס כוללות בדרך כלל שלב א׳ בכתב ושלב ב׳ בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.';
-  const reading = IMA_READING[id] ? `<p><a href="${esc(IMA_READING[id])}">מסמך ספרות לבחינה שמצאנו באתר הר״י</a> — בדקו במסמך לאיזה מועד ומסלול הוא מתייחס ואם פורסם עדכון.</p>` : '';
-  const upperLink = dual ? ' · <a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">ספרות והודעות להתמחות על</a>' : '';
-  return `<section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>${format}${dual ? ' במקצוע זה קיימים גם מסלולי התמחות בסיס ועל; יש לבחור את המסלול המתאים.' : ''}</p><p>את רשימת הספרות, פרקי החובה, מבנה הבחינה והמועדים יש לבדוק בפרסום הר״י למקצוע ולמועד שלכם. מסמכים עשויים להתעדכן.</p><p><a href="${esc(url)}">ספרות והודעות לבחינה באתר הר״י</a>${upperLink} · <a href="https://www.ima.org.il/Internship/Events.aspx">לוח מועדי הבחינות של הר״י</a></p>${reading}<p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>`;
+  const doc = IMA_READING[id];
+  const highlights = IMA_BOOK_HIGHLIGHTS[id];
+  const books = highlights
+    ? `<p>דוגמאות מתוך המסמך המקושר בהר״י (${esc(highlights.scope)}):</p><ul class="src-list">${highlights.items.map((item) => `<li><bdi dir="auto">${esc(item)}</bdi></li>`).join('')}</ul>`
+    : '<p>לא הצגנו כאן שמות ספרים שלא אומתו. את הרשימה למקצוע אפשר למצוא באתר הר״י בקישור למטה.</p>';
+  const readingLink = doc ? `<p class="src-more"><a href="${esc(doc)}">למסמך הספרות שמצאנו בהר״י ↗</a></p>` : '';
+  const upperLink = dual ? '<p class="src-more"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">לספרות והודעות להתמחות על באתר הר״י ↗</a></p>' : '';
+  return `<section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>${format}${dual ? ' במקצוע זה קיימים גם מסלולי התמחות בסיס ועל; יש לבחור את המסלול המתאים.' : ''}</p><h3>ספרות לבחינה*</h3>${books}<p>* רשימת הספרות, המהדורות, הפרקים והמאמרים עשויים להשתנות בין מועדי הבחינה. זו אינה רשימה מלאה; יש לבדוק את הפרסום העדכני של הר״י למקצוע, למסלול ולמועד שלכם.</p>${readingLink}<p class="src-more"><a href="${esc(url)}">לרשימת הספרות וההודעות באתר הר״י ↗</a></p>${upperLink}<p class="src-more"><a href="https://www.ima.org.il/Internship/Events.aspx">ללוח מועדי הבחינות של הר״י ↗</a></p><p class="src-more"><a href="/">לעמוד הבית של MeduXa ←</a></p><p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>`;
 }
 
 export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {

@@ -60,3 +60,18 @@ test('sitemap preserves existing single-line and multiline entries and remains i
   assert.ok(out.includes(multi));
   assert.equal(updateSitemap(out, catalog), out);
 });
+
+test('exam reading highlights name the source and link clearly to home and official guidance', () => {
+  const tpl = read('specialty.template.html');
+  const make = (id) => {
+    const { track, page } = buildSpecialtyInput(catalog.specialties.find((s) => s.id === id));
+    return renderPage(tpl, page, track, tracks);
+  };
+  const endocrinology = make('endocrinology');
+  assert.match(endocrinology, /Williams Textbook of Endocrinology, 15th edition/);
+  assert.match(endocrinology, /בחינת ינואר 2026/);
+  assert.match(endocrinology, /זו אינה רשימה מלאה/);
+  assert.match(endocrinology, /class="src-more"><a href="\/">לעמוד הבית של MeduXa/);
+  assert.match(endocrinology, /class="src-more"><a href="https:\/\/www\.ima\.org\.il\/Internship\/StaticPage/);
+  assert.match(make('internal-medicine'), /לא הצגנו כאן שמות ספרים שלא אומתו/);
+});
