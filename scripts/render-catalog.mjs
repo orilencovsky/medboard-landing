@@ -180,7 +180,7 @@ export function updateSitemap(xml, catalog) {
     `${SITE}/specialties`,
     ...catalog.specialties.map((s) => `${SITE}/${s.id}`),
   ]);
-  const existingBlocks = [...xml.matchAll(/  <url>\n[\s\S]*?\n  <\/url>/g)].map((m) => m[0]);
+  const existingBlocks = [...xml.matchAll(/  <url>\s*[\s\S]*?<\/url>/g)].map((m) => m[0]);
   const kept = existingBlocks.filter((block) => {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
     return loc && !catalogLocs.has(loc);
