@@ -286,13 +286,14 @@
      left-to-right runs, so they read whole inside the Hebrew page. */
   .sources { background: var(--ink); padding: 96px 0; border-top: 1px solid var(--line); }
   .sources .sec-head { margin-bottom: 36px; }
-  .src-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .src-list li { display: flex; align-items: flex-start; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md);
-                 padding: 14px 16px; font-size: 15.5px; line-height: 1.55; color: var(--t1); }
-  .src-list .ph { flex: none; font-size: 20px; color: var(--cyan); margin-top: 1px; }
+  .src-list { display: block; overflow: hidden; margin: 0; padding: 0; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .src-list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; font-size: 15.5px; line-height: 1.55; color: var(--t1); }
+  .src-list li + li { border-top: 1px solid var(--border); }
+  .src-list .ph { flex: none; font-size: 21px; color: var(--cyan); margin-top: 2px; }
   /* A title is a left-to-right run, so its own start is the left; the card's
      start is the right, by the icon. Align to that, wrapped or not. */
   .src-list .ltr-iso { text-align: end; }
+  .src-list--reading bdi { flex: 1; min-width: 0; text-align: right; overflow-wrap: anywhere; }
   .src-more { margin: 22px 0 0; }
   .src-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 4px; }
   .src-more a:hover { color: var(--mx-ink-text-3); }
@@ -408,6 +409,10 @@
   /* Right-aligned; plaintext keeps a typed address in its own LTR order. */
   #notifyEmail { width: 100%; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 15px 18px;
                  font-size: 16px; color: var(--mx-ink-text-3); direction: rtl; text-align: right; unicode-bidi: plaintext; transition: border-color .15s, box-shadow .15s; }
+  .exam-select { position: relative; display: block; }
+  .exam-select::after { content: ''; position: absolute; left: 20px; top: 50%; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  #notifyExam { appearance: none; width: 100%; min-height: 48px; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 12px 18px 12px 46px; font-size: 16px; color: var(--mx-ink-text-3); }
+  @media (forced-colors: active) { .exam-select::after { border-color: CanvasText; } }
   #notifyEmail::placeholder { color: var(--t4); text-align: right; }
   #notifyEmail:focus { outline: none; border-color: var(--violet-on); box-shadow: 0 0 0 2px var(--violet-on); } /* a solid 3px ring, #A78BFA: 6.4:1 on --tint */
   .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--t2); line-height: 1.6; cursor: pointer; }
@@ -571,7 +576,7 @@
   @media (max-width: 767px) {
     .wrap { padding: 0 16px; }
     .nav-in { height: 60px; }
-    .nav-r .nav-link { display: none; }
+    .nav-r .nav-link { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-size: 13px; }
     .nav-cta { padding: 9px 16px; font-size: 14px; }
     .hero { padding: 32px 0 64px; }
     .hero-grid { gap: 32px; }
@@ -608,8 +613,9 @@
   }
   /* Phones, once theme.js has shown the theme button (html[data-theme]): the
      header takes the homepage's phone sizes so that it stays one row at 360px. */
-  @media (max-width: 419px) {
+  @media (max-width: 480px) {
     html[data-theme] nav .logo { gap: 8px; }
+    html[data-theme] nav .word { display: none; }
     html[data-theme] nav .logo svg { width: 30px; height: 30px; }
     html[data-theme] nav .word b, html[data-theme] nav .word i { font-size: 18px; }
     html[data-theme] nav .nav-in, html[data-theme] nav .nav-r { gap: 8px; }
@@ -880,6 +886,7 @@
       <a href="/pediatrics" data-fm-cta="other_track">רפואת ילדים</a>
       <a href="/cardiology" data-fm-cta="other_track">קרדיולוגיה</a>
       <a href="/#tracks" data-fm-cta="all_tracks">כל המסלולים</a>
+      <a href="/specialties" data-fm-cta="all_specialties">כל מקצועות ההתמחות</a>
     </div>
   </section>
 </main>

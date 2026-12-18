@@ -335,7 +335,100 @@ function otherLive(track, prefix, allTracks) {
     '<span class="other-tracks-label">מסלולים פתוחים להכנה:</span>',
     ...peers.map((t) => `<a href="${esc(t.href)}" ${cta}>${esc(t.he.name)}</a>`),
     `<a href="/#tracks" data-${esc(prefix)}-cta="all_tracks">כל המסלולים</a>`,
+    `<a href="/specialties" data-${esc(prefix)}-cta="all_specialties">כל מקצועות ההתמחות</a>`,
   ].join('\n');
+}
+
+// For planned catalog pages, link to the actual IMA notices rather than
+// presenting unverified titles as MeduXa sources or a current reading list.
+const IMA_READING = {
+  'general-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0079-2025.pdf',
+  'endocrinology': 'https://ima-contentfiles.s3.amazonaws.com/P0036-2025new.pdf',
+  'clinical-pharmacology': 'https://ima-contentfiles.s3.amazonaws.com/ExaminationofClinicalPharmacology.pdf',
+  'rheumatology': 'https://ima-contentfiles.s3.amazonaws.com/examinationofPartAinrheumatology.pdf',
+  'hematology': 'https://ima-contentfiles.s3.amazonaws.com/examinationofPartAinhematology.pdf',
+  'pediatric-cardiology': 'https://ima-contentfiles.s3.amazonaws.com/examAlCarioKids.pdf',
+  'vascular-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0068-2025.pdf',
+  'neurology': 'https://ima-contentfiles.s3.amazonaws.com/P0050-2025.pdf',
+  'neurosurgery': 'https://ima-contentfiles.s3.amazonaws.com/P0074-2023.pdf',
+  'pathology': 'https://ima-contentfiles.s3.amazonaws.com/SyllabusPathology2021.pdf',
+  'radiology': 'https://ima-contentfiles.s3.amazonaws.com/P008-2025.pdf',
+  'emergency-medicine': 'https://ima-contentfiles.s3.amazonaws.com/P002-2026.pdf',
+  'plastic-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0078-2024.pdf',
+  'allergy-immunology': 'https://ima-contentfiles.s3.amazonaws.com/P0025-2022.pdf',
+  'genetics': 'https://ima-contentfiles.s3.amazonaws.com/P0053-2025.pdf',
+  'dermatology': 'https://www.ima.org.il/userfiles/image/SyllabusPhaseAUpdatedskinandvenerealdiseases.pdf',
+  'gastroenterology': 'https://www.ima.org.il/File.aspx?usf=cc170c59-cf12-4e21-9081-64eb8d953944',
+  'pediatric-hematology-oncology': 'https://www.ima.org.il/File.aspx?usf=c3303dbf-8a1d-49b1-bb13-3fe833abd676',
+  'intensive-care': 'https://www.ima.org.il/File.aspx?usf=59c1bbc8-e56d-494b-b856-488abd2c125b',
+  'pulmonology': 'https://www.ima.org.il/File.aspx?usf=5945ec10-3500-4447-bcf6-a72b00daa991',
+  'neonatology': 'https://www.ima.org.il/File.aspx?usf=0a652940-8ec0-476c-82eb-75692fdd07e5',
+  'palliative-medicine': 'https://www.ima.org.il/File.aspx?usf=36952fa9-a893-4838-8f97-b6eec9bd8d6a',
+  'ophthalmology': 'https://www.ima.org.il/File.aspx?usf=74df6a7a-7b74-4521-9997-f82e7ca20dee',
+  'ent': 'https://www.ima.org.il/File.aspx?usf=e52ec911-80f6-4052-9131-6b6a9243ea69',
+  'public-health': 'https://www.ima.org.il/File.aspx?usf=74d2865a-a0b4-46c9-8076-01373e52aa5b',
+  'urology': 'https://www.ima.org.il/File.aspx?usf=976696a0-9a26-415f-ab4b-0a0a78608e08',
+  'child-psychiatry': 'https://www.ima.org.il/File.aspx?usf=0e1875cc-1b41-4899-9ab2-a717a09c8ec1',
+  'pediatric-surgery': 'https://www.ima.org.il/File.aspx?usf=77576e3b-b72a-4268-a66d-98ed84ab35fa',
+  'cardiothoracic-surgery': 'https://www.ima.org.il/File.aspx?usf=d30cd694-ec9d-43b7-b936-9ead4bc99a11',
+  'internal-medicine': 'https://www.ima.org.il/File.aspx?usf=30cb0d3b-cff7-44a2-b711-d926fb054c32',
+};
+// These highlights come from the linked IMA documents and are not complete
+// reading lists or claims about the sources used by MeduXa.
+const IMA_BOOK_HIGHLIGHTS = {
+  'general-surgery': { scope: 'שלב א׳, מסמך P0079-2025', items: ['Sabiston Textbook of Surgery, 22nd edition — פרקים נבחרים'] },
+  'endocrinology': { scope: 'בחינת ינואר 2026', items: ['Williams Textbook of Endocrinology, 15th edition', 'הנחיות ומאמרים נבחרים — לפי המסמך המלא'] },
+  'clinical-pharmacology': { scope: 'מסמך P0016-2022', items: ["Rowland and Tozer's Clinical Pharmacokinetics and Pharmacodynamics", "Atkinson's Principles of Clinical Pharmacology", "Goldfrank's Toxicologic Emergencies"] },
+  'rheumatology': { scope: 'חלק א׳, מסמך P069-2021', items: ["Hochberg's Rheumatology, 7th edition", 'מאמרים נבחרים — לפי המסמך המלא'] },
+  'hematology': { scope: 'חלק א׳, מסמך p051-2021', items: ['Hematology: Basic Principles and Practice (Hoffman)', 'Williams Hematology', "Wintrobe's Clinical Hematology", 'כתבי עת נבחרים — לפי המסמך המלא'] },
+  'pediatric-cardiology': { scope: 'חלק א׳, מסמך P067-2021', items: ["Moss & Adams' Heart Disease in Infants, Children, and Adolescents, 10th edition", "Anderson's Pediatric Cardiology, 4th edition", 'Congenital Diseases of the Heart (Rudolph), 3rd edition'] },
+  'neurology': { scope: 'שלב א׳, מסמך P0050-2025', items: ["Bradley and Daroff's Neurology in Clinical Practice, 8th edition — גרסה דיגיטלית מורחבת ופרקים נבחרים"] },
+  'pathology': { scope: 'שלב א׳, מסמך P103-2020', items: ['Pathologic Basis of Disease, 10th edition — ספרות מומלצת'] },
+  'emergency-medicine': { scope: 'שלב א׳ וחלק א׳ על, מסמך P002-2026', items: ["Rosen's Emergency Medicine: Concepts and Clinical Practice, 10th edition", 'מאמרים נבחרים — לפי המסמך המלא'] },
+  'allergy-immunology': { scope: 'חלק א׳, מסמך P0025-2022', items: ["Middleton's Allergy: Principles and Practice — מהדורה אחרונה", 'Abbas: Cellular and Molecular Immunology — מהדורה אחרונה', 'נושאים מספרים נוספים ומאמרים נבחרים — לפי המסמך המלא'] },
+  'dermatology': { scope: 'שלב א׳, מסמך P111-2020', items: ['Bolognia: Dermatology, 4th edition', 'לבר, מהדורה 11 — פרקים 1–5'] },
+  'genetics': { scope: 'חלק א׳ וחלק ב׳, מסמך P0053-2025', items: ['מאמרים והנחיות נבחרים בגנטיקה רפואית — לפי המסמך המלא'] },
+  'internal-medicine': { scope: 'שלב א׳, מסמך P063-2026', items: ["Harrison's Principles of Internal Medicine, 22nd edition — למעט פרקים המפורטים במסמך", 'חוק החולה הנוטה למות וחוק זכויות החולה'] },
+  'ophthalmology': { scope: 'שלב א׳, מסמך P054-2026', items: ['American Academy of Ophthalmology BCSC, מהדורת 2026–2027 — כרכים 1–13'] },
+  'ent': { scope: 'שלב א׳, מסמך P041-2026', items: ['Cummings Otolaryngology Head and Neck Surgery, 8th edition', 'AJCC Cancer Staging, 8th edition', 'הנחיות NCCN לסרטן — הגרסה שפורסמה חצי שנה לפני הבחינה'] },
+  'urology': { scope: 'שלב א׳, מסמך P037-2026; מוצג באתר הר״י למועד 2027', items: ['Sabiston Textbook of Surgery, 22nd edition — פרקים נבחרים', 'Campbell, 13th edition — פרקים אי־זוגיים מתוך הטווחים שבמסמך'] },
+  'cardiothoracic-surgery': { scope: 'שלב א׳, מסמך P046-2026', items: ['STS Textbook of Cardiothoracic Surgery — ספר מקוון', 'מאמרים שיפורסמו כחלק מהסילבוס'] },
+  'pediatric-surgery': { scope: 'שלב א׳ וחלק א׳ על, מסמך P065-2026', items: ['Holcomb and Ashcraft: Pediatric Surgery, 8th edition — למעט פרקים 52–57', 'Sabiston Textbook of Surgery, 21st edition — פרקים 3–6'] },
+  'public-health': { scope: 'שלב א׳, מסמך P066-2026', items: ['חקיקה, חוזרים ותדריכים — לפי הפירוט במסמך', 'Gordis: Epidemiology, 6th edition', 'Westreich: Epidemiology by Design', 'מקורות נוספים ומאמרים — לפי המסמך המלא'] },
+  'child-psychiatry': { scope: 'שלב א׳, מסמך P024-2026; מוצג באתר הר״י למועד 2027', items: ["Dulcan's Textbook of Child and Adolescent Psychiatry, 3rd edition", 'DSM-5, ICD-11, DC:0–5', 'Synopsis of Psychiatry, 12th edition — פרקים נבחרים', 'חקיקה — לפי הפירוט במסמך'] },
+  'gastroenterology': { scope: 'חלק א׳ וחלק ב׳ על, מסמך P0035-2026', items: ["Sleisenger and Fordtran's Gastrointestinal and Liver Disease, 12th edition — בהתאם להערות לגבי פרקים 90 ו־96", 'הנחיות עדכניות ומאמרי מפתח — לפי הפרסום המלא'] },
+  'pulmonology': { scope: 'בחינת סיום התמחות, מסמך P0033-2026', items: ["Murray and Nadel's Textbook of Respiratory Medicine, 7th edition — למעט פרקים המפורטים במסמך", 'GOLD 2026 והנחיות ומאמרים נבחרים נוספים — לפי המסמך המלא'] },
+  'intensive-care': { scope: 'בחינת סיום התמחות, מסמך P049-2026', items: ["Irwin and Rippe's Intensive Care Medicine, 9th edition — כולל פרקים אלקטרוניים ווידאו; למעט פרקים המפורטים במסמך", 'מאמרים, הנחיות וחוקים — לפי המסמך המלא'] },
+  'neonatology': { scope: 'בחינת סיום התמחות, מסמך P038-2026', items: ['Fanaroff — מהדורה 12', 'מאמרי סקירה מ־NeoReviews לתקופה יולי 2025 עד יולי 2026', 'הנחיות האיגוד הנאונטולוגי, NRP ומאמרים נבחרים — לפי המסמך המלא'] },
+  'palliative-medicine': { scope: 'בחינת סיום התמחות, מסמך P019-2026', items: ['Oxford Textbook of Palliative Medicine, 6th edition', 'Palliative Care in Pediatric Oncology', 'Textbook of Interdisciplinary Pediatric Palliative Care', 'Palliative Care Formulary (PCF6)', 'חוקים, הנחיות ומאמרים — לפי המסמך המלא'] },
+  'pediatric-hematology-oncology': { scope: 'בחינת סיום התמחות, מסמך P045-2026', items: ['Pizzo and Poplack: Principles and Practice of Pediatric Oncology, 8th edition', "Nathan and Oski's Hematology of Infancy and Childhood, 8th edition", 'פרוטוקולים ומאמרים נבחרים — לפי המסמך המלא'] },
+};
+// Entries that represent guidelines, legislation, journals or articles rather
+// than books. Keep the source text intact, and use the same icons as live tracks.
+const IMA_DOCUMENT_ITEMS = {
+  'endocrinology': [1], 'rheumatology': [1], 'hematology': [3],
+  'emergency-medicine': [1], 'allergy-immunology': [2], 'genetics': [0],
+  'internal-medicine': [1], 'ent': [2], 'cardiothoracic-surgery': [1],
+  'public-health': [0, 3], 'child-psychiatry': [3], 'gastroenterology': [1],
+  'pulmonology': [1], 'intensive-care': [1], 'neonatology': [1, 2],
+  'palliative-medicine': [4], 'pediatric-hematology-oncology': [2],
+};
+function officialExamInfo(kind, dual, id) {
+  const upper = kind === 'subspecialty';
+  const url = upper
+    ? 'https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&spId=74'
+    : 'https://www.ima.org.il/Internship/StaticPage.aspx?Page=14444&spId=74';
+  const format = upper
+    ? 'בחינות במקצועות העל כוללות בדרך כלל חלק בכתב וחלק בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.'
+    : 'בחינות התמחות בסיס כוללות בדרך כלל שלב א׳ בכתב ושלב ב׳ בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.';
+  const doc = IMA_READING[id];
+  const highlights = IMA_BOOK_HIGHLIGHTS[id];
+  const books = highlights
+    ? `<p>דוגמאות מתוך המסמך המקושר בהר״י (${esc(highlights.scope)}):</p><ul class="src-list src-list--reading">${highlights.items.map((item, index) => `<li><i class="ph ${IMA_DOCUMENT_ITEMS[id]?.includes(index) ? 'ph-file-text' : 'ph-book-open'}" aria-hidden="true"></i><bdi dir="auto">${esc(item)}</bdi></li>`).join('')}</ul>`
+    : '<p>לא הצגנו כאן שמות ספרים שלא אומתו. את הרשימה למקצוע אפשר למצוא באתר הר״י בקישור למטה.</p>';
+  const readingLink = doc ? `<p class="src-more"><a href="${esc(doc)}">למסמך הספרות שמצאנו בהר״י ↗</a></p>` : '';
+  const upperLink = dual ? '<p class="src-more"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">לספרות והודעות להתמחות על באתר הר״י ↗</a></p>' : '';
+  return `<section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>${format}${dual ? ' במקצוע זה קיימים גם מסלולי התמחות בסיס ועל; יש לבחור את המסלול המתאים.' : ''}</p><h3>ספרות לבחינה*</h3>${books}<p>* רשימת הספרות, המהדורות, הפרקים והמאמרים עשויים להשתנות בין מועדי הבחינה. זו אינה רשימה מלאה; יש לבדוק את הפרסום העדכני של הר״י למקצוע, למסלול ולמועד שלכם.</p>${readingLink}<p class="src-more"><a href="${esc(url)}">לרשימת הספרות וההודעות באתר הר״י ↗</a></p>${upperLink}<p class="src-more"><a href="https://www.ima.org.il/Internship/Events.aspx">ללוח מועדי הבחינות של הר״י ↗</a></p><p class="src-more"><a href="/">לעמוד הבית של MeduXa ←</a></p><p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>`;
 }
 
 export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
@@ -358,7 +451,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     heroStageHtml: esc(label).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
     countdown: countdown(track, page),
     nextDateText: page.examGuide && track.partB ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : 'מועד הבחינה הבא יפורסם בקרוב',
-    sources: sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
+    sources: page.officialExamInfo ? officialExamInfo(page.officialExamInfo, page.dualExamChoice, track.id) : sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
     questions: page.questions.length ? questions(page.questions, page.examBased) : '',
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
@@ -367,7 +460,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true };
+  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 

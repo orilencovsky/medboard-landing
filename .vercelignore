@@ -2,6 +2,8 @@ specialty.template.html
 specialties/
 docs/
 exams.template.html
+specialties.template.html
+catalog.json
 .design-sync/
 .github/
 design-system/
