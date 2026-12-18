@@ -381,6 +381,9 @@
   .m-link:hover { color:var(--mx-ink-accent-text-5); background:var(--mx-ink-tint-13); }
   .foot-link { color:var(--mx-ink-text-faint-1); font-size:14px; transition:color .15s; }
   .foot-link:hover { color:var(--mx-ink-accent-text-5); }
+  .foot-social { display:flex; flex-basis:100%; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:14px; }
+  .foot-social .foot-link { display:inline-flex; min-block-size:44px; align-items:center; padding-inline:4px; }
+  .foot-social .foot-link::after { content:none; }
   /* Small links keep their look but get a ~44px tap area: an invisible
      ::after around each one, sized so neighbours' areas never overlap. */
   .foot-link, [data-mq-lang], .sci-refs a { position: relative; }
@@ -1805,6 +1808,12 @@
         <a class="foot-link" href="mailto:hello@meduxa.ai">hello@meduxa.ai</a>
         <a class="foot-link" href="tel:+972525191199">+972 52-519-1199</a>
       </span>
+      <nav class="foot-social" aria-label="MeduXa on social media">
+        <span style="font-size: 14px; color: var(--mx-ink-text-faint-1);">Follow us</span>
+        <a class="foot-link" href="https://www.linkedin.com/company/meduxaai/" dir="ltr">LinkedIn</a>
+        <a class="foot-link" href="https://www.facebook.com/profile.php?id=61596874968012" dir="ltr">Facebook</a>
+        <a class="foot-link" href="https://www.instagram.com/meduxaai/" dir="ltr">Instagram</a>
+      </nav>
       <span style="font-size: 14px; color: var(--mx-ink-text-faint-6);">© 2026 MeduXa · Study smarter for your board exams · All rights reserved · Operated by <bdi>נובד איי בע״מ</bdi> (company no. 515348134)</span>
     </div>
   </footer>
