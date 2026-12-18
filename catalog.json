@@ -1,0 +1,524 @@
+{
+  "_comment": "Catalog of all remaining Israeli medical board specialties (base Stage A/B and subspecialty Part A/B) beyond the active/upcoming tracks in tracks.json. Rendered by scripts/render-catalog.mjs into /<id>.html, /specialties (specialties.html), and sitemap.xml.",
+  "specialties": [
+    {
+      "id": "internal-medicine",
+      "prefix": "intmed",
+      "kind": "base",
+      "nameHe": "רפואה פנימית",
+      "nameEn": "Internal Medicine",
+      "imaSpecialty": "רפואה פנימית",
+      "topicsHe": ["קרדיולוגיה", "נפרולוגיה ואלקטרוליטים", "מחלות זיהומיות", "אנדוקרינולוגיה", "ראומטולוגיה והמטולוגיה"],
+      "sources": [
+        { "title": "Harrison's Principles of Internal Medicine 22e", "kind": "book" },
+        { "title": "Goldman-Cecil Medicine 27e", "kind": "book" },
+        { "title": "הנחיות קליניות וניירות עמדה של האיגודים המקצועיים", "kind": "guideline" },
+        { "title": "UpToDate", "kind": "reference" }
+      ]
+    },
+    {
+      "id": "general-surgery",
+      "prefix": "gensurg",
+      "kind": "base",
+      "nameHe": "כירורגיה כללית",
+      "nameEn": "General Surgery",
+      "imaSpecialty": "כירורגיה כללית",
+      "topicsHe": ["טראומה וכירורגיה דחופה", "כירורגיה של מערכת העיכול", "כירורגיה אונקולוגית ושד", "טיפול נמרץ כירורגי", "כירורגיה אנדוקרינית"],
+      "sources": [
+        { "title": "Sabiston Textbook of Surgery 21e", "kind": "book" },
+        { "title": "Schwartz's Principles of Surgery 11e", "kind": "book" },
+        { "title": "ATLS — Advanced Trauma Life Support", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "neurology",
+      "prefix": "neuro",
+      "kind": "base",
+      "nameHe": "נוירולוגיה",
+      "nameEn": "Neurology",
+      "imaSpecialty": "נוירולוגיה",
+      "topicsHe": ["שבץ מוחי ומחלות כלי דם מוחיות", "אפילפסיה והפרעות תנועה", "מחלות נוירומוסקולריות", "טרשת נפוצה ודמיאלינציה", "דמנציה וכאבי ראש"],
+      "sources": [
+        { "title": "Adams and Victor's Principles of Neurology 12e", "kind": "book" },
+        { "title": "Bradley and Daroff's Neurology in Clinical Practice 8e", "kind": "book" },
+        { "title": "הנחיות האיגוד הנוירולוגי בישראל והנחיות AAN/ESO", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "emergency-medicine",
+      "prefix": "emmed",
+      "kind": "base",
+      "nameHe": "רפואה דחופה",
+      "nameEn": "Emergency Medicine",
+      "imaSpecialty": "רפואה דחופה",
+      "topicsHe": ["החייאה וטראומה חריפה", "מצבי חירום קרדיווסקולריים ונשימתיים", "טוקסיקולוגיה", "רפואה דחופה בילדים", "אולטרסאונד ליד מיטת החולה (POCUS)"],
+      "sources": [
+        { "title": "Tintinalli's Emergency Medicine: A Comprehensive Study Guide 9e", "kind": "book" },
+        { "title": "Rosen's Emergency Medicine: Concepts and Clinical Practice 10e", "kind": "book" },
+        { "title": "ACLS / PALS / ATLS Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "ophthalmology",
+      "prefix": "ophth",
+      "kind": "base",
+      "nameHe": "רפואת עיניים",
+      "nameEn": "Ophthalmology",
+      "imaSpecialty": "מחלות עיניים",
+      "topicsHe": ["גלאוקומה וקטרקט", "מחלות רשתית וזגוגית", "קרנית ומחלות חיצוניות", "נוירו-אופתלמולוגיה", "רפואת עיניים ילדים ופזילה"],
+      "sources": [
+        { "title": "Yanoff & Duker, Ophthalmology 6e", "kind": "book" },
+        { "title": "AAO Basic and Clinical Science Course (BCSC)", "kind": "book" },
+        { "title": "Kanski's Clinical Ophthalmology 9e", "kind": "book" }
+      ]
+    },
+    {
+      "id": "ent",
+      "prefix": "ent",
+      "kind": "base",
+      "nameHe": "אף אוזן גרון וניתוחי ראש וצוואר",
+      "nameEn": "Otolaryngology — Head and Neck Surgery",
+      "imaSpecialty": "מחלות א.א.ג. וכירורגית ראש וצוואר",
+      "topicsHe": ["אוטולוגיה ונוירואוטולוגיה", "רינולוגיה וניתוחי סינוסים", "לרינגולוגיה ודרכי אוויר", "אונקולוגיה של ראש וצוואר", "א.א.ג. ילדים"],
+      "sources": [
+        { "title": "Cummings Otolaryngology: Head and Neck Surgery 7e", "kind": "book" },
+        { "title": "Bailey's Head and Neck Surgery: Otolaryngology 6e", "kind": "book" },
+        { "title": "Pasha, Otolaryngology — Head and Neck Surgery", "kind": "book" }
+      ]
+    },
+    {
+      "id": "dermatology",
+      "prefix": "derm",
+      "kind": "base",
+      "nameHe": "רפואת עור ומין",
+      "nameEn": "Dermatology",
+      "imaSpecialty": "מחלות עור ומין",
+      "topicsHe": ["דרמטיטיס, פסוריאזיס ומחלות דלקתיות", "גידולי עור ומלנומה", "מחלות שלפוחתיות ואוטואימוניות", "זיהומי עור ומחלות מין", "דרמטולוגיה פדיאטרית"],
+      "sources": [
+        { "title": "Bolognia, Dermatology 5e", "kind": "book" },
+        { "title": "Fitzpatrick's Dermatology 9e", "kind": "book" },
+        { "title": "Andrews' Diseases of the Skin 13e", "kind": "book" }
+      ]
+    },
+    {
+      "id": "radiology",
+      "prefix": "rad",
+      "kind": "base",
+      "nameHe": "רדיולוגיה אבחנתית",
+      "nameEn": "Diagnostic Radiology",
+      "imaSpecialty": "רדיולוגיה אבחנתית",
+      "topicsHe": ["נוירורדיולוגיה", "דימות חזה ולב", "דימות בטן ואגן", "רדיולוגיה של מערכת השלד", "רדיולוגיית ילדים ושד"],
+      "sources": [
+        { "title": "Grainger & Allison's Diagnostic Radiology 7e", "kind": "book" },
+        { "title": "Brant and Helms' Fundamentals of Diagnostic Radiology 5e", "kind": "book" },
+        { "title": "ACR Appropriateness Criteria", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "oncology",
+      "prefix": "onco",
+      "kind": "base",
+      "nameHe": "אונקולוגיה רפואית",
+      "nameEn": "Medical Oncology",
+      "imaSpecialty": "אונקולוגיה",
+      "topicsHe": ["גידולי שד ומערכת העיכול", "סרטן ריאה וגידולי בית החזה", "גידולים גינקולוגיים ואורולוגיים", "אימונותרפיה וטיפולים ממוקדי מטרה", "טיפול תומך ומצבי חירום באונקולוגיה"],
+      "sources": [
+        { "title": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology 12e", "kind": "book" },
+        { "title": "NCCN Clinical Practice Guidelines in Oncology", "kind": "guideline" },
+        { "title": "ESMO Clinical Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "radiation-oncology",
+      "prefix": "radonc",
+      "kind": "base",
+      "nameHe": "רדיותרפיה",
+      "nameEn": "Radiation Oncology",
+      "imaSpecialty": "רדיותרפיה",
+      "topicsHe": ["רדיוביולוגיה ופיזיקה רפואית", "קרינה בגידולי שד וריאה", "קרינה בגידולי ראש-צוואר ומערכת העצבים", "ברכיתרפיה ו-SBRT", "תכנון קרינה ורעילות מאוחרת"],
+      "sources": [
+        { "title": "Perez & Brady's Principles and Practice of Radiation Oncology 7e", "kind": "book" },
+        { "title": "Hall & Giaccia, Radiobiology for the Radiologist 8e", "kind": "book" },
+        { "title": "NCCN / ASTRO Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "urology",
+      "prefix": "urol",
+      "kind": "base",
+      "nameHe": "אורולוגיה",
+      "nameEn": "Urology",
+      "imaSpecialty": "כירורגיה אורולוגית",
+      "topicsHe": ["אורו-אונקולוגיה (ערמונית, כליה ושלפוחית)", "מחלת אבנים ואנדואורולוגיה", "אורולוגיית ילדים", "אורולוגיה תפקודית ושיקומית", "אנדרולוגיה ואי-פוריות הגבר"],
+      "sources": [
+        { "title": "Campbell-Walsh-Wein Urology 12e", "kind": "book" },
+        { "title": "EAU Guidelines (European Association of Urology)", "kind": "guideline" },
+        { "title": "AUA Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "neurosurgery",
+      "prefix": "nsurg",
+      "kind": "base",
+      "nameHe": "נוירוכירורגיה",
+      "nameEn": "Neurosurgery",
+      "imaSpecialty": "נוירוכירורגיה",
+      "topicsHe": ["גידולי מוח ובסיס גולגולת", "נוירוכירורגיה וסקולרית", "עמוד שדרה וטראומה נוירוכירורגית", "נוירוכירורגיית ילדים והידרוצפלוס", "נוירוכירורגיה תפקודית"],
+      "sources": [
+        { "title": "Youmans and Winn Neurological Surgery 8e", "kind": "book" },
+        { "title": "Greenberg's Handbook of Neurosurgery 10e", "kind": "book" },
+        { "title": "Brain Trauma Foundation Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "plastic-surgery",
+      "prefix": "plast",
+      "kind": "base",
+      "nameHe": "כירורגיה פלסטית ואסתטית",
+      "nameEn": "Plastic Surgery",
+      "imaSpecialty": "כירורגיה פלסטית",
+      "topicsHe": ["שחזור שד וגפיים", "כוויות וטיפול בפצעים מורכבים", "מומים מולדים ושסעים", "גידולי עור ושחזור פנים", "מיקרוכירורגיה וכירורגיה אסתטית"],
+      "sources": [
+        { "title": "Neligan, Plastic Surgery 5e", "kind": "book" },
+        { "title": "Grabb and Smith's Plastic Surgery 8e", "kind": "book" },
+        { "title": "Thorne, Essentials of Plastic Surgery", "kind": "book" }
+      ]
+    },
+    {
+      "id": "cardiothoracic-surgery",
+      "prefix": "ctsurg",
+      "kind": "base",
+      "nameHe": "כירורגיית לב וחזה",
+      "nameEn": "Cardiothoracic Surgery",
+      "imaSpecialty": "ניתוחי לב חזה",
+      "topicsHe": ["ניתוחי מעקפים ומסתמים", "כירורגיית אאורטה ומצבי חירום", "ניתוחי מומי לב מולדים", "כירורגיית ריאה ומדיאסטינום", "ECMO ותמיכה מכנית"],
+      "sources": [
+        { "title": "Kirklin/Barratt-Boyes Cardiac Surgery 4e", "kind": "book" },
+        { "title": "Sabiston & Spencer Surgery of the Chest 10e", "kind": "book" },
+        { "title": "Shields' General Thoracic Surgery 8e", "kind": "book" }
+      ]
+    },
+    {
+      "id": "vascular-surgery",
+      "prefix": "vasc",
+      "kind": "base",
+      "nameHe": "כירורגיית כלי דם",
+      "nameEn": "Vascular Surgery",
+      "imaSpecialty": "כירורגית כלי דם",
+      "topicsHe": ["מפרצות אאורטה והליכים אנדווסקולריים", "מחלת עורקים פריפרית וכף רגל סוכרתית", "מחלת עורקי התרדמה", "גישה להמודיאליזה ואי-ספיקה ורידית", "טראומה של כלי דם"],
+      "sources": [
+        { "title": "Rutherford's Vascular Surgery and Endovascular Therapy 10e", "kind": "book" },
+        { "title": "ESVS Clinical Practice Guidelines", "kind": "guideline" },
+        { "title": "SVS Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "pediatric-surgery",
+      "prefix": "pedsurg",
+      "kind": "base",
+      "nameHe": "כירורגיית ילדים",
+      "nameEn": "Pediatric Surgery",
+      "imaSpecialty": "כירורגית ילדים",
+      "topicsHe": ["מומים מולדים ביילוד (אטרזיה, CDH, נק)", "בטן חריפה בילדים", "גידולים מוצקים בילדים", "טראומה בילדים", "כירורגיית חזה ודרכי מרה בילדים"],
+      "sources": [
+        { "title": "Holcomb and Ashcraft's Pediatric Surgery 7e", "kind": "book" },
+        { "title": "Coran, Pediatric Surgery 7e", "kind": "book" },
+        { "title": "APSA Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "rehabilitation",
+      "prefix": "rehab",
+      "kind": "base",
+      "nameHe": "רפואה פיזיקלית ושיקום",
+      "nameEn": "Physical Medicine and Rehabilitation",
+      "imaSpecialty": "רפואה פיזיקלית ושיקום",
+      "topicsHe": ["שיקום לאחר אירוע מוחי ופגיעות ראש", "שיקום נפגעי חוט שדרה", "שיקום אורתופדי וקטיעות", "בדיקות אלקטרודיאגנוסטיות (EMG/NCS)", "רפואת כאב וספסטיות"],
+      "sources": [
+        { "title": "Braddom's Physical Medicine and Rehabilitation 6e", "kind": "book" },
+        { "title": "Cuccurullo, Physical Medicine and Rehabilitation Board Review 4e", "kind": "book" },
+        { "title": "DeLisa's Physical Medicine and Rehabilitation 6e", "kind": "book" }
+      ]
+    },
+    {
+      "id": "pathology",
+      "prefix": "path",
+      "kind": "base",
+      "nameHe": "פתולוגיה אבחנתית",
+      "nameEn": "Pathology",
+      "imaSpecialty": "אנטומיה פתולוגית",
+      "topicsHe": ["פתולוגיה של מערכת העיכול והכבד", "פתולוגיית שד וגינקופתולוגיה", "המטופתולוגיה ולימפומות", "פתולוגיה של עור, ריאה וכליה", "אימונוהיסטוכימיה ופתולוגיה מולקולרית"],
+      "sources": [
+        { "title": "Robbins & Cotran Pathologic Basis of Disease 10e", "kind": "book" },
+        { "title": "Rosai and Ackerman's Surgical Pathology 11e", "kind": "book" },
+        { "title": "WHO Classification of Tumours", "kind": "reference" }
+      ]
+    },
+    {
+      "id": "nuclear-medicine",
+      "prefix": "nucmed",
+      "kind": "base",
+      "nameHe": "רפואה גרעינית",
+      "nameEn": "Nuclear Medicine",
+      "imaSpecialty": "רפואה גרעינית",
+      "topicsHe": ["מיפויי PET-CT באונקולוגיה", "קרדיולוגיה גרעינית", "אנדוקרינולוגיה גרעינית וטיפול ביוד רדיואקטיבי", "פיזיקה של קרינה ורוקחות גרעינית", "מיפויי עצמות, כליה וריאה"],
+      "sources": [
+        { "title": "Mettler & Guiberteau, Essentials of Nuclear Medicine and Molecular Imaging 7e", "kind": "book" },
+        { "title": "Ziessman, Nuclear Medicine: The Requisites 4e", "kind": "book" },
+        { "title": "SNMMI / EANM Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "public-health",
+      "prefix": "pubhlth",
+      "kind": "base",
+      "nameHe": "בריאות הציבור",
+      "nameEn": "Public Health",
+      "imaSpecialty": "בריאות הציבור",
+      "topicsHe": ["אפידמיולוגיה וביוסטטיסטיקה", "מניעת מחלות וחיסונים", "מדיניות וניהול מערכות בריאות", "בריאות הסביבה ותזונה", "חקירת התפרצויות ומחלות זיהומיות"],
+      "sources": [
+        { "title": "Gordis Epidemiology 7e", "kind": "book" },
+        { "title": "Maxcy-Rosenau-Last Public Health and Preventive Medicine 16e", "kind": "book" },
+        { "title": "פרסומי משרד הבריאות וחוזרי ראש שירותי בריאות הציבור", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "occupational-medicine",
+      "prefix": "occmed",
+      "kind": "base",
+      "nameHe": "רפואה תעסוקתית",
+      "nameEn": "Occupational Medicine",
+      "imaSpecialty": "רפואה תעסוקתית",
+      "topicsHe": ["חשיפות כימיות, פיזיקליות וטוקסיקולוגיה תעסוקתית", "מחלות ריאה ועור תעסוקתיות", "הערכת כושר עבודה ושיקום תעסוקתי", "ארגונומיה ומחלות שלד-שריר", "חקיקה וביטוח לאומי בישראל"],
+      "sources": [
+        { "title": "LaDou & Harrison, Current Diagnosis & Treatment: Occupational & Environmental Medicine 6e", "kind": "book" },
+        { "title": "Rom & Markowitz, Environmental and Occupational Medicine 4e", "kind": "book" },
+        { "title": "פקודת הבטיחות בעבודה ותקנות משרד העבודה והרווחה", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "child-psychiatry",
+      "prefix": "chpsych",
+      "kind": "base",
+      "nameHe": "פסיכיאטריה של הילד והמתבגר",
+      "nameEn": "Child and Adolescent Psychiatry",
+      "imaSpecialty": "פסיכיאטריה של הילד והמתבגר",
+      "topicsHe": ["הפרעות נוירו-התפתחותיות (ASD, ADHD)", "הפרעות חרדה, מצב רוח וטראומה בילדים", "הפרעות אכילה והתנהגות", "פסיכופרמקולוגיה בילדים ובני נוער", "פסיכופתולוגיה התפתחותית וחוק הנוער"],
+      "sources": [
+        { "title": "Dulcan's Textbook of Child and Adolescent Psychiatry 3e", "kind": "book" },
+        { "title": "DSM-5-TR (American Psychiatric Association)", "kind": "book" },
+        { "title": "Lewis's Child and Adolescent Psychiatry 5e", "kind": "book" }
+      ]
+    },
+    {
+      "id": "genetics",
+      "prefix": "genet",
+      "kind": "base",
+      "nameHe": "גנטיקה רפואית",
+      "nameEn": "Medical Genetics",
+      "imaSpecialty": "גנטיקה רפואית",
+      "topicsHe": ["ציטוגנטיקה וגנומיקה קלינית (CMA, WES/WGS)", "דיסמורפולוגיה ותסמונות מולדות", "גנטיקה טרום-לידתית ובדיקות סקר", "מחלות מטבוליות תורשתיות", "אונקוגנטיקה וייעוץ גנטי"],
+      "sources": [
+        { "title": "Thompson & Thompson Genetics and Genomics in Medicine 9e", "kind": "book" },
+        { "title": "Rimoin, Pyeritz & Korf, Emery and Rimoin's Principles and Practice of Medical Genetics 7e", "kind": "book" },
+        { "title": "ACMG Standards and Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "gastroenterology",
+      "prefix": "gastro",
+      "kind": "subspecialty",
+      "nameHe": "גסטרואנטרולוגיה ומחלות כבד",
+      "nameEn": "Gastroenterology and Hepatology",
+      "imaSpecialty": "גסטרואנטרולוגיה",
+      "topicsHe": ["מחלות מעי דלקתיות (IBD)", "הפטולוגיה ושחמת הכבד", "גידולי מערכת העיכול וסקר", "מחלות ושט, קיבה ולבלב", "אנדוסקופיה אבחנתית וטיפולית"],
+      "sources": [
+        { "title": "Sleisenger and Fordtran's Gastrointestinal and Liver Disease 11e", "kind": "book" },
+        { "title": "ECCO / AGA / EASL Guidelines", "kind": "guideline" },
+        { "title": "UpToDate", "kind": "reference" }
+      ]
+    },
+    {
+      "id": "endocrinology",
+      "prefix": "endo",
+      "kind": "subspecialty",
+      "nameHe": "אנדוקרינולוגיה",
+      "nameEn": "Endocrinology",
+      "imaSpecialty": "אנדוקרינולוגיה",
+      "topicsHe": ["סוכרת וסיבוכיה", "מחלות בלוטת התריס וסרטן התירואיד", "מחלות היפופיזה ואדרנל", "מטבוליזם של עצם, סידן ואוסטאופורוזיס", "אנדוקרינולוגיה של הרבייה"],
+      "sources": [
+        { "title": "Williams Textbook of Endocrinology 14e", "kind": "book" },
+        { "title": "ADA Standards of Care in Diabetes", "kind": "guideline" },
+        { "title": "Endocrine Society Clinical Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "hematology",
+      "prefix": "heme",
+      "kind": "subspecialty",
+      "nameHe": "המטולוגיה",
+      "nameEn": "Hematology",
+      "imaSpecialty": "המטולוגיה",
+      "topicsHe": ["לוקמיות חריפות וכרוניות", "לימפומות ומיאלומה נפוצה", "אנמיות והמוגלובינופתיות", "הפרעות קרישה וטרומבופיליה", "השתלת מח עצם ו-CAR-T"],
+      "sources": [
+        { "title": "Hoffman, Hematology: Basic Principles and Practice 8e", "kind": "book" },
+        { "title": "Williams Hematology 10e", "kind": "book" },
+        { "title": "ASH / NCCN / EHA Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "rheumatology",
+      "prefix": "rheum",
+      "kind": "subspecialty",
+      "nameHe": "ראומטולוגיה",
+      "nameEn": "Rheumatology",
+      "imaSpecialty": "ראומטולוגיה",
+      "topicsHe": ["דלקת מפרקים שגרונית וספונדילוארתרופתיות", "זאבת (SLE) ומחלות רקמת חיבור", "וסקוליטיס", "מחלות גבישים (גאוט ו-CPPD)", "תרופות ביולוגיות ומולקולות קטנות"],
+      "sources": [
+        { "title": "Firestein & Kelley's Textbook of Rheumatology 11e", "kind": "book" },
+        { "title": "EULAR Recommendations", "kind": "guideline" },
+        { "title": "ACR Clinical Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "pulmonology",
+      "prefix": "pulm",
+      "kind": "subspecialty",
+      "nameHe": "מחלות ריאה",
+      "nameEn": "Pulmonology",
+      "imaSpecialty": "מחלות ריאה",
+      "topicsHe": ["אסתמה ו-COPD", "מחלות ריאה אינטרסטיציאליות (ILD)", "יתר לחץ דם ריאתי ותסחיף ריאתי", "זיהומים ריאתיים וברונכיאקטזיס", "תפקודי ריאה, ברונכוסקופיה והנשמה"],
+      "sources": [
+        { "title": "Murray & Nadel's Textbook of Respiratory Medicine 7e", "kind": "book" },
+        { "title": "GINA / GOLD Guidelines", "kind": "guideline" },
+        { "title": "ATS / ERS Clinical Practice Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "infectious-diseases",
+      "prefix": "infdis",
+      "kind": "subspecialty",
+      "nameHe": "מחלות זיהומיות",
+      "nameEn": "Infectious Diseases",
+      "imaSpecialty": "מחלות זיהומיות",
+      "topicsHe": ["טיפול אנטיביוטי ועמידות חיידקים", "זיהומים בחולים מדוכאי חיסון ו-HIV", "זיהומים נרכשים בבית החולים ובקרת זיהומים", "שחפת, פטריות ופרזיטולוגיה", "חיסונים ורפואת מטיילים"],
+      "sources": [
+        { "title": "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases 9e", "kind": "book" },
+        { "title": "IDSA Clinical Practice Guidelines", "kind": "guideline" },
+        { "title": "Sanford Guide to Antimicrobial Therapy", "kind": "reference" }
+      ]
+    },
+    {
+      "id": "intensive-care",
+      "prefix": "icu",
+      "kind": "subspecialty",
+      "nameHe": "טיפול נמרץ כללי",
+      "nameEn": "Critical Care Medicine",
+      "imaSpecialty": "טיפול נמרץ כללי",
+      "topicsHe": ["הנשמה מכנית ו-ARDS", "הלם, ספסיס ותמיכה המודינמית", "טיפול נמרץ נוירולוגי וכלייתי (CRRT)", "טראומה קשה וזיהומים בטיפול נמרץ", "אתיקה וקבלת החלטות בסוף החיים"],
+      "sources": [
+        { "title": "Vincent et al., Textbook of Critical Care 8e", "kind": "book" },
+        { "title": "Marino's The ICU Book 5e", "kind": "book" },
+        { "title": "Surviving Sepsis Campaign Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "neonatology",
+      "prefix": "neo",
+      "kind": "subspecialty",
+      "nameHe": "ניאונטולוגיה",
+      "nameEn": "Neonatology",
+      "imaSpecialty": "ניאונטולוגיה",
+      "topicsHe": ["החייאת היילוד והפג", "מצוקה נשימתית ו-BPD", "זיהומים נאונטליים ו-NEC", "דימום תוך-חדרי והיפוקסיה-איסכמיה", "צהבת יילודים והזנת פגים"],
+      "sources": [
+        { "title": "Fanaroff and Martin's Neonatal-Perinatal Medicine 11e", "kind": "book" },
+        { "title": "Gomella's Neonatology 8e", "kind": "book" },
+        { "title": "NRP / AAP Neonatal Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "child-neurology",
+      "prefix": "chneuro",
+      "kind": "subspecialty",
+      "nameHe": "נוירולוגיית ילדים והתפתחות הילד",
+      "nameEn": "Pediatric Neurology",
+      "imaSpecialty": "נוירולוגית ילדים והתפתחות הילד",
+      "topicsHe": ["אפילפסיה בילדים ותסמונות פרכוסיות", "עיכוב התפתחותי, CP ואוטיזם", "מחלות נוירומוסקולריות וגנטיות בילדים", "כאבי ראש והפרעות תנועה בילדים", "דלקות מוח ומחלות דמיאלינטיביות"],
+      "sources": [
+        { "title": "Swaiman's Pediatric Neurology 6e", "kind": "book" },
+        { "title": "Fenichel's Clinical Pediatric Neurology 8e", "kind": "book" },
+        { "title": "ILAE / AAN Pediatric Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "allergy-immunology",
+      "prefix": "allergy",
+      "kind": "subspecialty",
+      "nameHe": "אלרגיה ואימונולוגיה קלינית",
+      "nameEn": "Allergy and Clinical Immunology",
+      "imaSpecialty": "אלרגיה ואימונולוגיה קלינית",
+      "topicsHe": ["אנפילקסיס ואלרגיה למזון ותרופות", "אסתמה אלרגית ונזלת אלרגית", "כשל חיסוני ראשוני (PID)", "אורטיקריה ואנגיואדמה", "אימונותרפיה ספציפית לאלרגנים"],
+      "sources": [
+        { "title": "Middleton's Allergy: Principles and Practice 9e", "kind": "book" },
+        { "title": "AAAAI / EAACI Guidelines", "kind": "guideline" },
+        { "title": "UpToDate", "kind": "reference" }
+      ]
+    },
+    {
+      "id": "palliative-medicine",
+      "prefix": "pall",
+      "kind": "subspecialty",
+      "nameHe": "רפואה פליאטיבית",
+      "nameEn": "Palliative Medicine",
+      "imaSpecialty": "רפואה פליאטיבית",
+      "topicsHe": ["איזון כאב ותסמינים מורכבים", "תקשורת קלינית והנחיות מקדימות", "טיפול בחולה הנוטה למות", "תמיכה פסיכו-סוציאלית ורוחנית", "אתיקה וחקיקה (חוק החולה הנוטה למות)"],
+      "sources": [
+        { "title": "Oxford Textbook of Palliative Medicine 6e", "kind": "book" },
+        { "title": "NCCN Palliative Care Guidelines", "kind": "guideline" },
+        { "title": "חוק החולה הנוטה למות והנחיות משרד הבריאות", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "pediatric-cardiology",
+      "prefix": "pedcard",
+      "kind": "subspecialty",
+      "nameHe": "קרדיולוגיית ילדים",
+      "nameEn": "Pediatric Cardiology",
+      "imaSpecialty": "קרדיולוגית ילדים",
+      "topicsHe": ["מומי לב מולדים ופיזיולוגיה עוברית", "אקו-לב בעובר ובילדים", "הפרעות קצב בילדים", "אי-ספיקת לב ויתר לחץ דם ריאתי בילדים", "מחלת קוואסאקי, מיוקרדיטיס וקרדיומיליות"],
+      "sources": [
+        { "title": "Moss and Adams' Heart Disease in Infants, Children, and Adolescents 10e", "kind": "book" },
+        { "title": "Park's Pediatric Cardiology for Practitioners 7e", "kind": "book" },
+        { "title": "AHA / ESC Congenital Heart Disease Guidelines", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "pediatric-hematology-oncology",
+      "prefix": "pedho",
+      "kind": "subspecialty",
+      "nameHe": "המטולוגיה ואונקולוגיה ילדים",
+      "nameEn": "Pediatric Hematology-Oncology",
+      "imaSpecialty": "המטו-אונקולוגית ילדים",
+      "topicsHe": ["לוקמיה לימפובלסטית חריפה (ALL) בילדים", "גידולי מוח וגידולים מוצקים בילדים (נוירובלסטומה, וילמס)", "אנמיות תורשתיות ו-ITP", "הפרעות קרישה בילדים", "טיפול תומך והשתלות מח עצם בילדים"],
+      "sources": [
+        { "title": "Nathan and Oski's Hematology and Oncology of Infancy and Childhood 8e", "kind": "book" },
+        { "title": "Pizzo and Poplack's Principles and Practice of Pediatric Oncology 8e", "kind": "book" },
+        { "title": "COG / SIOP Treatment Protocols", "kind": "guideline" }
+      ]
+    },
+    {
+      "id": "clinical-pharmacology",
+      "prefix": "clinpharm",
+      "kind": "subspecialty",
+      "nameHe": "פרמקולוגיה קלינית",
+      "nameEn": "Clinical Pharmacology",
+      "imaSpecialty": "פרמקולוגיה קלינית",
+      "topicsHe": ["פרמקוקינטיקה ופרמקודינמיקה קלינית", "אינטראקציות בין-תרופתיות ופרמקוגנטיקה", "התאמת מינונים באי-ספיקת כליות וכבד", "טוקסיקולוגיה קלינית ותופעות לוואי", "מחקרים קליניים ורגולציה תרופתית"],
+      "sources": [
+        { "title": "Goodman & Gilman's The Pharmacological Basis of Therapeutics 14e", "kind": "book" },
+        { "title": "Katzung, Basic & Clinical Pharmacology 16e", "kind": "book" },
+        { "title": "CPIC Pharmacogenomics Guidelines", "kind": "guideline" }
+      ]
+    }
+  ]
+}

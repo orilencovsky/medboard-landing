@@ -38,6 +38,7 @@ jobs:
       - name: Generated pages are up to date
         run: |
           node scripts/render-specialties.mjs --check
+          node scripts/render-catalog.mjs --check
           node scripts/render-exams.mjs --check
           node scripts/render-tracks.mjs --check
           node scripts/theme-build.mjs --check

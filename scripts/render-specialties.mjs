@@ -335,6 +335,7 @@ function otherLive(track, prefix, allTracks) {
     '<span class="other-tracks-label">מסלולים פתוחים להכנה:</span>',
     ...peers.map((t) => `<a href="${esc(t.href)}" ${cta}>${esc(t.he.name)}</a>`),
     `<a href="/#tracks" data-${esc(prefix)}-cta="all_tracks">כל המסלולים</a>`,
+    `<a href="/specialties" data-${esc(prefix)}-cta="all_specialties">כל מקצועות ההתמחות</a>`,
   ].join('\n');
 }
 

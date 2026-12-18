@@ -1,0 +1,53 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validateCatalog, buildSpecialtyInput, renderSpecialtiesHub, updateSitemap } from './render-catalog.mjs';
+import { renderPage } from './render-specialties.mjs';
+
+const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const tracks = JSON.parse(read('tracks.json')).tracks;
+const catalog = JSON.parse(read('catalog.json'));
+
+test('catalog.json validates cleanly against tracks.json with no duplicate ids or prefixes', () => {
+  validateCatalog(catalog, tracks);
+  const allIds = new Set([...tracks.map((t) => t.id), ...catalog.specialties.map((s) => s.id)]);
+  assert.equal(allIds.size, tracks.length + catalog.specialties.length);
+});
+
+test('every catalog specialty page is in sync, indexable, and targets Stage A & B', () => {
+  const tpl = read('specialty.template.html');
+  for (const s of catalog.specialties) {
+    const { track, page } = buildSpecialtyInput(s);
+    const expected = renderPage(tpl, page, track, tracks);
+    const actual = read(`${s.id}.html`);
+    assert.equal(actual, expected, `${s.id}.html drifted from catalog.json`);
+    assert.match(actual, /<meta name="robots" content="index, follow" \/>/);
+    assert.match(actual, new RegExp(`<link rel="canonical" href="https://meduxa\\.ai/${s.id}" />`));
+    const stageText = s.kind === 'subspecialty' ? 'חלק א׳ וחלק ב׳' : 'שלב א׳ ושלב ב׳';
+    assert.ok(actual.includes(stageText), `${s.id}.html missing ${stageText}`);
+    assert.ok(actual.includes(s.nameHe), `${s.id}.html missing ${s.nameHe}`);
+    assert.ok(actual.includes('"@type":"Course"'), `${s.id}.html missing Course JSON-LD`);
+  }
+});
+
+test('specialties.html is in sync and links to every specialty in tracks.json and catalog.json', () => {
+  const hubTpl = read('specialties.template.html');
+  const expected = renderSpecialtiesHub(hubTpl, tracks, catalog);
+  const actual = read('specialties.html');
+  assert.equal(actual, expected, 'specialties.html drifted');
+  for (const t of tracks) {
+    assert.ok(actual.includes(`href="${t.href}"`), `specialties.html missing ${t.href}`);
+  }
+  for (const s of catalog.specialties) {
+    assert.ok(actual.includes(`href="/${s.id}"`), `specialties.html missing /${s.id}`);
+  }
+});
+
+test('sitemap.xml includes /specialties and every catalog specialty URL', () => {
+  const sm = read('sitemap.xml');
+  assert.equal(sm, updateSitemap(sm, catalog), 'sitemap.xml is not normalized');
+  assert.ok(sm.includes('<loc>https://meduxa.ai/specialties</loc>'));
+  for (const s of catalog.specialties) {
+    assert.ok(sm.includes(`<loc>https://meduxa.ai/${s.id}</loc>`), `sitemap.xml missing /${s.id}`);
+  }
+});

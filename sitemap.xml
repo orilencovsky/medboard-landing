@@ -118,10 +118,6 @@
   <url>
     <loc>https://meduxa.ai/orthopedics/sources</loc>
   </url>
-  <url><loc>https://meduxa.ai/academy</loc></url>
-  <url><loc>https://meduxa.ai/academy/medical-finals</loc></url>
-  <url><loc>https://meduxa.ai/academy/study-plan</loc></url>
-  <url><loc>https://meduxa.ai/academy/wellbeing</loc></url>
   <url>
     <loc>https://meduxa.ai/contact</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://meduxa.ai/contact"/>
@@ -131,5 +127,119 @@
     <loc>https://meduxa.ai/en/contact</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://meduxa.ai/contact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://meduxa.ai/en/contact"/>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/specialties</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/internal-medicine</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/general-surgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/neurology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/emergency-medicine</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/ophthalmology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/ent</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/dermatology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/radiology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/oncology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/radiation-oncology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/urology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/neurosurgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/plastic-surgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/cardiothoracic-surgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/vascular-surgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/pediatric-surgery</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/rehabilitation</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/pathology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/nuclear-medicine</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/public-health</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/occupational-medicine</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/child-psychiatry</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/genetics</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/gastroenterology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/endocrinology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/hematology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/rheumatology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/pulmonology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/infectious-diseases</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/intensive-care</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/neonatology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/child-neurology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/allergy-immunology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/palliative-medicine</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/pediatric-cardiology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/pediatric-hematology-oncology</loc>
+  </url>
+  <url>
+    <loc>https://meduxa.ai/clinical-pharmacology</loc>
   </url>
 </urlset>
