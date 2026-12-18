@@ -404,6 +404,7 @@
   /* Right-aligned; plaintext keeps a typed address in its own LTR order. */
   #notifyEmail { width: 100%; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 15px 18px;
                  font-size: 16px; color: var(--mx-ink-text-3); direction: rtl; text-align: right; unicode-bidi: plaintext; transition: border-color .15s, box-shadow .15s; }
+  #notifyExam { width: 100%; min-height: 48px; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 12px; font-size: 16px; color: var(--mx-ink-text-3); }
   #notifyEmail::placeholder { color: var(--t4); text-align: right; }
   #notifyEmail:focus { outline: none; border-color: var(--violet-on); box-shadow: 0 0 0 2px var(--violet-on); } /* a solid 3px ring, #A78BFA: 6.4:1 on --tint */
   .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--t2); line-height: 1.6; cursor: pointer; }
@@ -680,19 +681,7 @@
     </div>
   </header>
 
-  <section class="sources" aria-labelledby="t-sources">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <h2 id="t-sources">על מה יתבססו ההסברים</h2>
-        <p>המקורות המרכזיים שמהם יילקחו ההסברים והציטוטים בשאלות.</p>
-      </div>
-      <ul class="src-list" data-reveal style="--i:1">
-        <li><i class="ph ph-book-open" aria-hidden="true"></i><span class="ltr-iso">Robbins &amp; Cotran Pathologic Basis of Disease 10e</span></li>
-        <li><i class="ph ph-book-open" aria-hidden="true"></i><span class="ltr-iso">Rosai and Ackerman&#39;s Surgical Pathology 11e</span></li>
-        <li><i class="ph ph-file-text" aria-hidden="true"></i><span class="ltr-iso">WHO Classification of Tumours</span></li>
-      </ul>
-    </div>
-  </section>
+  <section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>בחינות התמחות בסיס כוללות בדרך כלל שלב א׳ בכתב ושלב ב׳ בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.</p><p>את רשימת הספרות, פרקי החובה, מבנה הבחינה והמועדים יש לבדוק בפרסום הר״י למקצוע ולמועד שלכם. מסמכים עשויים להתעדכן.</p><p><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14444&amp;spId=74">ספרות והודעות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/Internship/Events.aspx">לוח מועדי הבחינות של הר״י</a></p><p><a href="https://ima-contentfiles.s3.amazonaws.com/SyllabusPathology2021.pdf">מסמך ספרות לבחינה שמצאנו באתר הר״י</a> — בדקו במסמך לאיזה מועד ומסלול הוא מתייחס ואם פורסם עדכון.</p><p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>
 
   <section class="status" aria-labelledby="t-status">
     <h2 id="t-status" class="sr">מה כבר קיים ומה נבנה עכשיו</h2>
@@ -848,12 +837,20 @@
         <!-- `required` inside a real <form> makes the browser block the submit
              itself, so the handler never sees an unconsented address. -->
         <form id="notifyForm">
+          <label class="field" for="notifyExam">לאיזו בחינה תרצו לקבל עדכון?
+            <select id="notifyExam" required>
+              <option value="">בחרו בחינה</option>
+              <option value="a">שלב א׳</option>
+              <option value="b">שלב ב׳</option>
+              <option value="both">שניהם</option>
+            </select>
+          </label>
           <label class="field" for="notifyEmail">כתובת מייל
             <input id="notifyEmail" dir="auto" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com">
           </label>
           <label class="consent" for="notifyConsent">
             <input id="notifyConsent" type="checkbox" required>
-            <span>אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ ושלב ב׳ בפתולוגיה אבחנתית תיפתח.</span>
+            <span>אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לבחינה שבחרתי בפתולוגיה אבחנתית תיפתח.</span>
           </label>
           <button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>
           <p class="notice">מסירת המייל היא מרצון ואינה חובה חוקית. הוא נשמר אצל ספק אחסון הנתונים שלנו (<span class="ltr-iso">Supabase</span>), משמש רק לעדכוני <span class="ltr-iso">MeduXa</span> ולא נמסר למפרסמים, ואפשר לבקש את מחיקתו בכל עת. הפרטים המלאים ב<a href="/privacy">מדיניות הפרטיות</a> וב<a href="/terms">תנאי השימוש</a>.</p>
@@ -1149,6 +1146,8 @@ function countdownState(days) {
       e.preventDefault();
       var val = (email.value || '').trim();
       if (!val || !consent.checked) return;
+      var exam = document.getElementById('notifyExam').value;
+      if (!['a', 'b', 'both', 'base_a', 'base_b', 'base_both', 'upper_a', 'upper_b', 'upper_both'].includes(exam)) return;
       btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">שולחים</span>'; form.setAttribute('aria-busy', 'true');
       if (msg.textContent) swapHeight(card, function () { msg.textContent = ''; msg.className = ''; });
       var via = window.MeduxaAttribution && window.MeduxaAttribution.current();
@@ -1171,24 +1170,30 @@ function countdownState(days) {
         return r.status === 400 && via ? post(entry(false)) : r;
       }).then(function (r) {
         if (!(r.ok || r.status === 409)) { var err = new Error('status ' + r.status); err.server = true; throw err; } // 409 = already listed
+        // Record the requested interest using the waitlist RPC. For existing emails,
+        // the server records a request pending confirmation.
         // Every bundle's early signup is a mark in waitlist.interests, so this
         // page's list is simply interests ? 'pathology'. Set it on a new
         // row and on a 409 (the address is already listed from an earlier form;
         // the email is unique). Best effort: a failure here must not turn a
         // sign-up the person already has into an error on screen; the row's
         // source 'landing_path' still identifies a new sign-up.
-        return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
-          method: 'POST',
-          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_email: val, p_interest: 'pathology' })
-        }).catch(function () {});
+        function addInterest(key) {
+          return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
+            method: 'POST',
+            headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_email: val, p_interest: key })
+          }).then(function (response) { if (!response.ok) { var err = new Error('interest'); err.server = true; throw err; } });
+        }
+        var parts = exam === 'both' ? ['a', 'b'] : exam.endsWith('_both') ? [exam.replace('_both', '_a'), exam.replace('_both', '_b')] : [exam];
+        return Promise.all(parts.map(function (part) { return addInterest('pathology_' + part); }));
       }).then(function () {
         form.removeAttribute('aria-busy');
         swapHeight(card, function () {
           form.style.display = 'none';
           msg.className = 'ok-box';
           msg.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i><span></span>';
-          msg.lastChild.textContent = 'נרשמתם לעדכונים על פתולוגיה אבחנתית. נכתוב לכם כשההכנה לשלב א׳ ושלב ב׳ תיפתח.';
+          msg.lastChild.textContent = 'בקשתכם לעדכון על הבחינה שבחרתם בפתולוגיה אבחנתית התקבלה.';
         });
         if (typeof gtag === 'function') gtag('event', 'sign_up', { method: 'waitlist_pathology' });
         if (typeof window.va === 'function') window.va('event', { name: 'path_signup' });

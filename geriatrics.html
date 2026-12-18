@@ -404,6 +404,7 @@
   /* Right-aligned; plaintext keeps a typed address in its own LTR order. */
   #notifyEmail { width: 100%; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 15px 18px;
                  font-size: 16px; color: var(--mx-ink-text-3); direction: rtl; text-align: right; unicode-bidi: plaintext; transition: border-color .15s, box-shadow .15s; }
+  #notifyExam { width: 100%; min-height: 48px; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 12px; font-size: 16px; color: var(--mx-ink-text-3); }
   #notifyEmail::placeholder { color: var(--t4); text-align: right; }
   #notifyEmail:focus { outline: none; border-color: var(--violet-on); box-shadow: 0 0 0 2px var(--violet-on); } /* a solid 3px ring, #A78BFA: 6.4:1 on --tint */
   .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--t2); line-height: 1.6; cursor: pointer; }
@@ -1255,6 +1256,8 @@ function countdownState(days) {
         return r.status === 400 && via ? post(entry(false)) : r;
       }).then(function (r) {
         if (!(r.ok || r.status === 409)) { var err = new Error('status ' + r.status); err.server = true; throw err; } // 409 = already listed
+        // Record the requested interest using the waitlist RPC. For existing emails,
+        // the server records a request pending confirmation.
         // Every bundle's early signup is a mark in waitlist.interests, so this
         // page's list is simply interests ? 'geriatrics'. Set it on a new
         // row and on a 409 (the address is already listed from an earlier form;

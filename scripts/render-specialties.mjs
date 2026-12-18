@@ -339,6 +339,37 @@ function otherLive(track, prefix, allTracks) {
   ].join('\n');
 }
 
+// For planned catalog pages, link to the actual IMA notices rather than
+// presenting unverified titles as MeduXa sources or a current reading list.
+const IMA_READING = {
+  'general-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0079-2025.pdf',
+  'endocrinology': 'https://ima-contentfiles.s3.amazonaws.com/P0036-2025new.pdf',
+  'clinical-pharmacology': 'https://ima-contentfiles.s3.amazonaws.com/ExaminationofClinicalPharmacology.pdf',
+  'rheumatology': 'https://ima-contentfiles.s3.amazonaws.com/examinationofPartAinrheumatology.pdf',
+  'hematology': 'https://ima-contentfiles.s3.amazonaws.com/examinationofPartAinhematology.pdf',
+  'pediatric-cardiology': 'https://ima-contentfiles.s3.amazonaws.com/examAlCarioKids.pdf',
+  'vascular-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0068-2025.pdf',
+  'neurology': 'https://ima-contentfiles.s3.amazonaws.com/P0050-2025.pdf',
+  'neurosurgery': 'https://ima-contentfiles.s3.amazonaws.com/P0074-2023.pdf',
+  'pathology': 'https://ima-contentfiles.s3.amazonaws.com/SyllabusPathology2021.pdf',
+  'radiology': 'https://ima-contentfiles.s3.amazonaws.com/P008-2025.pdf',
+  'emergency-medicine': 'https://ima-contentfiles.s3.amazonaws.com/P002-2026.pdf',
+  'plastic-surgery': 'https://ima-contentfiles.s3.amazonaws.com/P0078-2024.pdf',
+  'allergy-immunology': 'https://ima-contentfiles.s3.amazonaws.com/P0025-2022.pdf',
+};
+function officialExamInfo(kind, dual, id) {
+  const upper = kind === 'subspecialty';
+  const url = upper
+    ? 'https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&spId=74'
+    : 'https://www.ima.org.il/Internship/StaticPage.aspx?Page=14444&spId=74';
+  const format = upper
+    ? 'בחינות במקצועות העל כוללות בדרך כלל חלק בכתב וחלק בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.'
+    : 'בחינות התמחות בסיס כוללות בדרך כלל שלב א׳ בכתב ושלב ב׳ בעל פה. מבנה הבחינה והדרישות עשויים להשתנות בין מקצועות ומועדים.';
+  const reading = IMA_READING[id] ? `<p><a href="${esc(IMA_READING[id])}">מסמך ספרות לבחינה שמצאנו באתר הר״י</a> — בדקו במסמך לאיזה מועד ומסלול הוא מתייחס ואם פורסם עדכון.</p>` : '';
+  const upperLink = dual ? ' · <a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446&amp;spId=74">ספרות והודעות להתמחות על</a>' : '';
+  return `<section class="sources" aria-labelledby="t-sources"><div class="wrap"><div class="sec-head" data-reveal><h2 id="t-sources">מה חשוב לדעת על הבחינה?</h2><p>${format}${dual ? ' במקצוע זה קיימים גם מסלולי התמחות בסיס ועל; יש לבחור את המסלול המתאים.' : ''}</p><p>את רשימת הספרות, פרקי החובה, מבנה הבחינה והמועדים יש לבדוק בפרסום הר״י למקצוע ולמועד שלכם. מסמכים עשויים להתעדכן.</p><p><a href="${esc(url)}">ספרות והודעות לבחינה באתר הר״י</a>${upperLink} · <a href="https://www.ima.org.il/Internship/Events.aspx">לוח מועדי הבחינות של הר״י</a></p>${reading}<p>המסלול במדוקסה בתכנון; מקורות התוכן שלו טרם פורסמו.</p><h3>איך להתחיל להתכונן?</h3><ol><li>בדקו זכאות, תאריך ורשימת ספרות למועד שלכם באתר הר״י.</li><li>חלקו את הנושאים לפי הזמן הפנוי והקדישו זמן קבוע לחזרה.</li><li>תרגלו שאלות או דיון במקרים בהתאם למבנה הבחינה, וחזרו למקור בכל נושא לא ברור.</li></ol></div></div></section>`;
+}
+
 export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   validatePage(page, track);
   const signup = page.signup || {};
@@ -359,7 +390,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     heroStageHtml: esc(label).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
     countdown: countdown(track, page),
     nextDateText: page.examGuide && track.partB ? 'מועד חלק א׳ הבא יפורסם בלוח הר״י' : 'מועד הבחינה הבא יפורסם בקרוב',
-    sources: sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
+    sources: page.officialExamInfo ? officialExamInfo(page.officialExamInfo, page.dualExamChoice, track.id) : sources(track, page.mode === 'live' || page.questions.length > 0, page.sourcesHref),
     questions: page.questions.length ? questions(page.questions, page.examBased) : '',
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
@@ -368,7 +399,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true };
+  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 

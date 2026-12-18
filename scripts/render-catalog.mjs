@@ -38,7 +38,6 @@ export function validateCatalog(catalog, tracks) {
       if (!s[k]) throw new Error(`catalog.json: ${s.id}: ${k} is required`);
     }
     if (!Array.isArray(s.topicsHe) || !s.topicsHe.length) throw new Error(`catalog.json: ${s.id}: topicsHe must be non-empty`);
-    if (!Array.isArray(s.sources) || !s.sources.length) throw new Error(`catalog.json: ${s.id}: sources must be non-empty`);
   }
 }
 
@@ -58,12 +57,16 @@ export function buildSpecialtyInput(s) {
       url: IMA_URL,
       ima: { specialty: s.imaSpecialty, event: isSub ? 'בחינה במקצוע-על' : 'בחינת שלב א׳' },
     },
-    sources: s.sources,
+    sources: [],
   };
   const page = {
     trackId: s.id,
     prefix: s.prefix,
     mode: 'soon',
+    officialExamInfo: isSub ? 'subspecialty' : 'base',
+    examChoice: true,
+    dualExamChoice: ['pediatric-surgery', 'rehabilitation', 'emergency-medicine', 'radiology', 'nuclear-medicine'].includes(s.id),
+    examChoiceLabel: isSub ? 'חלק' : 'שלב',
     title: `הכנה ל${stageText} ב${s.nameHe} | מדוקסה`,
     description: `הכנה חכמה לבחינות ${stageText} ב${s.nameHe} במדוקסה (MeduXa): שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. הירשמו לעדכון עם פתיחת המסלול.`,
     ogDescription: `הכנה ל${stageText} ב${s.nameHe}: שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי.`,
@@ -95,8 +98,8 @@ export function buildSpecialtyInput(s) {
     signup: {
       source: `landing_${s.prefix}`,
       interest: s.id.replace(/-/g, '_'),
-      consentText: `אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה ל${stageText} ב${s.nameHe} תיפתח.`,
-      successText: `נרשמתם לעדכונים על ${s.nameHe}. נכתוב לכם כשההכנה ל${stageText} תיפתח.`,
+      consentText: `אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לבחינה שבחרתי ב${s.nameHe} תיפתח.`,
+      successText: `בקשתכם לעדכון על הבחינה שבחרתם ב${s.nameHe} התקבלה.`,
       perks: [
         {
           icon: 'envelope-simple',

@@ -411,6 +411,7 @@
   /* Right-aligned; plaintext keeps a typed address in its own LTR order. */
   #notifyEmail { width: 100%; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 15px 18px;
                  font-size: 16px; color: var(--mx-ink-text-3); direction: rtl; text-align: right; unicode-bidi: plaintext; transition: border-color .15s, box-shadow .15s; }
+  #notifyExam { width: 100%; min-height: 48px; background: var(--tint); border: 1px solid var(--mx-ink-border-control-5); border-radius: var(--r-md); padding: 12px; font-size: 16px; color: var(--mx-ink-text-3); }
   #notifyEmail::placeholder { color: var(--t4); text-align: right; }
   #notifyEmail:focus { outline: none; border-color: var(--violet-on); box-shadow: 0 0 0 2px var(--violet-on); } /* a solid 3px ring, #A78BFA: 6.4:1 on --tint */
   .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--t2); line-height: 1.6; cursor: pointer; }
@@ -860,7 +861,12 @@
       <div class="signup-copy" data-reveal>
         <span class="eyebrow">גישה מוקדמת</span>
         <h2 id="t-signup">הרשמה לעדכון: {{name}}</h2>
+<!-- if:dualExamChoice -->
+        <p class="signup-for">בחרו בטופס את מסלול ההתמחות ואת חלק הבחינה המבוקש. נכתוב לכם כשההכנה תיפתח.</p>
+<!-- /if:dualExamChoice -->
+<!-- if:notDualExamChoice -->
         <p class="signup-for">ההרשמה היא ל<strong>{{heroStage}}</strong>. נכתוב לכם כשהיא תיפתח.</p>
+<!-- /if:notDualExamChoice -->
         <ul class="perks">
           {{{perks}}}
         </ul>
@@ -869,6 +875,26 @@
         <!-- `required` inside a real <form> makes the browser block the submit
              itself, so the handler never sees an unconsented address. -->
         <form id="notifyForm">
+<!-- if:examChoice -->
+          <label class="field" for="notifyExam">לאיזו בחינה תרצו לקבל עדכון?
+            <select id="notifyExam" required>
+              <option value="">בחרו בחינה</option>
+<!-- if:singleExamChoice -->
+              <option value="a">{{examChoiceLabel}} א׳</option>
+              <option value="b">{{examChoiceLabel}} ב׳</option>
+              <option value="both">שניהם</option>
+<!-- /if:singleExamChoice -->
+<!-- if:dualExamChoice -->
+              <option value="base_a">התמחות בסיס — שלב א׳</option>
+              <option value="base_b">התמחות בסיס — שלב ב׳</option>
+              <option value="base_both">התמחות בסיס — שלב א׳ ושלב ב׳</option>
+              <option value="upper_a">התמחות על — חלק א׳</option>
+              <option value="upper_b">התמחות על — חלק ב׳</option>
+              <option value="upper_both">התמחות על — חלק א׳ וחלק ב׳</option>
+<!-- /if:dualExamChoice -->
+            </select>
+          </label>
+<!-- /if:examChoice -->
           <label class="field" for="notifyEmail">כתובת מייל
             <input id="notifyEmail" dir="auto" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com">
           </label>
@@ -1227,6 +1253,10 @@
       e.preventDefault();
       var val = (email.value || '').trim();
       if (!val || !consent.checked) return;
+<!-- if:examChoice -->
+      var exam = document.getElementById('notifyExam').value;
+      if (!['a', 'b', 'both', 'base_a', 'base_b', 'base_both', 'upper_a', 'upper_b', 'upper_both'].includes(exam)) return;
+<!-- /if:examChoice -->
       btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">שולחים</span>'; form.setAttribute('aria-busy', 'true');
       if (msg.textContent) swapHeight(card, function () { msg.textContent = ''; msg.className = ''; });
       var via = window.MeduxaAttribution && window.MeduxaAttribution.current();
@@ -1249,17 +1279,32 @@
         return r.status === 400 && via ? post(entry(false)) : r;
       }).then(function (r) {
         if (!(r.ok || r.status === 409)) { var err = new Error('status ' + r.status); err.server = true; throw err; } // 409 = already listed
+        // Record the requested interest using the waitlist RPC. For existing emails,
+        // the server records a request pending confirmation.
         // Every bundle's early signup is a mark in waitlist.interests, so this
         // page's list is simply interests ? '{{signup.interest}}'. Set it on a new
         // row and on a 409 (the address is already listed from an earlier form;
         // the email is unique). Best effort: a failure here must not turn a
         // sign-up the person already has into an error on screen; the row's
         // source '{{signup.source}}' still identifies a new sign-up.
+<!-- if:examChoice -->
+        function addInterest(key) {
+          return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
+            method: 'POST',
+            headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_email: val, p_interest: key })
+          }).then(function (response) { if (!response.ok) { var err = new Error('interest'); err.server = true; throw err; } });
+        }
+        var parts = exam === 'both' ? ['a', 'b'] : exam.endsWith('_both') ? [exam.replace('_both', '_a'), exam.replace('_both', '_b')] : [exam];
+        return Promise.all(parts.map(function (part) { return addInterest('{{signup.interest}}_' + part); }));
+<!-- /if:examChoice -->
+<!-- if:noExamChoice -->
         return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
           method: 'POST',
           headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_email: val, p_interest: '{{signup.interest}}' })
         }).catch(function () {});
+<!-- /if:noExamChoice -->
       }).then(function () {
         form.removeAttribute('aria-busy');
         swapHeight(card, function () {
