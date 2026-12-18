@@ -172,11 +172,11 @@ test('click wiring: app link decorated at click time (also via a child node), ot
   listeners.click.fn({ target: { nodeType: 1, tagName: 'DIV', parentNode: null } }); // no anchor: no throw
 });
 
-// The waitlist submit script of specialty.template.html, run in vm with a stub fetch.
+// The generated soon page waitlist script, run in vm with a stub fetch.
 function runWaitlist(statuses, via) {
-  const html = readFileSync(new URL('../specialty.template.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../geriatrics.html', import.meta.url), 'utf8');
   const start = html.indexOf('  (function () {\n    var SUPA_URL');
-  const end = html.indexOf('<!-- /if:soon -->', start);
+  const end = html.indexOf('</script>', start);
   assert.ok(start > 0 && end > start, 'waitlist snippet found');
   const code = html.slice(start, end)
     .replace(/\{\{\{successJs\}\}\}/g, 'OK').replace(/\{\{[a-zA-Z.]*signup\.source\}\}/g, 'landing_x')
