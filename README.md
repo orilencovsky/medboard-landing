@@ -21,6 +21,7 @@ index.html               Hebrew / RTL landing page — the root (single file: ma
 en/index.html            English landing page — a full translation, not a wrapper
 privacy.html, terms.html, accessibility.html          Legal pages, Hebrew (/privacy, /terms, /accessibility)
 en/privacy.html, en/terms.html, en/accessibility.html Legal pages, English (under /en)
+pricing.js / pricing.css Specialty pages' pricing section, OFF by default; see "Pricing section (off)"
 404.html                 Not-found page — one bilingual file for every missing path
 theme.js                 Picks light or dark before the first paint and runs the theme button; see "Colors and themes"
 theme.css                GENERATED color tokens (`--mx-*`), linked by every page that uses one; never edit by hand.
@@ -417,6 +418,34 @@ roadmap; when one is actually being added, plan for more than a new folder:
   each new page means an edit to all the *existing* pages too, not just a new one.
 - **Medical copy** — the KDIGO criteria and similar clinical content need a native-speaking medical
   reviewer, not just a translator; this is body-copy accuracy, not marketing copy.
+
+## Pricing section (off)
+
+`pricing.js` + `pricing.css` draw a pricing section (design option B, owner 2026-12-13) on **each specialty
+page**, above the sign-up band: a 1/3/6/12-month toggle that opens on 6 months and three cards, סקרנים
+(free) / מתמחים (recommended) / מומחים, plus a "יש לך קוד?" strip. The home page has none: its `#tracks`
+cards lead to the specialty pages. The mount comes from `specialty.template.html`; `build-sources-page.mjs`
+drops the script from the sources pages.
+
+- **Prices differ per specialty, limits do not** (owner 2026-12-13). The numbers are read live from
+  `https://app.meduxa.ai/api/public-plans` (same list as `/prices`), filtered to the page's exam codes
+  (`EXAMS_BY_PAGE`, keyed by `<html data-page>`; a new specialty page needs its line, a test checks it).
+  The words (tier names and what each includes) are shared, in `TIERS`; their limits are still
+  placeholders from the mock.
+- **Needs an app change before it can show:** the API must return each plan's `id` and `tier`
+  (`basic` | `premium`). Plans without them are ignored, so today the section stays hidden even when on.
+- **Shown only with something real:** off, a failed read, no plan for this exam, or a duration missing
+  for one paid tier keeps the mount hidden and empty, never a zero or a made-up price.
+- **No payment on this site.** A paid card links to `https://app.meduxa.ai/?signup=1&plan=<id>&src=landing`;
+  the app keeps the plan through signup/login and opens on the order summary, then Grow. The free card and
+  the code strip link to the plain signup. `attribution.js` adds `pg`/`via`; no `pl` (the app's
+  placement list is closed).
+- **Preview:** add `?pricing=preview` to a specialty page on localhost or on a Vercel branch preview of
+  this repo (`medboard-landing-git-<branch>-orilencovskys-projects.vercel.app`). It draws sample plans
+  (the API allows only `https://meduxa.ai`). Ignored on meduxa.ai, the main-branch alias and every
+  other host.
+- **Switching it on:** once the API carries `id` + `tier` and the plans exist, set `ENABLED = true`.
+  `scripts/pricing.test.mjs` pins the rules.
 
 ## Waitlist
 
