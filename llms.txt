@@ -1,6 +1,6 @@
 # MeduXa.ai
 
-> MeduXa.ai (מדוקסה) is an AI-powered, science-backed preparation platform for Israeli medical residency board exams (Stage A / שלב א׳ and sub-specialty exams). It combines exam-style question banks, verbatim source-grounded explanations, spaced repetition, topic heatmaps, and a Socratic AI tutor.
+> MeduXa.ai (מדוקסה) is an AI-powered, science-backed preparation platform for Israeli medical residency board exams (Stage A & Stage B / שלב א׳ ושלב ב׳ and sub-specialty Part A & B exams). It combines exam-style question banks, verbatim source-grounded explanations, spaced repetition, topic heatmaps, and a Socratic AI tutor.
 
 ## Core Methodology
 - **Source-Grounded Truth:** Every question and explanation is anchored to official medical textbooks and clinical guidelines (with verbatim quotes and chapter/page citations), rather than unverified AI generation.
@@ -24,11 +24,52 @@
 ## Key Pages
 - [Hebrew Homepage](https://meduxa.ai/): Primary landing page for Israeli medical residents (RTL Hebrew).
 - [English Homepage](https://meduxa.ai/en): English overview of MeduXa.ai.
+- [All Medical Specialties](https://meduxa.ai/specialties): Directory of all 46 Israeli residency & sub-specialty board exam tracks (שלב א׳ ושלב ב׳).
 - [Exam Dates & Syllabi](https://meduxa.ai/exams): Israeli Medical Association (IMA / הר״י) board exam schedule and track overview.
 - [MeduXa Academy](https://meduxa.ai/academy): Evidence-based board exam preparation guides ([Study Plan](https://meduxa.ai/academy/study-plan), [Wellbeing & Burnout Prevention](https://meduxa.ai/academy/wellbeing)).
 - [MeduXa Connect (Claude & ChatGPT)](https://meduxa.ai/connect): Practice directly inside Claude or ChatGPT.
 - [Full AI Context](https://meduxa.ai/llms-full.txt): Detailed platform overview, FAQ, and specialty breakdown.
 - [Product App](https://app.meduxa.ai/?signup=1): Web application for registered residents.
+
+## Full Specialty Catalog (Stage A & B / Part A & B)
+- [All Medical Specialties Directory](https://meduxa.ai/specialties): All 46 Israeli medical board specialties.
+- [Internal Medicine (רפואה פנימית) — Stage A & B](https://meduxa.ai/internal-medicine)
+- [General Surgery (כירורגיה כללית) — Stage A & B](https://meduxa.ai/general-surgery)
+- [Neurology (נוירולוגיה) — Stage A & B](https://meduxa.ai/neurology)
+- [Emergency Medicine (רפואה דחופה) — Stage A & B](https://meduxa.ai/emergency-medicine)
+- [Ophthalmology (רפואת עיניים) — Stage A & B](https://meduxa.ai/ophthalmology)
+- [Otolaryngology — Head and Neck Surgery (אף אוזן גרון וניתוחי ראש וצוואר) — Stage A & B](https://meduxa.ai/ent)
+- [Dermatology (רפואת עור ומין) — Stage A & B](https://meduxa.ai/dermatology)
+- [Diagnostic Radiology (רדיולוגיה אבחנתית) — Stage A & B](https://meduxa.ai/radiology)
+- [Medical Oncology (אונקולוגיה רפואית) — Stage A & B](https://meduxa.ai/oncology)
+- [Radiation Oncology (רדיותרפיה) — Stage A & B](https://meduxa.ai/radiation-oncology)
+- [Urology (אורולוגיה) — Stage A & B](https://meduxa.ai/urology)
+- [Neurosurgery (נוירוכירורגיה) — Stage A & B](https://meduxa.ai/neurosurgery)
+- [Plastic Surgery (כירורגיה פלסטית ואסתטית) — Stage A & B](https://meduxa.ai/plastic-surgery)
+- [Cardiothoracic Surgery (כירורגיית לב וחזה) — Stage A & B](https://meduxa.ai/cardiothoracic-surgery)
+- [Vascular Surgery (כירורגיית כלי דם) — Stage A & B](https://meduxa.ai/vascular-surgery)
+- [Pediatric Surgery (כירורגיית ילדים) — Stage A & B](https://meduxa.ai/pediatric-surgery)
+- [Physical Medicine and Rehabilitation (רפואה פיזיקלית ושיקום) — Stage A & B](https://meduxa.ai/rehabilitation)
+- [Pathology (פתולוגיה אבחנתית) — Stage A & B](https://meduxa.ai/pathology)
+- [Nuclear Medicine (רפואה גרעינית) — Stage A & B](https://meduxa.ai/nuclear-medicine)
+- [Public Health (בריאות הציבור) — Stage A & B](https://meduxa.ai/public-health)
+- [Occupational Medicine (רפואה תעסוקתית) — Stage A & B](https://meduxa.ai/occupational-medicine)
+- [Child and Adolescent Psychiatry (פסיכיאטריה של הילד והמתבגר) — Stage A & B](https://meduxa.ai/child-psychiatry)
+- [Medical Genetics (גנטיקה רפואית) — Sub-specialty Parts A & B](https://meduxa.ai/genetics)
+- [Gastroenterology and Hepatology (גסטרואנטרולוגיה ומחלות כבד) — Sub-specialty Parts A & B](https://meduxa.ai/gastroenterology)
+- [Endocrinology (אנדוקרינולוגיה) — Sub-specialty Parts A & B](https://meduxa.ai/endocrinology)
+- [Hematology (המטולוגיה) — Sub-specialty Parts A & B](https://meduxa.ai/hematology)
+- [Rheumatology (ראומטולוגיה) — Sub-specialty Parts A & B](https://meduxa.ai/rheumatology)
+- [Pulmonology (מחלות ריאה) — Sub-specialty Parts A & B](https://meduxa.ai/pulmonology)
+- [Infectious Diseases (מחלות זיהומיות) — Sub-specialty Parts A & B](https://meduxa.ai/infectious-diseases)
+- [Critical Care Medicine (טיפול נמרץ כללי) — Sub-specialty Parts A & B](https://meduxa.ai/intensive-care)
+- [Neonatology (ניאונטולוגיה) — Sub-specialty Parts A & B](https://meduxa.ai/neonatology)
+- [Pediatric Neurology (נוירולוגיית ילדים והתפתחות הילד) — Sub-specialty Parts A & B](https://meduxa.ai/child-neurology)
+- [Allergy and Clinical Immunology (אלרגיה ואימונולוגיה קלינית) — Sub-specialty Parts A & B](https://meduxa.ai/allergy-immunology)
+- [Palliative Medicine (רפואה פליאטיבית) — Sub-specialty Parts A & B](https://meduxa.ai/palliative-medicine)
+- [Pediatric Cardiology (קרדיולוגיית ילדים) — Sub-specialty Parts A & B](https://meduxa.ai/pediatric-cardiology)
+- [Pediatric Hematology-Oncology (המטולוגיה ואונקולוגיה ילדים) — Sub-specialty Parts A & B](https://meduxa.ai/pediatric-hematology-oncology)
+- [Clinical Pharmacology (פרמקולוגיה קלינית) — Sub-specialty Parts A & B](https://meduxa.ai/clinical-pharmacology)
 
 ## Contact
 - Email: hello@meduxa.ai
