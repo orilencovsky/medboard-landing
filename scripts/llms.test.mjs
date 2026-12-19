@@ -46,7 +46,12 @@ test('llms.txt and llms-full.txt list every track under its current live/soon se
       }
     }
     assert.ok(doc.includes('https://meduxa.ai/exams'), `${file}: missing /exams`);
+    assert.ok(doc.includes('https://meduxa.ai/specialties'), `${file}: missing /specialties`);
     assert.ok(doc.includes('https://meduxa.ai/connect'), `${file}: missing /connect`);
+    const catalog = JSON.parse(read('catalog.json')).specialties;
+    for (const c of catalog) {
+      assert.ok(doc.includes(`https://meduxa.ai/${c.id}`), `${file}: missing catalog URL /${c.id}`);
+    }
   }
 });
 
