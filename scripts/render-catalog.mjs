@@ -44,6 +44,7 @@ export function validateCatalog(catalog, tracks) {
 export function buildSpecialtyInput(s) {
   const isSub = s.kind === 'subspecialty';
   const stageText = isSub ? 'חלק א׳ וחלק ב׳' : 'שלב א׳ ושלב ב׳';
+  const prepHeading = `הכנה ל${isSub ? 'חלק' : 'שלב'} א׳ ב${s.nameHe}`;
   const examNameHe = isSub
     ? `בחינה במקצוע-על (${s.imaSpecialty}) — חלק א׳ וחלק ב׳`
     : `בחינות שלב א׳ ושלב ב׳ (${s.imaSpecialty})`;
@@ -67,14 +68,14 @@ export function buildSpecialtyInput(s) {
     examChoice: true,
     dualExamChoice: ['pediatric-surgery', 'rehabilitation', 'emergency-medicine', 'radiology', 'nuclear-medicine'].includes(s.id),
     examChoiceLabel: isSub ? 'חלק' : 'שלב',
-    title: `הכנה ל${stageText} ב${s.nameHe} | מדוקסה`,
-    description: `הכנה חכמה לבחינות ${stageText} ב${s.nameHe} במדוקסה (MeduXa): שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. הירשמו לעדכון עם פתיחת המסלול.`,
-    ogDescription: `הכנה ל${stageText} ב${s.nameHe}: שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי.`,
+    title: `${prepHeading}: הרשמה לעדכון | מדוקסה`,
+    description: `מידע על בחינות ${stageText} ב${s.nameHe}, ספרות מומלצת והפניה ללוח הר״י. חבילת התרגול במדוקסה בתכנון; אפשר להירשם לעדכון.`,
+    ogDescription: `מידע על בחינות ${stageText} ב${s.nameHe}. חבילת התרגול בתכנון; אפשר להירשם לעדכון.`,
     ogImage: `${SITE}/og-image-he.png`,
     ogImageAlt: `MeduXa.ai: הכנה ל${stageText} ב${s.nameHe}`,
     chip: `בקרוב: ${s.nameHe} · ${stageText}`,
-    heroStage: `הכנה ל${stageText} ב${s.nameHe}`,
-    lead: `שאלות בסגנון בחינות ${stageText} ב${s.nameHe}, הסבר עם ציטוט מילה במילה מהמקור, מורה {{AI}} סוקרטי ועדכון במייל כשההכנה תיפתח.`,
+    heroStage: prepHeading,
+    lead: `כאן תמצאו מידע על בחינות ${stageText} ב${s.nameHe} וקישורים למקורות הרשמיים.`,
     states: [
       {
         kind: 'done',

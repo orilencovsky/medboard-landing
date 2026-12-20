@@ -446,7 +446,9 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd({ ...page, title, heroStage: label }, track),
-    leadHtml: rich(page.lead),
+    leadHtml: rich(page.mode === 'soon'
+      ? `החבילה עדיין לא פתוחה לתרגול. ${page.lead}`
+      : page.lead),
     // The h1: a hyphenated compound (מקצוע-על) never breaks at its hyphen.
     heroStageHtml: esc(label).replace(/\S+-\S+/g, (w) => `<span class="nw">${w}</span>`),
     countdown: countdown(track, page),
