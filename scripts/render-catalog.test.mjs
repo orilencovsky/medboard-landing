@@ -97,3 +97,11 @@ test('exam reading highlights name the source and link clearly to home and offic
   assert.match(make('urology'), /פרקים אי־זוגיים/);
   assert.match(make('radiology'), /לא הצגנו כאן שמות ספרים שלא אומתו/);
 });
+
+test('the existing catalog targets preparation queries and keeps its canonical URL', () => {
+  const html = renderSpecialtiesHub(read('specialties.template.html'), tracks, catalog);
+  assert.ok(html.includes('<title>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות | מדוקסה</title>'));
+  assert.match(html, /<h1[^>]*>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות<\/h1>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/meduxa\.ai\/specialties"/);
+  assert.match(html, /שאלות לדוגמה במסלולים שבהם הן זמינות/);
+});
