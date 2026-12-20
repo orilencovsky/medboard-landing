@@ -510,3 +510,21 @@ test('both specialty pages explain the invitation code without gating the public
   }
   assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
 });
+
+test('written subspecialty exams use Part A in the title and heading', () => {
+  assert.match(render('nephrology'), /<title>הכנה לחלק א׳ בנפרולוגיה \d{4}: שאלות ומועדים \| מדוקסה<\/title>/);
+  assert.match(render('nephrology'), />הכנה לחלק א׳ בנפרולוגיה \d{4}<\/h1>/);
+  const cardiology = render('cardiology');
+  assert.match(cardiology, /<title>הכנה לחלק א׳ בקרדיולוגיה[^<]*<\/title>/);
+  assert.match(cardiology, />הכנה לחלק א׳ בקרדיולוגיה(?: \d{4})?<\/h1>/);
+  assert.match(cardiology, /לחלק א׳ ולחלק ב׳/);
+  assert.match(cardiology, /לתרגול נדרש חשבון במדוקסה/);
+});
+
+test('early-access tracks distinguish demo questions from access to the full package', () => {
+  for (const id of PAGES.filter((id) => page(id).mode === 'soon')) {
+    const out = served(render(id));
+    assert.match(out, /החבילה עדיין לא פתוחה לתרגול/);
+    assert.match(out, /הרשמה לעדכון/);
+  }
+});
