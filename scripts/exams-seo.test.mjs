@@ -33,3 +33,12 @@ test('the Stage B section links to IMA without inventing a primary-specialty dat
 test('the date page links readers to the existing preparation catalog', () => {
   assert.match(html, /href="\/specialties" data-ex-cta="prep_catalog">להכנה לשלב א׳ ושלב ב׳ לפי התמחות/);
 });
+
+test('homepage offers the specialty preparation catalog before the track cards', () => {
+  const html = read('index.html');
+  const tracks = html.slice(html.indexOf('<section id="tracks"'));
+  const grid = tracks.indexOf('<div class="tracks-grid">');
+  assert.ok(grid > 0, 'specialty card grid exists');
+  assert.ok(tracks.slice(0, grid).includes('<a href="/specialties">הכנה לשלב א׳ לפי התמחות</a>'));
+  assert.equal((html.match(/href="\/specialties"/g) || []).length, 1);
+});
