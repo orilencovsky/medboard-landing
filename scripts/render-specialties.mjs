@@ -114,6 +114,14 @@ export function validatePage(page, track) {
 // the day count to <b data-days> (or swaps in the "today" / "next date" text).
 function countdown(track, page) {
   const { date, nameHe, url } = track.exam;
+  // This page is a waitlist with official exam information, not a course.
+  // Do not run a countdown against an unset or ambiguous exam date.
+  if (page.examInfoOnly) return [
+    '<div class="countdown enter" style="--i:4">',
+    `  <p class="cd-exam">${esc(nameHe)}</p>`,
+    `  <p class="cd-note"><a href="${esc(url)}" target="_blank" rel="noopener">מועדי שלב א׳ ושלב ב׳ בלוח הר״י</a> · <a href="/exams#stage-b">מידע נוסף על מועדי שלב ב׳</a></p>`,
+    '</div>',
+  ].join('\n');
   // Keep official IMA materials distinct from MeduXa's teaching references.
   // The IMA's index stays current even if an individual document is replaced.
   const partB = page.examGuide && track.partB?.date
@@ -321,7 +329,7 @@ export function jsonLd(page, track) {
         { '@type': 'ListItem', position: 2, name: plain(track.he.name), item: url },
       ],
     },
-    course,
+    ...(page.examInfoOnly ? [] : [course]),
   ];
   return blocks
     .map((b) => `<script type="application/ld+json">\n${JSON.stringify(b).replace(/</g, '\\u003c')}\n</script>`)
@@ -462,7 +470,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
+  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 
