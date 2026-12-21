@@ -101,12 +101,12 @@
 
   <main class="doc" id="main">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 15, 2026</p>
+    <p class="updated">Last updated: December 21, 2026</p>
 
     <p>This policy explains what personal data the MeduXa information site (meduxa.ai) collects, why, who it is shared with, how long it is kept, and what rights you have over it. It is written to meet both the EU General Data Protection Regulation (GDPR) and Israel's Privacy Protection Law, 5741-1981 (including Amendment 13).</p>
 
     <div class="card">
-      <p><strong>The short version:</strong> on the information site we collect an email address (and, if you chose to give it, your specialty) only if you typed it into the waitlist form, and only to tell you when a track opens. We also measure aggregate traffic that does not identify you, and Google Analytics and Microsoft Clarity load only if you consent (details in sections 2 and 3). No advertising cookies, no cross-site tracking without your consent, and nothing is ever sold or shared with advertisers. You can ask us to delete your data at any time at <a href="mailto:privacy@meduxa.ai">privacy@meduxa.ai</a>. This box covers the information site; for connecting your own AI tool in the app, see section 11, and for the usage data the app keeps, see section 13.</p>
+      <p><strong>The short version:</strong> on the information site we collect an email address (and, if you chose to give it, your specialty) only if you typed it into the waitlist form, and only to tell you when a track opens. We also measure aggregate traffic that does not identify you, and Google Analytics and Microsoft Clarity load only if you consent (details in sections 2 and 3). No advertising cookies, no cross-site tracking without your consent, and nothing is ever sold or shared with advertisers. You can ask us to delete your data at any time at <a href="mailto:privacy@meduxa.ai">privacy@meduxa.ai</a>. This box covers the information site; for connecting your own AI tool in the app, see section 11; for the usage data the app keeps, see section 13; and for purchases and payments in the app, see section 18.</p>
     </div>
 
     <h2>1. Who is responsible for your data</h2>
@@ -173,9 +173,12 @@
     <h2>4. Who your data is shared with</h2>
     <p>We do not sell your data, rent it, or hand it to advertisers. It is processed only by these service providers (processors):</p>
     <ul>
-      <li><strong>Supabase</strong> — stores the waitlist (the email addresses) and, for the app, the connection data described in section 11 and the usage data described in section 13.</li>
+      <li><strong>Supabase</strong> — stores the waitlist (the email addresses) and, for the app, the connection data described in section 11 and the usage data described in section 13, as well as the decision record for "success guarantee" requests, without the documents themselves (section 17).</li>
       <li><strong>Vercel</strong> — hosts the site, keeps operational logs and runs the aggregate traffic measurement.</li>
-      <li><strong>Resend</strong> — sending service emails (sign-up confirmation, sign-in code, password reset), and marketing email to people who agreed to it (section 16).</li>
+      <li><strong>Resend</strong> — sending service emails (sign-up confirmation, sign-in code, password reset), purchase confirmations and notices about an order (section 18), and marketing email to people who agreed to it (section 16).</li>
+      <li><strong>Google</strong> (Google Workspace) — hosts the <span class="ltr-iso">support@meduxa.ai</span> mailbox, including emails sent to us and documents attached to them, for example in a "success guarantee" request (section 17). <!-- owner: confirm the support mailbox is on Google Workspace; לעו"ד: Google Workspace DPA --></li>
+      <li><strong>Grow</strong> — processes the payment on its own payment page, issues the invoice and the credit document, and receives the buyer's name, email and phone for the transaction and the invoice (section 18). <!-- לעו"ד/owner: Grow's exact legal entity name + link to its privacy policy; confirm location --></li>
+      <li><strong>Make</strong> — an automation service that carries our requests to Grow (opening a payment page, checking a payment's status, a refund) and Grow's answers back to us, including the buyer's details when a payment page is opened (section 18). <!-- לעו"ד/owner: confirm location; Make run-log retention --></li>
       <li><strong>OpenRouter</strong> and <strong>Anthropic</strong> — route (OpenRouter) and process (Anthropic, the model provider) the messages typed into the tutor demo and into the tutor inside the app (section 12), solely to generate the reply. Anthropic's models run on infrastructure operated by Google Cloud and Amazon Web Services.</li>
       <li><strong>Google</strong> (Gemini, through OpenRouter) — translates a Hebrew question typed into the tutor inside the app into an English search query (section 12).</li>
       <li><strong>Google</strong> (Google Analytics) — usage measurement, only if you consent.</li>
@@ -184,6 +187,7 @@
     <p>Beyond that, we will disclose data if a court order or the law requires it.</p>
 
     <h3>Transfers outside the EEA and Israel</h3>
+    <!-- לעו"ד/owner: confirm location of Grow and Make before this paragraph covers them -->
     <p>These providers' servers are located primarily in the United States. Transfers rely on the standard transfer mechanisms in those providers' data processing agreements (DPAs), including the European Commission's Standard Contractual Clauses (SCCs).</p>
 
     <h2>5. How long we keep it</h2>
@@ -192,6 +196,7 @@
       <li><strong>Tutor demo messages:</strong> not stored by us at all; they exist only in your browser tab until you reload the page.</li>
       <li><strong>IP address for rate limiting:</strong> not stored by us. Our hosting provider's firewall counts requests in fixed 10-minute windows.</li>
       <li><strong>Aggregate traffic data:</strong> held by the measurement provider in aggregate form only, with no way to tie it back to you.</li>
+      <li><strong>Order and refund records in the app:</strong> see section 18.</li>
     </ul>
 
     <h2>6. Security</h2>
@@ -277,6 +282,33 @@
       <li><strong>Retention:</strong> the record of consent and of unsubscribing is kept after the account is deleted so that we can prove both, and is used for nothing else.</li>
       <li><strong>Who receives it:</strong> messages are sent through our email provider (Resend, section 4). We do not sell the address or pass it to advertisers.</li>
       <li><strong>Legal basis:</strong> consent, <span class="ltr-iso">GDPR</span> Article <span class="ltr-iso">6(1)(a)</span> and section <span class="ltr-iso">30A</span> of the Israeli Communications Law (Telecommunications and Broadcasting). You can withdraw at any time without losing access to the service.</li>
+    </ul>
+
+    <h2>17. "Success guarantee" requests by email</h2>
+    <!-- לעו"ד: rewritten 2026-12-21 for the email-only process (owner decisions A1-A8, D2). There is no upload screen in the app. -->
+    <p>This section applies to the app at <span class="ltr-iso">app.meduxa.ai</span>. If you bought a package that includes the "success guarantee", met the guarantee conditions and did not pass the exam, you can ask for an 80% discount code for the next sitting, under the guarantee conditions in the terms of purchase. The request is made <strong>by email only</strong>, to <a href="mailto:support@meduxa.ai">support@meduxa.ai</a>, within 14 days of the official results being published. The app has no screen for submitting a request or uploading documents. You are under no legal obligation to send the information below; sending it is your choice, and it is needed only if you want to claim the guarantee. Without it we cannot review the request.</p>
+    <ul>
+      <li><strong>What we collect:</strong> the official result letter for the exam (a scan or <span class="ltr-iso">PDF</span>) showing your name; a copy of your ID card, including your ID number; and the content of your email correspondence with us, including the address you wrote from. Your ID number must also appear on the result letter, because that is how we match the result to the account that made the purchase. In addition, the system calculates the guarantee-condition counters from your activity in the app (how many of the package's questions you answered and reviewed by the cutoff date).</li>
+      <li><strong>Why:</strong> to check whether the request meets the guarantee conditions and to issue the discount code. We do not use the documents or the result for any other purpose, including marketing or model training.</li>
+      <li><strong>Minimisation:</strong> send only the result letter for the exam in question and the copy of your ID card. Do not send medical records, patient information or any other document that the request does not need.</li>
+      <li><strong>Where it is held:</strong> the email and its attachments are kept in the <span class="ltr-iso">support@meduxa.ai</span> mailbox, which is hosted by <span class="ltr-iso">Google Workspace</span> (section 4). <!-- owner: confirm support@meduxa.ai is hosted on Google Workspace --></li>
+      <li><strong>Who sees it:</strong> only the <span class="ltr-iso">MeduXa</span> staff who handle the request. The decision is made by a member of staff, not by automated means alone, and the reply is emailed to you by hand. We do not pass the documents or the result to any third party, except the service providers in section 4 or where the law requires it.</li>
+      <li><strong>How long:</strong> the result letter, the ID copy and the correspondence they came with are deleted from the mailbox, including from its trash, as soon as the request closes. After the close we keep only the decision record: the request's status, the outcome (approved or declined), the dates, the guarantee-condition counters, and the code record if a code was issued (the code itself stored only as a one-way hash), for as long as they are needed to show the decision or defend a legal claim. <!-- לעו"ד: maximum period for the decision record; whether deleting the documents at close leaves enough to defend a decision --> <!-- owner: confirm where the decision record is kept (Supabase) --> The record of the purchase itself is kept as accounting record-keeping rules require (section 18).</li>
+      <li><strong>Your rights:</strong> access, correction and deletion of this information, as described in section 7, by writing to <a href="mailto:support@meduxa.ai">support@meduxa.ai</a>. While the request is open you can ask us to delete the documents you sent, but without them we cannot finish reviewing it.</li>
+      <li><strong>Legal basis:</strong> performance of our contract with you, <span class="ltr-iso">GDPR</span> Article <span class="ltr-iso">6(1)(b)</span>, since the guarantee is part of the package you bought and the review is done at your request; and keeping the decision record to resolve a dispute or claim, legitimate interest, Article <span class="ltr-iso">6(1)(f)</span>. Transfers outside Israel and the EEA rely on the mechanisms in section 4. <!-- לעו"ד: collecting an ID copy (incl. ID number) by email — necessity/proportionality, and whether a less intrusive check would do --></li>
+    </ul>
+
+    <h2>18. Purchases and payments in the app</h2>
+    <p>This section applies to the app at <span class="ltr-iso">app.meduxa.ai</span>. When you buy a study package in the app, we process the information below.</p>
+    <ul>
+      <li><strong>What an order stores:</strong> the account that bought it (the account id, its email address and the name on the account, if any); what was bought (the plan, the course and the exam sitting); the amounts (the price, any discount, the VAT rate and the number of payments); the dates (when the order was created, when it was paid and the access period); the order's status; the transaction ids and reference number at <span class="ltr-iso">Grow</span> and the invoice number; and, on a cancellation or refund, also the kind of refund, its amount, its date and the credit document number.</li>
+      <li><strong>Buyer details:</strong> before paying you type a full name, an email address and a mobile phone number. They are passed to <span class="ltr-iso">Grow</span> for the transaction and the invoice only, and are not stored by us.</li>
+      <li><strong>The payment:</strong> card details are entered on <span class="ltr-iso">Grow</span>'s payment page, not in the app, and the payment is processed by <span class="ltr-iso">Grow</span>. Our requests to <span class="ltr-iso">Grow</span> (opening a payment page, checking a payment's status, a refund) and its answers pass through <span class="ltr-iso">Make</span>: when a payment page is opened, the name, email, phone and order number pass through it, and <span class="ltr-iso">Grow</span>'s answers coming back through it may include the payer's details. After a payment, <span class="ltr-iso">Grow</span> sends our server a confirmation that also includes the payer's details, among them the card's last digits and expiry date. Those details pass through our server and are not stored; from the confirmation we keep only the transaction ids, the reference number, the status, the amount and the number of payments. The full card number and the security code (<span class="ltr-iso">CVV</span>) never reach us.</li>
+      <li><strong>Emails and invoices:</strong> a purchase confirmation, and a notice if the exam sitting of your order changes, are emailed to you through our email provider (<span class="ltr-iso">Resend</span>, section 4). The purchase confirmation is not a tax invoice: the invoice, and on a refund the credit document, are issued and sent by <span class="ltr-iso">Grow</span>.</li>
+      <li><strong>Service providers:</strong> <span class="ltr-iso">Grow</span> and <span class="ltr-iso">Make</span> act as our processors for the payment only (section 4). We do not use the buyer details for marketing.</li>
+      <li><strong>Legal basis:</strong> performance of our contract with you, <span class="ltr-iso">GDPR</span> Article <span class="ltr-iso">6(1)(b)</span>: to complete the purchase, give you access, handle a cancellation or refund and keep you informed about the order; and keeping order and refund records for accounting, legal obligation, Article <span class="ltr-iso">6(1)(c)</span>.</li>
+      <li><strong>How long:</strong> order and refund records are kept as accounting record-keeping rules require, even if the account is deleted. <!-- לרו"ח: retention period for order and refund records --></li>
+      <li><strong>Your rights:</strong> access and correction, as described in section 7, through <a href="mailto:privacy@meduxa.ai">privacy@meduxa.ai</a>. A deletion request does not cover records we must keep by law.</li>
     </ul>
 
     <p style="margin-top: 40px;"><a href="/en">← Back to the home page</a> · <a href="/en/terms">Terms of Use</a></p>
