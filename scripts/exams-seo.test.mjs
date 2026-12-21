@@ -29,3 +29,7 @@ test('the Stage B section links to IMA without inventing a primary-specialty dat
   const dates = [...section.matchAll(/<time[^>]+datetime="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(dates, data.tracks.map((t) => t.partB?.date).filter((d) => d?.startsWith(year + '-')));
 });
+
+test('the date page links readers to the existing preparation catalog', () => {
+  assert.match(html, /href="\/specialties" data-ex-cta="prep_catalog">להכנה לשלב א׳ ושלב ב׳ לפי התמחות/);
+});

@@ -111,3 +111,11 @@ test('waitlist pages lead with the written exam and make availability clear', ()
     assert.ok(html.includes(`${stage} א׳ ו${stage} ב׳`), s.id);
   }
 });
+
+test('the existing catalog targets preparation queries and keeps its canonical URL', () => {
+  const html = renderSpecialtiesHub(read('specialties.template.html'), tracks, catalog);
+  assert.ok(html.includes('<title>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות | מדוקסה</title>'));
+  assert.match(html, /<h1[^>]*>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות<\/h1>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/meduxa\.ai\/specialties"/);
+  assert.match(html, /שאלות לדוגמה במסלולים שבהם הן זמינות/);
+});
