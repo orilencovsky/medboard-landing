@@ -98,6 +98,20 @@ test('exam reading highlights name the source and link clearly to home and offic
   assert.match(make('radiology'), /לא הצגנו כאן שמות ספרים שלא אומתו/);
 });
 
+test('waitlist pages lead with the written exam and make availability clear', () => {
+  const tpl = read('specialty.template.html');
+  for (const s of catalog.specialties) {
+    const { track, page } = buildSpecialtyInput(s);
+    const html = renderPage(tpl, page, track, tracks);
+    const stage = s.kind === 'subspecialty' ? 'חלק' : 'שלב';
+    const heading = `הכנה ל${stage} א׳ ב${s.nameHe}`;
+    assert.ok(html.includes(`<title>${heading}: הרשמה לעדכון | מדוקסה</title>`), s.id);
+    assert.ok(html.includes(`">${heading}</h1>`), s.id);
+    assert.match(html, /החבילה עדיין לא פתוחה לתרגול/);
+    assert.ok(html.includes(`${stage} א׳ ו${stage} ב׳`), s.id);
+  }
+});
+
 test('the existing catalog targets preparation queries and keeps its canonical URL', () => {
   const html = renderSpecialtiesHub(read('specialties.template.html'), tracks, catalog);
   assert.ok(html.includes('<title>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות | מדוקסה</title>'));
