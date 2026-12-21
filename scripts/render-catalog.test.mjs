@@ -26,7 +26,7 @@ test('every catalog specialty page is in sync, indexable, and targets Stage A & 
     const stageText = s.kind === 'subspecialty' ? 'חלק א׳ וחלק ב׳' : 'שלב א׳ ושלב ב׳';
     assert.ok(actual.includes(stageText), `${s.id}.html missing ${stageText}`);
     assert.ok(actual.includes(s.nameHe), `${s.id}.html missing ${s.nameHe}`);
-    assert.ok(actual.includes('"@type":"Course"'), `${s.id}.html missing Course JSON-LD`);
+    assert.equal(actual.includes('"@type":"Course"'), s.id !== 'internal-medicine', `${s.id}.html missing Course JSON-LD`);
   }
 });
 
@@ -118,4 +118,22 @@ test('the existing catalog targets preparation queries and keeps its canonical U
   assert.match(html, /<h1[^>]*>הכנה לשלב א׳ ושלב ב׳ ברפואה לפי התמחות<\/h1>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/meduxa\.ai\/specialties"/);
   assert.match(html, /שאלות לדוגמה במסלולים שבהם הן זמינות/);
+});
+
+test('internal medicine shows official exam links without promising an available course', () => {
+  const tpl = read('specialty.template.html');
+  const build = (id) => {
+    const { track, page } = buildSpecialtyInput(catalog.specialties.find((s) => s.id === id));
+    return renderPage(tpl, page, track, tracks);
+  };
+  const html = build('internal-medicine');
+  assert.match(html, /href="https:\/\/www\.ima\.org\.il\/Internship\/Events\.aspx"[^>]*>מועדי שלב א׳ ושלב ב׳ בלוח הר״י/);
+  assert.match(html, /href="\/exams#stage-b"/);
+  assert.match(html, /החבילה עדיין לא פתוחה לתרגול/);
+  assert.match(html, /id="signup"/);
+  assert.doesNotMatch(html, /מועד הבחינה טרם פורסם|data-exam-date=|"@type":"Course"|id="t-(how|what|cmp)"/);
+  assert.match(build('neurology'), /"@type":"Course"|id="t-cmp"/);
+  const exams = read('exams.html');
+  assert.match(exams, /id="stage-b"[\s\S]*?<a href="\/internal-medicine"[^>]*>מידע לבחינות ברפואה פנימית/);
+  assert.match(exams, /id="stage-b"[\s\S]*?בדקו גם את הזימון האישי/);
 });

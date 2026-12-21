@@ -64,6 +64,7 @@ export function buildSpecialtyInput(s) {
     trackId: s.id,
     prefix: s.prefix,
     mode: 'soon',
+    ...(s.id === 'internal-medicine' ? { examInfoOnly: true } : {}),
     officialExamInfo: isSub ? 'subspecialty' : 'base',
     examChoice: true,
     dualExamChoice: ['pediatric-surgery', 'rehabilitation', 'emergency-medicine', 'radiology', 'nuclear-medicine'].includes(s.id),
@@ -90,7 +91,9 @@ export function buildSpecialtyInput(s) {
         text: 'השאירו מייל ונעדכן ברגע שההרשמה תיפתח.',
       },
     ],
-    statementHtml: `הכנה ממוקדת לבחינות <strong>${esc(stageText)} ב${esc(s.nameHe)}</strong> (${esc(s.topicsHe.join(' · '))}), עם <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו התשובה נלקחה.`,
+    statementHtml: s.id === 'internal-medicine'
+      ? 'חבילת התרגול ברפואה פנימית בתכנון. בינתיים אפשר לבדוק את המועדים, ההרשמה והספרות לבחינה במקורות הרשמיים.'
+      : `הכנה ממוקדת לבחינות <strong>${esc(stageText)} ב${esc(s.nameHe)}</strong> (${esc(s.topicsHe.join(' · '))}), עם <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו התשובה נלקחה.`,
     featuresLead: `כל מה שמתמחים כבר משתמשים בו באפליקציה, מותאם לבחינות ${stageText} ב${s.nameHe} (בלוח הר״י: ${s.imaSpecialty}).`,
     cmpStyle: {
       label: `שאלות בסגנון ${stageText}`,
