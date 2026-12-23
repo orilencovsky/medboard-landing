@@ -306,7 +306,7 @@ export function jsonLd(page, track) {
     provider: { '@type': 'Organization', name: 'MeduXa', url: SITE + '/' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'he' },
     ...(page.mode === 'live'
-      ? { offers: { '@type': 'Offer', category: 'Partially Free', url } }
+      ? { offers: { '@type': 'Offer', category: 'Partially Free', price: '0', priceCurrency: 'ILS', url } }
       : {}),
   };
   const blocks = [
@@ -463,6 +463,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     questions: page.questions.length ? questions(page.questions, page.examBased) : '',
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
+    paidLine: page.paidLine || 'למי שרוצה יותר יש מסלולים בתשלום.',
     successJs: signup.successText ? jsStr(signup.successText) : '',
     otherLive: otherLive(track, page.prefix, allTracks),
     daysUntilFn: String(daysUntil),

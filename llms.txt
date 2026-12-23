@@ -6,7 +6,7 @@
 - **Source-Grounded Truth:** Explanations quote and cite medical textbooks and clinical guidelines, so learners can check the claim at its source.
 - **Socratic AI Tutor:** Guides residents step-by-step with targeted questions using the exact textbook passage behind the question, instead of giving away flat answers.
 - **Cognitive Science:** Built around active recall, spaced repetition, interleaving, and topic-level mastery heatmaps.
-- **AI Assistant Integration:** Registered residents with an active study pack can connect MeduXa to Claude or ChatGPT via [MeduXa Connect](https://meduxa.ai/connect).
+- **AI Assistant Integration:** Registered residents on a paid plan can connect MeduXa to Claude or ChatGPT via [MeduXa Connect](https://meduxa.ai/connect).
 
 ## Live Study Tracks (Open Now)
 - [Nephrology (Sub-specialty, Part A)](https://meduxa.ai/nephrology) · [Sources](https://meduxa.ai/nephrology/sources)

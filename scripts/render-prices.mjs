@@ -94,8 +94,8 @@ function panel(spec, track, data, index) {
   const cell = (tier, i) => {
     const list = level[tier][i];
     return `<td${names[tier].recommended ? ' class="rec"' : ''}>` +
-      `<b class="on-launch">${ils(launchPrice(list, data.launch.percent))}</b> <span class="was on-launch">רגיל: ${ils(list)}</span>` +
-      `<b class="after-launch">${ils(list)}</b></td>`;
+      `<b class="on-launch">${ils(launchPrice(list, data.launch.percent))}</b> <span class="was on-launch">רגיל: ${ils(list)}</span> ` +
+      `<b class="after-launch" hidden>${ils(list)}</b></td>`;
   };
   const head = (tier) => `<th scope="col"${names[tier].recommended ? ' class="rec"' : ''}>${esc(names[tier].name)}${names[tier].recommended ? ' <span class="rec-pill">מומלץ</span>' : ''}</th>`;
   return [
@@ -106,7 +106,7 @@ function panel(spec, track, data, index) {
     `    <caption class="sr">מחירי המסלולים ב${esc(track.he.inline)} לפי הזמן שנשאר עד הבחינה</caption>`,
     `    <thead><tr><th scope="col">מתי קונים</th>${PAID.map(head).join('')}</tr></thead>`,
     '    <tbody>',
-    ...data.bands.map((b, i) => `      <tr data-band="${b.id}"><th scope="row">${esc(b.label)}<span class="today" data-today hidden>המחיר היום</span></th>${PAID.map((t) => cell(t, i)).join('')}</tr>`),
+    ...data.bands.map((b, i) => `      <tr data-band="${b.id}"><th scope="row">${esc(b.label)} <span class="today" data-today hidden>המחיר היום</span></th>${PAID.map((t) => cell(t, i)).join('')}</tr>`),
     '    </tbody>',
     '  </table>',
     `  <a class="btn hero-cta" href="${appLink('hero', track.bundle)}" data-pr-cta="panel" data-track="${esc(spec.id)}">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>`,

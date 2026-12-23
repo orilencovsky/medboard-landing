@@ -881,7 +881,7 @@ been reviewed by a lawyer.
   sitting later than `after`. With two exam dates in one sitting, the later one counts.
 - A `live` track with no price, or a price for a track that is not live, fails the render.
 - Without JavaScript every specialty's table is on the page and the picker is a list of links to them. The plan
-  lines are the app's own words (`src/payments/payMessages.js` in the product repo).
+  lines are the app's own words.
 
 ## Exams page (/exams)
 

@@ -10,7 +10,7 @@ Traditional medical board question banks provide static questions and short expl
 2. **Verbatim Source Citations (ציטוט מהמקור):** Explanations quote and cite reference textbooks and clinical guidelines.
 3. **Socratic AI Tutor (מורה AI סוקרטי):** Available on every question; sees the question stem, the resident's selected option, and the underlying source passage to guide clinical reasoning step by step.
 4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
-5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents with an active study pack can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
+5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents on a paid plan can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
 
 ## Study Tracks & Sources
 

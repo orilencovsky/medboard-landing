@@ -1,5 +1,5 @@
 {
-  "_comment": "Everything /prices says about money, rendered by scripts/render-prices.mjs into prices.html. Amounts are in shekels including VAT; `prices` are the regular prices per time band (same order as `bands`), the launch price is computed from launch.percent. They must equal the price version in force in the app. The plan lines are the app's own words (src/payments/payMessages.js). Exam dates come from tracks.json; `estimate` is used only until tracks.json holds a sitting later than `after`. {{…}} marks a Latin run inside Hebrew.",
+  "_comment": "Everything /prices says about money, rendered by scripts/render-prices.mjs into prices.html. Amounts are in shekels including VAT; `levels` holds the regular prices per time band (same order as `bands`), the launch price is computed from launch.percent. They must equal the price version in force in the app. The plan lines are the app's own words. Exam dates come from tracks.json; `estimate` is used only until tracks.json holds a sitting later than `after`. {{…}} marks a Latin run inside Hebrew.",
   "launch": { "percent": 20, "lastDate": "2027-01-31" },
   "upgradeCutoffDays": 60,
   "accessDaysAfterExam": 14,
@@ -61,7 +61,7 @@
       "level": "b",
       "estimate": {
         "after": "2027-01-14",
-        "date": "2028-01-12",
+        "date": "2028-01-14",
         "text": "המחירים כאן הם למועד 2028. הוא עוד לא פורסם, וההערכה היא ינואר 2028, לפי המועד הקודם. למועד ינואר 2027 אי אפשר לקנות מסלול."
       }
     },

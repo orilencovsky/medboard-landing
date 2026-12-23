@@ -302,22 +302,24 @@
         (function () {
           var links = document.querySelectorAll('[data-pick]'), panels = document.querySelectorAll('.price-panel');
           function pick(id) {
-            var found = false, i;
+            var found = false, i, name = '';
             for (i = 0; i < panels.length; i++) if (panels[i].id === id) found = true;
             if (!found) return false;
             for (i = 0; i < panels.length; i++) panels[i].classList.toggle('is-on', panels[i].id === id);
             for (i = 0; i < links.length; i++) {
               var on = links[i].getAttribute('data-pick') === id;
               links[i].classList.toggle('is-on', on);
-              if (on) links[i].setAttribute('aria-current', 'true'); else links[i].removeAttribute('aria-current');
+              if (on) { links[i].setAttribute('aria-current', 'true'); name = links[i].textContent; } else links[i].removeAttribute('aria-current');
             }
-            return true;
+            return name;
           }
           Array.prototype.forEach.call(links, function (a) {
             a.addEventListener('click', function (e) {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               var id = a.getAttribute('data-pick');
-              if (!pick(id)) return;
+              var name = pick(id);
+              if (!name) return;
+              document.getElementById('pick-status').textContent = 'מוצגים המחירים של ' + name;
               e.preventDefault();
               history.replaceState(null, '', '#' + id);
             });
@@ -327,6 +329,7 @@
           document.documentElement.classList.add('pick-on');
         })();
       </script>
+      <p class="sr" id="pick-status" aria-live="polite"></p>
       <p class="under"><span class="on-launch">״רגיל״ הוא המחיר שייגבה אחרי ההשקה. </span>נרשמים בחינם, והרכישה נעשית בתוך האפליקציה.</p>
     </div>
   </section>
@@ -352,8 +355,8 @@
         <p><strong>תשלום אחד.</strong> אין חיוב חוזר ואין חידוש אוטומטי. הגישה פתוחה עד {{accessDays}} ימים אחרי הבחינה.</p>
         <p><strong>איך סופרים את הימים.</strong> מיום הרכישה עד יום הבחינה. היום ה-90 והיום ה-30 שייכים למחיר של 30 עד 90 ימים. ביום הבחינה ואחריו אי אפשר לקנות מסלול לאותו מועד.</p>
         <p class="on-launch"><strong>מחיר השקה.</strong> עד {{launchLastText}}, כולל, המחיר נמוך ב-{{percent}}% מהמחיר הרגיל. המחיר הרגיל הוא המחיר שייגבה אחרי ההשקה, ואינו מחיר שנגבה לפניה.</p>
-        <p><strong>מעבר ממומחים למצטיינים.</strong> אפשר לשדרג עד {{cutoff}} ימים לפני הבחינה. מצטיינים אפשר לקנות ישירות גם אחר כך, אבל ייתכן שלא יישאר מספיק זמן לעמוד בתנאי הבטחת ההצלחה. <a href="/purchase-terms" data-pr-cta="facts_terms">הפירוט המלא בתקנון הרכישה</a></p>
-        <p><strong>הבטחת הצלחה, במצטיינים בלבד.</strong> מי שעמד בכל התנאים ולא עבר את הבחינה מקבל קוד הנחה של 80% למסלול מצטיינים למועד הבא. <a href="/purchase-terms#guarantee" data-pr-cta="facts_guarantee">כל התנאים, ומה ההבטחה לא כוללת</a></p>
+        <p><strong>מעבר ממומחים למצטיינים.</strong> מי שיש לו מומחים יכול לשדרג עד {{cutoff}} ימים לפני הבחינה, ולא אחר כך. מי שעוד לא רכש מסלול יכול לקנות מצטיינים גם אחרי זה, אבל ייתכן שלא יישאר מספיק זמן לעמוד בתנאי הבטחת ההצלחה. <a href="/purchase-terms" data-pr-cta="facts_terms">הפירוט המלא בתקנון הרכישה</a></p>
+        <p><strong>הבטחת הצלחה, במצטיינים בלבד.</strong> מי שעמד בכל התנאים ולא עבר את הבחינה מקבל קוד הנחה של 80% למסלול מצטיינים למועד הבא. זו אינה התחייבות שתעברו את הבחינה, ואין במסגרתה החזר כספי. <a href="/purchase-terms#guarantee" data-pr-cta="facts_guarantee">כל התנאים, ומה ההבטחה לא כוללת</a></p>
         <p><strong>ביטול.</strong> <a href="/purchase-terms#cancellation" data-pr-cta="facts_cancellation">מדיניות הביטול וההחזר הכספי</a></p>
       </div>
     </div>
@@ -394,7 +397,7 @@
       try { days = daysUntil(panel.getAttribute('data-price-date'), now); } catch (e) { return; }
       if (typeof days !== 'number' || !isFinite(days)) return;
       var band = bandFor(days);
-      if (!band) { panel.querySelector('.sitting').textContent = 'מועד הבחינה הזה עבר. המועד הבא יפורסם בקרוב.'; return; }
+      if (!band) { panel.querySelector('.sitting').textContent = 'למועד הזה כבר אי אפשר לקנות מסלול. המועד הבא יפורסם בקרוב.'; return; }
       panel.querySelector('[data-band="' + band + '"] [data-today]').hidden = false;
     });
   })();

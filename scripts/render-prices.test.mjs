@@ -14,7 +14,7 @@ const clone = (x) => structuredClone(x);
 const served = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
 const panelOf = (id) => html.match(new RegExp(`<section class="price-panel[^"]*" id="${id}"[\\s\\S]*?</section>`))[0];
 
-// Owner-approved amounts, regular price then launch price, per time band
+// Amounts, regular price then launch price, per time band
 // (more than 90 days, 30 to 90, fewer than 30).
 const A = { basic: [[700, 560], [450, 360], [150, 120]], premium: [[850, 680], [550, 440], [200, 160]] };
 const B = { basic: [[600, 480], [400, 320], [100, 80]], premium: [[700, 560], [450, 360], [150, 120]] };
@@ -31,7 +31,7 @@ test('every specialty shows the approved prices, regular and launch, in band ord
     const rows = [...panelOf(id).matchAll(/<tr data-band="(\w+)">([\s\S]*?)<\/tr>/g)];
     assert.deepEqual(rows.map((r) => r[1]), ['full', 'mid', 'late'], id);
     rows.forEach((r, i) => {
-      const cells = [...r[2].matchAll(/<td[^>]*><b class="on-launch">(\d+)\u00a0₪<\/b> <span class="was on-launch">רגיל: (\d+)\u00a0₪<\/span><b class="after-launch">(\d+)\u00a0₪<\/b><\/td>/g)]
+      const cells = [...r[2].matchAll(/<td[^>]*><b class="on-launch">(\d+)\u00a0₪<\/b> <span class="was on-launch">רגיל: (\d+)\u00a0₪<\/span> <b class="after-launch" hidden>(\d+)\u00a0₪<\/b><\/td>/g)]
         .map((c) => c.slice(1).map(Number));
       assert.deepEqual(cells, ['basic', 'premium'].map((t) => [want[t][i][1], want[t][i][0], want[t][i][0]]), `${id} ${r[1]}`);
     });
@@ -49,7 +49,7 @@ test('sitting: the later of two dates; the estimate only until a later sitting i
   const spec = data.specialties.find((s) => s.id === 'nephrology');
   const t = clone(tracks.find((x) => x.id === 'nephrology'));
   t.exam.date = '2027-01-12'; t.partB.date = '2027-01-14';
-  assert.equal(sitting(spec, t).date, '2028-01-12');
+  assert.equal(sitting(spec, t).date, '2028-01-14');
   assert.match(sitting(spec, t).text, /למועד 2028/);
   t.exam.date = '2028-01-11'; t.partB.date = '2028-01-13';
   assert.deepEqual(sitting(spec, t), { date: '2028-01-13', text: 'המחירים כאן הם למועד 11.1.2028 ו-13.1.2028, לפי לוח הר״י.' });
