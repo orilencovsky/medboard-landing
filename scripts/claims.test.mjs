@@ -1,5 +1,4 @@
-// Claims the site must not make (owner 2026-12-24): that every question was checked or passed an expert's review
-// (true for few courses), and duels, which the product does not have. Reads every served page and text file.
+// Wording the site no longer uses (owner 2026-12-24). Reads every served page and text file.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';

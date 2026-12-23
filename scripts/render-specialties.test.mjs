@@ -363,7 +363,7 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
 });
 
 test('no page makes the expert-review claim; the optional review row still renders when filled and is strict when half-filled', () => {
-  // No page claims that every question passed an expert's review (owner 2026-12-24: not true for most courses).
+  // Wording dropped by the owner on 2026-12-24.
   for (const id of ['family-medicine', 'pediatrics', 'nephrology']) assert.ok(!page(id).cmpReview && !render(id).includes('ביקורת מומחה'), `${id} makes no expert-review claim`);
   assert.equal(render('cardiology', (p) => { p.cmpReview = { label: 'x', full: 'y' }; }).includes('<th scope="row">x</th>'), true);
   const half = page('family-medicine'); half.cmpReview = { label: 'x' };
