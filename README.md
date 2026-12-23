@@ -179,8 +179,7 @@ beside the other checks); never hand-edit a generated page. Tests:
 `node --test scripts/render-specialties.test.mjs scripts/countdown.test.mjs`.
 
 Page order: header + exam countdown, sample questions (absent when there are none), sources, status,
-method, features, comparison, closing. A `mode: "live"` page ends in an app button and the free plan's limits, with a link to `/prices#<track>`. `"syllabusChecked": true`
-adds the line that all its questions were checked against the current syllabus: set it only when the owner confirmed it for that course; a
+method, features, comparison, closing. A `mode: "live"` page ends in an app button and the free plan's limits, with a link to `/prices#<track>`. A
 `mode: "soon"` page ends in the consented sign-up form. Exam name, date and sources come from the
 track's entry in `tracks.json`, never from the page data (see "Exam dates").
 

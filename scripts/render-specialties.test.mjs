@@ -91,8 +91,6 @@ test('geriatrics, psychiatry and obgyn are open: app links with their own bundle
     assert.ok(!html.includes('id="notifyForm"') && !html.includes('p_interest'), id);
     assert.ok(!/בקרוב[:,]|נבנה עכשיו|לא פתוחה/.test(out), id);
     assert.ok(out.includes('פתוח עכשיו: '), id);
-    // A claim about the content, shown only where the owner confirmed it.
-    assert.equal(out.includes('כל השאלות נבדקו'), page(id).syllabusChecked === true, id);
     assert.ok(out.includes(examDay(id)), id);
   }
 });
@@ -370,8 +368,8 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
   assert.ok(out.includes('https://meduxa.ai/og-cardiology.png?v=2'));
 });
 
-test('the expert-review comparison row is optional: rendered where cmpReview is present, absent otherwise, strict when half-filled', () => {
-  // No page claims that every question passed an expert's review (owner 2026-12-24: not true for most courses).
+test('no page makes the expert-review claim; the optional review row still renders when filled and is strict when half-filled', () => {
+  // Wording dropped by the owner on 2026-12-24.
   for (const id of ['family-medicine', 'pediatrics', 'nephrology']) assert.ok(!page(id).cmpReview && !render(id).includes('ביקורת מומחה'), `${id} makes no expert-review claim`);
   assert.equal(render('cardiology', (p) => { p.cmpReview = { label: 'x', full: 'y' }; }).includes('<th scope="row">x</th>'), true);
   const half = page('family-medicine'); half.cmpReview = { label: 'x' };

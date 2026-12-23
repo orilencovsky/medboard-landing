@@ -3,7 +3,7 @@
 > MeduXa.ai (מדוקסה) is an AI-powered, science-backed preparation platform for Israeli medical residency board exams (Stage A & Stage B / שלב א׳ ושלב ב׳ and sub-specialty Part A & B exams). It combines exam-style question banks, verbatim source-grounded explanations, spaced repetition, topic heatmaps, and a Socratic AI tutor.
 
 ## Core Methodology
-- **Source-Grounded Truth:** Every question and explanation is anchored to official medical textbooks and clinical guidelines (with verbatim quotes and chapter/page citations), rather than unverified AI generation.
+- **Source-Grounded Truth:** Explanations quote and cite medical textbooks and clinical guidelines, so learners can check the claim at its source.
 - **Socratic AI Tutor:** Guides residents step-by-step with targeted questions using the exact textbook passage behind the question, instead of giving away flat answers.
 - **Cognitive Science:** Built around active recall, spaced repetition, interleaving, and topic-level mastery heatmaps.
 - **AI Assistant Integration:** Registered residents with an active study pack can connect MeduXa to Claude or ChatGPT via [MeduXa Connect](https://meduxa.ai/connect).
