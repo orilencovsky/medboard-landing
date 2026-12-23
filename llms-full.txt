@@ -7,7 +7,7 @@ Traditional medical board question banks provide static questions and short expl
 
 ## Key Features
 1. **Exam-Style Question Bank (בנק שאלות):** Multiple-choice questions modeled on Israeli board exams, supporting both untimed practice mode (with hints) and full timed exam simulation.
-2. **Verbatim Source Citations (ציטוט מהמקור):** Every answer and explanation cites exact passages, chapters, and pages from official reference textbooks and clinical guidelines.
+2. **Verbatim Source Citations (ציטוט מהמקור):** Explanations quote and cite reference textbooks and clinical guidelines.
 3. **Socratic AI Tutor (מורה AI סוקרטי):** Available on every question; sees the question stem, the resident's selected option, and the underlying source passage to guide clinical reasoning step by step.
 4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
 5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents with an active study pack can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
@@ -30,7 +30,7 @@ Traditional medical board question banks provide static questions and short expl
 ## Frequently Asked Questions (FAQ)
 - **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.
 - **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams. Physicians review and correct questions on an ongoing basis, and you can report a mistake from inside any question.
-- **Can I verify explanations?** Yes. Every explanation includes a verbatim quote from the primary medical source so learners can verify every claim.
+- **Can I verify explanations?** Yes. Explanations include a verbatim quote from the primary medical source so learners can verify every claim.
 - **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.
 - **Where can I browse all medical specialties?** https://meduxa.ai/specialties lists all 46 Israeli residency and sub-specialty tracks (שלב א׳, שלב ב׳, חלק א׳ וחלק ב׳).
 - **Where can I see Israeli board exam dates?** https://meduxa.ai/exams lists IMA (הר״י) exam dates and links to each track.
