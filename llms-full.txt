@@ -29,7 +29,7 @@ Traditional medical board question banks provide static questions and short expl
 
 ## Frequently Asked Questions (FAQ)
 - **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.
-- **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams, and every question undergoes specialist physician review before reaching learners.
+- **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams. Physicians review and correct questions on an ongoing basis, and you can report a mistake from inside any question.
 - **Can I verify explanations?** Yes. Every explanation includes a verbatim quote from the primary medical source so learners can verify every claim.
 - **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.
 - **Where can I browse all medical specialties?** https://meduxa.ai/specialties lists all 46 Israeli residency and sub-specialty tracks (שלב א׳, שלב ב׳, חלק א׳ וחלק ב׳).

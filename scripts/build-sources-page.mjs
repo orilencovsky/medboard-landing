@@ -105,7 +105,7 @@ const CONTENT = {
     ],
     // `review` is specialties/pediatrics.json cmpReview.full, the claim /pediatrics makes.
     pastExam: null,
-    noPastExam: (review) => `<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ו${esc(review)}. לכל תשובה הסבר עם ציטוט מהמקור.</p>`,
+    noPastExam: (review) => `<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳${review ? `, ו${esc(review)}` : ''}. לכל תשובה הסבר עם ציטוט מהמקור.</p>`,
     moreText: 'עוד על ההכנה לרפואת ילדים',
     closingTitle: 'רוצים להתחיל לתרגל?',
     closingHtml: () => '<strong>הפיילוט לשלב א׳ ברפואת ילדים</strong> פתוח עכשיו באפליקציה. אפשר להתחיל לתרגל חינם.',
