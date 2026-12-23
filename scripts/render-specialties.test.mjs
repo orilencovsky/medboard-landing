@@ -18,7 +18,7 @@ const page = (id) => JSON.parse(read(`specialties/${id}.json`));
 // Every specialties/*.json page, so a new track is covered the day it is added.
 const PAGES = readdirSync(new URL('../specialties/', import.meta.url))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
-const SOON = ['geriatrics'];
+const SOON = ['anesthesia', 'orthopedics'];
 const render = (id, edit = (p, t) => {}) => {
   const p = page(id), t = track(id);
   edit(p, t);
@@ -37,9 +37,9 @@ test('FM and peds regenerate with their own app links and events', () => {
   assert.ok(!fm.includes('landing_fm'));
   assert.ok(fm.includes('<link rel="canonical" href="https://meduxa.ai/family-medicine" />'));
   // A page still waiting for its launch keeps the waitlist form, with its own source and interest.
-  const geri = render('geriatrics');
-  assert.ok(geri.includes("source: 'landing_geri'"));
-  assert.ok(geri.includes("p_interest: 'geriatrics'"));
+  const anes = render('anesthesia');
+  assert.ok(anes.includes("source: 'landing_anes'"));
+  assert.ok(anes.includes("p_interest: 'anesthesia'"));
   const peds = render('pediatrics');
   assert.ok(peds.includes('peds_hero'));
   assert.ok(peds.includes('peds_closing'));
@@ -76,17 +76,25 @@ test('every sample question explains each wrong answer on its own', () => {
   }
 });
 
-test('the four new soon pages carry their own source and interest key', () => {
-  const want = { geriatrics: ['landing_geri', 'geriatrics'], psychiatry: ['landing_psych', 'psychiatry'],
-    anesthesia: ['landing_anes', 'anesthesia'], obgyn: ['landing_obgyn', 'obgyn'] };
-  for (const [id, [source, interest]] of Object.entries(want)) {
-    const html = render(id);
-    assert.ok(html.includes(`source: '${source}'`), id);
-    assert.ok(html.includes(`p_interest: '${interest}'`), id);
-    assert.ok(html.includes(`<link rel="canonical" href="https://meduxa.ai/${id}" />`), id);
-    assert.ok(!/מחיר השקה/.test(served(html)), id + ': no launch-price promise');
+test('anesthesia is still a waitlist page with its own source and interest key', () => {
+  const html = render('anesthesia');
+  assert.ok(html.includes("source: 'landing_anes'"));
+  assert.ok(html.includes("p_interest: 'anesthesia'"));
+  assert.ok(html.includes('<link rel="canonical" href="https://meduxa.ai/anesthesia" />'));
+  assert.ok(!/מחיר השקה/.test(served(html)), 'no launch-price promise');
+});
+
+test('geriatrics, psychiatry and obgyn are open: app links with their own bundle, no waitlist', () => {
+  for (const id of ['geriatrics', 'psychiatry', 'obgyn']) {
+    const html = render(id), out = served(html);
+    for (const pl of ['hero', 'nav', 'closing']) assert.ok(out.includes(`https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=${pl}&amp;bundle=${id}"`), `${id} ${pl}`);
+    assert.ok(!html.includes('id="notifyForm"') && !html.includes('p_interest'), id);
+    assert.ok(!/בקרוב[:,]|נבנה עכשיו|לא פתוחה/.test(out), id);
+    assert.ok(out.includes('פתוח עכשיו: '), id);
+    // A claim about the content, shown only where the owner confirmed it.
+    assert.equal(out.includes('כל השאלות נבדקו'), page(id).syllabusChecked === true, id);
+    assert.ok(out.includes(examDay(id)), id);
   }
-  assert.ok(served(render('obgyn')).includes(examDay('obgyn')));
 });
 
 test('countdown is readable without script', () => {
@@ -172,14 +180,14 @@ test('sources are escaped and LTR-isolated', () => {
 });
 
 test('sources speak in the future tense on a page with no questions yet', () => {
-  const built = render('geriatrics');
+  const built = render('anesthesia');
   assert.ok(built.includes('על מה מבוססים ההסברים') && built.includes('שמהם לקוחים'));
-  const empty = render('geriatrics', (p) => { p.questions = []; delete p.examBased; });
+  const empty = render('anesthesia', (p) => { p.questions = []; delete p.examBased; });
   assert.ok(empty.includes('על מה יתבססו ההסברים') && empty.includes('שמהם יילקחו'));
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('anesthesia').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -239,14 +247,14 @@ test('no placeholder survives', () => {
 
 test('validatePage rejects a soon page without signup and a live page without app links', () => {
   for (const id of PAGES) assert.doesNotThrow(() => validatePage(page(id), track(id)));
-  const soon = page('geriatrics'); delete soon.signup;
-  assert.throws(() => validatePage(soon, track('geriatrics')), /signup/);
-  const live = page('geriatrics'); live.mode = 'live'; delete live.signup;
-  assert.throws(() => validatePage(live, track('geriatrics')), /app/);
+  const soon = page('anesthesia'); delete soon.signup;
+  assert.throws(() => validatePage(soon, track('anesthesia')), /signup/);
+  const live = page('anesthesia'); live.mode = 'live'; delete live.signup;
+  assert.throws(() => validatePage(live, track('anesthesia')), /app/);
   live.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero' };
-  assert.throws(() => validatePage(live, track('geriatrics')), /hrefNav/);
+  assert.throws(() => validatePage(live, track('anesthesia')), /hrefNav/);
   live.app.hrefNav = 'https://app.meduxa.ai/?signup=1&src=landing&pl=nav';
-  assert.throws(() => validatePage(live, track('geriatrics')), /hrefClosing/);
+  assert.throws(() => validatePage(live, track('anesthesia')), /hrefClosing/);
 });
 
 test('FM is live: no launch-price copy and no waitlist form', () => {
@@ -289,7 +297,7 @@ test('a wrong option without a tutor line carries its reason, escaped', () => {
 });
 
 test('page text with markup characters is escaped, and the JS success line stays one string', () => {
-  const out = render('geriatrics', (p) => {
+  const out = render('anesthesia', (p) => {
     p.chip = 'a < b';
     p.signup.successText = "it's \\ </script>";
   });
@@ -309,7 +317,7 @@ test('nephrology is a live page with app links and no form', () => {
   const s = served(out);
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero'));
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing'));
-  assert.ok(s.includes('כניסה או הצטרפות עם קוד'));
+  assert.ok(s.includes('התחילו ללמוד — חינם'));
   assert.ok(s.includes('בחינה במקצוע-על — חלק א׳'));
   assert.ok(s.includes(examDay('nephrology')));
   assert.ok(s.includes('Brenner &amp; Rector'));
@@ -448,7 +456,7 @@ test('the h1 is the page subject (heroStage); the campaign line is a <p>, and th
 });
 
 test('the sign-up button names the same action as the nav and hero links', () => {
-  const html = render('geriatrics');
+  const html = render('anesthesia');
   assert.ok(html.includes('<button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>'));
   assert.ok(!html.includes('עדכנו אותי'));
 });
@@ -490,24 +498,19 @@ test('the exam guide requires an actual sources page and a live track', () => {
   assert.throws(() => render('cardiology', (p) => { p.mode = 'soon'; }), /examGuide/);
 });
 
-test('cardiology discloses the account requirement before both signup links and in the exam guide', () => {
-  const out = served(render('cardiology'));
-  assert.match(out, /data-cardio-cta="hero">כניסה או הצטרפות עם קוד/);
-  assert.ok(out.includes('href="#q-title">שאלות לדוגמה ללא הרשמה'));
-  assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
-  assert.match(out, /data-cardio-cta="closing">כניסה או הצטרפות עם קוד/);
-  assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם/);
-  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
-});
-
-test('both specialty pages explain the invitation code without gating the public nephrology samples', () => {
-  for (const id of ['cardiology', 'nephrology']) {
-    const out = served(render(id));
-    assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
-    assert.match(out, /data-\w+-cta="hero">כניסה או הצטרפות עם קוד/);
-    assert.match(out, /data-\w+-cta="closing">כניסה או הצטרפות עם קוד/);
+test('no page asks for a join code: every live page starts free and names the paid plans', () => {
+  for (const id of PAGES) {
+    const html = render(id), out = served(html);
+    assert.doesNotMatch(html, /קוד הצטרפות|הצטרפות עם קוד|פיילוט/, id);
+    if (page(id).mode !== 'live') continue;
+    assert.match(out, /data-\w+-cta="hero">התחילו ללמוד — חינם/, id);
+    assert.match(out, /data-\w+-cta="closing">התחילו ללמוד — חינם/, id);
+    assert.ok(out.includes('5 שאלות ביום, עד 30 בחודש'), id);
+    assert.ok(out.includes(`href="/prices#${id}"`), id);
+    // Starting is free, the course as a whole is not.
+    assert.ok(html.includes('"category":"Partially Free"'), id);
   }
-  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+  for (const id of ['cardiology', 'nephrology']) assert.match(served(render(id)), /href="#q-title">שאלות לדוגמה ללא הרשמה/, id);
 });
 
 test('written subspecialty exams use Part A in the title and heading', () => {
@@ -517,7 +520,6 @@ test('written subspecialty exams use Part A in the title and heading', () => {
   assert.match(cardiology, /<title>הכנה לחלק א׳ בקרדיולוגיה[^<]*<\/title>/);
   assert.match(cardiology, />הכנה לחלק א׳ בקרדיולוגיה(?: \d{4})?<\/h1>/);
   assert.match(cardiology, /לחלק א׳ ולחלק ב׳/);
-  assert.match(cardiology, /לתרגול נדרש חשבון במדוקסה/);
 });
 
 test('early-access tracks distinguish demo questions from access to the full package', () => {

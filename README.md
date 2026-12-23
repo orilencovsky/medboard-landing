@@ -9,7 +9,7 @@ lives in a separate private repo and is served from `app.meduxa.ai`.
 | **Live (HE)** | https://meduxa.ai |
 | **Live (EN)** | https://meduxa.ai/en |
 | **Host** | Vercel (static, `cleanUrls: true`; `/he` 308s to `/?lang=he`) |
-| **Product** | Nephrology Stage A board prep — pilot launch September 8, 2026 |
+| **Product** | Board-exam prep for Israeli residents: seven open courses, a free plan and two paid plans (`/prices`) |
 
 > The repo is still named `medboard-landing` after the product's former name, **MedBoard IL**.
 > The product rebranded to **MeduXa** in July 2026; the repo name is historical.
@@ -51,12 +51,12 @@ cardiology.html          /cardiology — the live cardiology sub-specialty page,
 family-medicine.html     /family-medicine — the live family medicine Stage A page (open since 2026-11-30), with an app CTA
                          (`התחילו ללמוד — חינם`, `pl=fm_hero|fm_closing`); linked from the homepage's #tracks card.
                          No launch-price copy; its old waitlist form (source 'landing_fm') is gone
-pediatrics.html          /pediatrics — the same "coming soon" page for pediatrics Stage A (waitlist source
-                         'landing_peds', interest 'pediatrics'); linked from the homepage's #tracks card
-geriatrics.html, psychiatry.html, anesthesia.html, obgyn.html
-                         /geriatrics, /psychiatry, /anesthesia, /obgyn — "coming soon" pages for Stage A, with a
-                         consented email sign-up (sources 'landing_geri|psych|anes|obgyn'; interests
-                         'geriatrics|psychiatry|anesthesia|obgyn'). No launch-price copy
+pediatrics.html          /pediatrics — the live pediatrics Stage A page, with an app CTA; linked from the homepage's #tracks card
+geriatrics.html, psychiatry.html, obgyn.html
+                         /geriatrics, /psychiatry, /obgyn — live Stage A pages since the public launch, with an app CTA
+                         (`pl=hero|nav|closing&bundle=<id>`). No launch-price copy; their waitlist forms are gone
+anesthesia.html          /anesthesia — "coming soon" page for Stage A, with a consented email sign-up
+                         (source 'landing_anes', interest 'anesthesia'). No launch-price copy
                          (all eight specialty pages are generated: `node scripts/render-specialties.mjs`; see "Specialty pages")
 og-nephrology.png, og-cardiology.png, og-family-medicine.png, og-pediatrics.png,
 og-geriatrics.png, og-psychiatry.png, og-anesthesia.png, og-obgyn.png
@@ -67,8 +67,10 @@ tracks.json              The study tracks (live / coming soon) behind the homepa
                          top banner and closing line, in both languages; see "Study tracks" below
 robots.txt, sitemap.xml  Indexing — this site is the only indexed MeduXa surface
 vercel.json              Vercel config (cleanUrls + the language routing rules)
-.vercelignore            Keeps eight entries out of the deployment: `specialty.template.html`, `exams.template.html`,
-                         `specialties/`, `docs/`, `scripts/`, `design-system/`, `.design-sync/` and `.github/`. So the
+prices.html              /prices — plans and prices per specialty; generated, see "Prices page"
+prices.json, prices.template.html  its data and its page shell (neither is deployed)
+.vercelignore            Keeps the build inputs out of the deployment: `specialty.template.html`, `exams.template.html`,
+                         `prices.template.html`, `prices.json`, `specialties/`, `docs/`, `scripts/`, `design-system/`, `.design-sync/` and `.github/`. So the
                          raw templates (full of `{{…}}` placeholders), the page data, the internal docs (specs, plans,
                          unapproved question candidates), the build/check scripts, the design-system sources and the CI
                          config are not served. `api/` and everything else still deploy (no page loads anything from
@@ -94,8 +96,10 @@ scripts/check-crawler-exemption.mjs  guards the language router in vercel.json: 
 scripts/render-tracks.mjs    renders tracks.json into both landing pages (`--check` = drift guard; tests beside it)
 scripts/render-specialties.mjs  renders specialty.template.html + specialties/*.json + tracks.json into the eight
                          specialty pages (`--check` = drift guard; tests beside it)
-scripts/build-sources-page.mjs  builds /<track>/sources for a "soon" track from its rendered page, tracks.json and
+scripts/build-sources-page.mjs  builds /<track>/sources from the track's rendered page, tracks.json and
                          its own copy (`node scripts/build-sources-page.mjs <obgyn|pediatrics|psychiatry|anesthesia>`, `--check` = drift guard); see "Sources pages"
+scripts/render-prices.mjs  renders prices.template.html + prices.json + tracks.json into prices.html (`--check` = drift
+                         guard; tests beside it)
 scripts/countdown.mjs    the Israel-date day count to an exam, shared by the renderer and the page's script (tests beside it)
 docs/hero-video-prompt.md    The generation prompt behind the hero footage
 ```
@@ -175,24 +179,25 @@ beside the other checks); never hand-edit a generated page. Tests:
 `node --test scripts/render-specialties.test.mjs scripts/countdown.test.mjs`.
 
 Page order: header + exam countdown, sample questions (absent when there are none), sources, status,
-method, features, comparison, closing. A `mode: "live"` page (nephrology, cardiology) ends in an app button; a
+method, features, comparison, closing. A `mode: "live"` page ends in an app button and the free plan's limits, with a link to `/prices#<track>`. `"syllabusChecked": true`
+adds the line that all its questions were checked against the current syllabus: set it only when the owner confirmed it for that course; a
 `mode: "soon"` page ends in the consented sign-up form. Exam name, date and sources come from the
 track's entry in `tracks.json`, never from the page data (see "Exam dates").
 
 The template, the page data and `docs/` are not meant to be served: `.vercelignore` keeps
-`specialty.template.html`, `exams.template.html`, `specialties/` and `docs/` out of the deployment, along with
-`scripts/`, `design-system/`, `.design-sync/` and `.github/` (eight entries in all). `api/` still deploys.
+`specialty.template.html`, `exams.template.html`, `prices.template.html`, `prices.json`, `specialties/` and
+`docs/` out of the deployment, along with `scripts/`, `design-system/`, `.design-sync/` and `.github/`. `api/` still deploys.
 
 | Track id | Analytics prefix | Waitlist source / interest | App module |
 |---|---|---|---|
 | `nephrology` | `nephro` | — (live: app button) | `nephrology` |
 | `family-medicine` | `fm` | — (live: app button) | `family` |
-| `pediatrics` | `peds` | `landing_peds` / `pediatrics` | `peds` |
+| `pediatrics` | `peds` | — (live: app button) | `peds` |
 | `cardiology` | `cardio` | — (live: app button) | `cardio` |
-| `geriatrics` | `geri` | `landing_geri` / `geriatrics` | `geriatrics` |
-| `psychiatry` | `psych` | `landing_psych` / `psychiatry` | `psychiatry` |
+| `geriatrics` | `geri` | — (live: app button) | `geriatrics` |
+| `psychiatry` | `psych` | — (live: app button) | `psychiatry` |
 | `anesthesia` | `anes` | `landing_anes` / `anesthesia` | `anesthesia` |
-| `obgyn` | `obgyn` | `landing_obgyn` / `obgyn` | `obgyn` |
+| `obgyn` | `obgyn` | — (live: app button) | `obgyn` |
 
 ## Exam dates
 
@@ -421,9 +426,8 @@ roadmap; when one is actually being added, plan for more than a new folder:
 ## Waitlist
 
 **The homepage no longer collects addresses.** The signup form in `#pilot` was removed on 2026-09-07,
-when the page collapsed to a single call to action. Someone without an invite code is now offered
-the waitlist on the app's own signup screen (`app.meduxa.ai`), which is also where they would have
-been sent to enter a code — one destination instead of two competing ones.
+when the page collapsed to a single call to action. Since the public launch, sign-up in
+the app needs no code: every "start" button leads to `app.meduxa.ai/?signup=1`, on the free plan.
 
 **What the form carried is the part that must not be lost in the move.** It had a **required consent
 checkbox** and, under it, the notice the Privacy Protection Law (§ 11) wants at the point of
@@ -448,9 +452,7 @@ policy's `with_check` to keep allowing it — an unknown column makes PostgREST 
 
 ### Specialty-page sign-ups
 
-The "coming soon" pages (`/geriatrics`, `/psychiatry`, `/anesthesia`,
-`/obgyn`) do collect an address, with
-the consent checkbox and the § 11 notice at the point of collection. They call the product's
+The "coming soon" pages (`/anesthesia`, `/orthopedics`) do collect an address, with the consent checkbox and the § 11 notice at the point of collection. They call the product's
 `waitlist_add_interest` RPC (`p_email`, `p_interest`), and the page's `signup.interest` is the mark
 stored in `waitlist.interests` (`family_medicine`, `pediatrics`, `cardiology`, `geriatrics`, `psychiatry`,
 `anesthesia`, `obgyn`). The last four come from the product migration
@@ -564,7 +566,7 @@ since it used to come out at 4.5 MB against a 0.3 MB webm. It needs `ffmpeg` (`b
 token, no secrets and no network beyond checkout. It runs the same commands as before a commit:
 
 - every `scripts/*.test.mjs` with `node --test`;
-- the drift guards: `render-specialties.mjs`, `render-exams.mjs` and `render-tracks.mjs` with
+- the drift guards: `render-specialties.mjs`, `render-exams.mjs`, `render-prices.mjs` and `render-tracks.mjs` with
   `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry, anesthesia and orthopedics;
 - `node scripts/theme-build.mjs --check` (theme.css matches `theme-tokens.json`); the color ratchet and the
   token invariants run with the unit tests (`theme.test.mjs`, see "Colors and themes");
@@ -579,7 +581,7 @@ two quick merges are both checked. The daily exam-date workflow (`ima-dates.yml`
 Colors live in `scripts/theme-tokens.json`, not in the pages. A tokenized page writes
 `var(--mx-ink-text-1)` and links `/theme.css` (generated from that file) before any other stylesheet.
 Tokenized: every served page (homepages, the nine specialty pages through `specialty.template.html`,
-`/exams` through `exams.template.html`, all the sources pages and `build-sources-page.mjs`'s own styles, the
+`/exams` through `exams.template.html`, `/prices` through `prices.template.html`, all the sources pages and `build-sources-page.mjs`'s own styles, the
 Academy pages and stylesheets, the legal, contact and connect pages, `404.html`) and the shared scripts that
 set colors (`answer-counter.js`, `consent.js`). So every page links `/theme.css`, and
 `scripts/theme-ratchet.json` is empty: a raw color in any of these files fails the tests. `:root` holds
@@ -781,7 +783,7 @@ no entry.
 Two layers, with different consent rules.
 
 **Vercel Web Analytics — every visitor.** Wired inline on both landing pages, the
-eight specialty pages, their sources pages and `/exams` (the shim plus `/_vercel/insights/script.js`). Cookieless, no visitor id, so it
+eight specialty pages, their sources pages, `/exams` and `/prices` (the shim plus `/_vercel/insights/script.js`). Cookieless, no visitor id, so it
 needs no consent. It has to be switched on under **Vercel → Project → Analytics**; the path is
 served by the platform, so it 404s on a local static server. Custom events, all through
 `va('event', { name, data })`:
@@ -809,8 +811,9 @@ served by the platform, so it 404s on a local static server. Custom events, all 
 - `fm_signup` — a successful (or already-listed, HTTP 409) waitlist insert on `/family-medicine`.
 - `peds_signup`, `peds_home_click` — the same two events on `/pediatrics` (`data-peds-cta`).
 - `cardio_signup`, `cardio_home_click` — the same two events on `/cardiology` (`data-cardio-cta`).
-- `geri_signup`/`geri_home_click`, `psych_…`, `anes_…`, `obgyn_…` — the same pair on `/geriatrics`,
-  `/psychiatry`, `/anesthesia` and `/obgyn`.
+- `anes_signup`, `anes_home_click` — the same pair on `/anesthesia`.
+- `geri_app_click`/`geri_home_click`, `psych_…`, `obgyn_…` — the app buttons and the way home on `/geriatrics`,
+  `/psychiatry` and `/obgyn` (they sent `…_signup` while they collected addresses).
 - `nephro_app_click` — `data.placement` is `hero` or `closing`: which of `/nephrology`'s two
   "start" buttons sent a visitor to the app (`app.meduxa.ai/?signup=1&src=landing&pl=hero|closing`,
   the same `pl` values the app already accepts). Kept apart from `cta_click`, which is the homepage's
@@ -857,6 +860,30 @@ GA4/Clarity were first added without a gate on 2026-09-17 (PR #25) while § 3 st
 tracking; this gate and the § 2–§ 4 rewrite closed that. Neither the gate nor the privacy text has
 been reviewed by a lawyer.
 
+- `prices_click` — the links on `/prices` that carry `data-pr-cta` (all but the footer). `data.placement` is `logo`,
+  `nav`, `nav_start`, `crumb`, `panel` (the button under a price table; `data.track` names the specialty),
+  `facts_terms`, `facts_guarantee`, `facts_cancellation` or `closing`. In the app's links `pl` is only `nav`, `hero`
+  or `closing`, and the app records `pg=prices` from `<html data-page>`.
+
+## Prices page (/prices)
+
+`prices.html` is generated: `node scripts/render-prices.mjs` fills `prices.template.html` from `prices.json`
+(`--check` exits 1 on drift; tests: `scripts/render-prices.test.mjs`). Specialty names and exam dates come from
+`tracks.json`, so the daily date workflow renders this page too.
+
+- **The app charges what its own price table says, not this file.** `prices.json` must match the price version in
+  force there. Change both on the same day; the test pins the approved amounts.
+- `levels` hold the regular prices per time band: more than 90 days to the exam, 30 to 90 (both ends included),
+  fewer than 30. The launch price is computed: `launch.percent` off, rounded down to a whole shekel.
+- After `launch.lastDate` (Israel date) the page script adds `html.launch-over`, and the launch prices and texts
+  disappear by themselves. The regular price is labelled as the price after the launch, never struck through: it was
+  not charged before (purchase terms, section 4.3). When convenient, remove the launch part from the data as well.
+- `estimate` on a specialty covers a sitting the IMA has not published: it is used until `tracks.json` holds a
+  sitting later than `after`. With two exam dates in one sitting, the later one counts.
+- A `live` track with no price, or a price for a track that is not live, fails the render.
+- Without JavaScript every specialty's table is on the page and the picker is a list of links to them. The plan
+  lines are the app's own words (`src/payments/payMessages.js` in the product repo).
+
 ## Exams page (/exams)
 
 `exams.html` lists every track's exam in date order, with a day count per row. It is generated, like
@@ -902,7 +929,7 @@ styles, nav, footer and countdown script of its track page.
   official syllabus page for its specialty (never calling the list the syllabus); pediatrics also links
   the Ministry of Health's vaccine guide. To add a track, add a
   `CONTENT` entry (only facts the repo already states), run the script, then set `sourcesHref` and
-  add the sitemap entry and a `PAGES` row in the test. It builds only `soon` tracks, and refuses the
+  add the sitemap entry and a `PAGES` row in the test. It refuses the
   four older pages, which are not in `CONTENT`. Re-run it after a change to `specialty.template.html`
   or to a track's sources in `tracks.json` (the test fails until you do). It is not part of the daily date check.
 

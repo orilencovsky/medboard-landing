@@ -13,18 +13,19 @@
 - [Pediatrics (Stage A)](https://meduxa.ai/pediatrics) · [Sources](https://meduxa.ai/pediatrics/sources)
 - [Cardiology (Sub-specialty, Parts A & B)](https://meduxa.ai/cardiology) · [Sources](https://meduxa.ai/cardiology/sources)
 - [Family Medicine (Stage A)](https://meduxa.ai/family-medicine) · [Sources](https://meduxa.ai/family-medicine/sources)
-
-## Upcoming Study Tracks (Early-Access Waitlist)
 - [Geriatrics (Stage A)](https://meduxa.ai/geriatrics) · [Sources](https://meduxa.ai/geriatrics/sources)
 - [Psychiatry (Stage A)](https://meduxa.ai/psychiatry) · [Sources](https://meduxa.ai/psychiatry/sources)
-- [Anesthesia (Stage A)](https://meduxa.ai/anesthesia) · [Sources](https://meduxa.ai/anesthesia/sources)
 - [Obstetrics & Gynecology (Stage A)](https://meduxa.ai/obgyn) · [Sources](https://meduxa.ai/obgyn/sources)
+
+## Upcoming Study Tracks (Early-Access Waitlist)
+- [Anesthesia (Stage A)](https://meduxa.ai/anesthesia) · [Sources](https://meduxa.ai/anesthesia/sources)
 - [Orthopedics (Stage A)](https://meduxa.ai/orthopedics) · [Sources](https://meduxa.ai/orthopedics/sources)
 
 ## Key Pages
 - [Hebrew Homepage](https://meduxa.ai/): Primary landing page for Israeli medical residents (RTL Hebrew).
 - [English Homepage](https://meduxa.ai/en): English overview of MeduXa.ai.
 - [All Medical Specialties](https://meduxa.ai/specialties): Directory of all 46 Israeli residency & sub-specialty board exam tracks (שלב א׳ ושלב ב׳).
+- [Prices](https://meduxa.ai/prices): Free plan and the two paid plans, by specialty and by time left to the exam (Hebrew).
 - [Exam Dates & Syllabi](https://meduxa.ai/exams): Israeli Medical Association (IMA / הר״י) board exam schedule and track overview.
 - [MeduXa Academy](https://meduxa.ai/academy): Evidence-based board exam preparation guides ([Study Plan](https://meduxa.ai/academy/study-plan), [Wellbeing & Burnout Prevention](https://meduxa.ai/academy/wellbeing)).
 - [MeduXa Connect (Claude & ChatGPT)](https://meduxa.ai/connect): Practice directly inside Claude or ChatGPT.

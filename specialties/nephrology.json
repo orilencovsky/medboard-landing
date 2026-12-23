@@ -4,6 +4,7 @@
   "prefix": "nephro",
   "sourcesHref": "/nephrology/sources",
   "mode": "live",
+  "syllabusChecked": true,
   "examGuide": true,
   "title": "הכנה לחלק א׳ בנפרולוגיה | מדוקסה",
   "description": "MeduXa: הכנה לבחינת מקצוע-על בנפרולוגיה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה AI סוקרטי וחזרה מרווחת. שאלות לדוגמה ללא הרשמה; התרגול המלא באפליקציה.",
@@ -24,7 +25,7 @@
       "kind": "done",
       "icon": "rocket-launch",
       "title": "ההכנה לנפרולוגיה פתוחה עכשיו",
-      "text": "יש שאלות לדוגמה ללא הרשמה. לתרגול באפליקציה נכנסים לחשבון קיים או נרשמים עם קוד הצטרפות."
+      "text": "יש שאלות לדוגמה ללא הרשמה. לתרגול באפליקציה נרשמים ומתחילים חינם."
     }
   ],
   "statementHtml": "שאלות בסגנון הבחינה, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.",
@@ -34,7 +35,6 @@
     "full": "שאלות בפורמט הבחינה, עם הסבר מלא"
   },
   "app": {
-    "accountRequired": true,
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology",
     "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=nephrology",
     "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=nephrology"

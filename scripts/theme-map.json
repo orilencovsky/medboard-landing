@@ -360,6 +360,9 @@
       "ground|rgba(11,37,69,0.65)": "mx-ink-surface-23"
     }
   },
+  "prices.template.html": {
+    "extends": "exams.template.html"
+  },
   "scripts/build-sources-page.mjs": {
     "extends": "specialty.template.html"
   },

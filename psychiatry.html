@@ -18,41 +18,45 @@
      is served by the platform, so it 404s on a local static server. -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  // psych_home_click: which link sent a visitor from this "coming soon" page back
-  // to the homepage (logo / nav). Cookieless like the rest of Vercel Analytics,
-  // so it counts regardless of the GA4/Clarity consent choice.
+  // psych_app_click: which of the two "start" links (hero / closing) sent a
+  // visitor to the app. psych_home_click: which link (logo / nav) sent them to
+  // the homepage. Cookieless like the rest of Vercel Analytics, so both count
+  // regardless of the GA4/Clarity consent choice.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-psych-cta]') : null;
-    if (a) window.va('event', { name: 'psych_home_click', data: { placement: a.getAttribute('data-psych-cta') } });
+    if (!a) return;
+    var placement = a.getAttribute('data-psych-cta');
+    var toApp = placement === 'hero' || placement === 'closing';
+    window.va('event', { name: toApp ? 'psych_app_click' : 'psych_home_click', data: { placement: placement } });
   }, true);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<title>הכנה לשלב א׳ בפסיכיאטריה 2027, בקרוב | מדוקסה</title>
+<title>הכנה לשלב א׳ בפסיכיאטריה 2027: שאלות ומועדים | מדוקסה</title>
 <link rel="canonical" href="https://meduxa.ai/psychiatry" />
-<meta name="description" content="בקרוב ב-MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי." />
+<meta name="description" content="MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MeduXa.ai" />
-<meta property="og:title" content="הכנה לשלב א׳ בפסיכיאטריה 2027, בקרוב | מדוקסה" />
-<meta property="og:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי." />
+<meta property="og:title" content="הכנה לשלב א׳ בפסיכיאטריה 2027: שאלות ומועדים | מדוקסה" />
+<meta property="og:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל ללמוד חינם." />
 <meta property="og:url" content="https://meduxa.ai/psychiatry" />
-<meta property="og:image" content="https://meduxa.ai/og-psychiatry.png?v=1" />
+<meta property="og:image" content="https://meduxa.ai/og-psychiatry.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="MeduXa.ai: בקרוב, הכנה לשלב א׳ בפסיכיאטריה" />
+<meta property="og:image:alt" content="MeduXa.ai: ההכנה לשלב א׳ בפסיכיאטריה פתוחה עכשיו" />
 <meta property="og:locale" content="he_IL" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="הכנה לשלב א׳ בפסיכיאטריה 2027, בקרוב | מדוקסה" />
-<meta name="twitter:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי." />
-<meta name="twitter:image" content="https://meduxa.ai/og-psychiatry.png?v=1" />
+<meta name="twitter:title" content="הכנה לשלב א׳ בפסיכיאטריה 2027: שאלות ומועדים | מדוקסה" />
+<meta name="twitter:description" content="שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל ללמוד חינם." />
+<meta name="twitter:image" content="https://meduxa.ai/og-psychiatry.png?v=2" />
 <meta name="robots" content="index, follow" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://meduxa.ai/psychiatry#webpage","url":"https://meduxa.ai/psychiatry","name":"הכנה לשלב א׳ בפסיכיאטריה 2027, בקרוב | מדוקסה","description":"בקרוב ב-MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.","inLanguage":"he","isPartOf":{"@type":"WebSite","name":"MeduXa.ai","url":"https://meduxa.ai/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://meduxa.ai/psychiatry#webpage","url":"https://meduxa.ai/psychiatry","name":"הכנה לשלב א׳ בפסיכיאטריה 2027: שאלות ומועדים | מדוקסה","description":"MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.","inLanguage":"he","isPartOf":{"@type":"WebSite","name":"MeduXa.ai","url":"https://meduxa.ai/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeduXa.ai","item":"https://meduxa.ai/"},{"@type":"ListItem","position":2,"name":"פסיכיאטריה","item":"https://meduxa.ai/psychiatry"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ בפסיכיאטריה 2027","description":"בקרוב ב-MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.","url":"https://meduxa.ai/psychiatry","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"}}
+{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ בפסיכיאטריה 2027","description":"MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.","url":"https://meduxa.ai/psychiatry","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"},"offers":{"@type":"Offer","category":"Partially Free","url":"https://meduxa.ai/psychiatry"}}
 </script>
 <meta name="theme-color" content="#061225" />
 <meta name="color-scheme" content="dark" />
@@ -390,6 +394,7 @@
   .signup-copy h2 { margin: 0 0 16px; font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); }
   .signup-for { margin: 0 0 28px; font-size: 18px; color: var(--t2); line-height: 1.7; max-width: 46ch; }
   .signup-for strong { color: var(--mx-ink-text-3); }
+  .signup-for a { text-decoration: underline; text-underline-offset: 3px; }
   .perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .perks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: var(--t2); }
   .perks .ph { flex: none; font-size: 20px; color: var(--violet-on); margin-top: 2px; }
@@ -637,7 +642,7 @@
     <div class="nav-r">
       <a class="nav-link" href="/" data-psych-cta="nav">לעמוד הבית</a>
       <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
-      <a class="btn nav-cta" href="#signup">הרשמה לעדכון</a>
+      <a class="btn nav-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav&amp;bundle=psychiatry" data-psych-cta="nav_start">התחילו ללמוד</a>
     </div>
   </div>
 </nav>
@@ -668,11 +673,11 @@
     </svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="chip enter" style="--i:0"><span class="live" aria-hidden="true"></span>בקרוב: פסיכיאטריה, שלב א׳</span>
+        <span class="chip enter" style="--i:0"><span class="live" aria-hidden="true"></span>פתוח עכשיו: פסיכיאטריה, שלב א׳</span>
         <h1 class="enter" style="--i:1">הכנה לשלב א׳ בפסיכיאטריה 2027</h1>
         <p class="slogan enter" style="--i:2">הבחינה לא השתנתה.<br><span class="grad">הדרך להתכונן אליה, כן.</span></p>
-        <p class="lead enter" style="--i:3"><strong>נעשה על ידי רופאים, עבור רופאים.</strong> החבילה עדיין לא פתוחה לתרגול. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ועדכון במייל כשההכנה תיפתח.</p>
-        <a class="btn hero-cta enter" style="--i:4" href="#signup">הרשמה לעדכון<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+        <p class="lead enter" style="--i:3"><strong>נעשה על ידי רופאים, עבור רופאים.</strong> שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה <span class="ltr-iso">AI</span> סוקרטי וחזרה מרווחת.</p>
+        <a class="btn hero-cta enter" style="--i:4" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=psychiatry" data-psych-cta="hero">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
         <div class="countdown enter" style="--i:4" data-exam-date="2027-06-14">
@@ -720,11 +725,11 @@
   </section>
 
   <section class="status" aria-labelledby="t-status">
-    <h2 id="t-status" class="sr">מה כבר קיים ומה נבנה עכשיו</h2>
+    <h2 id="t-status" class="sr">מה כבר קיים</h2>
     <div class="wrap status-grid">
       <div class="status-state" data-reveal>
         <div class="state done"><i class="ph ph-check-circle" aria-hidden="true"></i><div><h3>המנוע קיים ועובד</h3><p>מתמחים כבר מתכוננים איתו לשלב א׳.</p></div></div>
-        <div class="state build"><i class="ph ph-hammer" aria-hidden="true"></i><div><h3>התוכן לפסיכיאטריה נבנה עכשיו</h3><p>השאירו מייל ונעדכן ברגע שזה נפתח.</p></div></div>
+        <div class="state done"><i class="ph ph-rocket-launch" aria-hidden="true"></i><div><h3>ההכנה לפסיכיאטריה פתוחה עכשיו</h3><p>נרשמים באפליקציה ומתחילים חינם.</p></div></div>
       </div>
       <p class="statement" data-reveal style="--i:1">שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.</p>
     </div>
@@ -858,31 +863,13 @@
     </div>
   </section>
 
-  <section id="signup" class="sec signup-band" aria-labelledby="t-signup">
-    <div class="wrap signup-grid">
+  <section id="start" class="sec signup-band" aria-labelledby="t-start">
+    <div class="wrap">
       <div class="signup-copy" data-reveal>
-        <span class="eyebrow">גישה מוקדמת</span>
-        <h2 id="t-signup">הרשמה לעדכון: פסיכיאטריה</h2>
-        <p class="signup-for">ההרשמה היא ל<strong>הכנה לשלב א׳ בפסיכיאטריה</strong>. נכתוב לכם כשהיא תיפתח.</p>
-        <ul class="perks">
-          <li><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>נכתוב לכם ברגע שההכנה בפסיכיאטריה תיפתח.</span></li>
-        </ul>
-      </div>
-      <div class="signup" data-reveal style="--i:1">
-        <!-- `required` inside a real <form> makes the browser block the submit
-             itself, so the handler never sees an unconsented address. -->
-        <form id="notifyForm">
-          <label class="field" for="notifyEmail">כתובת מייל
-            <input id="notifyEmail" dir="auto" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com">
-          </label>
-          <label class="consent" for="notifyConsent">
-            <input id="notifyConsent" type="checkbox" required>
-            <span>אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ בפסיכיאטריה תיפתח.</span>
-          </label>
-          <button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>
-          <p class="notice">מסירת המייל היא מרצון ואינה חובה חוקית. הוא נשמר אצל ספק אחסון הנתונים שלנו (<span class="ltr-iso">Supabase</span>), משמש רק לעדכוני <span class="ltr-iso">MeduXa</span> ולא נמסר למפרסמים, ואפשר לבקש את מחיקתו בכל עת. הפרטים המלאים ב<a href="/privacy">מדיניות הפרטיות</a> וב<a href="/terms">תנאי השימוש</a>.</p>
-        </form>
-        <span id="notifyMsg" role="status" aria-live="polite"></span>
+        <h2 id="t-start">מוכנים להתחיל?</h2>
+        <p class="signup-for"><strong>הכנה לשלב א׳ בפסיכיאטריה</strong> פתוחה עכשיו באפליקציה.</p>
+        <p class="signup-for">נרשמים ומתחילים במסלול חינמי: 5 שאלות ביום, עד 30 בחודש. למי שרוצה יותר יש מסלולים בתשלום. <a href="/prices#psychiatry">למחירים</a></p>
+        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing&amp;bundle=psychiatry" data-psych-cta="closing">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -893,6 +880,8 @@
       <a href="/pediatrics" data-psych-cta="other_track">רפואת ילדים</a>
       <a href="/cardiology" data-psych-cta="other_track">קרדיולוגיה</a>
       <a href="/family-medicine" data-psych-cta="other_track">רפואת משפחה</a>
+      <a href="/geriatrics" data-psych-cta="other_track">גריאטריה</a>
+      <a href="/obgyn" data-psych-cta="other_track">מיילדות וגינקולוגיה</a>
       <a href="/#tracks" data-psych-cta="all_tracks">כל המסלולים</a>
       <a href="/specialties" data-psych-cta="all_specialties">כל מקצועות ההתמחות</a>
     </div>
@@ -1218,81 +1207,6 @@ function countdownState(days) {
     }, 250);
   })();
 
-  // "Notify me" → Supabase waitlist (insert-only via the publishable key; RLS
-  // blocks reads). source 'landing_psych' marks these rows as psychiatry
-  // sign-ups, apart from 'landing' (old homepage form) and 'app_door'/'app_gate'.
-  (function () {
-    var SUPA_URL = 'https://pappjpdsajkcoqrfqqqx.supabase.co';
-    var SUPA_KEY = 'sb_publishable_tV1q0WG7_bMLfsCIqOU1tA_PH8gZfCU';
-    var LABEL = 'הרשמה לעדכון';
-    var form = document.getElementById('notifyForm');
-    var email = document.getElementById('notifyEmail');
-    var consent = document.getElementById('notifyConsent');
-    var btn = document.getElementById('notifySubmit');
-    var msg = document.getElementById('notifyMsg');
-    var card = form.parentNode;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var val = (email.value || '').trim();
-      if (!val || !consent.checked) return;
-      btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">שולחים</span>'; form.setAttribute('aria-busy', 'true');
-      if (msg.textContent) swapHeight(card, function () { msg.textContent = ''; msg.className = ''; });
-      var via = window.MeduxaAttribution && window.MeduxaAttribution.current();
-      function entry(withVia) {
-        var row = { email: val, locale: 'he', source: 'landing_psych', consent_at: new Date().toISOString() };
-        if (withVia && via) row.via = via;
-        return row;
-      }
-      function post(row) {
-        return fetch(SUPA_URL + '/rest/v1/waitlist', {
-          method: 'POST',
-          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY,
-                     'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify(row)
-        });
-      }
-      post(entry(true)).then(function (r) {
-        // `via` (traffic source, /attribution.js) is a newer column: if the insert is refused (400 —
-        // column not there yet, or a value the CHECK rejects), retry once without it.
-        return r.status === 400 && via ? post(entry(false)) : r;
-      }).then(function (r) {
-        if (!(r.ok || r.status === 409)) { var err = new Error('status ' + r.status); err.server = true; throw err; } // 409 = already listed
-        // Record the requested interest using the waitlist RPC. For existing emails,
-        // the server records a request pending confirmation.
-        // Every bundle's early signup is a mark in waitlist.interests, so this
-        // page's list is simply interests ? 'psychiatry'. Set it on a new
-        // row and on a 409 (the address is already listed from an earlier form;
-        // the email is unique). Best effort: a failure here must not turn a
-        // sign-up the person already has into an error on screen; the row's
-        // source 'landing_psych' still identifies a new sign-up.
-        return fetch(SUPA_URL + '/rest/v1/rpc/waitlist_add_interest', {
-          method: 'POST',
-          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_email: val, p_interest: 'psychiatry' })
-        }).catch(function () {});
-      }).then(function () {
-        form.removeAttribute('aria-busy');
-        swapHeight(card, function () {
-          form.style.display = 'none';
-          msg.className = 'ok-box';
-          msg.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i><span></span>';
-          msg.lastChild.textContent = 'נרשמתם לעדכונים על פסיכיאטריה. נכתוב לכם כשההכנה לשלב א׳ תיפתח.';
-        });
-        if (typeof gtag === 'function') gtag('event', 'sign_up', { method: 'waitlist_psychiatry' });
-        if (typeof window.va === 'function') window.va('event', { name: 'psych_signup' });
-      }).catch(function (err) {
-        form.removeAttribute('aria-busy');
-        btn.disabled = false; btn.textContent = LABEL;
-        // A thrown fetch (offline, blocked) is not the address's fault.
-        swapHeight(card, function () {
-          msg.className = 'err';
-          msg.textContent = err && err.server
-            ? 'ההרשמה לא נשמרה. בדקו את כתובת המייל ונסו שוב.'
-            : 'לא הצלחנו להתחבר. בדקו את החיבור לאינטרנט ונסו שוב בעוד רגע.';
-        });
-      });
-    });
-  })();
 </script>
 </body>
 </html>

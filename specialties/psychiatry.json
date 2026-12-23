@@ -3,15 +3,15 @@
  "trackId": "psychiatry",
  "prefix": "psych",
  "sourcesHref": "/psychiatry/sources",
- "mode": "soon",
- "title": "הכנה לשלב א׳ בפסיכיאטריה, בקרוב | MeduXa.ai",
- "description": "בקרוב ב-MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.",
- "ogDescription": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי.",
- "ogImage": "https://meduxa.ai/og-psychiatry.png?v=1",
- "ogImageAlt": "MeduXa.ai: בקרוב, הכנה לשלב א׳ בפסיכיאטריה",
- "chip": "בקרוב: פסיכיאטריה, שלב א׳",
+ "mode": "live",
+ "title": "הכנה לשלב א׳ בפסיכיאטריה | MeduXa.ai",
+ "description": "MeduXa: הכנה לשלב א׳ בפסיכיאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.",
+ "ogDescription": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל ללמוד חינם.",
+ "ogImage": "https://meduxa.ai/og-psychiatry.png?v=2",
+ "ogImageAlt": "MeduXa.ai: ההכנה לשלב א׳ בפסיכיאטריה פתוחה עכשיו",
+ "chip": "פתוח עכשיו: פסיכיאטריה, שלב א׳",
  "heroStage": "הכנה לשלב א׳ בפסיכיאטריה",
- "lead": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ועדכון במייל כשההכנה תיפתח.",
+ "lead": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
  "states": [
   {
    "kind": "done",
@@ -20,10 +20,10 @@
    "text": "מתמחים כבר מתכוננים איתו לשלב א׳."
   },
   {
-   "kind": "build",
-   "icon": "hammer",
-   "title": "התוכן לפסיכיאטריה נבנה עכשיו",
-   "text": "השאירו מייל ונעדכן ברגע שזה נפתח."
+   "kind": "done",
+   "icon": "rocket-launch",
+   "title": "ההכנה לפסיכיאטריה פתוחה עכשיו",
+   "text": "נרשמים באפליקציה ומתחילים חינם."
   }
  ],
  "statementHtml": "שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.",
@@ -32,17 +32,10 @@
   "label": "שאלות בסגנון שלב א׳",
   "full": "שאלות בפורמט שלב א׳, עם הסבר מלא"
  },
- "signup": {
-  "source": "landing_psych",
-  "interest": "psychiatry",
-  "consentText": "אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ בפסיכיאטריה תיפתח.",
-  "successText": "נרשמתם לעדכונים על פסיכיאטריה. נכתוב לכם כשההכנה לשלב א׳ תיפתח.",
-  "perks": [
-   {
-    "icon": "envelope-simple",
-    "html": "נכתוב לכם ברגע שההכנה בפסיכיאטריה תיפתח."
-   }
-  ]
+ "app": {
+  "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=psychiatry",
+  "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=psychiatry",
+  "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=psychiatry"
  },
  "examBased": true,
  "questions": [

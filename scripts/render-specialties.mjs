@@ -85,7 +85,6 @@ export function validatePage(page, track) {
     }
   } else {
     if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefNav, app.hrefClosing)');
-    if (page.app.accountRequired !== undefined && typeof page.app.accountRequired !== 'boolean') fail('app.accountRequired must be a boolean');
     for (const k of ['hrefHero', 'hrefNav', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
   }
   if (!Array.isArray(page.questions)) fail('questions must be a list (empty for none)');
@@ -130,7 +129,7 @@ function countdown(track, page) {
     ] : [];
   const guide = !page.examGuide ? [] : [
     '  <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>',
-    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה${page.app.accountRequired ? ' (נדרש חשבון)' : ''}</a>`}</p>`,
+    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה</a>`}</p>`,
   ];
   // No published date yet: name the exam, say the date is not out, and leave
   // out data-exam-date so the page script draws no countdown. "pending" lets
@@ -307,7 +306,7 @@ export function jsonLd(page, track) {
     provider: { '@type': 'Organization', name: 'MeduXa', url: SITE + '/' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'he' },
     ...(page.mode === 'live'
-      ? { offers: { '@type': 'Offer', category: 'Free', price: '0', priceCurrency: 'ILS', url } }
+      ? { offers: { '@type': 'Offer', category: 'Partially Free', url } }
       : {}),
   };
   const blocks = [
@@ -450,7 +449,6 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const view = {
     ...page,
     title,
-    liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd({ ...page, title, heroStage: label }, track),
@@ -470,7 +468,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
+  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', syllabusChecked: page.syllabusChecked === true, questions: page.questions.length > 0, review: page.cmpReview !== undefined, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 

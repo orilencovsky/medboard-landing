@@ -56,7 +56,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MeduXa.ai","item":"https://meduxa.ai/"},{"@type":"ListItem","position":2,"name":"רפואת ילדים","item":"https://meduxa.ai/pediatrics"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ ברפואת ילדים 2027","description":"MeduXa: הכנה לשלב א׳ ברפואת ילדים. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.","url":"https://meduxa.ai/pediatrics","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"},"offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"ILS","url":"https://meduxa.ai/pediatrics"}}
+{"@context":"https://schema.org","@type":"Course","name":"הכנה לשלב א׳ ברפואת ילדים 2027","description":"MeduXa: הכנה לשלב א׳ ברפואת ילדים. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.","url":"https://meduxa.ai/pediatrics","inLanguage":"he","provider":{"@type":"Organization","name":"MeduXa","url":"https://meduxa.ai/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","inLanguage":"he"},"offers":{"@type":"Offer","category":"Partially Free","url":"https://meduxa.ai/pediatrics"}}
 </script>
 <meta name="theme-color" content="#061225" />
 <meta name="color-scheme" content="dark" />
@@ -394,6 +394,7 @@
   .signup-copy h2 { margin: 0 0 16px; font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); }
   .signup-for { margin: 0 0 28px; font-size: 18px; color: var(--t2); line-height: 1.7; max-width: 46ch; }
   .signup-for strong { color: var(--mx-ink-text-3); }
+  .signup-for a { text-decoration: underline; text-underline-offset: 3px; }
   .perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .perks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: var(--t2); }
   .perks .ph { flex: none; font-size: 20px; color: var(--violet-on); margin-top: 2px; }
@@ -726,7 +727,7 @@
     <div class="wrap status-grid">
       <div class="status-state" data-reveal>
         <div class="state done"><i class="ph ph-check-circle" aria-hidden="true"></i><div><h3>המנוע קיים ועובד</h3><p>מתמחים כבר מתכוננים איתו לשלב א׳.</p></div></div>
-        <div class="state done"><i class="ph ph-rocket-launch" aria-hidden="true"></i><div><h3>ההכנה לרפואת ילדים פתוחה עכשיו</h3><p>פיילוט חינמי לשלב א׳, באפליקציה.</p></div></div>
+        <div class="state done"><i class="ph ph-rocket-launch" aria-hidden="true"></i><div><h3>ההכנה לרפואת ילדים פתוחה עכשיו</h3><p>נרשמים באפליקציה ומתחילים חינם.</p></div></div>
         <div class="state done"><i class="ph ph-stethoscope" aria-hidden="true"></i><div><h3>רופאים עוברים על השאלות</h3><p><span class="ltr-iso">AI</span> עוזר לנו לעבוד מהר, ורופאים בודקים ומתקנים את השאלות באופן שוטף. ראיתם טעות? אפשר לדווח מתוך השאלה.</p></div></div>
       </div>
       <p class="statement" data-reveal style="--i:1">שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.</p>
@@ -867,6 +868,7 @@
       <div class="signup-copy" data-reveal>
         <h2 id="t-start">מוכנים להתחיל?</h2>
         <p class="signup-for"><strong>הכנה לשלב א׳ ברפואת ילדים</strong> פתוחה עכשיו באפליקציה.</p>
+        <p class="signup-for">נרשמים ומתחילים במסלול חינמי: 5 שאלות ביום, עד 30 בחודש. למי שרוצה יותר יש מסלולים בתשלום. <a href="/prices#pediatrics">למחירים</a></p>
         <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=peds_closing&amp;bundle=peds" data-peds-cta="closing">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </div>
     </div>
@@ -877,6 +879,9 @@
       <a href="/nephrology" data-peds-cta="other_track">נפרולוגיה</a>
       <a href="/cardiology" data-peds-cta="other_track">קרדיולוגיה</a>
       <a href="/family-medicine" data-peds-cta="other_track">רפואת משפחה</a>
+      <a href="/geriatrics" data-peds-cta="other_track">גריאטריה</a>
+      <a href="/psychiatry" data-peds-cta="other_track">פסיכיאטריה</a>
+      <a href="/obgyn" data-peds-cta="other_track">מיילדות וגינקולוגיה</a>
       <a href="/#tracks" data-peds-cta="all_tracks">כל המסלולים</a>
       <a href="/specialties" data-peds-cta="all_specialties">כל מקצועות ההתמחות</a>
     </div>
