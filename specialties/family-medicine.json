@@ -32,10 +32,6 @@
     "label": "שאלות בסגנון שלב א׳",
     "full": "שאלות בפורמט שלב א׳, עם הסבר מלא"
   },
-  "cmpReview": {
-    "label": "ביקורת מומחה",
-    "full": "כל שאלה עוברת ביקורת מומחה"
-  },
   "app": {
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_hero&bundle=family",
     "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=fm_nav&bundle=family",

@@ -124,14 +124,14 @@
         "name": "רפואת ילדים",
         "inline": "רפואת ילדים",
         "stage": "שלב א׳",
-        "blurb": "שאלות שעברו ביקורת מומחה ברפואת ילדים, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
+        "blurb": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
         "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Pediatrics",
         "inline": "pediatrics",
         "stage": "Stage A",
-        "blurb": "Questions checked by a pediatrics specialist, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
+        "blurb": "Exam-style questions, answers explained with a quote from the source, a Socratic {{AI}} tutor and spaced repetition.",
         "action": "Start studying free",
         "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=peds_hero&bundle=peds",
         "cta": "hero"

@@ -362,10 +362,9 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
   assert.ok(out.includes('https://meduxa.ai/og-cardiology.png?v=2'));
 });
 
-test('the expert-review comparison row is optional: rendered where cmpReview is present, absent otherwise, strict when half-filled', () => {
-  for (const id of ['family-medicine', 'pediatrics', 'nephrology']) assert.ok(page(id).cmpReview && served(render(id)).includes(page(id).cmpReview.full), `${id} keeps its review row`);
-  assert.ok(served(render('family-medicine')).includes('ביקורת מומחה'));
-  assert.ok(!render('family-medicine', (p) => { delete p.cmpReview; }).includes('ביקורת מומחה'));
+test('no page makes the expert-review claim; the optional review row still renders when filled and is strict when half-filled', () => {
+  // Wording dropped by the owner on 2026-12-24.
+  for (const id of ['family-medicine', 'pediatrics', 'nephrology']) assert.ok(!page(id).cmpReview && !render(id).includes('ביקורת מומחה'), `${id} makes no expert-review claim`);
   assert.equal(render('cardiology', (p) => { p.cmpReview = { label: 'x', full: 'y' }; }).includes('<th scope="row">x</th>'), true);
   const half = page('family-medicine'); half.cmpReview = { label: 'x' };
   assert.throws(() => validatePage(half, track('family-medicine')), /cmpReview\.full/);

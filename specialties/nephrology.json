@@ -33,10 +33,6 @@
     "label": "שאלות בסגנון הבחינה",
     "full": "שאלות בפורמט הבחינה, עם הסבר מלא"
   },
-  "cmpReview": {
-    "label": "ביקורת מומחה",
-    "full": "כל שאלה עוברת ביקורת מומחה"
-  },
   "app": {
     "accountRequired": true,
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology",

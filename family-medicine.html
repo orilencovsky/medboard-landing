@@ -360,9 +360,6 @@
   .t-dash { grid-area: dash; } .t-board { grid-area: board; } .t-report { grid-area: report; }
   .t-builder { grid-area: builder; background: radial-gradient(90% 140% at 100% 0%, var(--mx-ink-tint-14), transparent 60%), var(--card); }
   .t-builder p { max-width: 62ch; }
-  .later { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--t3); line-height: 1.6; }
-  .later .ph { font-size: 18px; color: var(--t4); flex: none; }
-  .later strong { color: var(--t1); }
 
   /* COMPARISON */
   .compare { background: var(--ink); }
@@ -781,7 +778,7 @@
       <div class="sec-head" data-reveal>
         <h2 id="t-what">מה תקבלו</h2>
         <p>כל מה שמתמחים כבר משתמשים בו באפליקציה, מותאם לבחינת שלב א׳ ברפואת משפחה.</p>
-        <p style="display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-weight:600; color:var(--t1); text-wrap:pretty;"><i class="ph ph-check-circle" aria-hidden="true" style="flex:none; font-size:22px; margin-top:4px; color:var(--teal);"></i><span>כל השאלות נבדקו והותאמו לסילבוס העדכני של המבחן הקרוב.</span></p>
+        <p style="display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-weight:600; color:var(--t1); text-wrap:pretty;"><i class="ph ph-check-circle" aria-hidden="true" style="flex:none; font-size:22px; margin-top:4px; color:var(--teal);"></i><span>מצאתם טעות? מדווחים עליה מתוך השאלה.</span></p>
       </div>
       <div class="bento">
         <article class="tile t-tutor" data-reveal>
@@ -841,7 +838,6 @@
           </ul>
         </article>
       </div>
-      <p class="later"><i class="ph ph-clock" aria-hidden="true"></i><span><strong>בהמשך:</strong> דו-קרבות בין מתמחים.</span></p>
     </div>
   </section>
 
@@ -857,7 +853,6 @@
           <tbody>
           <tr><th scope="row">שאלות בסגנון שלב א׳</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">שאלות בפורמט שלב א׳, עם הסבר מלא</span><span class="short">יש</span></span></td><td class="yes"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i>יש</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">תלוי במה שתזינו בעצמכם</span><span class="short">תלוי בכם</span></span></td></tr>
           <tr><th scope="row">הסבר עם ציטוט מהמקור</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">ציטוט מילה במילה לכל שאלה, שאפשר לבדוק</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">לרוב בלי מקור מצוטט</span><span class="short">לרוב לא</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">רק אם העליתם את המקור בעצמכם</span><span class="short">אם תעלו</span></span></td></tr>
-          <tr><th scope="row">ביקורת מומחה</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">כל שאלה עוברת ביקורת מומחה</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>משתנה<span class="full">&nbsp;בין מאגרים</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>
           <tr><th scope="row"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="20" height="20" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle; margin-inline-end:6px;">מורה <span class="ltr-iso">AI</span> שמוביל בשאלות</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">מובנה בכל שאלה</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">רק אם תבנו לו את כל ההקשר</span><span class="short">אם תבנו</span></span></td></tr>
           <tr><th scope="row">חזרה מרווחת</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">חזרה יומית שמתוזמנת לפי השכחה</span><span class="short">יש</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>לרוב אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>
           <tr><th scope="row">תרגול ממוקד בחולשות</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">הדשבורד מזהה ופותח תרגול בלחיצה</span><span class="short">יש</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>לרוב אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>

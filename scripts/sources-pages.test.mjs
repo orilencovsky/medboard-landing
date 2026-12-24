@@ -28,7 +28,7 @@ const PAGES = [
     shows: ["Braunwald's Heart Disease", 'מהדורה 13', 'הנחיות ESC', 'European Heart Journal', 'JACC', 'Circulation', 'JAMA'],
   },
   {
-    id: 'nephrology', crumb: 'נפרולוגיה', expertReview: true,
+    id: 'nephrology', crumb: 'נפרולוגיה', expertReview: false,
     syllabus: 'https://www.ima.org.il/Internship/Syllabus.aspx?SpId=3',
     sources: ["Brenner & Rector's The Kidney 11e", 'Johnson, Comprehensive Clinical Nephrology 7e', 'Daugirdas, Handbook of Dialysis 6e',
       'Rose & Post, Clinical Physiology of Acid-Base and Electrolyte Disorders 5e', 'Danovitch, Handbook of Kidney Transplantation 7e',
@@ -38,7 +38,7 @@ const PAGES = [
       'Handbook of Kidney Transplantation, מהדורה 7', 'Danovitch', 'הנחיות KDIGO', 'הנחיות KDOQI', 'הנחיות ISPD', 'נייר עמדה ישראלי ליתר לחץ דם 2026', 'מאגר ידע קליני', 'UpToDate'],
   },
   {
-    id: 'family-medicine', crumb: 'רפואת משפחה', expertReview: true,
+    id: 'family-medicine', crumb: 'רפואת משפחה', expertReview: false,
     syllabus: 'https://www.ima.org.il/Internship/Syllabus.aspx?SpId=99',
     sources: ['Goroll, Primary Care Medicine 9e', 'Nelson Textbook of Pediatrics 22e', 'AFP review articles',
       'הנחיות וניירות עמדה של ההסתדרות הרפואית', 'GINA', 'GOLD', 'ADA 2026', 'תדריך החיסונים של משרד הבריאות'],
@@ -62,12 +62,12 @@ const PAGES = [
       'בלוח הר״י המקצוע נקרא יילוד וגינקולוגיה', 'ציטוט מהמקור, לדוגמה', 'נסו את השאלה'],
   },
   {
-    id: 'pediatrics', crumb: 'רפואת ילדים', expertReview: true, built: true,
+    id: 'pediatrics', crumb: 'רפואת ילדים', expertReview: false, built: true,
     syllabus: 'https://www.ima.org.il/Internship/Syllabus.aspx?SpId=10',
     sources: ['Nelson Textbook of Pediatrics 22e', 'הנחיות קליניות ישראליות עדכניות', 'תדריך החיסונים של משרד הבריאות'],
     shows: ['Nelson Textbook of Pediatrics, מהדורה 22', 'ספר לימוד ברפואת ילדים.', 'גם בין המקורות לרפואת משפחה',
       'הנחיות קליניות ישראליות עדכניות', 'תדריך החיסונים של משרד הבריאות',
-      'כל שאלה עוברת ביקורת מומחה ברפואת ילדים', 'הפיילוט לשלב א׳ ברפואת ילדים',
+      'הפיילוט לשלב א׳ ברפואת ילדים',
       'דוגמה לשורת מקור מתדריך החיסונים', 'משרד הבריאות, תדריך החיסונים, פרק אבעבועות רוח, עדכון יוני 2026', 'נסו את השאלה'],
   },
   {

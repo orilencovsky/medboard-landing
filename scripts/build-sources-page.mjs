@@ -103,9 +103,9 @@ const CONTENT = {
       `<p><strong>תדריך החיסונים.</strong> את תדריך החיסונים מפרסם האגף לאפידמיולוגיה במשרד הבריאות, ב<a href="https://www.gov.il/he/pages/vaccine-guidelines-main" target="_blank" rel="noopener">עמוד התדריך באתר משרד הבריאות</a>.</p>`,
       `<p data-exam-fact><strong>מועד הבחינה.</strong> ${examName} ברפואת ילדים תתקיים ב-<span class="ltr-iso">${dmy}</span>, לפי לוח הר״י.</p>`,
     ],
-    // `review` is specialties/pediatrics.json cmpReview.full, the claim /pediatrics makes.
+    // `review` is cmpReview.full, present only when the track page makes a review claim (none does today).
     pastExam: null,
-    noPastExam: (review) => `<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ו${esc(review)}. לכל תשובה הסבר עם ציטוט מהמקור.</p>`,
+    noPastExam: (review) => `<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳${review ? `, ו${esc(review)}` : ''}. לכל תשובה הסבר עם ציטוט מהמקור.</p>`,
     moreText: 'עוד על ההכנה לרפואת ילדים',
     closingTitle: 'רוצים להתחיל לתרגל?',
     closingHtml: () => '<strong>הפיילוט לשלב א׳ ברפואת ילדים</strong> פתוח עכשיו באפליקציה. אפשר להתחיל לתרגל חינם.',
