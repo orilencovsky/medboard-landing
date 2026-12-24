@@ -679,10 +679,36 @@
         <a class="btn hero-cta enter" style="--i:4" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=cardio_hero&amp;bundle=cardio" data-cardio-cta="hero">כניסה או הצטרפות עם קוד<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
         <!-- Live answer counter (see /answer-counter.js): reserves its height so the hero does not shift; hidden again when it has nothing real to show. -->
         <div data-mx-live style="min-height: 56px;" lang="he"></div>
-        <div class="countdown enter" style="--i:4" data-exam-date="2026-12-15">
-          <p class="cd-days" hidden><b data-days></b> <span data-cd-unit></span></p>
-          <p class="cd-exam">בחינה במקצוע-על — חלק א׳ · <span class="ltr-iso">15.12.2026</span></p>
-          <p class="cd-exam">מועד שפורסם לחלק ב׳ · <time class="ltr-iso" datetime="2026-12-16">16.12.2026</time></p>
+        <div class="countdown enter" style="--i:4">
+        <p class="cd-exam" data-published-sitting="2026-12-15">מועד שפורסם: בחינה במקצוע-על — חלק א׳ · <time class="ltr-iso" datetime="2026-12-15">15.12.2026</time> <span data-sitting-status hidden></span></p>
+        <p class="cd-exam" data-published-sitting="2026-12-16">מועד שפורסם: בחינה במקצוע-על — חלק ב׳ · <time class="ltr-iso" datetime="2026-12-16">16.12.2026</time> <span data-sitting-status hidden></span></p>
+        <script>
+        (function () {
+        function daysUntil(examDate, now) {
+          var parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jerusalem',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          }).formatToParts(now);
+          var ymd = {};
+          for (var i = 0; i < parts.length; i++) ymd[parts[i].type] = Number(parts[i].value);
+          var todayMs = Date.UTC(ymd.year, ymd.month - 1, ymd.day);
+          var exam = examDate.split('-');
+          var examMs = Date.UTC(Number(exam[0]), Number(exam[1]) - 1, Number(exam[2]));
+          return Math.round((examMs - todayMs) / 86400000);
+        }
+          var now = new Date();
+          Array.prototype.forEach.call(document.querySelectorAll('[data-published-sitting]'), function (row) {
+            var days;
+            try { days = daysUntil(row.getAttribute('data-published-sitting'), now); } catch (e) { return; }
+            if (typeof days !== 'number' || !isFinite(days)) return;
+            var label = row.querySelector('[data-sitting-status]');
+            label.textContent = days < 0 ? '· המועד חלף' : days === 0 ? '· הבחינה היום' : days === 1 ? '· מחר' : '· בעוד ' + days + ' ימים';
+            label.hidden = false;
+          });
+        })();
+        </script>
           <p class="cd-note"><a href="https://www.ima.org.il/Internship/Events.aspx" target="_blank" rel="noopener">לפי לוח הבחינות של הר״י · המועד עשוי להשתנות</a> · <a href="/exams">כל מועדי הבחינות</a></p>
           <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>
           <p class="cd-note"><a href="/cardiology/sources">מקורות ההסברים במדוקסה</a> · <a href="#q-title">שאלות לדוגמה ללא הרשמה</a></p>

@@ -130,7 +130,7 @@ for (const cfg of PAGES) {
       assert.ok(!page.includes('data-exam-date='), 'undated track must not carry data-exam-date');
       return;
     }
-    assert.ok(page.includes(`data-exam-date="${track.exam.date}"`), 'countdown date drifted from tracks.json');
+    assert.ok(page.includes(`${cfg.id === 'cardiology' ? 'data-published-sitting' : 'data-exam-date'}="${track.exam.date}"`), 'countdown date drifted from tracks.json');
     assert.ok(text.includes(dmy(track.exam.date)), 'visible exam date drifted from tracks.json');
     // The dated sentence outside the countdown must be hideable after the
     // exam, and must itself carry the current date (the hero line alone
@@ -189,10 +189,13 @@ for (const cfg of PAGES) {
     const body = visible(page.slice(page.indexOf('<body>')));
     const allowed = new Set([
       ...(track.exam.date ? [dmy(track.exam.date)] : []),
+      ...(cfg.id === 'cardiology' && track.partB?.date ? [dmy(track.partB.date)] : []),
       ...(track.exam.nameHe.match(/\d{2}\.\d{2}\.\d{4}/g) || []),
     ]);
     for (const [d] of body.matchAll(/\d{2}\.\d{2}\.\d{4}/g)) assert.ok(allowed.has(d), `${d} is not ${cfg.id}'s exam date`);
-    assert.equal((page.match(/data-exam-date="/g) || []).length, track.exam.date ? 1 : 0, 'countdown count');
+    if (cfg.id === 'cardiology') {
+      assert.equal((page.match(/data-published-sitting="/g) || []).length, [track.exam,track.partB].filter(s=>s?.date).length, 'separate sittings');
+    } else assert.equal((page.match(/data-exam-date="/g) || []).length, track.exam.date ? 1 : 0, 'countdown count');
   });
 
   // A citation shown as an example is one the track's sample questions really carry.

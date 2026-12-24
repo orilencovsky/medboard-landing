@@ -141,8 +141,8 @@ export function renderExams(template, data, srcOf = sourcesHref) {
   const stageB = tracks.filter((t) => t.partB?.date?.startsWith(year + '-'))
     .map((t) => `<li><a href="${esc(t.href)}" data-ex-cta="stage_b_track" data-track="${esc(t.id)}">${esc(t.he.name)}</a>: ${esc(t.partB.nameHe)}, <time class="ltr-iso" datetime="${esc(t.partB.date)}">${esc(dateText(t.partB.date))}</time></li>`)
     .join('\n');
-  // Served fallback for the next-exam box (no-JS readers and crawlers): the first dated
-  // sitting as rendered. The page script replaces it with the first one still upcoming.
+  // The fallback labels the first published date neutrally, never as upcoming.
+  // The browser selects the first still-upcoming sitting and updates the label.
   const next = sorted.find((t) => t.exam.date);
   const view = {
     year,

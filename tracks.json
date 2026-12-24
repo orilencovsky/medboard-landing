@@ -172,14 +172,16 @@
         "inline": "קרדיולוגיה",
         "stage": "מקצוע-על, חלקים א׳ וב׳",
         "blurb": "שאלות בסגנון הבחינה לחלק א׳ ולחלק ב׳, הסבר עם ציטוט מהמקור ומורה {{AI}} סוקרטי.",
-        "action": "התחילו ללמוד — חינם"
+        "action": "כניסה או הצטרפות עם קוד",
+        "sampleAction": "שאלה לדוגמה ללא הרשמה"
       },
       "en": {
         "name": "Cardiology",
         "inline": "cardiology",
         "stage": "Sub-specialty, parts A and B",
         "blurb": "Exam-style questions for parts A and B, answers explained with a quote from the source, and a Socratic {{AI}} tutor.",
-        "action": "Start studying free",
+        "action": "Sign in or join with a code",
+        "sampleAction": "Sample question (Hebrew, no sign-up)",
         "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_card&bundle=cardio",
         "cta": "hero"
       },

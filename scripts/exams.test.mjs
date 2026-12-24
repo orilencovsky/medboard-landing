@@ -126,7 +126,7 @@ function runCountdown(now, dates = ['2027-06-14', '2026-11-16', '2026-11-15'], i
   const iife = src.slice(src.indexOf('  // Exam countdowns'));
   const mk = (date) => {
     const el = (extra = {}) => ({ textContent: '', hidden: true, ...extra });
-    const num = el(), unit = el(), line = el({ querySelector: (q) => (q === '[data-days]' ? num : unit) }), when = el({ textContent: 'served' });
+    const num = el(), unit = el(), line = el({ querySelector: (q) => (q === '[data-days]' ? num : unit) }), when = el({ textContent: 'served', append(s) { this.textContent += s; } });
     const attrs = { href: `/t-${date}`, 'data-track': `t-${date}` };
     const link = el({ textContent: `name ${date}`, getAttribute: (a) => attrs[a] });
     return { date, num, unit, line, when, link, getAttribute: () => date,
@@ -135,7 +135,7 @@ function runCountdown(now, dates = ['2027-06-14', '2026-11-16', '2026-11-15'], i
   const rows = dates.map(mk);
   // The hero's next-exam box: its parts, and what the script sets on its link.
   const part = () => ({ textContent: 'served', hidden: true, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
-  const parts = { '[data-next-link]': part(), '[data-next-date]': part(), '[data-next-name]': part(), '[data-next-days]': part() };
+  const parts = { '[data-next-label]': part(), '[data-next-link]': part(), '[data-next-date]': part(), '[data-next-name]': part(), '[data-next-days]': part() };
   const box = { hidden: false, parts, querySelector: (q) => parts[q] };
   rows.box = box;
   const list = { order: [...rows], appendChild(r) { this.order.splice(this.order.indexOf(r), 1); this.order.push(r); } };
@@ -160,6 +160,7 @@ test('next-exam box: points at the first sitting still upcoming, with its day co
   assert.equal(parts['[data-next-link]'].attrs['data-track'], 't-2027-01-12');
   assert.equal(parts['[data-next-days]'].textContent, '· בעוד 23 ימים');
   assert.equal(parts['[data-next-days]'].hidden, false);
+  assert.equal(parts['[data-next-label]'].textContent, 'הבחינה הקרובה מבין המועדים באתר');
   assert.equal(again.box.hidden, false);
 });
 
@@ -199,7 +200,7 @@ test('countdown: future shows days, exam day says so, past swaps the line', () =
   assert.equal(future.line.hidden, false);
   assert.equal(today.unit.textContent, 'הבחינה היום');
   assert.equal(today.num.hidden, true);
-  assert.equal(past.when.textContent, 'מועד הבחינה הבא יפורסם בקרוב');
+  assert.equal(past.when.textContent, 'served · המועד חלף');
   assert.equal(past.line.hidden, true);
 });
 
