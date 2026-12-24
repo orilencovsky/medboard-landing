@@ -1,4 +1,4 @@
-// Renders the promo images for a specialty page: "coming soon" (anes)
+// Renders the promo images for a specialty page: "coming soon" (none now)
 // or "open now" (the live tracks), each with its own pill and, on the soon pages that
 // have one, the launch-price line.
 //
@@ -29,7 +29,7 @@ const PAGES = {
   cardio: { slug: 'cardiology',      h1: 'הכנה לבחינת<br>מקצוע-על בקרדיולוגיה',     pill: 'פתוח עכשיו', offer: null },
   geri:   { slug: 'geriatrics',      h1: 'הכנה לשלב א׳<br>בגריאטריה',               pill: 'פתוח עכשיו', offer: null },
   psych:  { slug: 'psychiatry',      h1: 'הכנה לשלב א׳<br>בפסיכיאטריה',             pill: 'פתוח עכשיו', offer: null },
-  anes:   { slug: 'anesthesia',      h1: 'הכנה לשלב א׳<br>בהרדמה',                  pill: 'בקרוב',      offer: null },
+  anes:   { slug: 'anesthesia',      h1: 'הכנה לשלב א׳<br>בהרדמה',                  pill: 'פתוח עכשיו', offer: null },
   obgyn:  { slug: 'obgyn',           h1: 'הכנה לשלב א׳<br>במיילדות וגינקולוגיה',    pill: 'פתוח עכשיו', offer: null },
 };
 const PAGE = PAGES[process.argv[3] || 'fm'];

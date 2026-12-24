@@ -52,11 +52,11 @@ family-medicine.html     /family-medicine — the live family medicine Stage A p
                          (`התחילו ללמוד — חינם`, `pl=fm_hero|fm_closing`); linked from the homepage's #tracks card.
                          No launch-price copy; its old waitlist form (source 'landing_fm') is gone
 pediatrics.html          /pediatrics — the live pediatrics Stage A page, with an app CTA; linked from the homepage's #tracks card
-geriatrics.html, psychiatry.html, obgyn.html
-                         /geriatrics, /psychiatry, /obgyn — live Stage A pages since the public launch, with an app CTA
+geriatrics.html, psychiatry.html, obgyn.html, anesthesia.html
+                         /geriatrics, /psychiatry, /obgyn, /anesthesia — live Stage A pages since the public launch, with an app CTA
                          (`pl=hero|nav|closing&bundle=<id>`). No launch-price copy; their waitlist forms are gone
-anesthesia.html          /anesthesia — "coming soon" page for Stage A, with a consented email sign-up
-                         (source 'landing_anes', interest 'anesthesia'). No launch-price copy
+orthopedics.html         /orthopedics — "coming soon" page for Stage A, with a consented email sign-up
+                         (source 'landing_ortho', interest 'orthopedics')
                          (all eight specialty pages are generated: `node scripts/render-specialties.mjs`; see "Specialty pages")
 og-nephrology.png, og-cardiology.png, og-family-medicine.png, og-pediatrics.png,
 og-geriatrics.png, og-psychiatry.png, og-anesthesia.png, og-obgyn.png
@@ -195,7 +195,7 @@ The template, the page data and `docs/` are not meant to be served: `.verceligno
 | `cardiology` | `cardio` | — (live: app button) | `cardio` |
 | `geriatrics` | `geri` | — (live: app button) | `geriatrics` |
 | `psychiatry` | `psych` | — (live: app button) | `psychiatry` |
-| `anesthesia` | `anes` | `landing_anes` / `anesthesia` | `anesthesia` |
+| `anesthesia` | `anes` | — (live: app button) | `anesthesia` |
 | `obgyn` | `obgyn` | — (live: app button) | `obgyn` |
 
 ## Exam dates
@@ -451,7 +451,7 @@ policy's `with_check` to keep allowing it — an unknown column makes PostgREST 
 
 ### Specialty-page sign-ups
 
-The "coming soon" pages (`/anesthesia`, `/orthopedics`) do collect an address, with the consent checkbox and the § 11 notice at the point of collection. They call the product's
+The "coming soon" page (`/orthopedics`) does collect an address, with the consent checkbox and the § 11 notice at the point of collection. It calls the product's
 `waitlist_add_interest` RPC (`p_email`, `p_interest`), and the page's `signup.interest` is the mark
 stored in `waitlist.interests` (`family_medicine`, `pediatrics`, `cardiology`, `geriatrics`, `psychiatry`,
 `anesthesia`, `obgyn`). The last four come from the product migration
@@ -810,7 +810,7 @@ served by the platform, so it 404s on a local static server. Custom events, all 
 - `fm_signup` — a successful (or already-listed, HTTP 409) waitlist insert on `/family-medicine`.
 - `peds_signup`, `peds_home_click` — the same two events on `/pediatrics` (`data-peds-cta`).
 - `cardio_signup`, `cardio_home_click` — the same two events on `/cardiology` (`data-cardio-cta`).
-- `anes_signup`, `anes_home_click` — the same pair on `/anesthesia`.
+- `anes_app_click`, `anes_home_click` — the same pair on `/anesthesia`.
 - `geri_app_click`/`geri_home_click`, `psych_…`, `obgyn_…` — the app buttons and the way home on `/geriatrics`,
   `/psychiatry` and `/obgyn` (they sent `…_signup` while they collected addresses).
 - `nephro_app_click` — `data.placement` is `hero` or `closing`: which of `/nephrology`'s two

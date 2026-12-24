@@ -54,6 +54,7 @@
     { "id": "psychiatry", "level": "a" },
     { "id": "obgyn", "level": "a" },
     { "id": "geriatrics", "level": "a" },
+    { "id": "anesthesia", "level": "b" },
     { "id": "pediatrics", "level": "c" },
     { "id": "family-medicine", "level": "c" },
     {

@@ -19,7 +19,7 @@ const panelOf = (id) => html.match(new RegExp(`<section class="price-panel[^"]*"
 const A = { basic: [[700, 560], [450, 360], [150, 120]], premium: [[850, 680], [550, 440], [200, 160]] };
 const B = { basic: [[600, 480], [400, 320], [100, 80]], premium: [[700, 560], [450, 360], [150, 120]] };
 const C = { basic: [[250, 200], [150, 120], [50, 40]], premium: [[300, 240], [200, 160], [75, 60]] };
-const WANT = { psychiatry: A, obgyn: A, geriatrics: A, nephrology: B, cardiology: B, pediatrics: C, 'family-medicine': C };
+const WANT = { psychiatry: A, obgyn: A, geriatrics: A, nephrology: B, cardiology: B, anesthesia: B, pediatrics: C, 'family-medicine': C };
 
 test('prices.html is what the renderer makes', () => {
   assert.equal(renderPrices(template, data, tracks), html);
@@ -36,7 +36,7 @@ test('every specialty shows the approved prices, regular and launch, in band ord
       assert.deepEqual(cells, ['basic', 'premium'].map((t) => [want[t][i][1], want[t][i][0], want[t][i][0]]), `${id} ${r[1]}`);
     });
   }
-  assert.ok(!/id="(anesthesia|orthopedics)"/.test(html), 'only open courses have prices');
+  assert.ok(!/id="orthopedics"/.test(html), 'only open courses have prices');
 });
 
 test('bands: more than 90, 30 to 90 inclusive, fewer than 30, none from exam day on', () => {
@@ -60,8 +60,8 @@ test('validate rejects a missing live track, a soon track and a broken level', (
   assert.doesNotThrow(() => validate(data, tracks));
   const a = clone(data); a.specialties.pop();
   assert.throws(() => validate(a, tracks), /has no prices/);
-  const b = clone(data); b.specialties.push({ id: 'anesthesia', level: 'a' });
-  const soon = clone(tracks); soon.find((t) => t.id === 'anesthesia').status = 'soon';
+  const b = clone(data); b.specialties.push({ id: 'orthopedics', level: 'a' });
+  const soon = clone(tracks);
   assert.throws(() => validate(b, soon), /not open/);
   const c = clone(data); c.levels.a.basic = [150, 450, 700];
   assert.throws(() => validate(c, tracks), /later band/);
@@ -70,7 +70,7 @@ test('validate rejects a missing live track, a soon track and a broken level', (
 });
 
 test('readable without script: every table is served, and each picker link has its target', () => {
-  assert.equal((served.match(/class="price-panel/g) || []).length, 7);
+  assert.equal((served.match(/class="price-panel/g) || []).length, 8);
   assert.ok(!/<html[^>]*pick-on/.test(html), 'tables are hidden only once the script runs');
   for (const [, id] of served.matchAll(/data-pick="([^"]+)"/g)) assert.ok(served.includes(`id="${id}"`), id);
   assert.ok(served.includes('מחיר השקה: 20% פחות מהמחיר הרגיל.</strong> בתוקף עד 31.1.2027, כולל.'));

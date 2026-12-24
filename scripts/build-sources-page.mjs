@@ -186,10 +186,9 @@ const CONTENT = {
     pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד הרדמה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה להרדמה',
-    closingTitle: 'עדכון במייל כשההכנה תיפתח',
-    // `launch` is LAUNCH below when tracks.json gives the track a launchOffer, else ''.
-    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ בהרדמה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
-    closingButton: 'הרשמה לעדכון',
+    closingTitle: 'רוצים להתחיל לתרגל?',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ בהרדמה</strong> פתוחה עכשיו באפליקציה. נרשמים ומתחילים חינם.',
+    closingButton: 'התחילו ללמוד — חינם',
   },
   orthopedics: {
     title: 'מקורות להכנה לשלב א׳ באורתופדיה | MeduXa.ai',
@@ -219,6 +218,7 @@ const CONTENT = {
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה לאורתופדיה',
     closingTitle: 'עדכון במייל כשההכנה תיפתח',
+    // `launch` is LAUNCH below when tracks.json gives the track a launchOffer, else ''.
     closingHtml: (launch) => `<strong>ההכנה לשלב א׳ באורתופדיה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
     closingButton: 'הרשמה לעדכון',
   },

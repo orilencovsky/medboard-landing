@@ -434,7 +434,8 @@
     },
     {
       "id": "anesthesia",
-      "status": "soon",
+      "status": "live",
+      "bundle": "anesthesia",
       "icon": "anesthesia",
       "href": "/anesthesia",
       "pageLang": "he",
@@ -443,14 +444,16 @@
         "inline": "הרדמה",
         "stage": "שלב א׳",
         "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Miller's Anesthesia}}.",
-        "action": "הרשמה לעדכון"
+        "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Anesthesia",
         "inline": "anesthesia",
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from Miller's Anesthesia.",
-        "action": "Get notified"
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=anesthesia",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-22",

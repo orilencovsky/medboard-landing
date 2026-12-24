@@ -18,7 +18,7 @@ const page = (id) => JSON.parse(read(`specialties/${id}.json`));
 // Every specialties/*.json page, so a new track is covered the day it is added.
 const PAGES = readdirSync(new URL('../specialties/', import.meta.url))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
-const SOON = ['anesthesia', 'orthopedics'];
+const SOON = ['orthopedics'];
 const render = (id, edit = (p, t) => {}) => {
   const p = page(id), t = track(id);
   edit(p, t);
@@ -37,9 +37,9 @@ test('FM and peds regenerate with their own app links and events', () => {
   assert.ok(!fm.includes('landing_fm'));
   assert.ok(fm.includes('<link rel="canonical" href="https://meduxa.ai/family-medicine" />'));
   // A page still waiting for its launch keeps the waitlist form, with its own source and interest.
-  const anes = render('anesthesia');
-  assert.ok(anes.includes("source: 'landing_anes'"));
-  assert.ok(anes.includes("p_interest: 'anesthesia'"));
+  const ortho = render('orthopedics');
+  assert.ok(ortho.includes("source: 'landing_ortho'"));
+  assert.ok(ortho.includes("p_interest: 'orthopedics'"));
   const peds = render('pediatrics');
   assert.ok(peds.includes('peds_hero'));
   assert.ok(peds.includes('peds_closing'));
@@ -76,16 +76,15 @@ test('every sample question explains each wrong answer on its own', () => {
   }
 });
 
-test('anesthesia is still a waitlist page with its own source and interest key', () => {
-  const html = render('anesthesia');
-  assert.ok(html.includes("source: 'landing_anes'"));
-  assert.ok(html.includes("p_interest: 'anesthesia'"));
-  assert.ok(html.includes('<link rel="canonical" href="https://meduxa.ai/anesthesia" />'));
-  assert.ok(!/מחיר השקה/.test(served(html)), 'no launch-price promise');
+test('orthopedics is still a waitlist page with its own source and interest key', () => {
+  const html = render('orthopedics');
+  assert.ok(html.includes("source: 'landing_ortho'"));
+  assert.ok(html.includes("p_interest: 'orthopedics'"));
+  assert.ok(html.includes('<link rel="canonical" href="https://meduxa.ai/orthopedics" />'));
 });
 
-test('geriatrics, psychiatry and obgyn are open: app links with their own bundle, no waitlist', () => {
-  for (const id of ['geriatrics', 'psychiatry', 'obgyn']) {
+test('geriatrics, psychiatry, obgyn and anesthesia are open: app links with their own bundle, no waitlist', () => {
+  for (const id of ['geriatrics', 'psychiatry', 'obgyn', 'anesthesia']) {
     const html = render(id), out = served(html);
     for (const pl of ['hero', 'nav', 'closing']) assert.ok(out.includes(`https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=${pl}&amp;bundle=${id}"`), `${id} ${pl}`);
     assert.ok(!html.includes('id="notifyForm"') && !html.includes('p_interest'), id);
@@ -180,12 +179,12 @@ test('sources are escaped and LTR-isolated', () => {
 test('sources speak in the future tense on a page with no questions yet', () => {
   const built = render('anesthesia');
   assert.ok(built.includes('על מה מבוססים ההסברים') && built.includes('שמהם לקוחים'));
-  const empty = render('anesthesia', (p) => { p.questions = []; delete p.examBased; });
+  const empty = render('orthopedics');
   assert.ok(empty.includes('על מה יתבססו ההסברים') && empty.includes('שמהם יילקחו'));
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('anesthesia').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('orthopedics').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -245,14 +244,14 @@ test('no placeholder survives', () => {
 
 test('validatePage rejects a soon page without signup and a live page without app links', () => {
   for (const id of PAGES) assert.doesNotThrow(() => validatePage(page(id), track(id)));
-  const soon = page('anesthesia'); delete soon.signup;
-  assert.throws(() => validatePage(soon, track('anesthesia')), /signup/);
-  const live = page('anesthesia'); live.mode = 'live'; delete live.signup;
-  assert.throws(() => validatePage(live, track('anesthesia')), /app/);
+  const soon = page('orthopedics'); delete soon.signup;
+  assert.throws(() => validatePage(soon, track('orthopedics')), /signup/);
+  const live = page('orthopedics'); live.mode = 'live'; delete live.signup;
+  assert.throws(() => validatePage(live, track('orthopedics')), /app/);
   live.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero' };
-  assert.throws(() => validatePage(live, track('anesthesia')), /hrefNav/);
+  assert.throws(() => validatePage(live, track('orthopedics')), /hrefNav/);
   live.app.hrefNav = 'https://app.meduxa.ai/?signup=1&src=landing&pl=nav';
-  assert.throws(() => validatePage(live, track('anesthesia')), /hrefClosing/);
+  assert.throws(() => validatePage(live, track('orthopedics')), /hrefClosing/);
 });
 
 test('FM is live: no launch-price copy and no waitlist form', () => {
@@ -295,7 +294,7 @@ test('a wrong option without a tutor line carries its reason, escaped', () => {
 });
 
 test('page text with markup characters is escaped, and the JS success line stays one string', () => {
-  const out = render('anesthesia', (p) => {
+  const out = render('orthopedics', (p) => {
     p.chip = 'a < b';
     p.signup.successText = "it's \\ </script>";
   });
@@ -430,7 +429,7 @@ test('JSON-LD cannot be broken out of by a "<" in page copy', () => {
 test('soon-page titles lead with the exam and still say they are coming soon', () => {
   const soon = JSON.parse(readFileSync(new URL('../tracks.json', import.meta.url), 'utf8')).tracks
     .filter((t) => t.status === 'soon');
-  assert.ok(soon.length >= 2);
+  assert.ok(soon.length >= 1);
   for (const t of soon) {
     const { title } = JSON.parse(readFileSync(new URL(`../specialties/${t.id}.json`, import.meta.url), 'utf8'));
     assert.equal(title, `הכנה לשלב א׳ ב${t.he.inline}, בקרוב | MeduXa.ai`, t.id);
@@ -454,7 +453,7 @@ test('the h1 is the page subject (heroStage); the campaign line is a <p>, and th
 });
 
 test('the sign-up button names the same action as the nav and hero links', () => {
-  const html = render('anesthesia');
+  const html = render('orthopedics');
   assert.ok(html.includes('<button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>'));
   assert.ok(!html.includes('עדכנו אותי'));
 });

@@ -174,7 +174,7 @@ test('click wiring: app link decorated at click time (also via a child node), ot
 
 // The generated soon page waitlist script, run in vm with a stub fetch.
 function runWaitlist(statuses, via) {
-  const html = readFileSync(new URL('../anesthesia.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../orthopedics.html', import.meta.url), 'utf8');
   const start = html.indexOf('  (function () {\n    var SUPA_URL');
   const end = html.indexOf('</script>', start);
   assert.ok(start > 0 && end > start, 'waitlist snippet found');

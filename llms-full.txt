@@ -22,9 +22,9 @@ Traditional medical board question banks provide static questions and short expl
 5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources (Hazzard's Geriatric Medicine and Gerontology 8e, Harrison's Principles of Internal Medicine 22e, Ministry of Health publications, journal articles).
 6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources (DSM-5, Kaplan & Sadock's Comprehensive Textbook and Synopsis of Psychiatry, Ministry of Health laws).
 7. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources (Gabbe's Obstetrics 9e, Berek & Novak's Gynecology 17e, Speroff's Clinical Gynecologic Endocrinology and Infertility 10e).
+8. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources (Miller's Anesthesia 10e and eleven more textbooks).
 
 ### Upcoming Tracks (Waitlist Open)
-8. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
 9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics | Sources: https://meduxa.ai/orthopedics/sources.
 
 ## Frequently Asked Questions (FAQ)

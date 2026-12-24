@@ -50,17 +50,17 @@ test('cards: a live card is a start-learning button into app sign-up with its bu
   assert.match(out, /pl=card&amp;bundle=peds" data-track="pediatrics"/);
   assert.match(out, /pl=card&amp;bundle=cardio" data-track="cardiology"/);
   assert.match(out, /pl=card&amp;bundle=family" data-track="family-medicine"/);
-  for (const id of ['geriatrics', 'psychiatry', 'obgyn']) assert.match(out, new RegExp(`pl=card&amp;bundle=${id}" data-track="${id}"`));
+  for (const id of ['geriatrics', 'psychiatry', 'obgyn', 'anesthesia']) assert.match(out, new RegExp(`pl=card&amp;bundle=${id}" data-track="${id}"`));
   assert.doesNotMatch(out, /href="\/(nephrology|pediatrics|cardiology|family-medicine)" data-track="[a-z-]+" data-track-via="card"/);
-  assert.match(out, /href="\/anesthesia" data-track="anesthesia"/);
+  assert.match(out, /href="\/orthopedics" data-track="orthopedics"/);
   assert.match(out, /<article class="track track--live" id="track-family-medicine">/);
-  assert.match(out, /<article class="track track--soon" id="track-anesthesia">/);
+  assert.match(out, /<article class="track track--soon" id="track-orthopedics">/);
 });
 
 test('/en marks Hebrew destination pages, in the pill and in the link description', () => {
   const out = render(real, page(ALL), 'en', 'x');
-  assert.match(out, /<span class="track-pill" id="track-anesthesia-lang">Hebrew content<\/span>/);
-  assert.match(out, /hreflang="he" aria-describedby="track-anesthesia-name track-anesthesia-lang"/);
+  assert.match(out, /<span class="track-pill" id="track-orthopedics-lang">Hebrew content<\/span>/);
+  assert.match(out, /hreflang="he" aria-describedby="track-orthopedics-name track-orthopedics-lang"/);
 });
 
 test('/en sends the nephrology card straight to the app, not to the Hebrew-only page', () => {
@@ -95,7 +95,7 @@ test('announce and closing name every soon track, with Hebrew prefixes', () => {
   const out = render(real, page(ALL), 'he', 'x');
   // family medicine is live now: no soon track carries the launch offer, so the bar is empty
   assert.doesNotMatch(out, /class="announce"/);
-  assert.match(out, /מתכוננים לבחינה בהרדמה או באורתופדיה\?/);
+  assert.match(out, /מתכוננים לבחינה באורתופדיה\?/);
 });
 
 test('a new soon entry is one list item: it reaches cards, chips, announce and closing', () => {
@@ -143,7 +143,7 @@ test('shipped pages are in sync with tracks.json', () => {
 
 test('coming-soon chips carry a non-colour marker (clock + words), live chips do not', () => {
   const out = render(real, page(ALL), 'he', 'x');
-  assert.match(out, /data-track="anesthesia" data-track-via="chip" data-pack="[^"]*"><svg class="hero-track-icon"[^]*?<\/svg>הרדמה<svg class="hero-track-clock"[^]*?<\/svg><span class="hero-track-soon">· בקרוב<\/span><\/a>/);
+  assert.match(out, /data-track="orthopedics" data-track-via="chip" data-pack="[^"]*"><svg class="hero-track-icon"[^]*?<\/svg>אורתופדיה<svg class="hero-track-clock"[^]*?<\/svg><span class="hero-track-soon">· בקרוב<\/span><\/a>/);
   assert.doesNotMatch(out, /data-track="nephrology" data-track-via="chip"[^]*?<\/svg>נפרולוגיה<svg/);
   assert.doesNotMatch(out, /data-track="family-medicine" data-track-via="chip"[^]*?<\/svg>רפואת משפחה<svg/);
   assert.doesNotMatch(out, /data-track="pediatrics" data-track-via="chip"[^]*?<\/svg>רפואת ילדים<svg/);
@@ -172,8 +172,8 @@ test('validate accepts a track whose exam date is not published yet, but not an 
 test('the shipped list has the nine tracks, IMA dates and the nephrology page link', () => {
   const by = Object.fromEntries(real.tracks.map((t) => [t.id, t]));
   assert.deepEqual(Object.keys(by).sort(), ['anesthesia', 'cardiology', 'family-medicine', 'geriatrics', 'nephrology', 'obgyn', 'orthopedics', 'pediatrics', 'psychiatry']);
-  for (const id of ['anesthesia', 'orthopedics']) assert.equal(by[id].status, 'soon', id);
-  for (const id of ['geriatrics', 'psychiatry', 'obgyn']) {
+  for (const id of ['orthopedics']) assert.equal(by[id].status, 'soon', id);
+  for (const id of ['geriatrics', 'psychiatry', 'obgyn', 'anesthesia']) {
     assert.equal(by[id].status, 'live', id);
     assert.equal(by[id].bundle, id, id);
     assert.equal(by[id].en.href, `https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=${id}`, id);
@@ -212,7 +212,7 @@ test('cardiology is live: a live card, out of the launch-price bar and the closi
   // no soon track carries the launch offer any more (FM is live): no bar
   assert.doesNotMatch(html, /class="announce"/);
   // the closing line names soon tracks only
-  assert.match(html, /מתכוננים לבחינה בהרדמה או באורתופדיה\?/);
+  assert.match(html, /מתכוננים לבחינה באורתופדיה\?/);
   assert.doesNotMatch(html, /בקרדיולוגיה\? <a href="#tracks">/);
 });
 
