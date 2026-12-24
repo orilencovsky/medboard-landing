@@ -715,9 +715,9 @@
         </div>
         <h1 class="enter" style="--i:1">מועדי בחינות התמחות <span class="ltr-iso">2027</span>: שלב א׳ ושלב ב׳</h1>
         <p class="lead enter" style="--i:2">מועדי שלב א׳ ובחינות מקצועות־על לפי תאריך, עם קישורים ל-9 דפי המקצוע של מדוקסה. למועדי שלב ב׳ ברפואה פנימית ובמקצועות נוספים, ראו את לוח הר״י.</p>
-        <!-- The nearest sitting, filled from the first dated row; the page script moves it on once that date passes. -->
+        <!-- Neutral published-date fallback; JavaScript selects the nearest remaining sitting. -->
         <div class="next-exam enter" style="--i:3" data-next-exam>
-          <p class="next-label">הבחינה הקרובה</p>
+          <p class="next-label" data-next-label>מועד שפורסם בלוח הר״י</p>
           <p class="next-what"><a href="/cardiology" data-ex-cta="next" data-track="cardiology" data-next-link>קרדיולוגיה</a> · <span data-next-name>בחינה במקצוע-על — חלק א׳</span></p>
           <p class="next-when"><span class="ltr-iso" data-next-date>15.12.2026</span> <span class="next-days" data-next-days hidden></span></p>
         </div>
@@ -754,7 +754,7 @@
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <h2 id="t-exams">לפי תאריך</h2>
-        <p>הבחינה הקרובה ראשונה. לכל מקצוע יש קישור לעמוד ההכנה שלו.</p>
+        <p>מועדים לפי תאריך, כולל מועדים שחלפו. לכל מקצוע יש קישור לעמוד ההכנה שלו.</p>
       </div>
       <ol class="exam-list" data-reveal style="--i:1">
         <li class="exam-row" data-exam-date="2026-12-15">
@@ -1040,7 +1040,7 @@
   // exam and its date, so crawlers and no-JS read it; this only adds the day
   // count, in Israel calendar days (scripts/countdown.mjs, inlined here by
   // scripts/render-exams.mjs). On exam day the row says so; after it, the
-  // stale date gives way to "the next date will be published soon", never a
+  // published date is retained and marked as past, never a
   // negative number. If the day math throws or is not a finite number, the
   // row is left as served: no count, never "NaN".
   (function () {
@@ -1081,7 +1081,7 @@ function countdownState(days) {
         unit.textContent = 'הבחינה היום';
         line.hidden = false;
       } else {
-        row.querySelector('.exam-when').textContent = 'מועד הבחינה הבא יפורסם בקרוב';
+        row.querySelector('.exam-when').append(' · המועד חלף');
         // "The nearest exam first": a past sitting moves to the end of the list.
         row.parentNode.appendChild(row);
       }
@@ -1099,6 +1099,7 @@ function countdownState(days) {
     });
     if (!next) { box.hidden = true; return; }
     var link = next.querySelector('h3 a'), when = next.querySelector('.exam-when').textContent.split(' · ');
+    box.querySelector('[data-next-label]').textContent = 'הבחינה הקרובה מבין המועדים באתר';
     var boxLink = box.querySelector('[data-next-link]');
     boxLink.textContent = link.textContent;
     boxLink.setAttribute('href', link.getAttribute('href'));

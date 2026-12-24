@@ -480,9 +480,14 @@ test('nephrology and cardiology point to their on-page sample questions; geriatr
 
 test('a past Part A does not announce that the entire exam has no scheduled date', () => {
   const html = render('cardiology');
-  const r = runCountdown(html, { now: '2026-12-15T22:00:00Z', examDate: '2026-12-15' });
-  assert.equal(r.exam, 'מועד חלק א׳ הבא יפורסם בלוח הר״י');
-  assert.ok(served(html).includes('מועד שפורסם לחלק ב׳'));
+  const out = served(html);
+  for (const sitting of [track('cardiology').exam, track('cardiology').partB]) {
+    assert.ok(out.includes(`data-published-sitting="${sitting.date}"`));
+    assert.ok(out.includes(sitting.nameHe));
+  }
+  assert.ok(!out.includes('data-exam-date='));
+  // Relative day states are exercised against the actual inline script
+  // in cardiology-rollover.test.mjs.
 });
 
 test('the exam guide requires an actual sources page and a live track', () => {

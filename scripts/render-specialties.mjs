@@ -110,6 +110,31 @@ export function validatePage(page, track) {
   if (page.examBased && !page.questions.length) fail('examBased needs questions');
 }
 
+// Cardiology's two published sittings must remain distinct even after one passes.
+// The dates stay visible for no-JS readers; JavaScript adds only the relative state.
+export function publishedSittings(track) {
+  const rows = [track.exam, track.partB].filter(Boolean).map(sitting => sitting.date
+    ? `<p class="cd-exam" data-published-sitting="${esc(sitting.date)}">מועד שפורסם: ${esc(sitting.nameHe)} · <time class="ltr-iso" datetime="${esc(sitting.date)}">${esc(dateText(sitting.date))}</time> <span data-sitting-status hidden></span></p>`
+    : `<p class="cd-exam">${esc(sitting.nameHe)} · מועד הבחינה טרם פורסם</p>`);
+  return [
+    ...rows,
+    '<script>',
+    '(function () {',
+    String(daysUntil),
+    '  var now = new Date();',
+    "  Array.prototype.forEach.call(document.querySelectorAll('[data-published-sitting]'), function (row) {",
+    '    var days;',
+    "    try { days = daysUntil(row.getAttribute('data-published-sitting'), now); } catch (e) { return; }",
+    "    if (typeof days !== 'number' || !isFinite(days)) return;",
+    "    var label = row.querySelector('[data-sitting-status]');",
+    "    label.textContent = days < 0 ? '· המועד חלף' : days === 0 ? '· הבחינה היום' : days === 1 ? '· מחר' : '· בעוד ' + days + ' ימים';",
+    '    label.hidden = false;',
+    '  });',
+    '})();',
+    '</script>',
+  ].join('\n');
+}
+
 // The served HTML names the exam and its date; the page script only adds
 // the day count to <b data-days> (or swaps in the "today" / "next date" text).
 function countdown(track, page) {
@@ -132,6 +157,13 @@ function countdown(track, page) {
     '  <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>',
     `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה${page.app.accountRequired ? ' (נדרש חשבון)' : ''}</a>`}</p>`,
   ];
+  if (track.id === 'cardiology' && page.examGuide && track.partB) return [
+    '<div class="countdown enter" style="--i:4">',
+    publishedSittings(track),
+    `  <p class="cd-note"><a href="${esc(url)}" target="_blank" rel="noopener">לפי לוח הבחינות של הר״י · המועד עשוי להשתנות</a> · <a href="/exams">כל מועדי הבחינות</a></p>`,
+    ...guide,
+    '</div>',
+  ].join('\n');
   // No published date yet: name the exam, say the date is not out, and leave
   // out data-exam-date so the page script draws no countdown. "pending" lets
   // phones drop it: it holds no date, and it pushed the sample question down.

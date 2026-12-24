@@ -147,6 +147,7 @@ function cards(data, locale) {
       `  <div class="track-top"><span class="track-icon" data-pack="${esc(packLabel(ui, c))}">${icon(t.icon, 'track-icon-svg')}</span><div class="track-pills">${pills.join('')}</div></div>`,
       `  <h3 class="track-name" id="${nameId}">${esc(c.name)} <span class="track-stage">${esc(c.stage)}</span></h3>`,
       `  <p class="track-blurb">${rich(c.blurb)}</p>`,
+      ...(c.sampleAction ? [`  <a class="track-sample" href="${esc(t.href)}#q-title" data-track="${esc(t.id)}" data-track-via="sample"${t.pageLang !== locale ? ` hreflang="${esc(t.pageLang)}"` : ''}>${esc(c.sampleAction)}</a>`] : []),
       `  <a ${attrs}>${action}</a>`,
       '</article>',
     ].join('\n');
