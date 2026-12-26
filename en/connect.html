@@ -123,12 +123,12 @@
 
   <main class="doc" id="main">
     <h1>Connect your AI to MeduXa</h1>
-    <p class="updated">Last updated: November 10, 2026</p>
+    <p class="updated">Last updated: December 26, 2026</p>
 
-    <p>You can practise with your MeduXa account inside Claude, ChatGPT or another AI tool: ask for practice questions by topic, answer in the chat, have your answer checked with an explanation, and see your progress and the review cards that are due.</p>
+    <p>You can study with your MeduXa account inside Claude, ChatGPT or another AI tool: practise questions by topic, answer in the chat and get an explanation, work through today's tasks in your study plan, read library pages, and see your progress and the review cards that are due.</p>
 
     <div class="card">
-      <p><strong>In short:</strong> you connect once, from a browser on a computer, with your MeduXa account. The connection does not change your answers or progress in the app unless you turn on "Save answers". You can disconnect at any time.</p>
+      <p><strong>In short:</strong> you connect once, from a browser on a computer, with your MeduXa account. Answers you give in the chat are saved to your progress only if you turn on "Save answers" in the app, and it is off by default. You can disconnect at any time.</p>
     </div>
 
     <h2>1. What you need</h2>
@@ -174,13 +174,18 @@
       <thead><tr><th>Tool</th><th>What it does</th><th>Does it write anything?</th></tr></thead>
       <tbody>
         <tr><td data-label="Tool">get_my_status, list_topics, get_progress, list_due_reviews</td><td data-label="What it does">Your packs and access expiry, the topics, your progress by topic, and the review cards that are due.</td><td data-label="Does it write anything?">No.</td></tr>
-        <tr><td data-label="Tool">get_practice_questions</td><td data-label="What it does">Text practice questions you have not answered yet, without the answer key.</td><td data-label="Does it write anything?">Logs which questions were sent (deleted after 30 days) and counts them toward the daily limit.</td></tr>
-        <tr><td data-label="Tool">check_answer</td><td data-label="What it does">Checks the option you chose and returns the correct answer, plus the explanation and source where cleared for sharing.</td><td data-label="Does it write anything?">Counts the check toward the daily limit. With "Save answers": saves your first answer to the question, as answering in the app does.</td></tr>
-        <tr><td data-label="Tool">get_review_questions, check_review_answer</td><td data-label="What it does">Review questions that are due, and checking your answer to them (where available on your account).</td><td data-label="Does it write anything?">With "Save answers": updates that card's review schedule.</td></tr>
-        <tr><td data-label="Tool">create_practice_set</td><td data-label="What it does">Saves a list of questions as a practice set under "My sets" in the app, when you ask it to (where available on your account).</td><td data-label="Does it write anything?">Yes: the set. Saving again with the same name and day replaces it.</td></tr>
+        <tr><td data-label="Tool">get_practice_questions, get_questions</td><td data-label="What it does">Practice questions you have not answered yet, questions you got wrong, or specific questions by number. Without the correct answer.</td><td data-label="Does it write anything?">Logs which questions were sent and counts them toward the daily limit.</td></tr>
+        <tr><td data-label="Tool">get_question_image</td><td data-label="What it does">A question's figure, for example an ECG or an X-ray, if it passed our check.</td><td data-label="Does it write anything?">No.</td></tr>
+        <tr><td data-label="Tool">check_answer</td><td data-label="What it does">Checks the option you chose and returns the correct answer. Where cleared for sharing, also the explanation, the source and the reasoning for the options. Points to a matching library page when there is one.</td><td data-label="Does it write anything?">Counts the check toward the daily limit. With "Save answers": saves your first answer to the question, as answering in the app does.</td></tr>
+        <tr><td data-label="Tool">get_review_questions, check_review_answer</td><td data-label="What it does">Review questions that are due, and checking your answer to them.</td><td data-label="Does it write anything?">Logs and counts, as in regular practice. With "Save answers": saves the answer and updates that card's review schedule.</td></tr>
+        <tr><td data-label="Tool">get_today_tasks, get_study_plan</td><td data-label="What it does">Today's tasks, and your study plan as it is in the app.</td><td data-label="Does it write anything?">No.</td></tr>
+        <tr><td data-label="Tool">get_task_questions</td><td data-label="What it does">The questions of one of today's tasks, one after another.</td><td data-label="Does it write anything?">Logs which questions were sent and counts them toward the daily limit.</td></tr>
+        <tr><td data-label="Tool">complete_study_task</td><td data-label="What it does">Marks one of today's tasks as done, or removes the mark, when you ask it to.</td><td data-label="Does it write anything?">Yes, and only while "Save answers" is on: the done mark.</td></tr>
+        <tr><td data-label="Tool">list_library_pages, get_library_page, get_library_image</td><td data-label="What it does">The library pages you can open in the app, as text, with their diagrams and figures.</td><td data-label="Does it write anything?">No.</td></tr>
+        <tr><td data-label="Tool">report_question_issue</td><td data-label="What it does">Sends the MeduXa team a report about a mistake in a question, after you have seen the text and approved it.</td><td data-label="Does it write anything?">Yes: the report. It does not change the question or your progress.</td></tr>
       </tbody>
     </table>
-    <p>Questions with images are not sent through the connection. The tool never receives another user's data or any patient data.</p>
+    <p>Some figures are available only in the app, and a question whose figure cannot be shown is not sent. The tool never receives another user's data or any patient data.</p>
 
     <h2>6. What is stored, and where</h2>
     <p>What we store, for how long and on what legal basis is set out in the <a href="/en/privacy">privacy policy</a>, section 11. What the tool receives from you and from MeduXa is processed by the AI provider you chose, under its own privacy policy. A connection from claude.ai or ChatGPT lasts 30 days; after that you sign in again.</p>

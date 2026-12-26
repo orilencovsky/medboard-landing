@@ -127,12 +127,12 @@
 
   <main class="doc" id="main">
     <h1>חיבור כלי AI ל-MeduXa</h1>
-    <p class="updated">עודכן לאחרונה: 10 בנובמבר 2026</p>
+    <p class="updated">עודכן לאחרונה: 26 בדצמבר 2026</p>
 
-    <p>אפשר לתרגל עם החשבון שלכם ב-<span class="ltr-iso">MeduXa</span> מתוך <span class="ltr-iso">Claude</span>, <span class="ltr-iso">ChatGPT</span> או כלי <span class="ltr-iso">AI</span> אחר: לבקש שאלות תרגול לפי נושא, לענות בשיחה, לבדוק את התשובה ולקבל הסבר, ולראות את ההתקדמות שלכם ואת כרטיסי החזרה שהגיע מועדם.</p>
+    <p>אפשר ללמוד עם החשבון שלכם ב-<span class="ltr-iso">MeduXa</span> מתוך <span class="ltr-iso">Claude</span>, <span class="ltr-iso">ChatGPT</span> או כלי <span class="ltr-iso">AI</span> אחר: לתרגל שאלות לפי נושא, לענות בשיחה ולקבל הסבר, לעבור על המשימות של היום בלוח הלמידה, לקרוא דפים מהספרייה, ולראות את ההתקדמות שלכם ואת כרטיסי החזרה שהגיע מועדם.</p>
 
     <div class="card">
-      <p><strong>בקצרה:</strong> מתחברים פעם אחת, מדפדפן במחשב, עם החשבון שלכם ב-<span class="ltr-iso">MeduXa</span>. החיבור אינו משנה את התשובות או את ההתקדמות שלכם באפליקציה, אלא אם הפעלתם את ״שמירת תשובות״. אפשר לנתק אותו בכל רגע.</p>
+      <p><strong>בקצרה:</strong> מתחברים פעם אחת, מדפדפן במחשב, עם החשבון שלכם ב-<span class="ltr-iso">MeduXa</span>. תשובות שנותנים בשיחה נשמרות בהתקדמות שלכם רק אם הפעלתם באפליקציה את ״שמירת תשובות״, והיא כבויה כברירת מחדל. אפשר לנתק את החיבור בכל רגע.</p>
     </div>
 
     <h2>1. מה צריך</h2>
@@ -178,13 +178,18 @@
       <thead><tr><th>כלי</th><th>מה הוא עושה</th><th>כותב משהו?</th></tr></thead>
       <tbody>
         <tr><td data-label="כלי"><span class="ltr-iso">get_my_status</span>, <span class="ltr-iso">list_topics</span>, <span class="ltr-iso">get_progress</span>, <span class="ltr-iso">list_due_reviews</span></td><td data-label="מה הוא עושה">החבילות ותוקף הגישה, הנושאים, ההתקדמות שלכם לפי נושא, וכרטיסי החזרה שהגיע מועדם.</td><td data-label="כותב משהו?">לא.</td></tr>
-        <tr><td data-label="כלי"><span class="ltr-iso">get_practice_questions</span></td><td data-label="מה הוא עושה">שאלות תרגול טקסטואליות שעוד לא עניתם עליהן, בלי התשובה הנכונה.</td><td data-label="כותב משהו?">רושם אילו שאלות נשלחו (נמחק אחרי 30 יום) ומונה אותן במגבלה היומית.</td></tr>
-        <tr><td data-label="כלי"><span class="ltr-iso">check_answer</span></td><td data-label="מה הוא עושה">בודק את התשובה שבחרתם ומחזיר את התשובה הנכונה, ואם אושר לשיתוף גם הסבר ומקור.</td><td data-label="כותב משהו?">מונה את הבדיקה במגבלה היומית. עם ״שמירת תשובות״: שומר את התשובה הראשונה שלכם לשאלה, כמו מענה באפליקציה.</td></tr>
-        <tr><td data-label="כלי"><span class="ltr-iso">get_review_questions</span>, <span class="ltr-iso">check_review_answer</span></td><td data-label="מה הוא עושה">שאלות חזרה שהגיע מועדן, ובדיקת התשובה עליהן (כשהאפשרות זמינה בחשבון שלכם).</td><td data-label="כותב משהו?">עם ״שמירת תשובות״: מעדכן את לוח החזרות של אותו כרטיס.</td></tr>
-        <tr><td data-label="כלי"><span class="ltr-iso">create_practice_set</span></td><td data-label="מה הוא עושה">שומר רשימת שאלות כסט תרגול ב״הסטים שלי״ באפליקציה, כשביקשתם זאת (כשהאפשרות זמינה בחשבון שלכם).</td><td data-label="כותב משהו?">כן: את הסט. שמירה חוזרת באותו שם ובאותו יום מחליפה אותו.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">get_practice_questions</span>, <span class="ltr-iso">get_questions</span></td><td data-label="מה הוא עושה">שאלות תרגול שעוד לא עניתם עליהן, שאלות שטעיתם בהן, או שאלות מסוימות לפי מספר. בלי התשובה הנכונה.</td><td data-label="כותב משהו?">רושם אילו שאלות נשלחו ומונה אותן במגבלה היומית.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">get_question_image</span></td><td data-label="מה הוא עושה">האיור של שאלה, למשל אק״ג או צילום, אם הוא עבר אצלנו בדיקה.</td><td data-label="כותב משהו?">לא.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">check_answer</span></td><td data-label="מה הוא עושה">בודק את התשובה שבחרתם ומחזיר את התשובה הנכונה. אם אושרו לשיתוף, גם את ההסבר, המקור והנימוקים לאפשרויות. כשיש דף ספרייה מתאים, מפנה אליו.</td><td data-label="כותב משהו?">מונה את הבדיקה במגבלה היומית. עם ״שמירת תשובות״: שומר את התשובה הראשונה שלכם לשאלה, כמו מענה באפליקציה.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">get_review_questions</span>, <span class="ltr-iso">check_review_answer</span></td><td data-label="מה הוא עושה">שאלות חזרה שהגיע מועדן, ובדיקת התשובה עליהן.</td><td data-label="כותב משהו?">רושם ומונה, כמו בתרגול רגיל. עם ״שמירת תשובות״: שומר את התשובה ומעדכן את לוח החזרות של אותו כרטיס.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">get_today_tasks</span>, <span class="ltr-iso">get_study_plan</span></td><td data-label="מה הוא עושה">המשימות של היום, ולוח הלמידה שלכם כפי שהוא באפליקציה.</td><td data-label="כותב משהו?">לא.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">get_task_questions</span></td><td data-label="מה הוא עושה">השאלות של אחת ממשימות היום, אחת אחרי השנייה.</td><td data-label="כותב משהו?">רושם אילו שאלות נשלחו ומונה אותן במגבלה היומית.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">complete_study_task</span></td><td data-label="מה הוא עושה">מסמן משימה של היום כבוצעה, או מבטל את הסימון, כשביקשתם זאת.</td><td data-label="כותב משהו?">כן, ורק כש״שמירת תשובות״ פועלת: את סימון הביצוע.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">list_library_pages</span>, <span class="ltr-iso">get_library_page</span>, <span class="ltr-iso">get_library_image</span></td><td data-label="מה הוא עושה">דפי הספרייה שאתם יכולים לפתוח באפליקציה, כטקסט, והתרשימים והאיורים שבהם.</td><td data-label="כותב משהו?">לא.</td></tr>
+        <tr><td data-label="כלי"><span class="ltr-iso">report_question_issue</span></td><td data-label="מה הוא עושה">שולח לצוות <span class="ltr-iso">MeduXa</span> דיווח על טעות בשאלה, אחרי שראיתם את הנוסח ואישרתם אותו.</td><td data-label="כותב משהו?">כן: את הדיווח. הוא לא משנה את השאלה או את ההתקדמות שלכם.</td></tr>
       </tbody>
     </table>
-    <p>שאלות עם תמונות לא נשלחות דרך החיבור. הכלי לעולם לא מקבל מידע של משתמש אחר או מידע על מטופלים.</p>
+    <p>חלק מהאיורים זמינים רק באפליקציה, ושאלה שהאיור שלה לא ניתן להצגה לא תישלח. הכלי לעולם לא מקבל מידע של משתמש אחר או מידע על מטופלים.</p>
 
     <h2>6. מה נשמר ואיפה</h2>
     <p>מה נשמר אצלנו, לכמה זמן ועל איזה בסיס חוקי מפורט ב<a href="/privacy">מדיניות הפרטיות</a>, סעיף 11. מה שהכלי מקבל מכם ומ-<span class="ltr-iso">MeduXa</span> מעובד אצל ספק ה-<span class="ltr-iso">AI</span> שבחרתם, לפי מדיניות הפרטיות שלו. חיבור מתוך <span class="ltr-iso">claude.ai</span> או <span class="ltr-iso">ChatGPT</span> תקף 30 יום; אחרי זה מתחברים שוב.</p>
