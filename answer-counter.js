@@ -1,11 +1,11 @@
 /* Live "answers given by users so far" line in the hero (home he/en and every specialty page).
 
-   What it shows: two aggregate numbers read from the app, https://app.meduxa.ai/api/answer-counter
+   What it shows: one aggregate number read from the app, https://app.meduxa.ai/api/answer-counter
    ({ok:true,total,last24h}, CDN-cached ~30 s, CORS-allowed for https://meduxa.ai only): answers recorded on the
-   platform in total and in the last 24 hours. No cookie, no storage, no request body, nothing identifying the visitor;
-   the privacy policy describes it in section 14.
+   platform in total. last24h is still part of the payload and validated, but not shown. No cookie, no storage, no
+   request body, nothing identifying the visitor; the privacy policy describes it in section 14.
 
-   Real numbers only. The line stays invisible until the first successful read at or above the floors (a young counter
+   Real numbers only. The line stays invisible until the first successful read at or above the floor (a young counter
    must not read as an empty product), is removed again when the first read fails, and after a later failed poll the last
    good number stays. A failed read is never rendered as zero. The route answers 503 {ok:false} on any failure.
 
@@ -13,19 +13,19 @@
    rules identical: parse, floors, poller (30 s, abort on hidden, backoff, give up after 3), 600 ms ease-out tween.
 
    Layout: the mount (<div data-mx-live style="min-height:...">) reserves the line's height from the first paint, so the
-   hero does not shift when the number arrives. If the counter never shows (failure, below the floor, script blocked,
+   hero does not shift when the number arrives. The pages reserve two lines; the stylesheet below trims that to
+   the one line shown. If the counter never shows (failure, below the floor, script blocked,
    ENABLED = false, an exception in init) the mount is hidden and the hero closes up exactly as it was before this feature.
    If this file itself never runs (blocked by an ad blocker, network error) the script tag's onerror puts `mx-live-off` on <html>
    and a rule in each page's own <style> hides the mount; with JavaScript off a <noscript> rule does.
 
-   Kill switch: ENABLED below. Floors and cadence are constants, not configuration. */
+   Kill switch: ENABLED below. Floor and cadence are constants, not configuration. */
 (function (root) {
   'use strict';
 
   var ENABLED = true;
   var ENDPOINT = 'https://app.meduxa.ai/api/answer-counter';
   var FLOOR_TOTAL = 1000; // below this the whole line stays hidden
-  var FLOOR_24H = 25;     // below this only the "last 24 hours" line is hidden
   var POLL_MS = 30000;
   var MAX_FAILURES = 3;
   var BACKOFF_CAP_MS = 5 * 60 * 1000;
@@ -35,16 +35,12 @@
   var STRINGS = {
     he: {
       label: 'תשובות שניתנו על ידי משתמשים עד היום',
-      dayAfter: ' ב-24 השעות האחרונות',
       srTotal: '{total} תשובות שניתנו על ידי משתמשים עד היום.',
-      srDay: ' {day} ב-24 השעות האחרונות.',
       intl: 'he-IL'
     },
     en: {
       label: 'answers given by users so far',
-      dayAfter: ' in the last 24 hours',
       srTotal: '{total} answers given by users so far.',
-      srDay: ' {day} in the last 24 hours.',
       intl: 'en-US'
     }
   };
@@ -61,10 +57,10 @@
   }
 
   function view(payload, floors) {
-    floors = floors || { total: FLOOR_TOTAL, last24h: FLOOR_24H };
-    if (payload == null || !isCount(payload.total) || !isCount(payload.last24h)) return { state: 'hidden' };
+    floors = floors || { total: FLOOR_TOTAL };
+    if (payload == null || !isCount(payload.total)) return { state: 'hidden' };
     if (payload.total < floors.total) return { state: 'hidden' };
-    return { state: 'ok', total: payload.total, last24h: payload.last24h, showDay: payload.last24h >= floors.last24h };
+    return { state: 'ok', total: payload.total };
   }
 
   function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
@@ -88,12 +84,8 @@
     var s = STRINGS[key] || STRINGS.en;
     return {
       label: s.label,
-      dayAfter: s.dayAfter,
       intl: s.intl,
-      srSummary: function (totalFormatted, dayFormatted) {
-        return s.srTotal.replace('{total}', String(totalFormatted)) +
-          (dayFormatted == null ? '' : s.srDay.replace('{day}', String(dayFormatted)));
-      }
+      srSummary: function (totalFormatted) { return s.srTotal.replace('{total}', String(totalFormatted)); }
     };
   }
 
@@ -206,13 +198,14 @@
   var EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
   var CSS =
     '.mx-live{position:relative;display:flex;flex-direction:column;gap:3px;align-items:flex-start;color:var(--mx-ink-text-muted-7);font-family:inherit;}' +
+    // The pages reserve 56px (66px on phones) for the two lines this used to have; one line less = 20px less.
+    '.mx-live[data-mx-live]{min-height:36px !important;}' +
+    '@media (max-width:480px){.mx-live[data-mx-live]{min-height:46px !important;}}' +
     '.mx-live[hidden]{display:none;}' +
     '.mx-live-body{opacity:0;visibility:hidden;}' +
     '.mx-live.mx-on .mx-live-body{opacity:1;visibility:visible;}' +
     '.mx-live-row{display:flex;align-items:baseline;gap:0 8px;flex-wrap:wrap;font-size:15px;line-height:1.35;}' +
     '.mx-live-num{display:inline-block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:var(--mx-ink-accent-text-12);}' +
-    '.mx-live-day{font-size:14px;line-height:1.4;color:var(--mx-ink-text-muted-8);}' +
-    '.mx-live-daynum{display:inline-block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:600;color:var(--mx-ink-text-7);}' +
     '.mx-live-dot{position:relative;display:inline-block;align-self:center;width:6px;height:6px;border-radius:50%;background:var(--mx-ink-accent-fill-6);opacity:0;transition:opacity 200ms ' + EASE + ';}' +
     '.mx-live-dot[data-on="true"]{opacity:1;}' +
     '.mx-live-ring{position:absolute;inset:0;border-radius:50%;background:var(--mx-ink-accent-fill-6);opacity:0;}' +
@@ -244,11 +237,7 @@
     var num = el('span', 'mx-live-num');
     var label = el('span'); label.textContent = t.label;
     row.appendChild(dot); row.appendChild(num); row.appendChild(label);
-    var day = el('div', 'mx-live-day');
-    var dayNum = el('span', 'mx-live-daynum');
-    var dayAfter = el('span'); dayAfter.textContent = t.dayAfter;
-    day.appendChild(dayNum); day.appendChild(dayAfter);
-    body.appendChild(row); body.appendChild(day);
+    body.appendChild(row);
     var sr = el('span', 'mx-sr');
     host.appendChild(body); host.appendChild(sr);
 
@@ -272,8 +261,7 @@
     }
     function paint(v, totalOnScreen) {
       num.textContent = formatCount(totalOnScreen, t.intl);
-      if (v.showDay) { dayNum.textContent = formatCount(v.last24h, t.intl); day.hidden = false; } else { day.hidden = true; }
-      sr.textContent = t.srSummary(formatCount(v.total, t.intl), v.showDay ? formatCount(v.last24h, t.intl) : null);
+      sr.textContent = t.srSummary(formatCount(v.total, t.intl));
     }
     function reveal() { host.hidden = false; host.classList.add('mx-on'); shownVisible = true; }
 
@@ -351,7 +339,7 @@
   }
 
   var api = {
-    ENDPOINT: ENDPOINT, FLOOR_TOTAL: FLOOR_TOTAL, FLOOR_24H: FLOOR_24H, POLL_MS: POLL_MS, MAX_FAILURES: MAX_FAILURES,
+    ENDPOINT: ENDPOINT, FLOOR_TOTAL: FLOOR_TOTAL, POLL_MS: POLL_MS, MAX_FAILURES: MAX_FAILURES,
     BACKOFF_CAP_MS: BACKOFF_CAP_MS, TWEEN_MS: TWEEN_MS, STRINGS: STRINGS,
     FETCH_TIMEOUT_MS: FETCH_TIMEOUT_MS,
     isEnabled: function () { return ENABLED; },

@@ -27,13 +27,11 @@ test('parsePayload rejects everything else (never coerced)', () => {
 });
 
 // ---- floors ----
-test('view: below the total floor hides the whole line, below the 24 h floor only the day line', () => {
+test('view: below the total floor hides the whole line; the view never carries the 24-hour number', () => {
   assert.equal(C.FLOOR_TOTAL, 1000);
-  assert.equal(C.FLOOR_24H, 25);
   assert.equal(C.view(null).state, 'hidden');
   assert.equal(C.view({ total: 999, last24h: 500 }).state, 'hidden');
-  assert.deepEqual({ ...C.view({ total: 1000, last24h: 24 }) }, { state: 'ok', total: 1000, last24h: 24, showDay: false });
-  assert.deepEqual({ ...C.view({ total: 1000, last24h: 25 }) }, { state: 'ok', total: 1000, last24h: 25, showDay: true });
+  assert.deepEqual({ ...C.view({ total: 1000, last24h: 900 }) }, { state: 'ok', total: 1000 });
   assert.equal(C.view({ total: 'x', last24h: 1 }).state, 'hidden');
 });
 
@@ -42,15 +40,14 @@ test('formatCount: Latin digits with grouping in both languages', () => {
   assert.equal(C.formatCount(14082, 'en-US'), '14,082');
   assert.equal(C.formatCount(14082, 'he-IL'), '14,082');
 });
-test('strings: he and en, number-first label, 24 h clause, screen-reader sentence drops the day clause when hidden', () => {
+test('strings: he and en, number-first label, one screen-reader sentence, no 24-hour wording', () => {
   const he = C.text('he'), en = C.text('en-GB'), other = C.text('fr');
   assert.equal(he.label, 'תשובות שניתנו על ידי משתמשים עד היום');
-  assert.equal(he.dayAfter, ' ב-24 השעות האחרונות');
   assert.equal(en.label, 'answers given by users so far');
   assert.equal(other.label, en.label, 'unknown language falls back to English');
-  assert.equal(he.srSummary('14,082', '654'), '14,082 תשובות שניתנו על ידי משתמשים עד היום. 654 ב-24 השעות האחרונות.');
-  assert.equal(en.srSummary('14,082', null), '14,082 answers given by users so far.');
-  for (const lang of ['he', 'en']) { const t = C.STRINGS[lang]; for (const v of Object.values(t)) assert.ok(!/[–—]/.test(v), 'no en/em dash'); }
+  assert.equal(he.srSummary('14,082'), '14,082 תשובות שניתנו על ידי משתמשים עד היום.');
+  assert.equal(en.srSummary('14,082'), '14,082 answers given by users so far.');
+  for (const lang of ['he', 'en']) { const t = C.STRINGS[lang]; for (const v of Object.values(t)) { assert.ok(!/[–—]/.test(v), 'no en/em dash'); assert.ok(!/24/.test(v), 'no 24-hour wording'); } }
 });
 
 // ---- count-up frames and the tween ----
@@ -214,15 +211,17 @@ const numOf = (host) => host.children[0].children[0].children[1].textContent;
 const flat = (e) => [e.className, ...e.children.map(flat)].join('|');
 const findText = (e) => e.textContent;
 
-test('mount: stays hidden=false/reserved until a value, shows numbers and the screen-reader sentence on a good read', async () => {
+test('mount: stays hidden=false/reserved until a value, shows the total and the screen-reader sentence on a good read', async () => {
   const { host, handle } = mountWith([{ ok: true, total: 14082, last24h: 654 }]);
   assert.equal(host.hidden, false, 'space reserved before the first read');
   assert.ok(!host.className.includes('mx-on'));
   await tick();
   assert.ok(host.className.includes('mx-on'));
   const txt = findText(host);
-  assert.ok(txt.includes('14,082') && txt.includes('654') && txt.includes('תשובות שניתנו על ידי משתמשים עד היום'));
-  assert.ok(txt.includes('14,082 תשובות שניתנו על ידי משתמשים עד היום. 654 ב-24 השעות האחרונות.'), 'sr summary present');
+  assert.ok(txt.includes('14,082') && txt.includes('תשובות שניתנו על ידי משתמשים עד היום'));
+  assert.equal(host.children[1].textContent, '14,082 תשובות שניתנו על ידי משתמשים עד היום.', 'sr summary present');
+  assert.ok(!/24|654/.test(txt), 'no 24-hour number or wording, visible or read aloud');
+  assert.equal(host.children[0].children.length, 1, 'one line only');
   handle.stop();
 });
 test('mount: a first-read failure removes the reserved space; a below-floor read does too', async () => {
@@ -243,11 +242,10 @@ test('mount: the visible digits are aria-hidden and only the sr span is announce
   assert.ok(!/aria-live/.test(src));
   handle.stop();
 });
-test('mount: the English page renders English copy and the day line only above its floor', async () => {
-  const a = mountWith([{ ok: true, total: 5000, last24h: 24 }], 'en'); await tick();
+test('mount: the English page renders English copy, with no 24-hour line', async () => {
+  const a = mountWith([{ ok: true, total: 5000, last24h: 654 }], 'en'); await tick();
   assert.ok(a.host.textContent.includes('answers given by users so far'));
-  const dayEl = a.host.children[0].children[1];
-  assert.equal(dayEl.hidden, true, '24 h line hidden below its floor');
+  assert.ok(!/24|654/.test(a.host.textContent));
   a.handle.stop();
 });
 
@@ -343,6 +341,11 @@ test('init: ENABLED=false hides every mount and starts nothing', () => {
 test('init: an exception while mounting closes the reserved space instead of leaving an empty gap', () => {
   const { hosts } = initWith(null, (doc) => { doc.head = null; });
   assert.deepEqual(hosts.map((h) => h.hidden), [true, true]);
+});
+test('init: the injected stylesheet trims the space the pages reserve to the one line shown', () => {
+  const css = initWith(null).doc.head.children[0].textContent;
+  assert.ok(css.includes('.mx-live[data-mx-live]{min-height:36px !important;}'));
+  assert.ok(css.includes('@media (max-width:480px){.mx-live[data-mx-live]{min-height:46px !important;}}'));
 });
 test('init: the shipped constant is ON and the stylesheet is injected once for several mounts', () => {
   const { hosts, doc } = initWith(null);
