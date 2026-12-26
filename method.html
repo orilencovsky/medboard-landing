@@ -106,7 +106,7 @@
   .built dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 48px; }
   .built dt { font-size: 23px; font-weight: 700; line-height: 1.4; color: var(--mx-ink-accent-text-3); }
   .built dt span { display: block; font-size: 18px; font-weight: 600; color: var(--mx-ink-text-1); }
-  .built dd { margin: 0; max-width: 40em; color: var(--mx-ink-text-muted-1); }
+  .built dd { margin: 0; max-width: 40em; text-wrap: pretty; color: var(--mx-ink-text-muted-1); }
   @media (max-width: 760px) { .built dl > div { grid-template-columns: minmax(0, 1fr); } }
   .shot { overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
   .shot img { display: block; width: 100%; height: auto; }
@@ -121,7 +121,7 @@
     .js .stage-in { position: sticky; top: max(24px, calc(50vh - 316px)); display: grid; }
     .js .stage .shot { grid-area: 1 / 1; width: 320px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
     .js .stage .shot.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
-    .js .step { min-height: 62vh; padding-bottom: 0; }
+    .js .step { min-height: max(340px, 44vh); padding-bottom: 0; }
     .js .step:last-child { min-height: 420px; }
     .js .step.on::after { background: var(--mx-ink-accent-fill-1); border-color: var(--mx-ink-accent-fill-1); color: var(--mx-ink-bg-13); }
   }
@@ -140,7 +140,7 @@
   .refs a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
 
   .closing { padding-block: 96px; }
-  .closing .btn-action { margin-top: 0; padding: 14px 34px; font-size: 18px; }
+  .closing .btn-action { margin-top: 24px; padding: 14px 34px; font-size: 18px; }
 
   .foot-link { color: var(--mx-ink-text-faint-5); font-size: 14px; position: relative; }
   .foot-link::after { content: ''; position: absolute; inset: -13px -7px; }
@@ -292,9 +292,9 @@
       <h2 id="t-built">השיטה כבר בנויה בתוך המערכת</h2>
       <p class="lead">שלוש החלטות שלוקחות זמן כשלומדים לבד, וכאן כבר התקבלו בשבילכם.</p>
       <dl>
-        <div><dt>הלו״ז: <span>מה לקרוא קודם</span></dt><dd>ספרנו כמה שאלות יצאו מכל פרק בבחינות קודמות, ונתנו משקל גבוה יותר לבחינות האחרונות. בלו״ז נכנס קודם הפרק המשתלם ביותר של כל נושא מרכזי, ואחריו הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
-        <div><dt>הספרייה: <span>על מה לכתוב סיכום</span></dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם. פרקים קרובים אוחדו לערך אחד, ושאלות משולבות לאורך הערך כדי שתבדקו את עצמכם תוך כדי קריאה.</dd></div>
-        <div><dt>החזרה המרווחת: <span>מתי ועל מה לחזור</span></dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים. מתחילים בשאלות, ורק אם טעיתם מקבלים קישור לחלק המתאים בספרייה. בסבב השני יש יותר שאלות בנושאים שטעיתם בהם יותר.</dd></div>
+        <div><dt>הלו״ז <span>מה לקרוא קודם</span></dt><dd>ספרנו כמה שאלות יצאו מכל פרק בבחינות קודמות, ונתנו משקל גבוה יותר לבחינות האחרונות. בלו״ז נכנס קודם הפרק המשתלם ביותר של כל נושא מרכזי, ואחריו הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
+        <div><dt>הספרייה <span>על מה לכתוב סיכום</span></dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם. פרקים קרובים אוחדו לערך אחד, ושאלות משולבות לאורך הערך כדי שתבדקו את עצמכם תוך כדי קריאה.</dd></div>
+        <div><dt>החזרה המרווחת <span>מתי ועל מה לחזור</span></dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים. מתחילים בשאלות, ורק אם טעיתם מקבלים קישור לחלק המתאים בספרייה. בסבב השני יש יותר שאלות בנושאים שטעיתם בהם יותר.</dd></div>
       </dl>
     </div>
   </section>
@@ -341,8 +341,9 @@
     </div>
   </section>
 
-  <section class="closing" aria-label="התחלה">
+  <section class="closing" aria-labelledby="t-start">
     <div class="wrap">
+      <h2 id="t-start">מתחילים בחינם, עם 5 שאלות ביום</h2>
       <a class="btn-action" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=method_closing" data-cta="method_closing">התחילו ללמוד</a>
     </div>
   </section>
