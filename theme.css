@@ -158,7 +158,6 @@
   --mx-ink-text-4:#F1F5F9;
   --mx-ink-text-5:#D6EBF8;
   --mx-ink-text-6:#DDEBF7;
-  --mx-ink-text-7:#E2F4FD;
   --mx-ink-text-faint-1:#7DA2C4;
   --mx-ink-text-faint-2:#7DA2C4;
   --mx-ink-text-faint-3:#5B87A8;
@@ -177,7 +176,6 @@
   --mx-ink-text-muted-5:#9CC0DC;
   --mx-ink-text-muted-6:#CBD5E1;
   --mx-ink-text-muted-7:#B8D4EA;
-  --mx-ink-text-muted-8:#9FBBD3;
   --mx-ink-text-muted-9:#D6E6F2;
   --mx-ink-tint-1:rgba(34,211,238,0.04);
   --mx-ink-tint-10:rgba(34,211,238,0.3);
@@ -425,7 +423,6 @@ html[data-theme="light"]{
   --mx-ink-text-4:#0F172A;
   --mx-ink-text-5:#0F172A;
   --mx-ink-text-6:#0F172A;
-  --mx-ink-text-7:#0F172A;
   --mx-ink-text-faint-1:#5B6B80;
   --mx-ink-text-faint-2:#5B6B80;
   --mx-ink-text-faint-3:#5B6B80;
@@ -444,7 +441,6 @@ html[data-theme="light"]{
   --mx-ink-text-muted-5:#475569;
   --mx-ink-text-muted-6:#475569;
   --mx-ink-text-muted-7:#475569;
-  --mx-ink-text-muted-8:#475569;
   --mx-ink-text-muted-9:#475569;
   --mx-ink-tint-1:rgba(14,116,144,0.04);
   --mx-ink-tint-10:rgba(14,116,144,0.3);
