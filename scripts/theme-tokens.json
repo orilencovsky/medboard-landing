@@ -662,11 +662,6 @@
       "role": "text",
       "note": "specialty question option and quote"
     },
-    "mx-ink-text-7": {
-      "base": "#E2F4FD",
-      "role": "text",
-      "note": "live counter, hero"
-    },
     "mx-ink-text-faint-1": {
       "base": "#7DA2C4",
       "role": "text-faint"
@@ -732,11 +727,6 @@
     },
     "mx-ink-text-muted-7": {
       "base": "#B8D4EA",
-      "role": "text-muted",
-      "note": "live counter, hero"
-    },
-    "mx-ink-text-muted-8": {
-      "base": "#9FBBD3",
       "role": "text-muted",
       "note": "live counter, hero"
     },

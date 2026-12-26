@@ -348,8 +348,6 @@
     "defaults": {
       "text|#B8D4EA": "mx-ink-text-muted-7",
       "text|#22D3EE": "mx-ink-accent-text-12",
-      "text|#9FBBD3": "mx-ink-text-muted-8",
-      "text|#E2F4FD": "mx-ink-text-7",
       "ground|#22D3EE": "mx-ink-accent-fill-6"
     }
   },
