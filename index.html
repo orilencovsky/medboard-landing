@@ -417,7 +417,7 @@
   @media (forced-colors: active) { .btn-action { border: 1px solid ButtonText; } .btn-action:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
 
   /* ===== The MeduXa Method (#method) =====
-     Five steps and one phone. A step is a button that opens its line of text;
+     Six steps and one phone. A step is a button that opens its line of text;
      the open step's screen shows in the phone. Wide screens keep the phone in
      its own column; under 900px the screen sits under its own step. Without
      script every step is open and only the first screen shows. */
@@ -438,9 +438,15 @@
   .mm-step.on .mm-btn::before { background: var(--mx-ink-accent-fill-1); border-color: var(--mx-ink-accent-fill-1); color: var(--mx-ink-bg-13); }
   .mm-text { margin: 0; padding: 0 62px 18px 0; max-width: 34em; font-size: 18px; line-height: 1.7; color: var(--mx-ink-text-muted-3); }
   .mm-js .mm-step:not(.on) .mm-text { display: none; }
-  .mm-shot { position: absolute; inset-inline-end: 40px; top: 0; width: 310px; height: 600px; margin: 0; box-sizing: border-box; overflow: hidden; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s linear .25s; }
+  .mm-shot { position: absolute; inset-inline-end: 40px; top: 0; width: 310px; height: 583px; margin: 0; box-sizing: border-box; overflow: hidden; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s linear .25s; }
   .mm-shot img { display: block; width: 100%; height: auto; }
   .mm-step.on .mm-shot { opacity: 1; visibility: visible; transition: opacity .25s ease-out; }
+  /* What the method decides, and where: one ruled list, not three cards. */
+  .built { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px 64px; }
+  .built h3 { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3; color: var(--mx-ink-text-2); text-wrap: balance; }
+  .built dl { margin: 0; display: grid; gap: 24px; }
+  .built dt { font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--mx-ink-accent-text-3); }
+  .built dd { margin: 4px 0 0; max-width: 38em; font-size: 18px; line-height: 1.7; color: var(--mx-ink-text-muted-3); }
   .mm-end { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
   .mm-more { display: inline-flex; align-items: center; min-height: 52px; box-sizing: border-box; padding: 12px 28px; border: 1.5px solid var(--mx-ink-border-control-1); border-radius: 12px; font-size: 18px; font-weight: 600; color: var(--mx-ink-accent-text-11); }
   .mm-note { margin: 0; font-size: 16px; line-height: 1.6; color: var(--mx-ink-text-muted-1); }
@@ -451,9 +457,14 @@
     .method-head p { font-size: 17px; }
     .mm { padding-inline-end: 0; min-height: 0; margin-top: 24px; }
     .mm-step h3 { font-size: 22px; }
+    .built { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+    .built h3 { font-size: 24px; }
+    .built dd { font-size: 17px; }
     .mm-text { font-size: 17px; }
     .mm-shot { position: static; width: min(330px, 100%); height: 420px; margin: 0 auto 24px; display: none; }
     .mm-step.on .mm-shot { display: block; }
+    /* Socrates: the end of the reply, with the question it asks. */
+    #mm-deepen img { height: 100%; object-fit: cover; object-position: 50% 80%; }
     .mm-more { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) { .mm-btn::before, .mm-shot, .mm-step.on .mm-shot { transition: none; } }
@@ -1098,7 +1109,7 @@
   <section id="method" data-mq-section class="method-sec" aria-labelledby="method-title" style="padding: 64px 32px;">
     <div class="method-in">
       <div class="method-head">
-        <h2 id="method-title">שיטת מדוקסה: חמישה שלבים, לו״ז אחד</h2>
+        <h2 id="method-title">שיטת מדוקסה: שישה שלבים, לו״ז אחד</h2>
         <p>בכל יום פותחים את הלו״ז ויודעים מה לקרוא, מה לתרגל ועל מה לחזור, עד יום הבחינה. השיטה מבוססת על טכניקות למידה מוכחות.</p>
       </div>
       <div class="mm">
@@ -1125,6 +1136,13 @@
             </div>
           </li>
           <li class="mm-step">
+            <h3><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mm-deepen">מעמיקים</button></h3>
+            <div id="mm-deepen">
+              <p class="mm-text">טעיתם? סוקרטס, מורה ה-<span class="ltr-iso">AI</span> שלנו, מסביר מה הטעה אתכם, מפנה למקור ושואל שאלה שמחדדת את ההבנה. הוא זמין ליד כל שאלה.</p>
+              <figure class="mm-shot"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></figure>
+            </div>
+          </li>
+          <li class="mm-step">
             <h3><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mm-review">חוזרים</button></h3>
             <div id="mm-review">
               <p class="mm-text">הפרק חוזר אליכם אחרי יומיים, אחרי שבוע ואחרי שלושה שבועות, בכמה שאלות קצרות.</p>
@@ -1139,10 +1157,18 @@
             </div>
           </li>
         </ol>
-        <div class="mm-end">
-          <a class="mm-more" href="/method" data-cta="method_home">לסרטון ולמחקרים שמאחורי השיטה</a>
-          <p class="mm-note">הלו״ז החכם כלול במסלולים בתשלום. <a href="/prices">למחירים</a></p>
-        </div>
+      </div>
+      <div class="built">
+        <h3>השיטה כבר בנויה בתוך המערכת</h3>
+        <dl>
+          <div><dt>בלו״ז</dt><dd>הלו״ז שוקל כמה שאלות יצאו מכל פרק בבחינות קודמות, וכמה זמן לוקח לקרוא אותו. קודם נכנסים הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה.</dd></div>
+          <div><dt>בספרייה</dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם, ומשלב שאלות כדי לבדוק את עצמכם תוך כדי קריאה.</dd></div>
+          <div><dt>בחזרה המרווחת</dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים, קודם בשאלות. לקריאה חוזרים רק בחלק שטעיתם בו.</dd></div>
+        </dl>
+      </div>
+      <div class="mm-end">
+        <a class="mm-more" href="/method" data-cta="method_home">לסרטון ולמחקרים שמאחורי השיטה</a>
+        <p class="mm-note">הלו״ז החכם כלול במסלולים בתשלום. <a href="/prices">למחירים</a></p>
       </div>
     </div>
   </section>

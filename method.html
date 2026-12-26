@@ -27,11 +27,11 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <title>שיטת מדוקסה: איך לומדים לבחינות ההתמחות | MeduXa</title>
 <link rel="canonical" href="https://meduxa.ai/method" />
-<meta name="description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. חמשת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
+<meta name="description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. ששת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MeduXa.ai" />
 <meta property="og:title" content="שיטת מדוקסה: איך לומדים לבחינות ההתמחות | MeduXa" />
-<meta property="og:description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. חמשת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
+<meta property="og:description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. ששת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
 <meta property="og:url" content="https://meduxa.ai/method" />
 <meta property="og:image" content="https://meduxa.ai/og-image-he.png" />
 <meta property="og:image:width" content="1200" />
@@ -101,6 +101,13 @@
   .step h3 { font-size: 30px; line-height: 44px; }
   .step-l { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.55; color: var(--mx-ink-text-1); }
   .step-t p + p { margin-top: 10px; max-width: 34em; color: var(--mx-ink-text-muted-1); }
+  .built { padding-block: 24px 80px; }
+  .built dl { margin: 36px 0 0; display: grid; gap: 32px; }
+  .built dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 48px; }
+  .built dt { font-size: 23px; font-weight: 700; line-height: 1.4; color: var(--mx-ink-accent-text-3); }
+  .built dt span { display: block; font-size: 18px; font-weight: 600; color: var(--mx-ink-text-1); }
+  .built dd { margin: 0; max-width: 40em; color: var(--mx-ink-text-muted-1); }
+  @media (max-width: 760px) { .built dl > div { grid-template-columns: minmax(0, 1fr); } }
   .shot { overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
   .shot img { display: block; width: 100%; height: auto; }
   .step .shot { width: 260px; margin: 24px 0 0; }
@@ -120,7 +127,7 @@
   }
 
   .proof { background: var(--mx-ink-bg-alt-6); padding-block: 96px 104px; }
-  .proof .lead { margin-top: 14px; max-width: 38em; color: var(--mx-ink-text-muted-1); font-size: 18px; }
+  .proof .lead, .built .lead { margin-top: 14px; max-width: 38em; color: var(--mx-ink-text-muted-1); font-size: 18px; }
   .proof table { width: 100%; margin-top: 44px; border-collapse: collapse; }
   .proof thead th { font-size: 14px; font-weight: 600; color: var(--mx-ink-text-faint-1); padding-bottom: 12px; text-align: start; }
   .proof tbody tr { border-top: 1px solid var(--mx-ink-border-1); }
@@ -155,6 +162,7 @@
     /* full column width and only the top of the screen, so the app's own text stays readable */
     .step .shot { width: calc(100% + 60px); max-width: 400px; margin-inline-start: -60px; position: relative; z-index: 1; }
     .step .shot img { aspect-ratio: 640 / 900; object-fit: cover; object-position: top; }
+    .shot[data-shot="deepen"] img { object-position: 50% 80%; }
     .proof thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .proof table, .proof tbody, .proof tr, .proof tbody th, .proof td { display: block; width: auto !important; padding: 0; }
     .proof tbody tr { padding-block: 22px; }
@@ -221,7 +229,7 @@
 
   <section class="steps-sec" aria-labelledby="t-steps">
     <div class="wrap">
-      <h2 id="t-steps">חמישה שלבים, לו״ז אחד</h2>
+      <h2 id="t-steps">שישה שלבים, לו״ז אחד</h2>
       <p class="lead">מעל כל משימה בלו״ז כתוב לאיזה שלב היא שייכת, כך שתמיד ברור מה עושים עכשיו ולמה.</p>
       <div class="steps-grid">
         <ol class="steps">
@@ -249,6 +257,14 @@
           </div>
           <figure class="shot" data-shot="practice"><img src="/method/practice.webp" width="640" height="1231" alt="שאלת תרגול על תיקון היפונתרמיה שנענתה נכון, ומתחתיה ההסבר" loading="lazy" decoding="async"></figure>
         </li>
+        <li class="step" id="step-deepen" data-step="deepen">
+          <div class="step-t">
+            <h3>מעמיקים</h3>
+            <p class="step-l">מבינים את הטעות עם סוקרטס, המורה ה-<span class="ltr-iso">AI</span> שלנו.</p>
+            <p>סוקרטס מסביר מה הטעה אתכם, מפנה למקור ושואל שאלה שמחדדת את ההבנה. הוא זמין ליד כל שאלה, ועונה גם על מה שתשאלו.</p>
+          </div>
+          <figure class="shot" data-shot="deepen"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></figure>
+        </li>
         <li class="step" id="step-review" data-step="review">
           <div class="step-t">
             <h3>חוזרים</h3>
@@ -268,6 +284,18 @@
         </ol>
         <div class="stage"><div class="stage-in"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="built" aria-labelledby="t-built">
+    <div class="wrap">
+      <h2 id="t-built">השיטה כבר בנויה בתוך המערכת</h2>
+      <p class="lead">שלוש החלטות שלוקחות זמן כשלומדים לבד, וכאן כבר התקבלו בשבילכם.</p>
+      <dl>
+        <div><dt>הלו״ז: <span>מה לקרוא קודם</span></dt><dd>ספרנו כמה שאלות יצאו מכל פרק בבחינות קודמות, ונתנו משקל גבוה יותר לבחינות האחרונות. בלו״ז נכנס קודם הפרק המשתלם ביותר של כל נושא מרכזי, ואחריו הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
+        <div><dt>הספרייה: <span>על מה לכתוב סיכום</span></dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם. פרקים קרובים אוחדו לערך אחד, ושאלות משולבות לאורך הערך כדי שתבדקו את עצמכם תוך כדי קריאה.</dd></div>
+        <div><dt>החזרה המרווחת: <span>מתי ועל מה לחזור</span></dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים. מתחילים בשאלות, ורק אם טעיתם מקבלים קישור לחלק המתאים בספרייה. בסבב השני יש יותר שאלות בנושאים שטעיתם בהם יותר.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -297,6 +325,11 @@
             <th scope="row">מתרגלים</th>
             <td><strong>מתמחים שפתרו יותר שאלות קיבלו ציונים גבוהים יותר.</strong> סקירה של 19 מחקרים על מבחן ההתמחות בכירורגיה בארה״ב. לא הוכח שספר או קורס מסוים משפר את הציון.</td>
             <td data-label="עד כמה הראיות חזקות">קשר בלבד, לא הוכחה לסיבה<span class="refs"><a href="https://doi.org/10.1016/j.jsurg.2021.08.004" target="_blank" rel="noopener" aria-label="למחקר של Velez, 2022 (נפתח בחלון חדש)"><span class="ltr-iso">Velez, 2022</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">מעמיקים</th>
+            <td><strong>טעות שמקבלת הסבר מתקן עוזרת ללמוד.</strong> סקירה של מחקרים על למידה מטעויות. היא לא בדקה מורה <span class="ltr-iso">AI</span>.</td>
+            <td data-label="עד כמה הראיות חזקות">ראיות רבות, רובן מחוץ לרפואה<span class="refs"><a href="https://doi.org/10.1146/annurev-psych-010416-044022" target="_blank" rel="noopener" aria-label="למחקר של Metcalfe, 2017 (נפתח בחלון חדש)"><span class="ltr-iso">Metcalfe, 2017</span></a></span></td>
           </tr>
           <tr>
             <th scope="row">קוראים</th>

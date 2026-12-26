@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const page = read('method.html');
-const STEPS = ['plan', 'read', 'practice', 'review', 'gaps'];
+const STEPS = ['plan', 'read', 'practice', 'deepen', 'review', 'gaps'];
 
 /** What must be true of the page once search engines may index it. */
 export function launchProblems(html, sitemap) {
@@ -23,14 +23,14 @@ test('the page cannot become indexable with a reserved place or without its site
   assert.equal(launchProblems(live.replace('class="shot"', 'class="shot shot--soon"'), '').length, 2);
 });
 
-test('five steps in order, each with one figure', () => {
+test('six steps in order, each with one figure', () => {
   assert.deepEqual([...page.matchAll(/<li class="step" id="step-(\w+)"/g)].map((m) => m[1]), STEPS);
   assert.deepEqual([...page.matchAll(/<figure class="shot[^"]*" data-shot="(\w+)"/g)].map((m) => m[1]), STEPS);
 });
 
 test('every local file the page points at exists', () => {
   const refs = [...page.matchAll(/(?:src|poster)="(\/[^"]+)"/g)].map((m) => m[1]).filter((p) => !p.startsWith('/_vercel/'));
-  assert.ok(refs.length >= 7);
+  assert.ok(refs.length >= 8);
   assert.deepEqual(refs.filter((p) => !existsSync(new URL(`..${p}`, import.meta.url))), []);
 });
 
