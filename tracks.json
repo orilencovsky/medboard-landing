@@ -525,15 +525,15 @@
         "name": "אורתופדיה",
         "inline": "אורתופדיה",
         "stage": "שלב א׳",
-        "blurb": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ומחיר השקה לנרשמים מראש.",
+        "blurb": "ההכנה נבנית עכשיו. השאירו מייל ונעדכן כשהיא תיפתח.",
         "action": "הרשמה לעדכון"
       },
       "en": {
         "name": "Orthopedics",
         "inline": "orthopedics",
         "stage": "Stage A",
-        "blurb": "Exam-style questions, answers explained with a quote from the source, and launch pricing for early sign-ups.",
-        "action": "Coming soon"
+        "blurb": "In preparation. Leave your email and we will tell you when it opens.",
+        "action": "Get notified"
       },
       "exam": {
         "date": "2027-06-08",

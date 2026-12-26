@@ -128,3 +128,15 @@ test('the script marks the band that applies today, and a past sitting says so',
   assert.deepEqual([91, 90, 30, 29].map((d) => at(before(d))), ['full', 'mid', 'mid', 'late']);
   assert.match(at(before(0)), /המועד הבא יפורסם בקרוב/);
 });
+
+test('an estimated date is sold only when marked onSale, and the page says the date is an estimate', () => {
+  const panelIn = (page, id) => page.split(`id="${id}" data-price-date`)[1].split('</section>')[0];
+  for (const spec of data.specialties) {
+    assert.ok(/data-today/.test(panelIn(html, spec.id)), spec.id);
+    assert.equal(/תאריך משוער/.test(panelIn(html, spec.id)), !!spec.estimate, spec.id);
+  }
+  const off = clone(data);
+  off.specialties.find((s) => s.id === 'nephrology').estimate.onSale = false;
+  const closed = panelIn(renderPrices(template, off, tracks), 'nephrology');
+  assert.ok(!/data-today|on-launch/.test(closed), 'no launch price and no price of today while the sale is closed');
+});

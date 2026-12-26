@@ -91,8 +91,12 @@ function panel(spec, track, data, index) {
   const s = sitting(spec, track);
   const level = data.levels[spec.level];
   const names = Object.fromEntries(data.plans.map((p) => [p.id, p]));
+  // An estimated date is sold only when marked onSale; otherwise regular prices only (the launch price may be over by
+  // then), and no "today's price" row.
+  const onSale = !(spec.estimate && s.date === spec.estimate.date) || spec.estimate.onSale === true;
   const cell = (tier, i) => {
     const list = level[tier][i];
+    if (!onSale) return `<td${names[tier].recommended ? ' class="rec"' : ''}><b>${ils(list)}</b></td>`;
     return `<td${names[tier].recommended ? ' class="rec"' : ''}>` +
       `<b class="on-launch">${ils(launchPrice(list, data.launch.percent))}</b> <span class="was on-launch">רגיל: ${ils(list)}</span> ` +
       `<b class="after-launch" hidden>${ils(list)}</b></td>`;
@@ -106,7 +110,7 @@ function panel(spec, track, data, index) {
     `    <caption class="sr">מחירי המסלולים ב${esc(track.he.inline)} לפי הזמן שנשאר עד הבחינה</caption>`,
     `    <thead><tr><th scope="col">מתי קונים</th>${PAID.map(head).join('')}</tr></thead>`,
     '    <tbody>',
-    ...data.bands.map((b, i) => `      <tr data-band="${b.id}"><th scope="row">${esc(b.label)} <span class="today" data-today hidden>המחיר היום</span></th>${PAID.map((t) => cell(t, i)).join('')}</tr>`),
+    ...data.bands.map((b, i) => `      <tr data-band="${b.id}"><th scope="row">${esc(b.label)}${onSale ? ' <span class="today" data-today hidden>המחיר היום</span>' : ''}</th>${PAID.map((t) => cell(t, i)).join('')}</tr>`),
     '    </tbody>',
     '  </table>',
     `  <a class="btn hero-cta" href="${appLink('hero', track.bundle)}" data-pr-cta="panel" data-track="${esc(spec.id)}">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>`,

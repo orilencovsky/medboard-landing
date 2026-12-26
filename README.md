@@ -9,7 +9,7 @@ lives in a separate private repo and is served from `app.meduxa.ai`.
 | **Live (HE)** | https://meduxa.ai |
 | **Live (EN)** | https://meduxa.ai/en |
 | **Host** | Vercel (static, `cleanUrls: true`; `/he` 308s to `/?lang=he`) |
-| **Product** | Board-exam prep for Israeli residents: seven open courses, a free plan and two paid plans (`/prices`) |
+| **Product** | Board-exam prep for Israeli residents: eight open courses, a free plan and two paid plans (`/prices`) |
 
 > The repo is still named `medboard-landing` after the product's former name, **MedBoard IL**.
 > The product rebranded to **MeduXa** in July 2026; the repo name is historical.

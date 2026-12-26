@@ -392,7 +392,7 @@
       </section>
       <section class="price-panel" id="nephrology" data-price-date="2028-01-14" aria-labelledby="h-nephrology">
         <h3 id="h-nephrology">נפרולוגיה <span class="stage">מקצוע-על, חלק א׳</span></h3>
-        <p class="sitting">המחירים כאן הם למועד 2028. הוא עוד לא פורסם, וההערכה היא ינואר 2028, לפי המועד הקודם. למועד ינואר 2027 אי אפשר לקנות מסלול.</p>
+        <p class="sitting">המחירים כאן הם למועד 2028. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 14.1.2028. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה.</p>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בנפרולוגיה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -406,7 +406,7 @@
       </section>
       <section class="price-panel" id="cardiology" data-price-date="2027-12-16" aria-labelledby="h-cardiology">
         <h3 id="h-cardiology">קרדיולוגיה <span class="stage">מקצוע-על, חלקים א׳ וב׳</span></h3>
-        <p class="sitting">המחירים כאן הם למועד הבא. הוא עוד לא פורסם, וההערכה היא דצמבר 2027, לפי המועד הקודם.</p>
+        <p class="sitting">המחירים כאן הם למועד הבא. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 16.12.2027. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה.</p>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בקרדיולוגיה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -504,10 +504,10 @@
         <h2 id="t-facts">מה חשוב לדעת</h2>
       </div>
       <div class="facts">
-        <p><strong>תשלום אחד.</strong> אין חיוב חוזר ואין חידוש אוטומטי. הגישה פתוחה עד 14 ימים אחרי הבחינה.</p>
+        <p><strong>תשלום אחד.</strong> כל רכישה היא למקצוע אחד ולמועד אחד, ואפשר להחזיק מסלול פעיל אחד בכל זמן. אין חיוב חוזר ואין חידוש אוטומטי. הגישה פתוחה עד 14 ימים אחרי הבחינה.</p>
         <p><strong>איך סופרים את הימים.</strong> מיום הרכישה עד יום הבחינה. היום ה-90 והיום ה-30 שייכים למחיר של 30 עד 90 ימים. ביום הבחינה ואחריו אי אפשר לקנות מסלול לאותו מועד.</p>
         <p class="on-launch"><strong>מחיר השקה.</strong> עד 31.1.2027, כולל, המחיר נמוך ב-20% מהמחיר הרגיל. המחיר הרגיל הוא המחיר שייגבה אחרי ההשקה, ואינו מחיר שנגבה לפניה.</p>
-        <p><strong>מעבר ממומחים למצטיינים.</strong> מי שיש לו מומחים יכול לשדרג עד 60 ימים לפני הבחינה, ולא אחר כך. מי שעוד לא רכש מסלול יכול לקנות מצטיינים גם אחרי זה, אבל ייתכן שלא יישאר מספיק זמן לעמוד בתנאי הבטחת ההצלחה. <a href="/purchase-terms" data-pr-cta="facts_terms">הפירוט המלא בתקנון הרכישה</a></p>
+        <p><strong>מעבר ממומחים למצטיינים.</strong> מי שיש לו מומחים יוכל לשדרג עד 60 ימים לפני הבחינה, ולא אחר כך. השדרוג עוד לא נפתח, והוא ייפתח בהמשך. מי שעוד לא רכש מסלול יכול לקנות מצטיינים גם אחרי זה, אבל ייתכן שלא יישאר מספיק זמן לעמוד בתנאי הבטחת ההצלחה. <a href="/purchase-terms" data-pr-cta="facts_terms">הפירוט המלא בתקנון הרכישה</a></p>
         <p><strong>הבטחת הצלחה, במצטיינים בלבד.</strong> מי שעמד בכל התנאים ולא עבר את הבחינה מקבל קוד הנחה של 80% למסלול מצטיינים למועד הבא. זו אינה התחייבות שתעברו את הבחינה, ואין במסגרתה החזר כספי. <a href="/purchase-terms#guarantee" data-pr-cta="facts_guarantee">כל התנאים, ומה ההבטחה לא כוללת</a></p>
         <p><strong>ביטול.</strong> <a href="/purchase-terms#cancellation" data-pr-cta="facts_cancellation">מדיניות הביטול וההחזר הכספי</a></p>
       </div>
@@ -568,7 +568,8 @@ function bandFor(days) {
       if (typeof days !== 'number' || !isFinite(days)) return;
       var band = bandFor(days);
       if (!band) { panel.querySelector('.sitting').textContent = 'למועד הזה כבר אי אפשר לקנות מסלול. המועד הבא יפורסם בקרוב.'; return; }
-      panel.querySelector('[data-band="' + band + '"] [data-today]').hidden = false;
+      var today = panel.querySelector('[data-band="' + band + '"] [data-today]');
+      if (today) today.hidden = false; // no mark while the course is not sold yet
     });
   })();
 </script>
