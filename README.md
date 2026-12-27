@@ -762,7 +762,7 @@ oversight):
 - `https://www.googletagmanager.com` and `https://www.clarity.ms` / `https://*.clarity.ms` — GA4 and
   Microsoft Clarity, loaded by `consent.js` only after opt-in. Clarity's tag itself loads from a
   `scripts.clarity.ms` subdomain, hence the wildcard rather than just `www`.
-- `https://www.google-analytics.com`, `https://*.google-analytics.com`, `https://*.analytics.google.com`
+- `https://www.google-analytics.com`, `https://*.google-analytics.com`, `https://analytics.google.com` (the wildcard does not cover the bare host), `https://*.analytics.google.com`
   — GA4's regional collection endpoints (`img-src` and `connect-src`). `https://*.googletagmanager.com`
   is in both too, per Google's gtag.js CSP guide (gtag contacts it once the property has linked
   destinations). If Google Signals is ever turned on, add `https://stats.g.doubleclick.net`.

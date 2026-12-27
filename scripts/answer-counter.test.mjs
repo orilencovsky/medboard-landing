@@ -423,8 +423,8 @@ test('CSP: connect-src gained exactly https://app.meduxa.ai on the meduxa.ai hos
     'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://*.clarity.ms'],
     'style-src': ["'self'", "'unsafe-inline'"],
     'font-src': ["'self'"],
-    'img-src': ["'self'", 'data:', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
-    'connect-src': ["'self'", 'https://pappjpdsajkcoqrfqqqx.supabase.co', 'https://app.meduxa.ai', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
+    'img-src': ["'self'", 'data:', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
+    'connect-src': ["'self'", 'https://pappjpdsajkcoqrfqqqx.supabase.co', 'https://app.meduxa.ai', 'https://*.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
     'media-src': ["'self'"], 'object-src': ["'none'"], 'base-uri': ["'self'"], 'form-action': ["'self'"], 'frame-ancestors': ["'none'"], 'upgrade-insecure-requests': [],
   });
   assert.equal(ENDPOINT_ORIGIN(), 'https://app.meduxa.ai');
