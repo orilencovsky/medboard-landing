@@ -1173,6 +1173,9 @@
       line.hidden = false;
     } else {
       box.querySelector('.cd-exam').textContent = '{{nextDateText}}';
+      // A Part B day that has passed too is not an upcoming date.
+      var partB = box.querySelector('[data-part-b]');
+      if (partB && countdownState(daysUntil(partB.getAttribute('data-part-b'), new Date())) === 'past') partB.hidden = true;
     }
   })();
 

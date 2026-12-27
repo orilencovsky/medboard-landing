@@ -985,6 +985,9 @@ function countdownState(days) {
     } else {
       box.querySelector('.cd-exam').textContent = 'מועד הבחינה הבא יפורסם בקרוב';
       document.querySelectorAll('[data-exam-fact]').forEach(function (el) { el.hidden = true; });
+      // A Part B day that has passed too is not an upcoming date.
+      var partB = box.querySelector('[data-part-b]');
+      if (partB && countdownState(daysUntil(partB.getAttribute('data-part-b'), new Date())) === 'past') partB.hidden = true;
     }
   })();
 

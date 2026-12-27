@@ -114,7 +114,7 @@ test('countdown script is the tested function', () => {
 // Runs the countdown script as shipped in a rendered page, in a vm against a
 // minimal stub DOM and a fixed clock (Israel calendar days, so now is given as
 // a UTC instant). Returns what the script left on the stub elements.
-function runCountdown(html, { now, examDate, breakIntl = false }) {
+function runCountdown(html, { now, examDate, partB = null, breakIntl = false }) {
   const js = scripts(html);
   const start = js.indexOf('// Exam countdown.');
   assert.ok(start >= 0, 'countdown script not found');
@@ -125,7 +125,7 @@ function runCountdown(html, { now, examDate, breakIntl = false }) {
   const el = (o = {}) => ({ hidden: true, textContent: '', ...o });
   const num = el({ hidden: false }), unit = el(), exam = el({ textContent: 'SERVED' });
   const line = el({ querySelector: (q) => (q === '[data-days]' ? num : q === '[data-cd-unit]' ? unit : null) });
-  const box = { getAttribute: () => examDate, querySelector: (q) => (q === '.cd-days' ? line : q === '.cd-exam' ? exam : null) };
+  const box = { getAttribute: () => examDate, querySelector: (q) => (q === '.cd-days' ? line : q === '.cd-exam' ? exam : q === '[data-part-b]' ? partB : null) };
   const ctx = vm.createContext({ document: { querySelector: (q) => (q === '[data-exam-date]' ? box : null) } });
   vm.runInContext(`Date = class extends Date { constructor(...a) { super(...(a.length ? a : [${JSON.stringify(now)}])); } };`, ctx);
   if (breakIntl) vm.runInContext('Intl = { DateTimeFormat: function () { throw new Error("no Intl"); } };', ctx);
@@ -161,6 +161,28 @@ test('countdown script: future shows the number, today says so, past gives way t
       assert.ok(!JSON.stringify(r).includes('NaN'), id);
     }
   }
+});
+
+test('a passed Part B date is hidden, one still ahead stays', () => {
+  const html = render('cardiology');
+  const run = (now) => {
+    const partB = { hidden: false, getAttribute: () => '2026-12-16' };
+    runCountdown(html, { now, examDate: '2026-12-15', partB });
+    return partB.hidden;
+  };
+  assert.equal(run('2026-12-14T10:00:00Z'), false);
+  assert.equal(run('2026-12-16T10:00:00Z'), false);
+  assert.equal(run('2026-12-17T10:00:00Z'), true);
+});
+
+test('a track sold for an estimated sitting names the date /prices names; the others name none', () => {
+  const sold = JSON.parse(readFileSync(new URL('../prices.json', import.meta.url), 'utf8')).specialties.filter((t) => t.estimate?.onSale);
+  assert.deepEqual(sold.map((t) => t.id).sort(), ['cardiology', 'nephrology']);
+  for (const t of sold) {
+    const day = t.estimate.date.split('-').reverse().join('.');
+    assert.match(served(render(t.id)), new RegExp(`המסלולים בתשלום הם למועד הבא · תאריך משוער: <time[^>]*>${day.replaceAll('.', '\\.')}</time>`));
+  }
+  assert.ok(!render('psychiatry').includes('תאריך משוער:'));
 });
 
 test('sources are escaped and LTR-isolated', () => {
