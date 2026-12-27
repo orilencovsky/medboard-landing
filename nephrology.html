@@ -7,6 +7,7 @@
 <!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
 <script defer src="/consent.js"></script>
 <script defer src="/attribution.js"></script>
+<script defer src="/pricing.js"></script>
 <script defer src="/answer-counter.js" onerror="document.documentElement.classList.add('mx-live-off')"></script>
 <style>.mx-live-off [data-mx-live] { display: none; } @media (max-width: 480px) { [data-mx-live] { min-height: 66px !important; } }</style>
 <noscript><style>[data-mx-live] { display: none; }</style></noscript>
@@ -639,6 +640,7 @@
       <span class="word"><b>MeduXa</b><i>.ai</i></span>
     </a>
     <div class="nav-r">
+      <a class="nav-link" id="pricing-nav" href="#pricing" hidden>מחירים</a>
       <a class="nav-link" href="/" data-nephro-cta="nav">לעמוד הבית</a>
       <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
       <a class="btn nav-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav&amp;bundle=nephrology" data-nephro-cta="nav_start">התחילו ללמוד</a>
@@ -926,6 +928,10 @@
       <p class="cmp-note">ההשוואה מתייחסת לקטגוריות כלליות של פתרונות נפוצים, לא למוצר מסחרי מסוים.</p>
     </div>
   </section>
+
+  <!-- Pricing (/pricing.js): this specialty's prices, read live from the app. OFF by default; stays hidden and empty
+       until there is something real to show. pricing.css is loaded only then. -->
+  <div id="pricing-mount" hidden></div>
 
   <section id="start" class="sec signup-band" aria-labelledby="t-start">
     <div class="wrap">

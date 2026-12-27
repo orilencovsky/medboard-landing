@@ -312,6 +312,8 @@ export function buildSourcesPage(id, read = (p) => readFileSync(join(root, p), '
   const swap = (re, to) => { if (!re.test(head)) throw new Error('no match ' + re); head = head.replace(re, () => to); };
   // The sources page has no hero, so it carries no live answer counter: drop its script from the head it inherits from the track page.
   swap(/<script defer src="\/answer-counter\.js"[^>]*><\/script>\n<style>\.mx-live-off[^\n]*<\/style>\n<noscript><style>\[data-mx-live\][^\n]*<\/style><\/noscript>\n/, '');
+  // Nor a pricing section (it lives on the track page only): drop /pricing.js too.
+  swap(/<script defer src="\/pricing\.js"><\/script>\n/, '');
   swap(/<title>[^<]*<\/title>/, `<title>${c.title}</title>`);
   swap(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${URL_}" />`);
   swap(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(c.description)}" />`);
@@ -391,7 +393,10 @@ ${extraCss(c)}</style>`);
   const navCta = isLive ? `<a class="btn nav-cta" href="${esc(spec.app.hrefNav)}" ${cta}="nav_start">` : '<a class="btn nav-cta" href="#signup">';
   if (!body0.includes(navCta)) throw new Error('nav cta marker');
   const navTarget = isLive ? spec.app.hrefHero : `${href}#signup`;
-  const nav = body0.replace('<nav>', '<nav aria-label="ניווט ראשי">')
+  // The pricing nav link points at a section only the track page has: drop it here.
+  const pricingNav = /\n *<a class="nav-link" id="pricing-nav" href="#pricing" hidden>מחירים<\/a>/;
+  if (!pricingNav.test(body0)) throw new Error('pricing nav marker');
+  const nav = body0.replace(pricingNav, '').replace('<nav>', '<nav aria-label="ניווט ראשי">')
     .replace(navCta, `<a class="btn nav-cta" href="${navTarget}" ${cta}="sources_nav">`);
   if (!nav.includes('<nav aria-label="ניווט ראשי">')) throw new Error('nav marker');
   const footer = src.slice(src.indexOf('</main>') + '</main>'.length, src.indexOf('<script>', src.indexOf('<footer>')));
