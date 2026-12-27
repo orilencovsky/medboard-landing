@@ -174,7 +174,7 @@ test('click wiring: app link decorated at click time (also via a child node), ot
 
 // The generated soon page waitlist script, run in vm with a stub fetch.
 function runWaitlist(statuses, via) {
-  const html = readFileSync(new URL('../geriatrics.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../orthopedics.html', import.meta.url), 'utf8');
   const start = html.indexOf('  (function () {\n    var SUPA_URL');
   const end = html.indexOf('</script>', start);
   assert.ok(start > 0 && end > start, 'waitlist snippet found');
@@ -235,7 +235,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const SKIP = new Set(['docs', 'scripts', 'design-system', 'specialties', 'node_modules', '.git', '.github', '.design-sync']);
-const PRIVATE = new Set(['specialty.template.html', 'exams.template.html']); // templates are checked via their output
+const PRIVATE = new Set(['specialty.template.html', 'exams.template.html', 'prices.template.html']); // templates are checked via their output
 function htmlFiles(dir = root, out = []) {
   for (const n of readdirSync(dir)) {
     if (SKIP.has(n)) continue;

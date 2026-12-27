@@ -152,7 +152,7 @@ export function buildThemeCss({ palette, tokens, rules = {} }, svgTokens) {
 // tracked pages, styles and scripts, plus the renderers that write page markup.
 function svgTokensInSite() {
   const files = execFileSync('git', ['ls-files', '-z', '--', '*.html', '*.css', '*.js', 'scripts/render-specialties.mjs',
-    'scripts/render-exams.mjs', 'scripts/render-tracks.mjs', 'scripts/build-sources-page.mjs'], { cwd: root, encoding: 'utf8' })
+    'scripts/render-exams.mjs', 'scripts/render-prices.mjs', 'scripts/render-tracks.mjs', 'scripts/build-sources-page.mjs'], { cwd: root, encoding: 'utf8' })
     .split('\0')
     .filter((file) => file && file !== 'theme.css' && !/^(docs|design-system|\.design-sync)\//.test(file))
     .filter((file) => !file.startsWith('scripts/') || file.endsWith('.mjs'));

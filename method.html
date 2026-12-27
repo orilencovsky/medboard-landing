@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html data-page="method" lang="he" dir="rtl">
+<head>
+<!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
+<script defer src="/consent.js"></script>
+<script defer src="/attribution.js"></script>
+
+<meta charset="UTF-8" />
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // cta_click: which "start" link sent a visitor to the app (nav / hero /
+  // closing), read from data-cta. No #tracks card carries data-cta: the
+  // nephrology card goes to /nephrology, not the app, so it fires only
+  // track_click. Cookieless like the rest of Vercel Analytics, so it counts
+  // every click regardless of the GA4/Clarity consent choice.
+  // track_click: which study track was picked, and via a #tracks card or a hero
+  // chip.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+    if (a) window.va('event', { name: 'cta_click', data: { placement: a.getAttribute('data-cta') } });
+    var t = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
+    if (t) window.va('event', { name: 'track_click', data: { track: t.getAttribute('data-track'), via: t.getAttribute('data-track-via') } });
+  }, true);
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>שיטת מדוקסה: איך לומדים לבחינות ההתמחות | MeduXa</title>
+<link rel="canonical" href="https://meduxa.ai/method" />
+<meta name="description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. ששת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MeduXa.ai" />
+<meta property="og:title" content="שיטת מדוקסה: איך לומדים לבחינות ההתמחות | MeduXa" />
+<meta property="og:description" content="לו״ז אחד שאומר מה לקרוא, מה לתרגל ומתי לחזור עד יום הבחינה. ששת השלבים של שיטת מדוקסה והמחקרים שמאחוריהם." />
+<meta property="og:url" content="https://meduxa.ai/method" />
+<meta property="og:image" content="https://meduxa.ai/og-image-he.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="he_IL" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#061225" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--mx-ink-bg-13); color: var(--mx-ink-text-1); font-family: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--mx-fixed-accent-fill-3); color: var(--mx-fixed-on-accent-1); }
+  a { color: var(--mx-ink-accent-text-3); text-decoration: none; }
+  h1, h2, h3, p, ol, figure { margin: 0; }
+  .hero-note { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--mx-ink-text-muted-1); }
+  .hero-note a { text-decoration: underline; text-underline-offset: 4px; }
+  h1, h2, h3 { color: var(--mx-ink-text-3); font-weight: 700; text-wrap: balance; }
+  h2 { font-size: 38px; line-height: 1.25; }
+  .ltr-iso { direction: ltr; unicode-bidi: isolate; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
+  .btn-action { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; border-radius: 12px; font-weight: 700; white-space: nowrap; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-3), var(--mx-fixed-accent-fill-4)); color: var(--mx-fixed-on-accent-1); box-shadow: 0 6px 20px var(--mx-fixed-shadow-2); transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+  .btn-action::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(135deg, var(--mx-fixed-accent-fill-6), var(--mx-fixed-accent-fill-3)); opacity: 0; transition: opacity .15s ease; }
+  .btn-action:hover::after { opacity: 1; }
+  .btn-action:active { transform: scale(.97); }
+  :focus-visible { outline: 2px solid var(--mx-ink-focus-2); outline-offset: 3px; border-radius: 4px; }
+  .btn-action:focus-visible { outline: none; border-radius: 12px; box-shadow: 0 0 0 3px var(--mx-ink-bg-3), 0 0 0 5px var(--mx-ink-focus-2); }
+  @media (forced-colors: active) { .btn-action { border: 1px solid ButtonText; } .btn-action:focus-visible { outline: 2px solid Highlight; } }
+  .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: var(--mx-ink-bg-19); color: var(--mx-ink-text-3); padding: 12px 20px; }
+  .skip:focus { inset-inline-start: 0; }
+
+  .top { border-bottom: 1px solid var(--mx-ink-tint-36); }
+  .top .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top-r { display: flex; align-items: center; gap: 18px; }
+  .top-r > a:first-child { color: var(--mx-ink-text-muted-1); font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+  .top .btn-action { padding: 0 20px; font-size: 15px; }
+
+  .hero { background: linear-gradient(165deg, var(--mx-ink-bg-11), var(--mx-ink-bg-alt-4)); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: center; padding-block: 44px 64px; }
+  .hero h1 { font-size: 62px; line-height: 1.12; letter-spacing: -.02em; }
+  .hero-sub { margin-top: 20px; max-width: 30em; font-size: 20px; line-height: 1.65; color: var(--mx-ink-text-muted-1); }
+  .hero .btn-action { margin-top: 32px; padding: 14px 34px; font-size: 18px; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1460; border-radius: 34px; background: var(--mx-ink-bg-alt-4); border: 1px solid var(--mx-ink-border-1); box-shadow: 0 30px 70px var(--mx-ink-shadow-1); box-sizing: border-box; }
+  .film figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--mx-ink-text-faint-1); }
+
+  .film-text { margin-top: 4px; font-size: 15px; color: var(--mx-ink-text-muted-1); }
+  .film-text summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .film-text ol { padding-inline-start: 22px; line-height: 1.7; }
+
+  .steps-sec { padding-block: 104px 112px; }
+  .steps-sec .lead { margin-top: 14px; max-width: 36em; color: var(--mx-ink-text-muted-1); font-size: 18px; }
+  .steps { list-style: none; padding: 0; margin-top: 56px; counter-reset: s; position: relative; }
+  .step { counter-increment: s; position: relative; padding-inline-start: 72px; }
+  /* the path: one line through every step, a node where a step starts */
+  .step::before { content: ''; position: absolute; inset-inline-start: 21px; top: 44px; bottom: 0; width: 2px; background: var(--mx-ink-tint-43); }
+  .step:last-child::before { display: none; }
+  .step::after { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--mx-ink-border-control-1); background: var(--mx-ink-bg-13); color: var(--mx-ink-text-1); font-size: 18px; font-weight: 700; line-height: 1; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+  .step h3 { font-size: 30px; line-height: 44px; }
+  .step-l { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.55; color: var(--mx-ink-text-1); }
+  .step-t p + p { margin-top: 10px; max-width: 34em; color: var(--mx-ink-text-muted-1); }
+  .built { padding-block: 24px 80px; }
+  .built dl { margin: 36px 0 0; display: grid; gap: 32px; }
+  .built dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 48px; }
+  .built dt { font-size: 23px; font-weight: 700; line-height: 1.4; color: var(--mx-ink-accent-text-3); }
+  .built dt span { display: block; font-size: 18px; font-weight: 600; color: var(--mx-ink-text-1); }
+  .built dd { margin: 0; max-width: 40em; text-wrap: pretty; color: var(--mx-ink-text-muted-1); }
+  @media (max-width: 760px) { .built dl > div { grid-template-columns: minmax(0, 1fr); } }
+  .shot { overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .step .shot { width: 260px; margin: 24px 0 0; }
+  /* Socrates himself stands on his reply. The picture is cropped to the bubble, from a whole line to the question
+     he ends with, so its text is large enough to read; the card behind it carries the bubble's own colour. */
+  .shot.shot--soc { height: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shot.shot--soc img.soc { position: relative; z-index: 1; width: auto; height: 190px; aspect-ratio: 440 / 629; margin: 0 auto -4px; }
+  .soc-reply { display: block; padding: 14px 8px; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-fixed-bg-2); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
+  .soc-crop { display: block; position: relative; overflow: hidden; aspect-ratio: 473 / 725; }
+  .shot.shot--soc .soc-crop img { position: absolute; left: -14.38%; top: -27.59%; width: 135.31%; max-width: none; height: auto; aspect-ratio: auto; }
+  .step .shot.shot--soc { width: 340px; max-width: 100%; }
+  .step { padding-bottom: 56px; }
+  .step:last-child { padding-bottom: 0; }
+  .stage { display: none; }
+
+  @media (min-width: 960px) {
+    .js .steps-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; }
+    .js .stage { display: block; }
+    .js .stage-in { position: sticky; top: max(24px, calc(50vh - 316px)); display: grid; }
+    .js .stage .shot { grid-area: 1 / 1; width: 320px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+    .js .stage .shot.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+    .js .stage .shot--soc { margin-top: -20px; }
+    .js .step { min-height: max(340px, 44vh); padding-bottom: 0; }
+    .js .step:last-child { min-height: 420px; }
+    .js .step.on::after { background: var(--mx-ink-accent-fill-1); border-color: var(--mx-ink-accent-fill-1); color: var(--mx-ink-bg-13); }
+  }
+
+  .proof { background: var(--mx-ink-bg-alt-6); padding-block: 96px 104px; }
+  .proof .lead, .built .lead { margin-top: 14px; max-width: 38em; color: var(--mx-ink-text-muted-1); font-size: 18px; }
+  .proof table { width: 100%; margin-top: 44px; border-collapse: collapse; }
+  .proof thead th { font-size: 14px; font-weight: 600; color: var(--mx-ink-text-faint-1); padding-bottom: 12px; text-align: start; }
+  .proof tbody tr { border-top: 1px solid var(--mx-ink-border-1); }
+  .proof tbody th, .proof td { padding-block: 24px; text-align: start; vertical-align: top; }
+  .proof tbody th { width: 150px; font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--mx-ink-text-3); }
+  .proof td { padding-inline-end: 40px; color: var(--mx-ink-text-muted-1); }
+  .proof td strong { display: block; font-size: 18px; font-weight: 600; color: var(--mx-ink-text-1); }
+  .proof td:last-child { width: 250px; padding-inline-end: 0; font-size: 16px; }
+  .refs { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .refs a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+
+  .closing { padding-block: 96px; }
+  .closing .btn-action { margin-top: 24px; padding: 14px 34px; font-size: 18px; }
+
+  .foot-link { color: var(--mx-ink-text-faint-5); font-size: 14px; position: relative; }
+  .foot-link::after { content: ''; position: absolute; inset: -13px -7px; }
+  .foot-link:hover { color: var(--mx-ink-accent-text-5); }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-block: 40px 56px; }
+    .film { width: min(300px, 100%); margin-inline: auto; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding-inline: 20px; }
+    h2 { font-size: 30px; }
+    .hero h1 { font-size: 46px; }
+    .hero-sub { font-size: 18px; }
+    .hero .btn-action, .closing .btn-action { width: 100%; }
+    .steps-sec, .proof, .closing { padding-block: 72px; }
+    .step { padding-inline-start: 60px; }
+    .step h3 { font-size: 26px; }
+    /* full column width and only the top of the screen, so the app's own text stays readable */
+    .step .shot { width: calc(100% + 60px); max-width: 400px; margin-inline-start: -60px; position: relative; z-index: 1; }
+    .step .shot.shot--soc { width: calc(100% + 60px); max-width: 400px; }
+    .step .shot img { aspect-ratio: 640 / 900; object-fit: cover; object-position: top; }
+    .proof thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .proof table, .proof tbody, .proof tr, .proof tbody th, .proof td { display: block; width: auto !important; padding: 0; }
+    .proof tbody tr { padding-block: 22px; }
+    .proof td { margin-top: 6px; }
+    .proof td[data-label]::before { content: attr(data-label) ': '; color: var(--mx-ink-text-faint-1); }
+    footer [data-mq-footer] { flex-direction: column !important; text-align: center !important; }
+  }
+  @media (max-width: 480px) { .top-r > a:first-child { display: none; } .top .wrap, .top-r { gap: 10px; } .top .btn-action { padding: 0 14px; } }
+  @media (max-width: 380px) { .top .wrap { padding-inline: 12px; } .top .btn-action { padding: 0 10px; font-size: 14px; } }
+  @media (max-width: 340px) { .top .wrap, .top-r { gap: 4px; } .top .wrap { padding-inline: 8px; } .top .btn-action { padding: 0 8px; font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן העמוד</a>
+<nav class="top" aria-label="ראשי">
+  <div class="wrap">
+    <a href="/" style="display: flex; align-items: center; gap: 12px;">
+        <svg width="34" height="34" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+          <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+          <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+          <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+          <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
+        </svg>
+        <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 20px; font-weight: 700; color: var(--mx-ink-text-3); letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 20px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
+      </a>
+    <div class="top-r">
+      <a href="/">לעמוד הבית</a>
+      <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
+      <a class="btn-action" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=method_nav" data-cta="method_nav">התחילו ללמוד</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>שיטת מדוקסה</h1>
+        <p class="hero-sub">מתחילים מלו״ז חכם שנבנה לפי השיטה שלנו, על בסיס טכניקות למידה שנבדקו במחקרים. הוא גם מכין לכם את התרגול של כל יום.</p>
+        <a class="btn-action" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=method_hero" data-cta="method_hero">התחילו ללמוד</a>
+        <p class="hero-note">הלו״ז החכם כלול במסלולים בתשלום. אפשר להתחיל בחינם עם שאלות, ספרייה ומורה AI. <a href="/prices">למחירים</a></p>
+      </div>
+      <figure class="film">
+        <!-- Silent; captions are part of the picture. Nothing loads before play except the poster. -->
+        <video controls playsinline muted preload="none" width="720" height="1460" poster="/method/day-poster.webp" aria-label="סרטון ללא קול: יום לימוד אחד בשיטת מדוקסה" aria-describedby="film-text">
+          <source src="/method/day.mp4" type="video/mp4">
+        </video>
+        <figcaption id="film-text">יום לימוד אחד באפליקציה, עם נתונים לדוגמה</figcaption>
+        <details class="film-text">
+          <summary>מה רואים בסרטון</summary>
+          <ol>
+            <li>פותחים את הלו״ז ורואים מה עושים היום.</li>
+            <li>קוראים סיכום מהספרייה ומסמנים ״סיימתי לקרוא״.</li>
+            <li>עונים על שאלות על מה שקראנו.</li>
+            <li>חוזרים על פרק מלפני יומיים, וטועים בשאלה אחת.</li>
+            <li>קוראים רק את החלק שטעינו בו.</li>
+            <li>מסמנים שהיום הושלם.</li>
+          </ol>
+        </details>
+      </figure>
+    </div>
+  </header>
+
+  <section class="steps-sec" aria-labelledby="t-steps">
+    <div class="wrap">
+      <h2 id="t-steps">שישה שלבים, לו״ז אחד</h2>
+      <p class="lead">מעל כל משימה בלו״ז כתוב לאיזה שלב היא שייכת, כך שתמיד ברור מה עושים עכשיו ולמה.</p>
+      <div class="steps-grid">
+        <ol class="steps">
+        <li class="step" id="step-plan" data-step="plan">
+          <div class="step-t">
+            <h3>בונים לו״ז</h3>
+            <p class="step-l">לו״ז חכם ואישי עד הבחינה, עם תרגול מוכן לכל יום.</p>
+            <p>תאריך הבחינה כבר בפנים. אתם מגדירים כמה שעות יש לכם ביום ומתי אתם נחים. מדוקסה מחלקת את הזמן בין קריאה, שאלות וחזרות, ומכינה את השאלות של אותו יום: פותחים את המשימה ומתחילים לענות. פספסתם יום? הלו״ז מחושב מחדש.</p>
+          </div>
+          <figure class="shot" data-shot="plan"><img src="/method/plan.webp" width="640" height="1231" alt="הלו״ז לפי נושאים: פרקי הקריאה של כל נושא, זמן הקריאה והתאריך לסיים כל פרק" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="step" id="step-read" data-step="read">
+          <div class="step-t">
+            <h3>קוראים</h3>
+            <p class="step-l">פרקי <span class="ltr-iso">High Yield</span> מהספר, וסיכומים מהספרייה לפרקים נוספים.</p>
+            <p>קודם הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. לפרקים שלא נכנסים לזמן שלכם יש סיכומים קצרים. בהתמחות שעוד אין לה ספרייה קוראים את פרקי הספר.</p>
+          </div>
+          <figure class="shot" data-shot="read"><img src="/method/read.webp" width="640" height="1231" alt="סיכום מהספרייה על היפונתרמיה ו-SIAD, עם הכפתור סיימתי לקרוא" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="step" id="step-practice" data-step="practice">
+          <div class="step-t">
+            <h3>מתרגלים</h3>
+            <p class="step-l">שאלות על מה שקראתם עכשיו.</p>
+            <p>עונים מהזיכרון, ומיד רואים אם צדקתם ולמה. לכל תשובה יש הסבר עם ציטוט מהמקור.</p>
+          </div>
+          <figure class="shot" data-shot="practice"><img src="/method/practice.webp" width="640" height="1231" alt="שאלת תרגול על תיקון היפונתרמיה שנענתה נכון, ומתחתיה ההסבר" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="step" id="step-deepen" data-step="deepen">
+          <div class="step-t">
+            <h3>מעמיקים</h3>
+            <p class="step-l">מבינים את הטעות עם סוקרטס, המורה ה-<span class="ltr-iso">AI</span> שלנו.</p>
+            <p>סוקרטס מסביר מה הטעה אתכם, מפנה למקור ושואל שאלה שמחדדת את ההבנה. הוא זמין ליד כל שאלה, ועונה גם על מה שתשאלו.</p>
+          </div>
+          <figure class="shot shot--soc" data-shot="deepen"><img class="soc" src="/method/socrates.webp" width="440" height="629" alt="סוקרטס, מורה ה-AI של מדוקסה: דמות מצוירת של פילוסוף יווני קירח עם זקן לבן, גלימה ומגילה ביד" loading="lazy" decoding="async"><span class="soc-reply"><span class="soc-crop"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></span></span></figure>
+        </li>
+        <li class="step" id="step-review" data-step="review">
+          <div class="step-t">
+            <h3>חוזרים</h3>
+            <p class="step-l">חזרות מרווחות, עם דגש על הטעויות.</p>
+            <p>הפרק חוזר אליכם אחרי יומיים, אחרי שבוע ואחרי שלושה שבועות, בכמה שאלות קצרות.</p>
+          </div>
+          <figure class="shot" data-shot="review"><img src="/method/review.webp" width="640" height="1231" alt="שאלת חזרה על נפרופתיית IgA שנענתה לא נכון, עם התשובה הנכונה וההסבר" loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="step" id="step-gaps" data-step="gaps">
+          <div class="step-t">
+            <h3>סוגרים פערים</h3>
+            <p class="step-l">קודם שאלות, ואז קריאה בספרייה רק של מה שטעיתם בו.</p>
+            <p>אין צורך לקרוא שוב פרק שלם: הלו״ז פותח לכם את הקטע שכדאי להשלים. בהתמחות בלי ספרייה חוזרים לשאלות שטעיתם בהן.</p>
+          </div>
+          <figure class="shot" data-shot="gaps"><img src="/method/gaps.webp" width="640" height="1231" alt="הלו״ז היומי אחרי חזרה: ארבע תשובות נכונות מתוך חמש, וקישור לקרוא את מה שפספסתם" loading="lazy" decoding="async"></figure>
+        </li>
+        </ol>
+        <div class="stage"><div class="stage-in"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="built" aria-labelledby="t-built">
+    <div class="wrap">
+      <h2 id="t-built">השיטה כבר בנויה בתוך המערכת</h2>
+      <p class="lead">שלוש החלטות שלוקחות זמן כשלומדים לבד, וכאן כבר התקבלו בשבילכם.</p>
+      <dl>
+        <div><dt>הלו״ז <span>מה לקרוא קודם</span></dt><dd>ספרנו כמה שאלות יצאו מכל פרק בבחינות קודמות, ונתנו משקל גבוה יותר לבחינות האחרונות. בלו״ז נכנס קודם הפרק המשתלם ביותר של כל נושא מרכזי, ואחריו הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
+        <div><dt>הספרייה <span>על מה לכתוב סיכום</span></dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם. פרקים קרובים אוחדו לערך אחד, ושאלות משולבות לאורך הערך כדי שתבדקו את עצמכם תוך כדי קריאה.</dd></div>
+        <div><dt>החזרה המרווחת <span>מתי ועל מה לחזור</span></dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים. מתחילים בשאלות, ורק אם טעיתם מקבלים קישור לחלק המתאים בספרייה. בסבב השני יש יותר שאלות בנושאים שטעיתם בהם יותר.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="proof" aria-labelledby="t-proof">
+    <div class="wrap">
+      <h2 id="t-proof">מה המחקרים מראים, ועד כמה</h2>
+      <p class="lead">לא כל שלב נשען על אותה רמה של ראיות. הנה מה שנמצא, ומה בחרנו בעצמנו.</p>
+      <table>
+        <thead><tr><th scope="col">השלב</th><th scope="col">מה נמצא</th><th scope="col">עד כמה הראיות חזקות</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">חוזרים</th>
+            <td><strong>שאלות שחוזרות בהפרשי זמן עדיפות על שאלות בלי חזרה.</strong> 26,258 רופאי משפחה ומתמחים חולקו באקראי. מי שקיבלו שאלות חוזרות הצליחו ב-58% מהן, לעומת 43% בלי חזרה. כשאותן שאלות נוסחו מחדש: 58% לעומת 52%.</td>
+            <td data-label="עד כמה הראיות חזקות">מחקר גדול ברופאים<span class="refs"><a href="https://doi.org/10.1097/ACM.0000000000005856" target="_blank" rel="noopener" aria-label="למחקר של Price, 2025 (נפתח בחלון חדש)"><span class="ltr-iso">Price, 2025</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">סוגרים פערים</th>
+            <td><strong>להיבחן שוב עדיף על לקרוא שוב.</strong> 40 מתמחים, חצי שנה אחרי השיעור: 39% בחומר שנבחנו עליו, לעומת 26% בחומר שרק קראו שוב.</td>
+            <td data-label="עד כמה הראיות חזקות">מחקר קטן במתמחים, הבדל ברור<span class="refs"><a href="https://doi.org/10.1111/j.1365-2923.2009.03518.x" target="_blank" rel="noopener" aria-label="למחקר של Larsen, 2009 (נפתח בחלון חדש)"><span class="ltr-iso">Larsen, 2009</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">בונים לו״ז</th>
+            <td><strong>לימוד שמפוזר על פני זמן נשמר טוב יותר מלימוד מרוכז.</strong> סקירה שאיחדה 317 ניסויים בזכירת מידע מילולי.</td>
+            <td data-label="עד כמה הראיות חזקות">ראיות רבות, רובן מחוץ לרפואה<span class="refs"><a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener" aria-label="למחקר של Cepeda, 2006 (נפתח בחלון חדש)"><span class="ltr-iso">Cepeda, 2006</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">מתרגלים</th>
+            <td><strong>מתמחים שפתרו יותר שאלות קיבלו ציונים גבוהים יותר.</strong> סקירה של 19 מחקרים על מבחן ההתמחות בכירורגיה בארה״ב. לא הוכח שספר או קורס מסוים משפר את הציון.</td>
+            <td data-label="עד כמה הראיות חזקות">קשר בלבד, לא הוכחה לסיבה<span class="refs"><a href="https://doi.org/10.1016/j.jsurg.2021.08.004" target="_blank" rel="noopener" aria-label="למחקר של Velez, 2022 (נפתח בחלון חדש)"><span class="ltr-iso">Velez, 2022</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">מעמיקים</th>
+            <td><strong>טעות שמקבלת הסבר מתקן עוזרת ללמוד.</strong> סקירה של מחקרים על למידה מטעויות. היא לא בדקה מורה <span class="ltr-iso">AI</span>.</td>
+            <td data-label="עד כמה הראיות חזקות">ראיות רבות, רובן מחוץ לרפואה<span class="refs"><a href="https://doi.org/10.1146/annurev-psych-010416-044022" target="_blank" rel="noopener" aria-label="למחקר של Metcalfe, 2017 (נפתח בחלון חדש)"><span class="ltr-iso">Metcalfe, 2017</span></a></span></td>
+          </tr>
+          <tr>
+            <th scope="row">קוראים</th>
+            <td><strong>אילו פרקים לקרוא ואילו להחליף בסיכום: זו החלטה שלנו.</strong> היא מבוססת על מה שנשאל בבחינות קודמות, ולא על מחקר שבדק אותה.</td>
+            <td data-label="עד כמה הראיות חזקות">שיקול דעת, לא מחקר</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="t-start">
+    <div class="wrap">
+      <h2 id="t-start">מתחילים בחינם, עם 5 שאלות ביום</h2>
+      <a class="btn-action" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=method_closing" data-cta="method_closing">התחילו ללמוד</a>
+    </div>
+  </section>
+</main>
+<footer style="background: var(--mx-ink-bg-19); padding: 36px 32px;">
+    <div data-mq-footer style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <span style="display: flex; align-items: baseline; direction: ltr;"><span style="font-size: 17px; font-weight: 700; color: var(--mx-ink-text-faint-5);">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 17px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
+      <span style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+        <a class="foot-link" href="/exams">מועדי בחינות</a>
+        <a class="foot-link" href="/privacy">מדיניות פרטיות</a>
+        <a class="foot-link" href="/terms">תנאי שימוש</a>
+        <a class="foot-link" href="/contact">צור קשר</a>
+        <a class="foot-link" href="/accessibility">הצהרת נגישות</a>
+        <a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a>
+      </span>
+      <span style="font-size: 14px; color: var(--mx-ink-text-faint-9);">© 2026 MeduXa · מדוקסה · ללמוד חכם יותר לבחינות ההתמחות · כל הזכויות שמורות · נובד איי בע״מ, ח.פ. 515348134</span>
+    </div>
+  </footer>
+<script>
+/* Wide screens: the step screenshots move into one sticky phone, and the step being read picks the picture.
+   Without script, or on a narrow screen, each picture stays under its own step. */
+(function () {
+  var root = document.documentElement, stage = document.querySelector('.stage-in'), steps = [].slice.call(document.querySelectorAll('.step'));
+  if (!stage || !('IntersectionObserver' in window)) return;
+  var wide = window.matchMedia('(min-width: 960px)');
+  var shots = steps.map(function (s) { return s.querySelector('.shot'); });
+  function pick(i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); shots[k].classList.toggle('on', k === i); }); }
+  function lay() {
+    root.classList.toggle('js', wide.matches);
+    shots.forEach(function (f, i) { (wide.matches ? stage : steps[i]).appendChild(f); if (wide.matches) f.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; }); });
+  }
+  lay(); pick(0);
+  if (wide.addEventListener) wide.addEventListener('change', lay);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) pick(Math.max(0, steps.indexOf(e.target))); }); }, { rootMargin: '-45% 0px -54% 0px' });
+  /* the hero counts as the first step, so a jump back to the top resets the phone */
+  [document.querySelector('.hero')].concat(steps).forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

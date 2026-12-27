@@ -285,7 +285,8 @@
     },
     {
       "id": "geriatrics",
-      "status": "soon",
+      "status": "live",
+      "bundle": "geriatrics",
       "icon": "geriatrics",
       "href": "/geriatrics",
       "pageLang": "he",
@@ -294,14 +295,16 @@
         "inline": "גריאטריה",
         "stage": "שלב א׳",
         "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Hazzard}} ומ-{{Harrison}}.",
-        "action": "הרשמה לעדכון"
+        "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Geriatrics",
         "inline": "geriatrics",
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from Hazzard and Harrison.",
-        "action": "Get notified"
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=geriatrics",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-14",
@@ -333,7 +336,8 @@
     },
     {
       "id": "psychiatry",
-      "status": "soon",
+      "status": "live",
+      "bundle": "psychiatry",
       "icon": "psychiatry",
       "href": "/psychiatry",
       "pageLang": "he",
@@ -342,14 +346,16 @@
         "inline": "פסיכיאטריה",
         "stage": "שלב א׳",
         "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{DSM-5}}.",
-        "action": "הרשמה לעדכון"
+        "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Psychiatry",
         "inline": "psychiatry",
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from the DSM-5.",
-        "action": "Get notified"
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=psychiatry",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-14",
@@ -380,8 +386,56 @@
       ]
     },
     {
+      "id": "obgyn",
+      "status": "live",
+      "bundle": "obgyn",
+      "icon": "obgyn",
+      "href": "/obgyn",
+      "pageLang": "he",
+      "he": {
+        "name": "מיילדות וגינקולוגיה",
+        "inline": "מיילדות וגינקולוגיה",
+        "stage": "שלב א׳",
+        "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Gabbe}}, {{Novak}} ו-{{Speroff}}.",
+        "action": "התחילו ללמוד — חינם"
+      },
+      "en": {
+        "name": "Obstetrics and gynecology",
+        "inline": "obstetrics and gynecology",
+        "stage": "Stage A",
+        "blurb": "Exam-style questions, answers explained with a quote from Gabbe, Novak and Speroff.",
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=obgyn",
+        "cta": "hero"
+      },
+      "exam": {
+        "date": "2027-06-02",
+        "nameHe": "בחינת שלב א׳",
+        "url": "https://www.ima.org.il/Internship/Events.aspx",
+        "ima": {
+          "specialty": "יילוד וגינקולוגיה",
+          "event": "בחינת שלב א'"
+        }
+      },
+      "sources": [
+        {
+          "title": "Gabbe's Obstetrics: Normal and Problem Pregnancies 9e",
+          "kind": "book"
+        },
+        {
+          "title": "Berek & Novak's Gynecology 17e",
+          "kind": "book"
+        },
+        {
+          "title": "Speroff's Clinical Gynecologic Endocrinology and Infertility 10e",
+          "kind": "book"
+        }
+      ]
+    },
+    {
       "id": "anesthesia",
-      "status": "soon",
+      "status": "live",
+      "bundle": "anesthesia",
       "icon": "anesthesia",
       "href": "/anesthesia",
       "pageLang": "he",
@@ -390,14 +444,16 @@
         "inline": "הרדמה",
         "stage": "שלב א׳",
         "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Miller's Anesthesia}}.",
-        "action": "הרשמה לעדכון"
+        "action": "התחילו ללמוד — חינם"
       },
       "en": {
         "name": "Anesthesia",
         "inline": "anesthesia",
         "stage": "Stage A",
         "blurb": "Exam-style questions, answers explained with a quote from Miller's Anesthesia.",
-        "action": "Get notified"
+        "action": "Start studying free",
+        "href": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=anesthesia",
+        "cta": "hero"
       },
       "exam": {
         "date": "2027-06-22",
@@ -460,50 +516,6 @@
       ]
     },
     {
-      "id": "obgyn",
-      "status": "soon",
-      "icon": "obgyn",
-      "href": "/obgyn",
-      "pageLang": "he",
-      "he": {
-        "name": "מיילדות וגינקולוגיה",
-        "inline": "מיילדות וגינקולוגיה",
-        "stage": "שלב א׳",
-        "blurb": "שאלות בסגנון הבחינה, והסבר עם ציטוט מ-{{Gabbe}}, {{Novak}} ו-{{Speroff}}.",
-        "action": "הרשמה לעדכון"
-      },
-      "en": {
-        "name": "Obstetrics and gynecology",
-        "inline": "obstetrics and gynecology",
-        "stage": "Stage A",
-        "blurb": "Exam-style questions, answers explained with a quote from Gabbe, Novak and Speroff.",
-        "action": "Get notified"
-      },
-      "exam": {
-        "date": "2027-06-02",
-        "nameHe": "בחינת שלב א׳",
-        "url": "https://www.ima.org.il/Internship/Events.aspx",
-        "ima": {
-          "specialty": "יילוד וגינקולוגיה",
-          "event": "בחינת שלב א'"
-        }
-      },
-      "sources": [
-        {
-          "title": "Gabbe's Obstetrics: Normal and Problem Pregnancies 9e",
-          "kind": "book"
-        },
-        {
-          "title": "Berek & Novak's Gynecology 17e",
-          "kind": "book"
-        },
-        {
-          "title": "Speroff's Clinical Gynecologic Endocrinology and Infertility 10e",
-          "kind": "book"
-        }
-      ]
-    },
-    {
       "id": "orthopedics",
       "status": "soon",
       "icon": "orthopedics",
@@ -513,15 +525,15 @@
         "name": "אורתופדיה",
         "inline": "אורתופדיה",
         "stage": "שלב א׳",
-        "blurb": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ומחיר השקה לנרשמים מראש.",
+        "blurb": "ההכנה נבנית עכשיו. השאירו מייל ונעדכן כשהיא תיפתח.",
         "action": "הרשמה לעדכון"
       },
       "en": {
         "name": "Orthopedics",
         "inline": "orthopedics",
         "stage": "Stage A",
-        "blurb": "Exam-style questions, answers explained with a quote from the source, and launch pricing for early sign-ups.",
-        "action": "Coming soon"
+        "blurb": "In preparation. Leave your email and we will tell you when it opens.",
+        "action": "Get notified"
       },
       "exam": {
         "date": "2027-06-08",

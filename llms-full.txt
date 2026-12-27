@@ -10,7 +10,7 @@ Traditional medical board question banks provide static questions and short expl
 2. **Verbatim Source Citations (ציטוט מהמקור):** Explanations quote and cite reference textbooks and clinical guidelines.
 3. **Socratic AI Tutor (מורה AI סוקרטי):** Available on every question; sees the question stem, the resident's selected option, and the underlying source passage to guide clinical reasoning step by step.
 4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
-5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents with an active study pack can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
+5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents on a paid plan can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
 
 ## Study Tracks & Sources
 
@@ -19,16 +19,16 @@ Traditional medical board question banks provide static questions and short expl
 2. **Pediatrics — Stage A (רפואת ילדים):** https://meduxa.ai/pediatrics | Sources: https://meduxa.ai/pediatrics/sources (Nelson Textbook of Pediatrics 22e, Israeli clinical guidelines, Ministry of Health immunization guide).
 3. **Cardiology — Sub-specialty, Parts A & B (קרדיולוגיה):** https://meduxa.ai/cardiology | Sources: https://meduxa.ai/cardiology/sources (Braunwald's Heart Disease 13e, ESC Guidelines, peer-reviewed journals).
 4. **Family Medicine — Stage A (רפואת משפחה):** https://meduxa.ai/family-medicine | Sources: https://meduxa.ai/family-medicine/sources (Goroll Primary Care Medicine 9e, Nelson 22e, AFP, IMA guidelines, GINA, GOLD, ADA 2026).
+5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources (Hazzard's Geriatric Medicine and Gerontology 8e, Harrison's Principles of Internal Medicine 22e, Ministry of Health publications, journal articles).
+6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources (DSM-5, Kaplan & Sadock's Comprehensive Textbook and Synopsis of Psychiatry, Ministry of Health laws).
+7. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources (Gabbe's Obstetrics 9e, Berek & Novak's Gynecology 17e, Speroff's Clinical Gynecologic Endocrinology and Infertility 10e).
+8. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources (Miller's Anesthesia 10e and eleven more textbooks).
 
 ### Upcoming Tracks (Waitlist Open)
-5. **Geriatrics — Stage A (גריאטריה):** https://meduxa.ai/geriatrics | Sources: https://meduxa.ai/geriatrics/sources.
-6. **Psychiatry — Stage A (פסיכיאטריה):** https://meduxa.ai/psychiatry | Sources: https://meduxa.ai/psychiatry/sources.
-7. **Anesthesia — Stage A (הרדמה):** https://meduxa.ai/anesthesia | Sources: https://meduxa.ai/anesthesia/sources.
-8. **Obstetrics & Gynecology — Stage A (מיילדות וגינקולוגיה):** https://meduxa.ai/obgyn | Sources: https://meduxa.ai/obgyn/sources.
 9. **Orthopedics — Stage A (אורתופדיה):** https://meduxa.ai/orthopedics | Sources: https://meduxa.ai/orthopedics/sources.
 
 ## Frequently Asked Questions (FAQ)
-- **Is MeduXa free?** Yes. On open tracks, residents can start studying free directly via https://app.meduxa.ai/?signup=1.
+- **Is MeduXa free?** Starting is free: sign up at https://app.meduxa.ai/?signup=1 and use the free plan (5 questions a day, up to 30 a month; 2 library pages a day, up to 6 a month; 5 messages a day to Socrates, the AI tutor). There are also two paid plans; prices are at https://meduxa.ai/prices.
 - **Who writes and reviews the questions?** Questions are built at board-exam level based on past exams. Physicians review and correct questions on an ongoing basis, and you can report a mistake from inside any question.
 - **Can I verify explanations?** Yes. Explanations include a verbatim quote from the primary medical source so learners can verify every claim.
 - **What languages does MeduXa support?** The marketing site is available in Hebrew (https://meduxa.ai/) and English (https://meduxa.ai/en). Exam content is Hebrew-canonical with a multi-language UI.

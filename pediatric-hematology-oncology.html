@@ -390,6 +390,7 @@
   .signup-copy h2 { margin: 0 0 16px; font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); }
   .signup-for { margin: 0 0 28px; font-size: 18px; color: var(--t2); line-height: 1.7; max-width: 46ch; }
   .signup-for strong { color: var(--mx-ink-text-3); }
+  .signup-for a { text-decoration: underline; text-underline-offset: 3px; }
   .perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .perks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; color: var(--t2); }
   .perks .ph { flex: none; font-size: 20px; color: var(--violet-on); margin-top: 2px; }
@@ -701,7 +702,7 @@
     <div class="wrap method-layout">
       <div class="sec-head" data-reveal>
         <h2 id="t-how">איך לומדים כאן</h2>
-        <p>שיטות למידה מבוססות ראיות, כפי שהן עובדות באפליקציה היום, לפי המקום שבו פוגשים כל אחת.</p>
+        <p>שיטות למידה מבוססות ראיות, כפי שהן עובדות באפליקציה היום, לפי המקום שבו פוגשים כל אחת. <a href="/method" data-pedho-cta="method" style="text-decoration: underline; text-underline-offset: 3px;">איך הן מתחברות ללו״ז אחד: שיטת מדוקסה</a></p>
       </div>
       <div class="groups">
         <div class="group" data-reveal>
@@ -709,7 +710,7 @@
           <ul class="techs">
             <li><h4>היזכרות פעילה</h4><p>לומדים דרך שאלות, לא דרך קריאה חוזרת. כל סשן מתחיל בשאלה שעונים עליה מהזיכרון.</p></li>
             <li><h4>אמת מעוגנת במקור</h4><p>ההסבר מגיע עם ציטוט מילה במילה מהמקור. לא צריך להאמין, אפשר לבדוק.</p></li>
-            <li><h4>מורה שמוביל בשאלות</h4><p>נתקעתם? המורה שואל לפני שהוא עונה, ומכוון אתכם לתשובה במקום למסור אותה.</p></li>
+            <li><h4>מורה AI לכל שאלה</h4><p>נתקעתם? המורה עונה, ואם תבקשו, ינחה אתכם לתשובה בשאלות.</p></li>
             <li><h4>הסבר עצמי <span class="opt">לבחירה</span></h4><p>לפני שההסבר נפתח, כותבים במשפט אחד למה בחרתם מה שבחרתם.</p></li>
             <li><h4>כיול ביטחון <span class="opt">לבחירה</span></h4><p>מסמנים כמה אתם בטוחים לפני שעונים. הדשבורד מראה איפה הייתם בטוחים וטעיתם.</p></li>
           </ul>
@@ -790,7 +791,7 @@
         <article class="tile t-builder" data-reveal style="--i:1">
           <i class="ph ph-calendar-check" aria-hidden="true"></i>
           <h3>לוח למידה חכם</h3>
-          <p>בוחרים תאריך בחינה וכמה שעות ביום יש לכם, ומקבלים לו״ז יום אחר יום עד הבחינה: קריאה, תרגול שאלות, חזרה מרווחת ומבחני הדמיה, לפי משקל כל נושא בבחינות עבר. בוחרים אחד משלושה סגנונות למידה, ומסמנים משימות בלוח.</p>
+          <p>בוחרים כמה שעות ביום יש לכם, ומקבלים לו״ז יום אחר יום עד הבחינה: קריאה, תרגול שאלות, חזרה מרווחת ומבחני הדמיה, לפי משקל כל נושא בבחינות עבר. בוחרים אחד משלושה סגנונות למידה, ומסמנים משימות בלוח. כלול במסלולים מומחים ומצטיינים.</p>
           <ul class="styles" aria-label="מה הלוח לוקח בחשבון">
             <li>תאריך הבחינה</li><li>שעות ביום</li><li>משקל נושא בבחינות עבר</li><li>סגנון למידה</li>
           </ul>
@@ -811,7 +812,7 @@
           <tbody>
           <tr><th scope="row">שאלות בסגנון חלק א׳ וחלק ב׳</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">שאלות בפורמט חלק א׳ וחלק ב׳, עם הסבר מלא</span><span class="short">יש</span></span></td><td class="yes"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i>יש</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">תלוי במה שתזינו בעצמכם</span><span class="short">תלוי בכם</span></span></td></tr>
           <tr><th scope="row">הסבר עם ציטוט מהמקור</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">ציטוט מילה במילה לכל שאלה, שאפשר לבדוק</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">לרוב בלי מקור מצוטט</span><span class="short">לרוב לא</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">רק אם העליתם את המקור בעצמכם</span><span class="short">אם תעלו</span></span></td></tr>
-          <tr><th scope="row"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="20" height="20" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle; margin-inline-end:6px;">מורה <span class="ltr-iso">AI</span> שמוביל בשאלות</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">מובנה בכל שאלה</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">רק אם תבנו לו את כל ההקשר</span><span class="short">אם תבנו</span></span></td></tr>
+          <tr><th scope="row"><img src="/socrates-avatar-64.png" srcset="/socrates-avatar-64.png 1x, /socrates-avatar-128.png 2x" width="20" height="20" alt="" loading="lazy" decoding="async" style="display:inline-block; flex-shrink:0; border-radius:50%; vertical-align:middle; margin-inline-end:6px;">מורה <span class="ltr-iso">AI</span> שמכיר את השאלה</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">מובנה בכל שאלה</span><span class="short">בכל שאלה</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i><span class="full">רק אם תבנו לו את כל ההקשר</span><span class="short">אם תבנו</span></span></td></tr>
           <tr><th scope="row">חזרה מרווחת</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">חזרה יומית שמתוזמנת לפי השכחה</span><span class="short">יש</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>לרוב אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>
           <tr><th scope="row">תרגול ממוקד בחולשות</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i><span class="full">הדשבורד מזהה ופותח תרגול בלחיצה</span><span class="short">יש</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>לרוב אין</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>
           <tr><th scope="row">סימולציית בחינה עם טיימר</th><td class="us"><span class="mk"><i class="ph ph-check" aria-hidden="true"></i>יש</span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>משתנה<span class="full">&nbsp;בין מאגרים</span></span></td><td class="no"><span class="mk"><i class="ph ph-minus" aria-hidden="true"></i>אין</span></td></tr>
@@ -869,6 +870,10 @@
       <a href="/pediatrics" data-pedho-cta="other_track">רפואת ילדים</a>
       <a href="/cardiology" data-pedho-cta="other_track">קרדיולוגיה</a>
       <a href="/family-medicine" data-pedho-cta="other_track">רפואת משפחה</a>
+      <a href="/geriatrics" data-pedho-cta="other_track">גריאטריה</a>
+      <a href="/psychiatry" data-pedho-cta="other_track">פסיכיאטריה</a>
+      <a href="/obgyn" data-pedho-cta="other_track">מיילדות וגינקולוגיה</a>
+      <a href="/anesthesia" data-pedho-cta="other_track">הרדמה</a>
       <a href="/#tracks" data-pedho-cta="all_tracks">כל המסלולים</a>
       <a href="/specialties" data-pedho-cta="all_specialties">כל מקצועות ההתמחות</a>
     </div>
@@ -878,7 +883,7 @@
 <footer>
   <div class="wrap foot">
     <span class="word"><b>MeduXa</b><i>.ai</i></span>
-    <span class="foot-links"><a class="foot-link" href="/exams">מועדי בחינות</a><a class="foot-link" href="/privacy">מדיניות פרטיות</a><a class="foot-link" href="/terms">תנאי שימוש</a><a class="foot-link" href="/contact">צור קשר</a><a class="foot-link" href="/accessibility">הצהרת נגישות</a><a class="foot-link" href="mailto:hello@meduxa.ai" dir="ltr">hello@meduxa.ai</a><a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a></span>
+    <span class="foot-links"><a class="foot-link" href="/exams">מועדי בחינות</a><a class="foot-link" href="/prices">מחירים</a><a class="foot-link" href="/purchase-terms">תקנון רכישה</a><a class="foot-link" href="/privacy">מדיניות פרטיות</a><a class="foot-link" href="/terms">תנאי שימוש</a><a class="foot-link" href="/contact">צור קשר</a><a class="foot-link" href="/accessibility">הצהרת נגישות</a><a class="foot-link" href="mailto:hello@meduxa.ai" dir="ltr">hello@meduxa.ai</a><a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a></span>
     <small>© 2026 MeduXa · מדוקסה. ללמוד חכם יותר לבחינות ההתמחות. כל הזכויות שמורות. נובד איי בע״מ, ח.פ. 515348134.</small>
   </div>
 </footer>
@@ -1068,6 +1073,9 @@ function countdownState(days) {
       line.hidden = false;
     } else {
       box.querySelector('.cd-exam').textContent = 'מועד הבחינה הבא יפורסם בקרוב';
+      // A Part B day that has passed too is not an upcoming date.
+      var partB = box.querySelector('[data-part-b]');
+      if (partB && countdownState(daysUntil(partB.getAttribute('data-part-b'), new Date())) === 'past') partB.hidden = true;
     }
   })();
 

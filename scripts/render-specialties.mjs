@@ -35,6 +35,9 @@ import { daysUntil, countdownState } from './countdown.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://meduxa.ai';
 const DEFAULT_TRACKS = JSON.parse(readFileSync(join(root, 'tracks.json'), 'utf8')).tracks;
+// Track id -> the estimated sitting its plans are sold for (prices.json), so this page and /prices name one date.
+const SOLD_ESTIMATE = Object.fromEntries(JSON.parse(readFileSync(join(root, 'prices.json'), 'utf8')).specialties
+  .filter((t) => t.estimate?.onSale).map((t) => [t.id, t.estimate.date]));
 const KEYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 const MAX_QUESTIONS = 5;
 const TEXT = ['title', 'description', 'ogDescription', 'ogImage', 'ogImageAlt', 'chip', 'heroStage', 'lead',
@@ -85,7 +88,6 @@ export function validatePage(page, track) {
     }
   } else {
     if (!page.app) fail('a live page needs app links (app.hrefHero, app.hrefNav, app.hrefClosing)');
-    if (page.app.accountRequired !== undefined && typeof page.app.accountRequired !== 'boolean') fail('app.accountRequired must be a boolean');
     for (const k of ['hrefHero', 'hrefNav', 'hrefClosing']) if (!/^https:\/\//.test(page.app[k] || '')) fail(`app.${k} must be an https URL`);
   }
   if (!Array.isArray(page.questions)) fail('questions must be a list (empty for none)');
@@ -126,11 +128,14 @@ function countdown(track, page) {
   // The IMA's index stays current even if an individual document is replaced.
   const partB = page.examGuide && track.partB?.date
     ? [
-      `  <p class="cd-exam">מועד שפורסם לחלק ב׳ · <time class="ltr-iso" datetime="${esc(track.partB.date)}">${esc(dateText(track.partB.date))}</time></p>`,
+      `  <p class="cd-exam" data-part-b="${esc(track.partB.date)}">מועד שפורסם לחלק ב׳ · <time class="ltr-iso" datetime="${esc(track.partB.date)}">${esc(dateText(track.partB.date))}</time></p>`,
     ] : [];
+  // The paid plans of these tracks are for the sitting after the published one: say so next to the dates.
+  const soldFor = SOLD_ESTIMATE[track.id];
   const guide = !page.examGuide ? [] : [
+    ...(soldFor ? [`  <p class="cd-exam">המסלולים בתשלום הם למועד הבא · תאריך משוער: <time class="ltr-iso" datetime="${esc(soldFor)}">${esc(dateText(soldFor))}</time></p>`] : []),
     '  <p class="cd-note"><a href="https://www.ima.org.il/Internship/StaticPage.aspx?Page=14446">ספרות לבחינה באתר הר״י</a> · <a href="https://www.ima.org.il/internship/Exams.aspx">בחינות עבר בהר״י</a></p>',
-    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה${page.app.accountRequired ? ' (נדרש חשבון)' : ''}</a>`}</p>`,
+    `  <p class="cd-note"><a href="${esc(page.sourcesHref)}">מקורות ההסברים במדוקסה</a> · ${page.questions.length ? '<a href="#q-title">שאלות לדוגמה ללא הרשמה</a>' : `<a href="#start">תרגול באפליקציה</a>`}</p>`,
   ];
   // No published date yet: name the exam, say the date is not out, and leave
   // out data-exam-date so the page script draws no countdown. "pending" lets
@@ -307,7 +312,7 @@ export function jsonLd(page, track) {
     provider: { '@type': 'Organization', name: 'MeduXa', url: SITE + '/' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: 'he' },
     ...(page.mode === 'live'
-      ? { offers: { '@type': 'Offer', category: 'Free', price: '0', priceCurrency: 'ILS', url } }
+      ? { offers: { '@type': 'Offer', category: 'Partially Free', price: '0', priceCurrency: 'ILS', url } }
       : {}),
   };
   const blocks = [
@@ -450,7 +455,6 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const view = {
     ...page,
     title,
-    liveCta: page.app?.accountRequired ? 'כניסה או הצטרפות עם קוד' : 'התחילו ללמוד — חינם',
     name: track.he.name,
     url: SITE + track.href,
     jsonld: jsonLd({ ...page, title, heroStage: label }, track),
@@ -465,12 +469,13 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     questions: page.questions.length ? questions(page.questions, page.examBased) : '',
     states: states(page.states),
     perks: signup.perks ? perks(signup.perks) : '',
+    paidLine: page.paidLine || 'למי שרוצה יותר יש מסלולים בתשלום.',
     successJs: signup.successText ? jsStr(signup.successText) : '',
     otherLive: otherLive(track, page.prefix, allTracks),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, accountRequired: page.app?.accountRequired === true, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
+  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 

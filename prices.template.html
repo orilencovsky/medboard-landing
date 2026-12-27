@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html data-page="prices" lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- GA4 + Microsoft Clarity load only after opt-in: see /consent.js. -->
+<script defer src="/consent.js"></script>
+<script defer src="/attribution.js"></script>
+<!-- Vercel Web Analytics. Cookieless, with no persistent visitor id,
+     so it is not behind the consent banner and measures every visitor; GA4 and
+     Microsoft Clarity are the trackers that wait for opt-in (see /consent.js).
+     The shim queues events fired before script.js loads.
+     Requires Web Analytics enabled on the Vercel project; /_vercel/insights/*
+     is served by the platform, so it 404s on a local static server. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // prices_click: any link on /prices, with where it sat (placement) and, for a
+  // specialty's button, which track. Cookieless like the rest of Vercel Analytics.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-pr-cta]') : null;
+    if (!a) return;
+    var data = { placement: a.getAttribute('data-pr-cta') };
+    if (a.hasAttribute('data-track')) data.track = a.getAttribute('data-track');
+    window.va('event', { name: 'prices_click', data: data });
+  }, true);
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>{{title}}</title>
+<link rel="canonical" href="https://meduxa.ai/prices" />
+<meta name="description" content="{{description}}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MeduXa.ai" />
+<meta property="og:title" content="{{title}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:url" content="https://meduxa.ai/prices" />
+<meta property="og:image" content="https://meduxa.ai/og-image-he.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="מדוקסה: מחירים" />
+<meta property="og:locale" content="he_IL" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{title}}" />
+<meta name="twitter:description" content="{{description}}" />
+<meta name="twitter:image" content="https://meduxa.ai/og-image-he.png" />
+<meta name="robots" content="index, follow" />
+{{{jsonld}}}
+<meta name="theme-color" content="#061225" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-hebrew-v12-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ph.css">
+<style>
+  /* MeduXa landing tokens (design-system/src/styles.css). One theme for the
+     whole page: the brand's navy. Cyan owns the learner's data, violet owns
+     the system acting (sign-up, the AI tutor, focus rings). */
+  :root {
+    --ink: var(--mx-ink-bg-13); --deep: var(--mx-ink-bg-alt-6); --navy2: var(--mx-ink-bg-alt-7); --card: var(--mx-ink-surface-14); --tint: var(--mx-ink-surface-15);
+    --line: var(--mx-ink-border-5); --border: var(--mx-ink-border-1); --foot: var(--mx-ink-bg-14);
+    --cyan: var(--mx-ink-accent-fill-1); --cyan-soft: var(--mx-ink-accent-text-1); --sky: var(--mx-fixed-accent-fill-1); --sky-light: var(--mx-ink-accent-text-9); --teal: var(--mx-ink-ok-text-4);
+    --violet: var(--mx-fixed-accent-fill-3); --violet-deep: var(--mx-fixed-accent-fill-6); --violet-light: var(--mx-fixed-accent-fill-9); --violet-on: var(--mx-ink-ai-text-3); --violet-on-soft: var(--mx-ink-ai-text-4);
+    --t1: var(--mx-ink-text-2); --t2: var(--mx-ink-text-muted-1); --t3: var(--mx-ink-text-muted-4); --t4: var(--mx-ink-text-faint-1);
+    --bad: var(--mx-ink-bad-text-1);
+    --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --pill: 100px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --press: 160ms cubic-bezier(.23, 1, .32, 1); /* press feedback: short, strong ease-out */
+    --sans: 'IBM Plex Sans Hebrew', 'IBM Plex Sans Hebrew Fallback', sans-serif;
+    --mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--t1); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; }
+  a { color: var(--cyan-soft); text-decoration: none; } a:hover { text-decoration: underline; }
+  .ltr-iso { direction: ltr; unicode-bidi: isolate; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--violet-on); outline-offset: 3px; }
+  .skip { position: absolute; top: 0; inset-inline-start: 0; transform: translateY(-120%); z-index: 100; background: var(--foot); color: var(--mx-ink-text-3);
+          padding: 12px 20px; border-radius: 0 0 10px 10px; font-size: 15px; font-weight: 600; }
+  .skip:focus { transform: none; color: var(--mx-ink-text-3); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  i.ph { line-height: 1; }
+
+  /* Violet commit button: the hover gradient cross-fades on a pseudo-element,
+     since CSS cannot interpolate between two gradients. */
+  .btn { position: relative; z-index: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+         border: none; cursor: pointer; background: linear-gradient(135deg, var(--violet), var(--mx-fixed-accent-fill-4)); color: var(--mx-fixed-on-accent-1); font-weight: 700;
+         border-radius: var(--r-md); white-space: nowrap; box-shadow: 0 10px 30px var(--mx-fixed-shadow-4);
+         transition: transform var(--press), box-shadow .2s var(--ease); }
+  .btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+                background: linear-gradient(135deg, var(--violet-deep), var(--violet)); opacity: 0; transition: opacity .15s ease; }
+  .btn:hover, .btn:focus { color: var(--mx-fixed-on-accent-1); text-decoration: none; }
+  .btn:active { transform: scale(.97); }
+  /* Two rings: the ground's colour, then the light violet (#C4B5FD: 10.2:1 on
+     --ink), so the ring never touches the button's own violet. */
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--violet-on-soft); }
+  .btn:disabled { opacity: .7; cursor: default; }
+  /* Forced colours drop the gradient fill: an outline keeps the button a button. */
+  @media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .btn:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }
+  .btn .ph { font-size: 18px; transition: transform .2s var(--ease); }
+  /* Hover only where there is a real pointer: a tap on a phone would leave
+     the hover state stuck on after the finger lifts. */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::after { opacity: 1; }
+    .btn:hover .ph-arrow-left { transform: translateX(-3px); }
+  }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: var(--mx-ink-veil-10); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--mx-ink-tint-30); }
+  .nav-in { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .logo:hover { text-decoration: none; }
+  .word { display: flex; align-items: baseline; direction: ltr; }
+  .word b { font-family: 'IBM Plex Sans', var(--sans); font-size: 21px; font-weight: 700; color: var(--mx-ink-text-3); letter-spacing: -0.02em; }
+  .word i { font-style: normal; font-family: var(--mono); font-weight: 400; font-size: 21px; color: var(--cyan); }
+  .nav-r { display: flex; align-items: center; gap: 24px; }
+  .nav-link { color: var(--t2); font-size: 15px; font-weight: 500; transition: color .15s; }
+  .nav-link:hover { color: var(--cyan); text-decoration: none; }
+  .nav-cta { min-height: 44px; padding: 10px 20px; font-size: 15px; box-shadow: 0 6px 18px var(--mx-fixed-shadow-4); }
+
+  /* /prices: a short hero, one price table per specialty, what each plan holds,
+     then the facts. The table names the regular price beside the launch price. */
+  .hero { background: linear-gradient(165deg, var(--ink) 0%, var(--deep) 82%, var(--navy2) 100%); padding: 72px 0 56px; }
+  h1 { margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; color: var(--mx-ink-text-3); }
+  .lead { margin: 18px 0 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 56ch; }
+  .crumbs { margin: -14px 0 4px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 14px; color: var(--t3); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs li + li::before { content: '/'; margin-inline-end: 8px; color: var(--t4); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t3); text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs a:hover { color: var(--cyan-soft); }
+  .launch { display: inline-block; margin: 22px 0 0; padding: 12px 18px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--mx-ink-tint-68);
+            font-size: 16px; line-height: 1.6; color: var(--t2); }
+  .launch strong { color: var(--mx-ink-text-3); }
+  .hero-cta { padding: 17px 30px; font-size: 18px; }
+
+  .sec { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec--deep { background: var(--deep); }
+  .sec-head { max-width: 720px; margin-bottom: 28px; }
+  .sec-head h2 { margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); letter-spacing: -0.01em; }
+  .sec-head p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--t2); max-width: 62ch; }
+
+  /* The picker: plain links to each specialty's table. The script below the
+     tables turns them into a switch (html.pick-on) that shows one at a time. */
+  .picks { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 28px; }
+  .picks a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--border); border-radius: var(--pill);
+             color: var(--t1); background: var(--card); font-size: 15px; font-weight: 600; }
+  .picks a:hover { border-color: var(--cyan); text-decoration: none; }
+  .pick-on .picks a.is-on { border-color: var(--cyan); background: var(--mx-ink-tint-11); color: var(--mx-ink-text-3); box-shadow: inset 0 0 0 1px var(--cyan); }
+  .price-panel { max-width: 760px; scroll-margin-top: 92px; }
+  .price-panel + .price-panel { margin-top: 48px; }
+  .price-panel h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.35; color: var(--mx-ink-text-3); }
+  .price-panel h3 .stage { font-size: 15px; font-weight: 600; color: var(--t3); margin-inline-start: 6px; }
+  .sitting { margin: 6px 0 18px; font-size: 15.5px; line-height: 1.6; color: var(--t2); }
+  .price-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+  .price-table th, .price-table td { padding: 18px 16px; text-align: center; vertical-align: middle; }
+  .price-table thead th { font-size: 18px; font-weight: 700; color: var(--mx-ink-text-3); }
+  .price-table th:first-child { width: 36%; text-align: start; font-size: 15.5px; font-weight: 600; line-height: 1.5; color: var(--t2); }
+  .price-table tbody tr > * { border-top: 1px solid var(--line); }
+  .price-table .rec { background: var(--mx-ink-tint-11); }
+  .price-table thead .rec { box-shadow: inset 0 3px 0 var(--cyan); }
+  .price-table b { display: block; font-size: 25px; font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); font-variant-numeric: tabular-nums; }
+  .price-table .was { display: block; margin-top: 4px; font-size: 13.5px; color: var(--t3); }
+  .rec-pill { display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1.5; border-radius: var(--pill); padding: 1px 10px; color: var(--cyan-soft); border: 1px solid var(--mx-ink-tint-37); background: var(--mx-ink-tint-22); vertical-align: middle; }
+  .today { display: block; width: fit-content; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--teal); }
+  .today[hidden] { display: none; }
+  .price-panel .btn { margin-top: 22px; }
+  .under { margin: 22px 0 0; max-width: 760px; font-size: 15px; line-height: 1.7; color: var(--t3); }
+
+  /* The served page is the launch-price page; the script adds html.launch-over
+     the day after the last launch day, and only the regular prices stay. */
+  .price-table .after-launch { display: none; }
+  .launch-over .on-launch, .launch-over .price-table .on-launch { display: none; }
+  .launch-over .price-table .after-launch { display: block; }
+
+  .plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 16px; align-items: center; margin: 0; padding: 0; list-style: none; }
+  .plan { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 26px; }
+  .plan--rec { padding-block: 38px; border-color: var(--cyan); box-shadow: inset 0 3px 0 var(--cyan); }
+  .plan h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; color: var(--mx-ink-text-3); }
+  .plan-tag { margin: 6px 0 18px; font-size: 15.5px; color: var(--t2); }
+  .plan ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.55; color: var(--t1); }
+  .plan .ph { flex: none; margin-top: 2px; font-size: 20px; color: var(--teal); }
+
+  .facts { display: grid; gap: 16px; max-width: 760px; }
+  .facts p { margin: 0; font-size: 17px; line-height: 1.75; color: var(--t2); }
+  .facts strong { color: var(--mx-ink-text-3); font-weight: 600; }
+  .facts a, .under a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .start p { margin: 0 0 24px; font-size: 18px; line-height: 1.7; color: var(--t2); max-width: 50ch; }
+
+  footer { background: var(--foot); padding: 36px 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .foot .word b, .foot .word i { font-size: 17px; }
+  .foot .word b { color: var(--t4); }
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .foot-link { color: var(--t4); font-size: 14px; }
+  .foot-link:hover { color: var(--cyan); text-decoration: none; }
+  /* A ~44px tap area around each small footer link, without changing its look;
+     sized so neighbours' areas never overlap (the links sit 20px apart). */
+  .foot-link { position: relative; }
+  .foot-link::after { content: ''; position: absolute; inset: -13px -8px; }
+  .foot small { font-size: 14px; color: var(--mx-ink-text-faint-6); }
+
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 560px; } .plan--rec { padding-block: 30px; } }
+  @media (max-width: 767px) {
+    .wrap { padding: 0 16px; }
+    .nav-in { height: 60px; }
+    .nav-r .nav-link { display: none; }
+    .nav-cta { padding: 9px 16px; font-size: 14px; }
+    .hero { padding: 40px 0 36px; }
+    .lead { font-size: 17px; }
+    .sec { padding: 52px 0; }
+    .picks { gap: 8px; }
+    .picks a { padding: 6px 13px; font-size: 14.5px; }
+    .price-table th, .price-table td { padding: 14px 8px; }
+    .price-table th:first-child { width: 37%; padding-inline-start: 14px; font-size: 14.5px; }
+    .price-table thead th { font-size: 16px; line-height: 1.6; }
+    .price-table b { font-size: 22px; }
+    .price-table .was { font-size: 13px; }
+    .price-panel .btn, .start .btn { width: 100%; }
+    .foot { flex-direction: column; text-align: center; }
+    .foot-links { justify-content: center; }
+  }
+  @media screen { .pick-on .price-panel:not(.is-on) { display: none; } .pick-on .price-panel { margin-top: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn .ph { transition-property: opacity, background-color, color; } }
+  /* Phones, once theme.js has shown the theme button (html[data-theme]): the
+     header takes the homepage's phone sizes so that it stays one row at 360px. */
+  @media (max-width: 419px) {
+    html[data-theme] nav .logo { gap: 8px; }
+    html[data-theme] nav .logo svg { width: 30px; height: 30px; }
+    html[data-theme] nav .word b, html[data-theme] nav .word i { font-size: 18px; }
+    html[data-theme] nav .nav-in, html[data-theme] nav .nav-r { gap: 8px; }
+    html[data-theme] nav .nav-cta { padding: 8px 12px; font-size: 13px; }
+  }
+  @media (max-width: 350px) { html[data-theme] nav .word { display: none; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">דילוג לתוכן העמוד</a>
+
+<nav aria-label="ניווט ראשי">
+  <div class="wrap nav-in">
+    <a href="/" class="logo" aria-label="MeduXa, לעמוד הבית" data-pr-cta="logo">
+      <svg width="36" height="36" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="92" height="92" rx="22" fill="#0B2545" data-mx-fill="mx-fixed-accent-fill-12"></rect>
+        <rect x="2" y="2" width="92" height="92" rx="22" stroke="#22D3EE" data-mx-stroke="mx-fixed-accent-fill-13" stroke-width="3"></rect>
+        <path d="M18 22 C 30 26, 40 36, 48 48 C 56 60, 66 70, 78 74" stroke="#1E4A6E" data-mx-stroke="mx-fixed-accent-fill-14" stroke-width="6" stroke-linecap="round" fill="none"></path>
+        <path d="M18 74 C 30 70, 40 60, 48 48 C 56 36, 66 26, 78 22" stroke="#38BDF8" data-mx-stroke="mx-fixed-accent-fill-15" stroke-width="7" stroke-linecap="round" fill="none"></path>
+        <circle cx="48" cy="48" r="9" fill="#22D3EE" data-mx-fill="mx-fixed-accent-fill-13"></circle>
+      </svg>
+      <span class="word"><b>MeduXa</b><i>.ai</i></span>
+    </a>
+    <div class="nav-r">
+      <a class="nav-link" href="/" data-pr-cta="nav">לעמוד הבית</a>
+      <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
+      <a class="btn nav-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-pr-cta="nav_start">התחילו ללמוד</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main" data-launch-last="{{launchLast}}">
+
+  <header class="hero">
+    <div class="wrap">
+      <!-- Not a <nav>: the page's nav rule styles every <nav> as the top bar. -->
+      <div role="navigation" aria-label="מיקום באתר">
+        <ol class="crumbs">
+          <li><a href="/" data-pr-cta="crumb">MeduXa.ai</a></li>
+          <li aria-current="page">מחירים</li>
+        </ol>
+      </div>
+      <h1>מחירים</h1>
+      <p class="lead">מתחילים במסלול חינמי. מי שרוצה יותר משלם פעם אחת, והגישה פתוחה עד {{accessDays}} ימים אחרי הבחינה.</p>
+      <p class="launch on-launch"><strong>מחיר השקה: {{percent}}% פחות מהמחיר הרגיל.</strong> בתוקף עד {{launchLastText}}, כולל.</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="t-prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="t-prices">בחרו מקצוע</h2>
+        <p>המחיר נקבע לפי המקצוע ולפי מספר הימים שנשארו עד הבחינה ביום הרכישה. המחירים בשקלים וכוללים מע״מ.</p>
+      </div>
+      <ul class="picks" aria-label="מקצועות">
+        {{{chips}}}
+      </ul>
+      {{{panels}}}
+      <script>
+        // Right after the tables, so one specialty is chosen before the rest is
+        // painted. Without this script every table stays on the page and the
+        // links above jump to it.
+        (function () {
+          var links = document.querySelectorAll('[data-pick]'), panels = document.querySelectorAll('.price-panel');
+          function pick(id) {
+            var found = false, i, name = '';
+            for (i = 0; i < panels.length; i++) if (panels[i].id === id) found = true;
+            if (!found) return false;
+            for (i = 0; i < panels.length; i++) panels[i].classList.toggle('is-on', panels[i].id === id);
+            for (i = 0; i < links.length; i++) {
+              var on = links[i].getAttribute('data-pick') === id;
+              links[i].classList.toggle('is-on', on);
+              if (on) { links[i].setAttribute('aria-current', 'true'); name = links[i].textContent; } else links[i].removeAttribute('aria-current');
+            }
+            return name;
+          }
+          Array.prototype.forEach.call(links, function (a) {
+            a.addEventListener('click', function (e) {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              var id = a.getAttribute('data-pick');
+              var name = pick(id);
+              if (!name) return;
+              document.getElementById('pick-status').textContent = 'מוצגים המחירים של ' + name;
+              e.preventDefault();
+              history.replaceState(null, '', '#' + id);
+            });
+          });
+          window.addEventListener('hashchange', function () { pick(location.hash.slice(1)); });
+          if (!pick(location.hash.slice(1))) pick(panels[0].id);
+          document.documentElement.classList.add('pick-on');
+        })();
+      </script>
+      <p class="sr" id="pick-status" aria-live="polite"></p>
+      <p class="under"><span class="on-launch">״רגיל״ הוא המחיר שייגבה אחרי ההשקה. </span>נרשמים בחינם, והרכישה נעשית בתוך האפליקציה.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--deep" aria-labelledby="t-plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="t-plans">מה כלול בכל מסלול</h2>
+      </div>
+      <ul class="plans">
+        {{{plans}}}
+      </ul>
+      <p class="under">{{footnote}}</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-facts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="t-facts">מה חשוב לדעת</h2>
+      </div>
+      <div class="facts">
+        <p><strong>תשלום אחד.</strong> כל רכישה היא למקצוע אחד ולמועד אחד, ואפשר להחזיק מסלול פעיל אחד בכל זמן. אין חיוב חוזר ואין חידוש אוטומטי. הגישה פתוחה עד {{accessDays}} ימים אחרי הבחינה.</p>
+        <p><strong>איך סופרים את הימים.</strong> מיום הרכישה עד יום הבחינה. היום ה-90 והיום ה-30 שייכים למחיר של 30 עד 90 ימים. ביום הבחינה ואחריו אי אפשר לקנות מסלול לאותו מועד.</p>
+        <p class="on-launch"><strong>מחיר השקה.</strong> עד {{launchLastText}}, כולל, המחיר נמוך ב-{{percent}}% מהמחיר הרגיל. המחיר הרגיל הוא המחיר שייגבה אחרי ההשקה, ואינו מחיר שנגבה לפניה.</p>
+        <p><strong>מעבר ממומחים למצטיינים.</strong> מי שיש לו מומחים יכול לשדרג עד {{cutoff}} ימים לפני הבחינה, ולא אחר כך. מחיר השדרוג הוא ההפרש בין מחירי שני המסלולים ביום השדרוג. מי שעוד לא רכש מסלול יכול לקנות מצטיינים גם אחרי זה, אבל ייתכן שלא יישאר מספיק זמן לעמוד בתנאי הבטחת ההצלחה. <a href="/purchase-terms" data-pr-cta="facts_terms">הפירוט המלא בתקנון הרכישה</a></p>
+        <p><strong>הבטחת הצלחה, במצטיינים בלבד.</strong> מי שעמד בכל התנאים ולא עבר את הבחינה מקבל קוד הנחה של 80% למסלול מצטיינים למועד הבא. זו אינה התחייבות שתעברו את הבחינה, ואין במסגרתה החזר כספי. <a href="/purchase-terms#guarantee" data-pr-cta="facts_guarantee">כל התנאים, ומה ההבטחה לא כוללת</a></p>
+        <p><strong>ביטול.</strong> <a href="/purchase-terms#cancellation" data-pr-cta="facts_cancellation">מדיניות הביטול וההחזר הכספי</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--deep start" aria-labelledby="t-start">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="t-start">מתחילים בחינם</h2></div>
+      <p>5 שאלות ביום (עד 30 בחודש), 2 ערכים בספרייה ביום (עד 6 בחודש) ו-5 הודעות ביום לסוקרטס, מורה ה-<span class="ltr-iso">AI</span>. בלי כרטיס אשראי.</p>
+      <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing" data-pr-cta="closing">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="word"><b>MeduXa</b><i>.ai</i></span>
+    <span class="foot-links"><a class="foot-link" href="/exams">מועדי בחינות</a><a class="foot-link" href="/purchase-terms">תקנון רכישה</a><a class="foot-link" href="/privacy">מדיניות פרטיות</a><a class="foot-link" href="/terms">תנאי שימוש</a><a class="foot-link" href="/contact">צור קשר</a><a class="foot-link" href="/accessibility">הצהרת נגישות</a><a class="foot-link" href="mailto:hello@meduxa.ai" dir="ltr">hello@meduxa.ai</a><a class="foot-link" href="tel:+972525191199" dir="ltr">052-5191199</a></span>
+    <small>© 2026 MeduXa · מדוקסה. ללמוד חכם יותר לבחינות ההתמחות. כל הזכויות שמורות. נובד איי בע״מ, ח.פ. 515348134.</small>
+  </div>
+</footer>
+
+<script>
+  // Dates, in Israel calendar days (scripts/countdown.mjs and bandFor from
+  // scripts/render-prices.mjs, inlined). Two jobs: after the last launch day
+  // only the regular prices stay, and each table marks the row that applies
+  // today. If the day math fails, the page stays as served: the launch price
+  // with the date it ends.
+  (function () {
+{{{daysUntilFn}}}
+{{{bandForFn}}}
+    var now = new Date();
+    try {
+      if (daysUntil(document.getElementById('main').getAttribute('data-launch-last'), now) < 0) document.documentElement.classList.add('launch-over');
+    } catch (e) { /* as served */ }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-price-date]'), function (panel) {
+      var days;
+      try { days = daysUntil(panel.getAttribute('data-price-date'), now); } catch (e) { return; }
+      if (typeof days !== 'number' || !isFinite(days)) return;
+      var band = bandFor(days);
+      if (!band) { panel.querySelector('.sitting').textContent = 'למועד הזה כבר אי אפשר לקנות מסלול. המועד הבא יפורסם בקרוב.'; return; }
+      var today = panel.querySelector('[data-band="' + band + '"] [data-today]');
+      if (today) today.hidden = false; // no mark while the course is not sold yet
+    });
+  })();
+</script>
+</body>
+</html>

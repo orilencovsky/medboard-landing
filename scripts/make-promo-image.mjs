@@ -1,5 +1,5 @@
-// Renders the promo images for a specialty page: "coming soon" (fm, peds)
-// or "open now" (nephro, cardio), each with its own pill and, on the soon pages that
+// Renders the promo images for a specialty page: "coming soon" (none now)
+// or "open now" (the live tracks), each with its own pill and, on the soon pages that
 // have one, the launch-price line.
 //
 //   node scripts/make-promo-image.mjs og      ->  og-family-medicine.png (1200x630, link preview)
@@ -27,10 +27,10 @@ const PAGES = {
   peds:   { slug: 'pediatrics',      h1: 'הכנה לשלב א׳<br>ברפואת ילדים',            pill: 'פתוח עכשיו', offer: null },
   nephro: { slug: 'nephrology',      h1: 'הכנה לבחינת<br>מקצוע-על בנפרולוגיה',      pill: 'פתוח עכשיו', offer: null },
   cardio: { slug: 'cardiology',      h1: 'הכנה לבחינת<br>מקצוע-על בקרדיולוגיה',     pill: 'פתוח עכשיו', offer: null },
-  geri:   { slug: 'geriatrics',      h1: 'הכנה לשלב א׳<br>בגריאטריה',               pill: 'בקרוב',      offer: null },
-  psych:  { slug: 'psychiatry',      h1: 'הכנה לשלב א׳<br>בפסיכיאטריה',             pill: 'בקרוב',      offer: null },
-  anes:   { slug: 'anesthesia',      h1: 'הכנה לשלב א׳<br>בהרדמה',                  pill: 'בקרוב',      offer: null },
-  obgyn:  { slug: 'obgyn',           h1: 'הכנה לשלב א׳<br>במיילדות וגינקולוגיה',    pill: 'בקרוב',      offer: null },
+  geri:   { slug: 'geriatrics',      h1: 'הכנה לשלב א׳<br>בגריאטריה',               pill: 'פתוח עכשיו', offer: null },
+  psych:  { slug: 'psychiatry',      h1: 'הכנה לשלב א׳<br>בפסיכיאטריה',             pill: 'פתוח עכשיו', offer: null },
+  anes:   { slug: 'anesthesia',      h1: 'הכנה לשלב א׳<br>בהרדמה',                  pill: 'פתוח עכשיו', offer: null },
+  obgyn:  { slug: 'obgyn',           h1: 'הכנה לשלב א׳<br>במיילדות וגינקולוגיה',    pill: 'פתוח עכשיו', offer: null },
 };
 const PAGE = PAGES[process.argv[3] || 'fm'];
 

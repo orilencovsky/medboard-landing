@@ -18,7 +18,7 @@ const page = (id) => JSON.parse(read(`specialties/${id}.json`));
 // Every specialties/*.json page, so a new track is covered the day it is added.
 const PAGES = readdirSync(new URL('../specialties/', import.meta.url))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
-const SOON = ['geriatrics'];
+const SOON = ['orthopedics'];
 const render = (id, edit = (p, t) => {}) => {
   const p = page(id), t = track(id);
   edit(p, t);
@@ -37,9 +37,9 @@ test('FM and peds regenerate with their own app links and events', () => {
   assert.ok(!fm.includes('landing_fm'));
   assert.ok(fm.includes('<link rel="canonical" href="https://meduxa.ai/family-medicine" />'));
   // A page still waiting for its launch keeps the waitlist form, with its own source and interest.
-  const geri = render('geriatrics');
-  assert.ok(geri.includes("source: 'landing_geri'"));
-  assert.ok(geri.includes("p_interest: 'geriatrics'"));
+  const ortho = render('orthopedics');
+  assert.ok(ortho.includes("source: 'landing_ortho'"));
+  assert.ok(ortho.includes("p_interest: 'orthopedics'"));
   const peds = render('pediatrics');
   assert.ok(peds.includes('peds_hero'));
   assert.ok(peds.includes('peds_closing'));
@@ -76,17 +76,22 @@ test('every sample question explains each wrong answer on its own', () => {
   }
 });
 
-test('the four new soon pages carry their own source and interest key', () => {
-  const want = { geriatrics: ['landing_geri', 'geriatrics'], psychiatry: ['landing_psych', 'psychiatry'],
-    anesthesia: ['landing_anes', 'anesthesia'], obgyn: ['landing_obgyn', 'obgyn'] };
-  for (const [id, [source, interest]] of Object.entries(want)) {
-    const html = render(id);
-    assert.ok(html.includes(`source: '${source}'`), id);
-    assert.ok(html.includes(`p_interest: '${interest}'`), id);
-    assert.ok(html.includes(`<link rel="canonical" href="https://meduxa.ai/${id}" />`), id);
-    assert.ok(!/מחיר השקה/.test(served(html)), id + ': no launch-price promise');
+test('orthopedics is still a waitlist page with its own source and interest key', () => {
+  const html = render('orthopedics');
+  assert.ok(html.includes("source: 'landing_ortho'"));
+  assert.ok(html.includes("p_interest: 'orthopedics'"));
+  assert.ok(html.includes('<link rel="canonical" href="https://meduxa.ai/orthopedics" />'));
+});
+
+test('geriatrics, psychiatry, obgyn and anesthesia are open: app links with their own bundle, no waitlist', () => {
+  for (const id of ['geriatrics', 'psychiatry', 'obgyn', 'anesthesia']) {
+    const html = render(id), out = served(html);
+    for (const pl of ['hero', 'nav', 'closing']) assert.ok(out.includes(`https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=${pl}&amp;bundle=${id}"`), `${id} ${pl}`);
+    assert.ok(!html.includes('id="notifyForm"') && !html.includes('p_interest'), id);
+    assert.ok(!/בקרוב[:,]|נבנה עכשיו|לא פתוחה/.test(out), id);
+    assert.ok(out.includes('פתוח עכשיו: '), id);
+    assert.ok(out.includes(examDay(id)), id);
   }
-  assert.ok(served(render('obgyn')).includes(examDay('obgyn')));
 });
 
 test('countdown is readable without script', () => {
@@ -109,7 +114,7 @@ test('countdown script is the tested function', () => {
 // Runs the countdown script as shipped in a rendered page, in a vm against a
 // minimal stub DOM and a fixed clock (Israel calendar days, so now is given as
 // a UTC instant). Returns what the script left on the stub elements.
-function runCountdown(html, { now, examDate, breakIntl = false }) {
+function runCountdown(html, { now, examDate, partB = null, breakIntl = false }) {
   const js = scripts(html);
   const start = js.indexOf('// Exam countdown.');
   assert.ok(start >= 0, 'countdown script not found');
@@ -120,7 +125,7 @@ function runCountdown(html, { now, examDate, breakIntl = false }) {
   const el = (o = {}) => ({ hidden: true, textContent: '', ...o });
   const num = el({ hidden: false }), unit = el(), exam = el({ textContent: 'SERVED' });
   const line = el({ querySelector: (q) => (q === '[data-days]' ? num : q === '[data-cd-unit]' ? unit : null) });
-  const box = { getAttribute: () => examDate, querySelector: (q) => (q === '.cd-days' ? line : q === '.cd-exam' ? exam : null) };
+  const box = { getAttribute: () => examDate, querySelector: (q) => (q === '.cd-days' ? line : q === '.cd-exam' ? exam : q === '[data-part-b]' ? partB : null) };
   const ctx = vm.createContext({ document: { querySelector: (q) => (q === '[data-exam-date]' ? box : null) } });
   vm.runInContext(`Date = class extends Date { constructor(...a) { super(...(a.length ? a : [${JSON.stringify(now)}])); } };`, ctx);
   if (breakIntl) vm.runInContext('Intl = { DateTimeFormat: function () { throw new Error("no Intl"); } };', ctx);
@@ -158,6 +163,28 @@ test('countdown script: future shows the number, today says so, past gives way t
   }
 });
 
+test('a passed Part B date is hidden, one still ahead stays', () => {
+  const html = render('cardiology');
+  const run = (now) => {
+    const partB = { hidden: false, getAttribute: () => '2026-12-16' };
+    runCountdown(html, { now, examDate: '2026-12-15', partB });
+    return partB.hidden;
+  };
+  assert.equal(run('2026-12-14T10:00:00Z'), false);
+  assert.equal(run('2026-12-16T10:00:00Z'), false);
+  assert.equal(run('2026-12-17T10:00:00Z'), true);
+});
+
+test('a track sold for an estimated sitting names the date /prices names; the others name none', () => {
+  const sold = JSON.parse(readFileSync(new URL('../prices.json', import.meta.url), 'utf8')).specialties.filter((t) => t.estimate?.onSale);
+  assert.deepEqual(sold.map((t) => t.id).sort(), ['cardiology', 'nephrology']);
+  for (const t of sold) {
+    const day = t.estimate.date.split('-').reverse().join('.');
+    assert.match(served(render(t.id)), new RegExp(`המסלולים בתשלום הם למועד הבא · תאריך משוער: <time[^>]*>${day.replaceAll('.', '\\.')}</time>`));
+  }
+  assert.ok(!render('psychiatry').includes('תאריך משוער:'));
+});
+
 test('sources are escaped and LTR-isolated', () => {
   const out = render('family-medicine', (p, t) => { t.sources = [{ title: "Brenner & Rector's The Kidney 11e", kind: 'book' }]; });
   assert.ok(out.includes('<span class="ltr-iso">Brenner &amp; Rector&#39;s The Kidney 11e</span>'));
@@ -172,14 +199,14 @@ test('sources are escaped and LTR-isolated', () => {
 });
 
 test('sources speak in the future tense on a page with no questions yet', () => {
-  const built = render('geriatrics');
+  const built = render('anesthesia');
   assert.ok(built.includes('על מה מבוססים ההסברים') && built.includes('שמהם לקוחים'));
-  const empty = render('geriatrics', (p) => { p.questions = []; delete p.examBased; });
+  const empty = render('orthopedics');
   assert.ok(empty.includes('על מה יתבססו ההסברים') && empty.includes('שמהם יילקחו'));
   assert.ok(!empty.includes('על מה מבוססים') && !empty.includes('שמהם לקוחים'));
   // A live page's explanations exist even with no sample question on the page.
   assert.ok(render('cardiology').includes('על מה מבוססים ההסברים'));
-  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('geriatrics').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
+  assert.ok(render('cardiology', (p) => { p.mode = 'soon'; p.signup = page('orthopedics').signup; p.questions = []; delete p.app; delete p.examGuide; }).includes('על מה יתבססו ההסברים'));
 });
 
 test('option text is one flex item, so Latin runs stay inline', () => {
@@ -239,14 +266,14 @@ test('no placeholder survives', () => {
 
 test('validatePage rejects a soon page without signup and a live page without app links', () => {
   for (const id of PAGES) assert.doesNotThrow(() => validatePage(page(id), track(id)));
-  const soon = page('geriatrics'); delete soon.signup;
-  assert.throws(() => validatePage(soon, track('geriatrics')), /signup/);
-  const live = page('geriatrics'); live.mode = 'live'; delete live.signup;
-  assert.throws(() => validatePage(live, track('geriatrics')), /app/);
+  const soon = page('orthopedics'); delete soon.signup;
+  assert.throws(() => validatePage(soon, track('orthopedics')), /signup/);
+  const live = page('orthopedics'); live.mode = 'live'; delete live.signup;
+  assert.throws(() => validatePage(live, track('orthopedics')), /app/);
   live.app = { hrefHero: 'https://app.meduxa.ai/?signup=1&src=landing&pl=hero' };
-  assert.throws(() => validatePage(live, track('geriatrics')), /hrefNav/);
+  assert.throws(() => validatePage(live, track('orthopedics')), /hrefNav/);
   live.app.hrefNav = 'https://app.meduxa.ai/?signup=1&src=landing&pl=nav';
-  assert.throws(() => validatePage(live, track('geriatrics')), /hrefClosing/);
+  assert.throws(() => validatePage(live, track('orthopedics')), /hrefClosing/);
 });
 
 test('FM is live: no launch-price copy and no waitlist form', () => {
@@ -289,7 +316,7 @@ test('a wrong option without a tutor line carries its reason, escaped', () => {
 });
 
 test('page text with markup characters is escaped, and the JS success line stays one string', () => {
-  const out = render('geriatrics', (p) => {
+  const out = render('orthopedics', (p) => {
     p.chip = 'a < b';
     p.signup.successText = "it's \\ </script>";
   });
@@ -309,7 +336,7 @@ test('nephrology is a live page with app links and no form', () => {
   const s = served(out);
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero'));
   assert.ok(s.includes('https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing'));
-  assert.ok(s.includes('כניסה או הצטרפות עם קוד'));
+  assert.ok(s.includes('התחילו ללמוד — חינם'));
   assert.ok(s.includes('בחינה במקצוע-על — חלק א׳'));
   assert.ok(s.includes(examDay('nephrology')));
   assert.ok(s.includes('Brenner &amp; Rector'));
@@ -424,7 +451,7 @@ test('JSON-LD cannot be broken out of by a "<" in page copy', () => {
 test('soon-page titles lead with the exam and still say they are coming soon', () => {
   const soon = JSON.parse(readFileSync(new URL('../tracks.json', import.meta.url), 'utf8')).tracks
     .filter((t) => t.status === 'soon');
-  assert.ok(soon.length >= 2);
+  assert.ok(soon.length >= 1);
   for (const t of soon) {
     const { title } = JSON.parse(readFileSync(new URL(`../specialties/${t.id}.json`, import.meta.url), 'utf8'));
     assert.equal(title, `הכנה לשלב א׳ ב${t.he.inline}, בקרוב | MeduXa.ai`, t.id);
@@ -448,7 +475,7 @@ test('the h1 is the page subject (heroStage); the campaign line is a <p>, and th
 });
 
 test('the sign-up button names the same action as the nav and hero links', () => {
-  const html = render('geriatrics');
+  const html = render('orthopedics');
   assert.ok(html.includes('<button id="notifySubmit" class="btn" type="submit">הרשמה לעדכון</button>'));
   assert.ok(!html.includes('עדכנו אותי'));
 });
@@ -490,24 +517,19 @@ test('the exam guide requires an actual sources page and a live track', () => {
   assert.throws(() => render('cardiology', (p) => { p.mode = 'soon'; }), /examGuide/);
 });
 
-test('cardiology discloses the account requirement before both signup links and in the exam guide', () => {
-  const out = served(render('cardiology'));
-  assert.match(out, /data-cardio-cta="hero">כניסה או הצטרפות עם קוד/);
-  assert.ok(out.includes('href="#q-title">שאלות לדוגמה ללא הרשמה'));
-  assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
-  assert.match(out, /data-cardio-cta="closing">כניסה או הצטרפות עם קוד/);
-  assert.doesNotMatch(out, /התחילו ללמוד — חינם|אפשר להתחיל חינם/);
-  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
-});
-
-test('both specialty pages explain the invitation code without gating the public nephrology samples', () => {
-  for (const id of ['cardiology', 'nephrology']) {
-    const out = served(render(id));
-    assert.match(out, /לתרגול באפליקציה נכנסים לחשבון קיים; הרשמה חדשה דורשת קוד הצטרפות/);
-    assert.match(out, /data-\w+-cta="hero">כניסה או הצטרפות עם קוד/);
-    assert.match(out, /data-\w+-cta="closing">כניסה או הצטרפות עם קוד/);
+test('no page asks for a join code: every live page starts free and names the paid plans', () => {
+  for (const id of PAGES) {
+    const html = render(id), out = served(html);
+    assert.doesNotMatch(html, /קוד הצטרפות|הצטרפות עם קוד|פיילוט/, id);
+    if (page(id).mode !== 'live') continue;
+    assert.match(out, /data-\w+-cta="hero">התחילו ללמוד — חינם/, id);
+    assert.match(out, /data-\w+-cta="closing">התחילו ללמוד — חינם/, id);
+    assert.ok(out.includes('5 שאלות ביום, עד 30 בחודש'), id);
+    assert.ok(out.includes(`href="/prices#${id}"`), id);
+    // Starting is free, the course as a whole is not.
+    assert.ok(html.includes('"category":"Partially Free"'), id);
   }
-  assert.match(served(render('nephrology')), /href="#q-title">שאלות לדוגמה ללא הרשמה/);
+  for (const id of ['cardiology', 'nephrology']) assert.match(served(render(id)), /href="#q-title">שאלות לדוגמה ללא הרשמה/, id);
 });
 
 test('written subspecialty exams use Part A in the title and heading', () => {
@@ -517,7 +539,6 @@ test('written subspecialty exams use Part A in the title and heading', () => {
   assert.match(cardiology, /<title>הכנה לחלק א׳ בקרדיולוגיה[^<]*<\/title>/);
   assert.match(cardiology, />הכנה לחלק א׳ בקרדיולוגיה(?: \d{4})?<\/h1>/);
   assert.match(cardiology, /לחלק א׳ ולחלק ב׳/);
-  assert.match(cardiology, /לתרגול נדרש חשבון במדוקסה/);
 });
 
 test('early-access tracks distinguish demo questions from access to the full package', () => {

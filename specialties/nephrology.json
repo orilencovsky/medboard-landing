@@ -24,7 +24,7 @@
       "kind": "done",
       "icon": "rocket-launch",
       "title": "ההכנה לנפרולוגיה פתוחה עכשיו",
-      "text": "יש שאלות לדוגמה ללא הרשמה. לתרגול באפליקציה נכנסים לחשבון קיים או נרשמים עם קוד הצטרפות."
+      "text": "יש שאלות לדוגמה ללא הרשמה. לתרגול באפליקציה נרשמים ומתחילים חינם."
     }
   ],
   "statementHtml": "שאלות בסגנון הבחינה, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.",
@@ -33,8 +33,8 @@
     "label": "שאלות בסגנון הבחינה",
     "full": "שאלות בפורמט הבחינה, עם הסבר מלא"
   },
+  "paidLine": "אפשר גם לקנות מסלול בתשלום. התאריך הרשמי של מועד 2028 עוד לא פורסם, ולכן המחיר והגישה מחושבים לפי תאריך משוער.",
   "app": {
-    "accountRequired": true,
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=nephrology",
     "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=nephrology",
     "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=nephrology"

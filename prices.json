@@ -1,0 +1,81 @@
+{
+  "_comment": "Everything /prices says about money, rendered by scripts/render-prices.mjs into prices.html. Amounts are in shekels including VAT; `levels` holds the regular prices per time band (same order as `bands`), the launch price is computed from launch.percent. They must equal the price version in force in the app. The plan lines are the app's own words. Exam dates come from tracks.json; `estimate` is used only until tracks.json holds a sitting later than `after`. {{…}} marks a Latin run inside Hebrew.",
+  "launch": { "percent": 20, "lastDate": "2027-01-31" },
+  "upgradeCutoffDays": 60,
+  "accessDaysAfterExam": 14,
+  "bands": [
+    { "id": "full", "label": "יותר מ-90 ימים לפני הבחינה" },
+    { "id": "mid", "label": "30 עד 90 ימים לפני הבחינה" },
+    { "id": "late", "label": "פחות מ-30 ימים לפני הבחינה" }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "מתחילים",
+      "tagline": "חינם",
+      "features": [
+        "30 שאלות בחודש, עד 5 ביום",
+        "5 הודעות לסוקרטס ביום",
+        "6 ערכים בספרייה בחודש, עד 2 ביום"
+      ]
+    },
+    {
+      "id": "basic",
+      "name": "מומחים",
+      "recommended": true,
+      "tagline": "כל מה שבמסלול מתחילים, ועוד",
+      "features": [
+        "שאלות ללא מכסה יומית *",
+        "50 הודעות לסוקרטס ביום",
+        "כל הספרייה",
+        "לוח זמנים חכם ללימוד",
+        "חיבור ל-{{Claude}} ול-{{ChatGPT}}, עד 30 שאלות ביום"
+      ]
+    },
+    {
+      "id": "premium",
+      "name": "מצטיינים",
+      "tagline": "כל מה שבמסלול מומחים, ועוד",
+      "features": [
+        "הערכת מוכנות למבחן",
+        "100 הודעות לסוקרטס ביום",
+        "חיבור ל-{{Claude}} ול-{{ChatGPT}}, עד 150 שאלות ביום",
+        "כולל הבטחת הצלחה"
+      ]
+    }
+  ],
+  "footnote": "* שימוש הוגן: עד 1,000 שאלות ביום.",
+  "levels": {
+    "a": { "basic": [700, 450, 150], "premium": [850, 550, 200] },
+    "b": { "basic": [600, 400, 100], "premium": [700, 450, 150] },
+    "c": { "basic": [250, 150, 50], "premium": [300, 200, 75] }
+  },
+  "specialties": [
+    { "id": "psychiatry", "level": "a" },
+    { "id": "obgyn", "level": "a" },
+    { "id": "geriatrics", "level": "a" },
+    { "id": "anesthesia", "level": "b" },
+    { "id": "pediatrics", "level": "c" },
+    { "id": "family-medicine", "level": "c" },
+    {
+      "id": "nephrology",
+      "level": "b",
+      "estimate": {
+        "after": "2027-01-14",
+        "date": "2028-01-14",
+        "onSale": true,
+        "text": "המחירים כאן הם למועד 2028. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 14.1.2028. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה."
+      }
+    },
+    {
+      "id": "cardiology",
+      "level": "b",
+      "estimate": {
+        "after": "2026-12-16",
+        "date": "2027-12-16",
+        "onSale": true,
+        "text": "המחירים כאן הם למועד הבא. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 16.12.2027. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה."
+      }
+    }
+  ]
+}

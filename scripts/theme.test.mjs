@@ -1106,7 +1106,7 @@ function unusedTokens(css, site) {
 
 function realSite() {
   const files = execFileSync('git', ['ls-files', '-z', '--', '*.html', '*.css', '*.js', 'scripts/render-specialties.mjs',
-    'scripts/render-exams.mjs', 'scripts/render-tracks.mjs', 'scripts/build-sources-page.mjs'], { cwd: root, encoding: 'utf8' })
+    'scripts/render-exams.mjs', 'scripts/render-prices.mjs', 'scripts/render-tracks.mjs', 'scripts/build-sources-page.mjs'], { cwd: root, encoding: 'utf8' })
     .split('\0')
     .filter((file) => file && file !== 'theme.css' && file !== 'theme.js' && !/^(docs|design-system|\.design-sync)\//.test(file))
     .filter((file) => !file.startsWith('scripts/') || file.endsWith('.mjs'));

@@ -3,15 +3,15 @@
  "trackId": "geriatrics",
  "prefix": "geri",
  "sourcesHref": "/geriatrics/sources",
- "mode": "soon",
- "title": "הכנה לשלב א׳ בגריאטריה, בקרוב | MeduXa.ai",
- "description": "בקרוב ב-MeduXa: הכנה לשלב א׳ בגריאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי.",
- "ogDescription": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי.",
- "ogImage": "https://meduxa.ai/og-geriatrics.png?v=1",
- "ogImageAlt": "MeduXa.ai: בקרוב, הכנה לשלב א׳ בגריאטריה",
- "chip": "בקרוב: גריאטריה, שלב א׳",
+ "mode": "live",
+ "title": "הכנה לשלב א׳ בגריאטריה | MeduXa.ai",
+ "description": "MeduXa: הכנה לשלב א׳ בגריאטריה. שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל חינם.",
+ "ogDescription": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, חזרה מרווחת ומורה AI סוקרטי. ההכנה פתוחה עכשיו, ואפשר להתחיל ללמוד חינם.",
+ "ogImage": "https://meduxa.ai/og-geriatrics.png?v=2",
+ "ogImageAlt": "MeduXa.ai: ההכנה לשלב א׳ בגריאטריה פתוחה עכשיו",
+ "chip": "פתוח עכשיו: גריאטריה, שלב א׳",
  "heroStage": "הכנה לשלב א׳ בגריאטריה",
- "lead": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, ועדכון במייל כשההכנה תיפתח.",
+ "lead": "שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור, מורה {{AI}} סוקרטי וחזרה מרווחת.",
  "states": [
   {
    "kind": "done",
@@ -20,10 +20,10 @@
    "text": "מתמחים כבר מתכוננים איתו לשלב א׳."
   },
   {
-   "kind": "build",
-   "icon": "hammer",
-   "title": "התוכן לגריאטריה נבנה עכשיו",
-   "text": "השאירו מייל ונעדכן ברגע שזה נפתח."
+   "kind": "done",
+   "icon": "rocket-launch",
+   "title": "ההכנה לגריאטריה פתוחה עכשיו",
+   "text": "נרשמים באפליקציה ומתחילים חינם."
   }
  ],
  "statementHtml": "שאלות בסגנון שלב א׳, ולכל תשובה <em>הסבר שמגובה בציטוט מילה במילה מהמקור</em> שממנו היא נלקחה, כדי שתוכלו לבדוק כל טענה בעצמכם.",
@@ -32,17 +32,10 @@
   "label": "שאלות בסגנון שלב א׳",
   "full": "שאלות בפורמט שלב א׳, עם הסבר מלא"
  },
- "signup": {
-  "source": "landing_geri",
-  "interest": "geriatrics",
-  "consentText": "אני מאשר/ת שתשלחו לי עדכון במייל כשההכנה לשלב א׳ בגריאטריה תיפתח.",
-  "successText": "נרשמתם לעדכונים על גריאטריה. נכתוב לכם כשההכנה לשלב א׳ תיפתח.",
-  "perks": [
-   {
-    "icon": "envelope-simple",
-    "html": "נכתוב לכם ברגע שההכנה בגריאטריה תיפתח."
-   }
-  ]
+ "app": {
+  "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=hero&bundle=geriatrics",
+  "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=nav&bundle=geriatrics",
+  "hrefClosing": "https://app.meduxa.ai/?signup=1&src=landing&pl=closing&bundle=geriatrics"
  },
  "examBased": true,
  "questions": [

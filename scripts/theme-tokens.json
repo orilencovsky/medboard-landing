@@ -1395,6 +1395,11 @@
       "role": "bg",
       "note": "academy finals print ground"
     },
+    "mx-fixed-bg-2": {
+      "base": "#ECFFFF",
+      "role": "bg",
+      "note": "the Socrates bubble in the method picture; matches the capture, so it does not theme"
+    },
     "mx-fixed-text-1": {
       "base": "#000000",
       "role": "text",

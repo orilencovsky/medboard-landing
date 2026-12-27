@@ -67,7 +67,7 @@ const PAGES = [
     sources: ['Nelson Textbook of Pediatrics 22e', 'הנחיות קליניות ישראליות עדכניות', 'תדריך החיסונים של משרד הבריאות'],
     shows: ['Nelson Textbook of Pediatrics, מהדורה 22', 'ספר לימוד ברפואת ילדים.', 'גם בין המקורות לרפואת משפחה',
       'הנחיות קליניות ישראליות עדכניות', 'תדריך החיסונים של משרד הבריאות',
-      'הפיילוט לשלב א׳ ברפואת ילדים',
+      'ההכנה לשלב א׳ ברפואת ילדים',
       'דוגמה לשורת מקור מתדריך החיסונים', 'משרד הבריאות, תדריך החיסונים, פרק אבעבועות רוח, עדכון יוני 2026', 'נסו את השאלה'],
   },
   {
@@ -279,10 +279,10 @@ test('sourcesHref adds the link only where set, and is validated', () => {
   assert.throws(() => renderPage(template, { ...p, sourcesHref: '/x"><script>' }, structuredClone(track)), /sourcesHref/);
 });
 
-test('linked cardiology and nephrology sources pages also disclose the invitation gate', () => {
-  for (const id of ['cardiology', 'nephrology']) {
+test('no sources page asks for a join code or calls the track a pilot', () => {
+  for (const { id } of PAGES) {
     const html = read(id + '/sources.html');
-    assert.match(html, /כניסה לחשבון קיים או הרשמה עם קוד הצטרפות/);
-    assert.match(html, /data-\w+-cta="sources_closing">כניסה או הצטרפות עם קוד/);
+    assert.doesNotMatch(html, /קוד הצטרפות|הצטרפות עם קוד|פיילוט/, id);
+    if (tracks.find((t) => t.id === id).status === 'live') assert.match(html, /data-\w+-cta="sources_closing">התחילו ללמוד — חינם/, id);
   }
 });

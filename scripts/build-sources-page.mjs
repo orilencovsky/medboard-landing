@@ -1,5 +1,5 @@
 // Builds /<track>/sources (a static "sources" page) for a track that has not
-// opened yet ("soon"), from:
+// opened yet ("soon") or is live with app links, from:
 //   - the rendered <track>.html: head CSS, nav, footer and the reveal and
 //     countdown scripts (the sample-question code and the hero video pin are
 //     cut out, the page has neither);
@@ -69,10 +69,9 @@ const CONTENT = {
     pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד מיילדות וגינקולוגיה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה למיילדות וגינקולוגיה',
-    closingTitle: 'עדכון במייל כשההכנה תיפתח',
-    // `launch` is LAUNCH below when tracks.json gives the track a launchOffer, else ''.
-    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ במיילדות וגינקולוגיה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
-    closingButton: 'הרשמה לעדכון',
+    closingTitle: 'רוצים להתחיל לתרגל?',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ במיילדות וגינקולוגיה</strong> פתוחה עכשיו באפליקציה. נרשמים ומתחילים חינם.',
+    closingButton: 'התחילו ללמוד — חינם',
   },
   pediatrics: {
     title: 'מקורות להכנה לשלב א׳ ברפואת ילדים | MeduXa.ai',
@@ -108,7 +107,7 @@ const CONTENT = {
     noPastExam: (review) => `<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳${review ? `, ו${esc(review)}` : ''}. לכל תשובה הסבר עם ציטוט מהמקור.</p>`,
     moreText: 'עוד על ההכנה לרפואת ילדים',
     closingTitle: 'רוצים להתחיל לתרגל?',
-    closingHtml: () => '<strong>הפיילוט לשלב א׳ ברפואת ילדים</strong> פתוח עכשיו באפליקציה. אפשר להתחיל לתרגל חינם.',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ ברפואת ילדים</strong> פתוחה עכשיו באפליקציה. נרשמים ומתחילים חינם.',
     closingButton: 'התחילו ללמוד — חינם',
   },
   psychiatry: {
@@ -144,9 +143,9 @@ const CONTENT = {
     pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד פסיכיאטריה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה לפסיכיאטריה',
-    closingTitle: 'עדכון במייל כשההכנה תיפתח',
-    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ בפסיכיאטריה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
-    closingButton: 'הרשמה לעדכון',
+    closingTitle: 'רוצים להתחיל לתרגל?',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ בפסיכיאטריה</strong> פתוחה עכשיו באפליקציה. נרשמים ומתחילים חינם.',
+    closingButton: 'התחילו ללמוד — חינם',
   },
   anesthesia: {
     title: 'מקורות להכנה לשלב א׳ בהרדמה | MeduXa.ai',
@@ -187,9 +186,9 @@ const CONTENT = {
     pastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור. השאלה לדוגמה בעמוד הרדמה מבוססת על נושא ממבחני עבר ונערכה על ידי הצוות שלנו.</p>',
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה להרדמה',
-    closingTitle: 'עדכון במייל כשההכנה תיפתח',
-    closingHtml: (launch) => `<strong>ההכנה לשלב א׳ בהרדמה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
-    closingButton: 'הרשמה לעדכון',
+    closingTitle: 'רוצים להתחיל לתרגל?',
+    closingHtml: () => '<strong>ההכנה לשלב א׳ בהרדמה</strong> פתוחה עכשיו באפליקציה. נרשמים ומתחילים חינם.',
+    closingButton: 'התחילו ללמוד — חינם',
   },
   orthopedics: {
     title: 'מקורות להכנה לשלב א׳ באורתופדיה | MeduXa.ai',
@@ -219,6 +218,7 @@ const CONTENT = {
     noPastExam: () => '<p><strong>השאלות.</strong> שאלות בסגנון שלב א׳, ולכל תשובה הסבר עם ציטוט מהמקור.</p>',
     moreText: 'עוד על ההכנה לאורתופדיה',
     closingTitle: 'עדכון במייל כשההכנה תיפתח',
+    // `launch` is LAUNCH below when tracks.json gives the track a launchOffer, else ''.
     closingHtml: (launch) => `<strong>ההכנה לשלב א׳ באורתופדיה</strong> נבנית עכשיו. הירשמו לעדכון ונכתוב לכם כשהיא נפתחת${launch}.`,
     closingButton: 'הרשמה לעדכון',
   },
