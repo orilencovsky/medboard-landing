@@ -377,6 +377,28 @@
   header[data-mq-hero], section[data-mq-section], .sci-section { scroll-margin-top: 80px; }
   .nav-link { color:var(--mx-ink-text-muted-1); font-size:15px; font-weight:500; transition:color .15s; }
   .nav-link:hover { color:var(--mx-ink-accent-text-5); }
+  /* ===== Top menu: the links that decide, the rest under "more", then quiet tools and one filled button ===== */
+  .nav-links { display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+  .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-link::after { content: ''; position: absolute; inset-inline: 0; bottom: 8px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0; transition: opacity .15s; }
+  @media (hover: hover) { .nav-link:hover::after { opacity: 1; } }
+  .nav-more { position: relative; }
+  .nav-more summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; list-style: none; cursor: pointer; color: var(--mx-ink-text-muted-1); font-size: 15px; font-weight: 500; transition: color .15s; }
+  .nav-more summary::-webkit-details-marker { display: none; }
+  .nav-more summary:hover, .nav-more[open] summary { color: var(--mx-ink-accent-text-5); }
+  .nav-more summary svg { transition: rotate .2s var(--ease); }
+  .nav-more[open] summary svg { rotate: 180deg; }
+  .nav-pop { position: absolute; top: calc(100% + 6px); inset-inline-start: -14px; display: grid; min-width: 168px; padding: 8px; border: 1px solid var(--mx-ink-border-control-1); border-radius: 12px; background: var(--mx-ink-surface-14); box-shadow: 0 16px 36px -16px var(--mx-fixed-shadow-4); }
+  .nav-pop a { display: flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 8px; color: var(--mx-ink-text-muted-1); font-size: 15px; font-weight: 500; }
+  .nav-pop a:hover { background: var(--mx-ink-tint-22); color: var(--mx-ink-accent-text-5); }
+  .nav-tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--mx-ink-text-muted-1); font-size: 14.5px; font-weight: 600; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+  nav [data-theme-toggle] { border-color: transparent !important; border-radius: 10px !important; color: var(--mx-ink-text-muted-1) !important; transition: background .15s; }
+  nav [data-theme-toggle]:hover { background: var(--mx-ink-tint-22) !important; color: var(--mx-ink-accent-text-5) !important; }
+  .nav-tool[data-mq-burger] { display: none; }
+  @media (max-width: 1100px) { [data-mq-hide] { display: none !important; } .nav-tool[data-mq-burger] { display: inline-flex; } }
+  @media (max-width: 600px) { [data-mq-navright] { gap: 2px !important; } [data-mq-navright] [data-mq-cta] { margin-inline: 4px 0 !important; } [data-mq-lang].nav-tool { min-width: 40px; } }
+  .nav-tool:hover { background: var(--mx-ink-tint-22); color: var(--mx-ink-accent-text-5); }
+  @media (prefers-reduced-motion: reduce) { .nav-more summary svg { transition: none; } }
   .m-link { color:var(--mx-ink-text-muted-1); font-size:17px; font-weight:500; padding:12px 8px; border-radius:8px; transition:color .15s,background .15s; }
   .m-link:hover { color:var(--mx-ink-accent-text-5); background:var(--mx-ink-tint-13); }
   .foot-link { color:var(--mx-ink-text-faint-1); font-size:14px; transition:color .15s; }
@@ -637,6 +659,11 @@
   /* A chip jump lands on its card: mark which one, since several look alike. */
   .track:target { border-color: var(--mx-ink-accent-fill-1); box-shadow: 0 0 0 3px var(--mx-ink-tint-26), 0 24px 60px var(--mx-ink-shadow-2); }
   .track--live:target { border-color: var(--mx-ink-accent-fill-2); }
+  /* The last cell of the grid: the way to every other specialty. */
+  .track-rest { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; margin: 0; padding: 28px 26px; border: 1px dashed var(--mx-ink-border-control-1); border-radius: 20px;
+                font-size: 17px; line-height: 1.6; color: var(--mx-ink-text-muted-1); }
+  .track-rest a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mx-ink-accent-text-3); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .track-rest a:hover { color: var(--mx-ink-accent-text-5); }
   .tracks-more { margin: 28px 0 0; font-size: 15px; color: var(--mx-ink-text-muted-4); }
   .tracks-more a, .pilot-tracks a { text-decoration: underline; text-underline-offset: 3px; }
   .tracks-more a { color: var(--mx-ink-accent-text-3); }
@@ -931,18 +958,25 @@
         </svg>
         <span data-mq-logo-text style="display: flex; align-items: baseline;"><span style="font-size: 21px; font-weight: 700; color: var(--mx-ink-text-3); letter-spacing: -0.02em;">MeduXa</span><span style="font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', monospace; font-size: 21px; color: var(--mx-ink-accent-text-5);">.ai</span></span>
       </div>
-      <div data-mq-navright style="display: flex; align-items: center; gap: 26px;">
-        <a data-mq-hide class="nav-link" href="#tracks">Specialties</a>
-        <a data-mq-hide class="nav-link" href="#science">The Science</a>
-        <a data-mq-hide class="nav-link" href="#features">Features</a>
-        <a data-mq-hide class="nav-link" href="#how">How it works</a>
-        <a data-mq-hide class="nav-link" href="#compare">Comparison</a>
-        <a data-mq-hide class="nav-link" href="#team">Team</a>
-        <a data-mq-hide class="nav-link" href="#contact">Contact</a>
-        <a data-mq-lang href="/?lang=he" style="color: var(--mx-ink-accent-text-3); font-size: 14px; font-weight: 600; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; padding: 7px 14px;">עברית</a>
+      <div data-mq-hide class="nav-links">
+        <a class="nav-link" href="#tracks">Specialties</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#science">The Science</a>
+        <a class="nav-link" href="#features">Features</a>
+        <details class="nav-more">
+          <summary>More<svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true"><path d="M1 1.2 5 5.2 9 1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="nav-pop">
+            <a href="#compare">Comparison</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </details>
+      </div>
+      <div data-mq-navright style="display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+        <a data-mq-lang class="nav-tool" href="/?lang=he">עברית</a>
         <button type="button" data-theme-toggle hidden aria-label="Switch to dark mode" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
-        <a data-mq-cta class="btn-action btn-action-md" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-cta="nav" style="border-radius: 10px; padding: 10px 22px; font-size: 15px; font-weight: 700;">Start studying</a>
-        <button data-mq-burger onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" style="background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+        <a data-mq-cta class="btn-action btn-action-md" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=nav" data-cta="nav" style="border-radius: 10px; padding: 9px 20px; margin-inline-start: 10px; font-size: 15px; font-weight: 700;">Start studying</a>
+        <button data-mq-burger class="nav-tool" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5 H 17 M 3 10 H 17 M 3 15 H 17" stroke="#7DD3FC" data-mx-stroke="mx-ink-accent-text-8" stroke-width="2" stroke-linecap="round"></path></svg>
         </button>
       </div>
@@ -1009,6 +1043,8 @@
           <a class="hero-track hero-track--live" href="#track-obgyn" data-track="obgyn" data-track-via="chip" data-pack="Obstetrics and gynecology pack · Stage A"><svg class="hero-track-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M24.574 11C25.9547 11 27.074 9.88071 27.074 8.5C27.074 7.11929 25.9547 6 24.574 6C23.1933 6 22.074 7.11929 22.074 8.5C22.074 9.88071 23.1933 11 24.574 11ZM24.574 13C27.0593 13 29.074 10.9853 29.074 8.5C29.074 6.01472 27.0593 4 24.574 4C22.0887 4 20.074 6.01472 20.074 8.5C20.074 10.9853 22.0887 13 24.574 13Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20.1535 15.3065C20.4267 15.1874 20.9327 15 21.574 15H23.574C24.145 15 24.6014 15.1643 24.7246 15.2086L24.7327 15.2115C24.933 15.2835 25.1184 15.3671 25.2714 15.4416C25.5836 15.5936 25.9252 15.7884 26.2749 16.0088C26.9808 16.4536 27.843 17.0806 28.7434 17.8729C30.5209 19.4371 32.627 21.8048 33.8594 24.8858C34.6426 26.8438 34.5872 28.7332 33.8585 30.3777C33.177 31.9159 32.0231 32.9814 31.041 33.675C27.9911 35.829 27.848 37.2291 27.072 41.1087C27.0148 42.7152 25.6944 44 24.074 44C22.4171 44 21.074 42.6569 21.074 41C21.074 35.8673 21.0716 32.8134 20.8397 29.9253C19.5344 30.8767 17.7005 30.6238 16.7037 29.3389C16.4607 29.0258 15.7882 28.0796 15.1877 27.1692C14.8835 26.7081 14.5629 26.2037 14.3086 25.7575C14.1841 25.539 14.0465 25.2842 13.9312 25.028C13.8738 24.9005 13.8014 24.7275 13.7385 24.529C13.6894 24.3742 13.574 23.9883 13.574 23.5C13.574 22.7844 13.8347 22.228 13.8915 22.1067L13.8922 22.1053L13.8929 22.1038L13.8947 22.1C13.9893 21.8945 14.0951 21.7097 14.1789 21.5706C14.3518 21.284 14.5664 20.9715 14.7854 20.6694C15.2309 20.0545 15.8141 19.3184 16.4212 18.6101C17.0216 17.9096 17.6997 17.1727 18.3346 16.5859C18.6462 16.298 19.0126 15.9851 19.3997 15.7252C19.5939 15.5948 19.8508 15.4386 20.1535 15.3065ZM21.574 17C20.839 17 20.1994 17.5858 19.6921 18.0547C19.1367 18.568 18.5148 19.2407 17.9397 19.9117C17.3623 20.5853 16.8138 21.2786 16.4048 21.8429C16.1534 22.1899 15.8913 22.546 15.711 22.9372C15.6295 23.1141 15.574 23.3039 15.574 23.5C15.574 23.9569 15.8275 24.3834 16.0463 24.7673C16.2689 25.158 16.5621 25.6207 16.8572 26.0679C17.4447 26.9585 18.0855 27.8573 18.2839 28.113C18.6224 28.5493 19.2506 28.6286 19.687 28.2901C20.1233 27.9516 20.2026 27.3234 19.8641 26.887C19.7103 26.6888 19.1011 25.8375 18.5267 24.9666C18.3293 24.6674 18.1431 24.3766 17.9849 24.1169L17.6385 23.5483L18.0294 23.0094C18.4013 22.4968 18.913 21.8493 19.4582 21.2133C19.581 21.0701 19.704 20.9291 19.8261 20.7919L21.1638 19.2881L21.5543 21.2625C23.0661 28.9082 23.074 31.4231 23.074 41C23.074 41.5523 23.5217 42 24.074 42C24.6952 42 25.074 41.479 25.074 40.901C25.8902 36.8201 26.369 34.5261 29.8872 32.0413C30.7024 31.4656 31.5475 30.6563 32.03 29.5674C32.5281 28.4433 32.597 27.115 32.0025 25.6286C30.925 22.935 29.0563 20.8124 27.4221 19.3743C26.6012 18.6519 25.8242 18.0887 25.2087 17.7008C24.8441 17.4711 24.4643 17.2402 24.0567 17.0938C23.9017 17.0381 23.7394 17 23.574 17H21.574Z" fill="currentColor"/></svg>Obstetrics and gynecology</a>
           <a class="hero-track hero-track--live" href="#track-anesthesia" data-track="anesthesia" data-track-via="chip" data-pack="Anesthesia pack · Stage A"><svg class="hero-track-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><path d="M40 16.6094C39.9999 15.5048 39.1045 14.6094 38 14.6094H37V20.8574C37 21.631 36.935 22.3427 36.8115 23H38C39.1046 23 40 22.1046 40 21V16.6094ZM27.3076 24.7861C28.6179 23.7961 29.4618 22.2358 29.4619 20.4834C29.4619 17.5027 27.0238 15.0723 24 15.0723C20.9762 15.0723 18.5381 17.5027 18.5381 20.4834C18.5382 22.2358 19.3821 23.7961 20.6924 24.7861V20.6211C20.6925 18.8074 22.2126 17.4072 24 17.4072C25.7874 17.4072 27.3075 18.8074 27.3076 20.6211V24.7861ZM31.4619 20.4834C31.4618 23.4006 29.7646 25.9158 27.3076 27.125V28.5869C28.9086 28.013 30.3114 27.5246 31.5205 26.8799C33.0005 26.0907 34.0336 25.1388 34.5713 23.6582C34.8403 22.9173 35 22.0053 35 20.8574V13.6094C35 13.3195 34.8156 13.0299 34.4902 12.9014C34.4151 12.8717 34.2495 12.8106 34.0977 12.7344L25.2637 8.29784C24.4736 7.90102 23.5264 7.90102 22.7363 8.29784L13.9023 12.7344C13.7505 12.8106 13.5849 12.8717 13.5098 12.9014C13.1844 13.0299 13 13.3195 13 13.6094V20.8574C13 21.9885 13.1803 22.8875 13.4805 23.6211C14.0593 25.0357 15.1493 25.9929 16.6611 26.8096C17.8607 27.4575 19.2076 27.9619 20.6924 28.541V27.125C18.2354 25.9158 16.5382 23.4006 16.5381 20.4834C16.5381 16.3832 19.8866 13.0723 24 13.0723C28.1134 13.0723 31.4619 16.3832 31.4619 20.4834ZM8 21C8 22.1046 8.89543 23 10 23H11.2129C11.0741 22.3422 11 21.6305 11 20.8574V14.625L10.0078 14.6221C8.90022 14.6177 8 15.5144 8 16.6221V21ZM42 21C42 23.2091 40.2091 25 38 25H36.1748C35.3625 26.71 34.0216 27.8128 32.4619 28.6445C30.9499 29.4509 29.1137 30.0607 27.3076 30.7158V42H25.3076V20.6211C25.3075 19.9891 24.7615 19.4072 24 19.4072C23.2385 19.4072 22.6925 19.9891 22.6924 20.6211V42H20.6924V30.6934C19.0038 30.0228 17.2089 29.3784 15.7109 28.5693C14.1657 27.7347 12.784 26.6486 11.9209 25H10C7.79086 25 6 23.2091 6 21V16.6221C6 14.4066 7.80116 12.6131 10.0166 12.6221L11.1855 12.626C11.4654 11.9086 12.0424 11.3307 12.7764 11.041C12.9099 10.9883 12.9565 10.9715 13.0049 10.9473L21.8389 6.51073C23.1938 5.83024 24.8062 5.83024 26.1611 6.51073L34.9951 10.9473C35.0435 10.9715 35.0901 10.9883 35.2236 11.041C35.9519 11.3284 36.5253 11.8998 36.8076 12.6094H38C40.2091 12.6094 41.9999 14.4003 42 16.6094V21Z" fill="currentColor"/></svg>Anesthesia</a>
           <a class="hero-track hero-track--soon" href="#track-orthopedics" data-track="orthopedics" data-track-via="chip" data-pack="Orthopedics pack · Stage A"><svg class="hero-track-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><path d="M16.2 12.2C14.1 10.1 10.6 10.3 8.8 12.6C7.3 14.5 7.5 17.2 9.1 18.9C8.2 20.6 8.5 22.8 10 24.2C11.7 25.8 14.3 25.9 16.1 24.5L23.5 31.9C22.1 33.7 22.2 36.3 23.8 38C25.2 39.5 27.4 39.8 29.1 38.9C30.8 40.5 33.5 40.7 35.4 39.2C37.7 37.4 37.9 33.9 35.8 31.8C34.5 30.5 32.5 30.1 30.8 30.7L23.3 23.2C23.9 21.5 23.5 19.5 22.2 18.2C20.5 16.5 17.9 16.4 16.1 17.8L16.2 12.2Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Orthopedics<svg class="hero-track-clock" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 4.2V7l1.9 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hero-track-soon">· soon</span></a>
+          <a class="hero-track hero-track--soon" href="#track-internal-medicine" data-track="internal-medicine" data-track-via="chip" data-pack="Internal Medicine pack · Stages A and B"><svg class="hero-track-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><g transform="translate(4.8 4.8) scale(1.6)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg>Internal Medicine<svg class="hero-track-clock" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 4.2V7l1.9 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hero-track-soon">· soon</span></a>
+          <a class="hero-track hero-track--soon" href="#track-general-surgery" data-track="general-surgery" data-track-via="chip" data-pack="General Surgery pack · Stages A and B"><svg class="hero-track-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><g transform="translate(4.8 4.8) scale(1.6)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/></g></svg>General Surgery<svg class="hero-track-clock" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 4.2V7l1.9 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hero-track-soon">· soon</span></a>
           <!-- /tracks:chips -->
         </div>
       </div>
@@ -1151,9 +1187,21 @@
           <p class="track-blurb">In preparation. Leave your email and we will tell you when it opens.</p>
           <a class="track-link track-link--soon" href="/orthopedics" data-track="orthopedics" data-track-via="card" hreflang="he" aria-describedby="track-orthopedics-name track-orthopedics-lang"><span class="track-soon-btn">Get notified<svg class="track-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
         </article>
+        <article class="track track--soon" id="track-internal-medicine">
+          <div class="track-top"><span class="track-icon" data-pack="Internal Medicine pack · Stages A and B"><svg class="track-icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><g transform="translate(4.8 4.8) scale(1.6)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></g></svg></span><div class="track-pills"><span class="track-pill">Coming soon</span><span class="track-pill" id="track-internal-medicine-lang">Hebrew content</span></div></div>
+          <h3 class="track-name" id="track-internal-medicine-name">Internal Medicine <span class="track-stage">Stages A and B</span></h3>
+          <p class="track-blurb">Planned. Leave your email and we will tell you when it opens.</p>
+          <a class="track-link track-link--soon" href="/internal-medicine" data-track="internal-medicine" data-track-via="card" hreflang="he" aria-describedby="track-internal-medicine-name track-internal-medicine-lang"><span class="track-soon-btn">Get notified<svg class="track-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+        </article>
+        <article class="track track--soon" id="track-general-surgery">
+          <div class="track-top"><span class="track-icon" data-pack="General Surgery pack · Stages A and B"><svg class="track-icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none"><g transform="translate(4.8 4.8) scale(1.6)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/></g></svg></span><div class="track-pills"><span class="track-pill">Coming soon</span><span class="track-pill" id="track-general-surgery-lang">Hebrew content</span></div></div>
+          <h3 class="track-name" id="track-general-surgery-name">General Surgery <span class="track-stage">Stages A and B</span></h3>
+          <p class="track-blurb">Planned. Leave your email and we will tell you when it opens.</p>
+          <a class="track-link track-link--soon" href="/general-surgery" data-track="general-surgery" data-track-via="card" hreflang="he" aria-describedby="track-general-surgery-name track-general-surgery-lang"><span class="track-soon-btn">Get notified<svg class="track-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+        </article>
         <!-- /tracks:cards -->
+        <p class="track-rest">Preparing for another specialty? <a href="mailto:hello@meduxa.ai">Write to us</a></p>
       </div>
-      <p class="tracks-more">Preparing for another specialty? <a href="mailto:hello@meduxa.ai">Write to us</a></p>
     </div>
   </section>
 
@@ -1699,7 +1747,7 @@
       <p style="margin: 0; font-size: 18px; color: var(--mx-paper-text-muted-2); line-height: 1.65;">Join residents preparing for their boards the science-backed way.</p>
       <a class="btn-action btn-action-lg" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=closing" data-cta="closing" style="border-radius: 12px; padding: 16px 34px; font-size: 18px; font-weight: 700; margin-top: 8px;">Start studying free</a>
       <!-- tracks:closing -->
-      <p class="pilot-tracks">Preparing for an exam in orthopedics? <a href="#tracks">Details and updates</a></p>
+      <p class="pilot-tracks">Preparing for an exam in orthopedics, internal medicine or general surgery? <a href="#tracks">Details and updates</a></p>
       <!-- /tracks:closing -->
     </div>
   </section>
@@ -1830,6 +1878,11 @@
 </div>
 
 <script>
+  // The "more" list: closes on a choice, on a click elsewhere and on Escape (focus goes back to its button).
+  (function(){var d=document.querySelector('.nav-more');if(!d)return;
+    document.addEventListener('click',function(e){if(d.open&&(!d.contains(e.target)||e.target.closest('.nav-pop a')))d.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});
+  })();
   function toggleMenu(){var m=document.getElementById('mobileMenu');var open=(m.style.display==='none'||!m.style.display);m.style.display=open?'flex':'none';var b=document.querySelector('[data-mq-burger]');if(b)b.setAttribute('aria-expanded',String(open));}
   function closeMenu(){document.getElementById('mobileMenu').style.display='none';var b=document.querySelector('[data-mq-burger]');if(b)b.setAttribute('aria-expanded','false');}
 </script>

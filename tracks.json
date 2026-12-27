@@ -555,5 +555,49 @@
         }
       ]
     }
+  ],
+  "planned": [
+    {
+      "id": "internal-medicine",
+      "status": "soon",
+      "icon": "internal-medicine",
+      "href": "/internal-medicine",
+      "pageLang": "he",
+      "he": {
+        "name": "רפואה פנימית",
+        "inline": "רפואה פנימית",
+        "stage": "שלב א׳ ושלב ב׳",
+        "blurb": "ההכנה בתכנון. השאירו מייל ונעדכן כשהיא תיפתח.",
+        "action": "הרשמה לעדכון"
+      },
+      "en": {
+        "name": "Internal Medicine",
+        "inline": "internal medicine",
+        "stage": "Stages A and B",
+        "blurb": "Planned. Leave your email and we will tell you when it opens.",
+        "action": "Get notified"
+      }
+    },
+    {
+      "id": "general-surgery",
+      "status": "soon",
+      "icon": "general-surgery",
+      "href": "/general-surgery",
+      "pageLang": "he",
+      "he": {
+        "name": "כירורגיה כללית",
+        "inline": "כירורגיה כללית",
+        "stage": "שלב א׳ ושלב ב׳",
+        "blurb": "ההכנה בתכנון. השאירו מייל ונעדכן כשהיא תיפתח.",
+        "action": "הרשמה לעדכון"
+      },
+      "en": {
+        "name": "General Surgery",
+        "inline": "general surgery",
+        "stage": "Stages A and B",
+        "blurb": "Planned. Leave your email and we will tell you when it opens.",
+        "action": "Get notified"
+      }
+    }
   ]
 }

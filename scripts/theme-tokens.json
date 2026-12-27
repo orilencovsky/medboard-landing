@@ -310,6 +310,12 @@
       "base": "#C9BCFF",
       "role": "ai-text"
     },
+    "mx-ink-ai-text-6": {
+      "base": "#A78BFA",
+      "role": "ai-text",
+      "light": "#7C3AED",
+      "note": "excellent plan, the app's colour for it (BRAND.upgradeEdge)"
+    },
     "mx-ink-bad-text-1": {
       "base": "#F87171",
       "role": "bad-text",
@@ -1523,6 +1529,12 @@
       "role": "ok-text",
       "light": "#115E59",
       "note": "hero live-track chip text; own token so the light hero can darken it"
+    },
+    "mx-ink-ok-text-7": {
+      "base": "#92C5A6",
+      "role": "ok-text",
+      "light": "#407658",
+      "note": "free plan, the app's colour for it (BRAND.okStrong)"
     },
     "mx-ink-tint-69": {
       "base": "rgba(14,116,144,0.14)",

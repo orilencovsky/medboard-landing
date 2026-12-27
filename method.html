@@ -179,7 +179,7 @@
     .proof td[data-label]::before { content: attr(data-label) ': '; color: var(--mx-ink-text-faint-1); }
     footer [data-mq-footer] { flex-direction: column !important; text-align: center !important; }
   }
-  @media (max-width: 480px) { .top-r > a:first-child { display: none; } .top .wrap, .top-r { gap: 10px; } .top .btn-action { padding: 0 14px; } }
+  @media (max-width: 480px) { .top-r > a:not(.btn-action) { display: none; } .top .wrap, .top-r { gap: 10px; } .top .btn-action { padding: 0 14px; } }
   @media (max-width: 380px) { .top .wrap { padding-inline: 12px; } .top .btn-action { padding: 0 10px; font-size: 14px; } }
   @media (max-width: 340px) { .top .wrap, .top-r { gap: 4px; } .top .wrap { padding-inline: 8px; } .top .btn-action { padding: 0 8px; font-size: 13px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
@@ -201,6 +201,7 @@
       </a>
     <div class="top-r">
       <a href="/">לעמוד הבית</a>
+      <a href="/prices">מחירים</a>
       <button type="button" data-theme-toggle hidden aria-label="מעבר למצב כהה" style="box-sizing: border-box; width: 44px; height: 44px; flex: none; padding: 0; line-height: 0; background: transparent; border: 1px solid var(--mx-ink-border-control-1); border-radius: 8px; color: var(--mx-ink-accent-text-8); cursor: pointer;"><svg data-theme-icon="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg><svg data-theme-icon="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle;"><path d="M17 11.6A7.2 7.2 0 0 1 8.4 3a7.2 7.2 0 1 0 8.6 8.6z"/></svg></button>
       <a class="btn-action" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=method_nav" data-cta="method_nav">התחילו ללמוד</a>
     </div>
@@ -217,18 +218,21 @@
       </div>
       <figure class="film">
         <!-- Silent; captions are part of the picture. Nothing loads before play except the poster. -->
-        <video controls playsinline muted preload="none" width="720" height="1460" poster="/method/day-poster.webp" aria-label="סרטון ללא קול: יום לימוד אחד בשיטת מדוקסה" aria-describedby="film-text">
+        <video controls playsinline muted preload="none" width="720" height="1460" poster="/method/day-poster.webp" aria-label="סרטון ללא קול: איך נבנה הלו״ז ואיך נראה יום לימוד בשיטת מדוקסה" aria-describedby="film-text">
           <source src="/method/day.mp4" type="video/mp4">
         </video>
-        <figcaption id="film-text">יום לימוד אחד באפליקציה, עם נתונים לדוגמה</figcaption>
+        <figcaption id="film-text">איך הלו״ז נבנה ואיך נראה יום לימוד, עם נתונים לדוגמה</figcaption>
         <details class="film-text">
           <summary>מה רואים בסרטון</summary>
           <ol>
+            <li>קובעים כמה שעות לומדים ביום ומתי נחים.</li>
+            <li>האלגוריתם שוקל כל נושא לפי הבחינות הקודמות.</li>
+            <li>הוא מדרג את הפרקים: מה נותן הכי הרבה בבחינה לכל שעת קריאה.</li>
             <li>פותחים את הלו״ז ורואים מה עושים היום.</li>
-            <li>קוראים סיכום מהספרייה ומסמנים ״סיימתי לקרוא״.</li>
+            <li>לפרק שלא נכנס לזמן קוראים סיכום <span class="ltr-iso">High Yield</span> מהספרייה.</li>
             <li>עונים על שאלות על מה שקראנו.</li>
-            <li>חוזרים על פרק מלפני יומיים, וטועים בשאלה אחת.</li>
-            <li>קוראים רק את החלק שטעינו בו.</li>
+            <li>חוזרים על פרק מלפני יומיים.</li>
+            <li>טעינו? קוראים רק את הפרק הרלוונטי.</li>
             <li>מסמנים שהיום הושלם.</li>
           </ol>
         </details>
@@ -245,16 +249,17 @@
         <li class="step" id="step-plan" data-step="plan">
           <div class="step-t">
             <h3>בונים לו״ז</h3>
-            <p class="step-l">לו״ז חכם ואישי עד הבחינה, עם תרגול מוכן לכל יום.</p>
-            <p>תאריך הבחינה כבר בפנים. אתם מגדירים כמה שעות יש לכם ביום ומתי אתם נחים. מדוקסה מחלקת את הזמן בין קריאה, שאלות וחזרות, ומכינה את השאלות של אותו יום: פותחים את המשימה ומתחילים לענות. פספסתם יום? הלו״ז מחושב מחדש.</p>
+            <p class="step-l">האלגוריתם הייחודי שלנו מוצא מה הכי משתלם ללמוד בזמן שיש לכם.</p>
+            <p>הוא סופר כמה שאלות יצאו מכל פרק בבחינות קודמות, ונותן משקל גבוה יותר לבחינות האחרונות. אחר כך הוא משווה את זה לזמן שלוקח לקרוא את הפרק, ומדרג: כמה כל פרק נותן לכם בבחינה לכל שעת קריאה.</p>
+            <p>אתם קובעים כמה שעות יש לכם ביום ומתי אתם נחים. הלו״ז מחלק את הזמן בין קריאה, שאלות וחזרות, ומכין לכם את התרגול של כל יום. פספסתם יום? הוא מחושב מחדש.</p>
           </div>
-          <figure class="shot" data-shot="plan"><img src="/method/plan.webp" width="640" height="1231" alt="הלו״ז לפי נושאים: פרקי הקריאה של כל נושא, זמן הקריאה והתאריך לסיים כל פרק" loading="lazy" decoding="async"></figure>
+          <figure class="shot" data-shot="plan"><img src="/method/yield.webp" width="640" height="1231" alt="המסך הכי משתלם לקרוא עכשיו: פרקים מדורגים לפי משקלם בבחינה לכל שעת קריאה" loading="lazy" decoding="async"></figure>
         </li>
         <li class="step" id="step-read" data-step="read">
           <div class="step-t">
             <h3>קוראים</h3>
-            <p class="step-l">פרקי <span class="ltr-iso">High Yield</span> מהספר, וסיכומים מהספרייה לפרקים נוספים.</p>
-            <p>קודם הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. לפרקים שלא נכנסים לזמן שלכם יש סיכומים קצרים. בהתמחות שעוד אין לה ספרייה קוראים את פרקי הספר.</p>
+            <p class="step-l">הפרקים מספרות הבחינה שנותנים הכי הרבה.</p>
+            <p>לפרקים שלא נכנסים לזמן שלכם יש בספרייה סיכומי <span class="ltr-iso">High Yield</span>, שנותנים לכם בדיוק מה שצריך למבחן.</p>
           </div>
           <figure class="shot" data-shot="read"><img src="/method/read.webp" width="640" height="1231" alt="סיכום מהספרייה על היפונתרמיה ו-SIAD, עם הכפתור סיימתי לקרוא" loading="lazy" decoding="async"></figure>
         </li>
@@ -301,7 +306,7 @@
       <h2 id="t-built">השיטה כבר בנויה בתוך המערכת</h2>
       <p class="lead">שלוש החלטות שלוקחות זמן כשלומדים לבד, וכאן כבר התקבלו בשבילכם.</p>
       <dl>
-        <div><dt>הלו״ז <span>מה לקרוא קודם</span></dt><dd>ספרנו כמה שאלות יצאו מכל פרק בבחינות קודמות, ונתנו משקל גבוה יותר לבחינות האחרונות. בלו״ז נכנס קודם הפרק המשתלם ביותר של כל נושא מרכזי, ואחריו הפרקים שנותנים הכי הרבה מהבחינה לכל שעת קריאה. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
+        <div><dt>הלו״ז <span>מה לקרוא קודם</span></dt><dd>קודם נכנס הפרק המשתלם ביותר של כל נושא מרכזי, כדי לא להשאיר נושא גדול בלי קריאה. אחריו נכנסים שאר הפרקים לפי הדירוג, כל עוד יש זמן. הלו״ז מחושב מחדש לפי מה שכבר עשיתם.</dd></div>
         <div><dt>הספרייה <span>על מה לכתוב סיכום</span></dt><dd>כל ערך נבנה סביב הפרקים שהשאלות בבחינות נשענות עליהם. פרקים קרובים אוחדו לערך אחד, ושאלות משולבות לאורך הערך כדי שתבדקו את עצמכם תוך כדי קריאה.</dd></div>
         <div><dt>החזרה המרווחת <span>מתי ועל מה לחזור</span></dt><dd>כל פרק שקראתם חוזר אחרי 2, 7 ו-21 ימים. מתחילים בשאלות, ורק אם טעיתם מקבלים קישור לחלק המתאים בספרייה. בסבב השני יש יותר שאלות בנושאים שטעיתם בהם יותר.</dd></div>
       </dl>

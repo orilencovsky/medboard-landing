@@ -15,3 +15,6 @@ Source: [Health Icons](https://healthicons.org) 3.1.0, outline set, public domai
 | `psychiatry.svg` | `people/mental-disorders` |
 | `anesthesia.svg` | `devices/cpap-masks` |
 | `obgyn.svg` | `people/pregnant` |
+
+`internal-medicine.svg` and `general-surgery.svg` are [Lucide](https://lucide.dev) 1.24.0 (ISC): `stethoscope` and `slice`,
+scaled to the same 48-unit box and stroke weight.
