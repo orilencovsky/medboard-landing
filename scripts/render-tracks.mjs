@@ -51,7 +51,17 @@ const CHECK = '<svg class="track-pill-icon" width="12" height="12" viewBox="0 0 
 const CLOCK = '<svg class="hero-track-clock" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 4.2V7l1.9 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const ARROW = '<svg class="track-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
+// Specialties shown as "coming soon" on the homepage whose page still comes from catalog.json: no exam
+// date and no sources of their own, only a card, a chip and the closing line.
+const shown = (data) => [...data.tracks, ...(data.planned || [])];
+
 export function validate(data) {
+  for (const t of data.planned || []) {
+    if (!/^[a-z0-9-]+$/.test(t.id || '') || data.tracks.some((x) => x.id === t.id)) throw new Error(`planned: bad or duplicate id ${JSON.stringify(t.id)}`);
+    if (t.status !== 'soon' || !t.href) throw new Error(`planned ${t.id}: status must be "soon" and href is required`);
+    if (!existsSync(join(ICON_DIR, `${t.icon}.svg`))) throw new Error(`planned ${t.id}: icon must name a file in scripts/icons/`);
+    for (const loc of ['he', 'en']) for (const k of ['name', 'inline', 'stage', 'blurb', 'action']) if (!t[loc]?.[k]) throw new Error(`planned ${t.id}: ${loc}.${k} is required`);
+  }
   const ids = new Set();
   for (const t of data.tracks) {
     if (!/^[a-z0-9-]+$/.test(t.id || '')) throw new Error(`track id must be a lowercase slug: ${JSON.stringify(t.id)}`);
@@ -111,7 +121,7 @@ export function signupHref(t) {
 function cards(data, locale) {
   const ui = data.ui[locale];
   const spans = fillSpans(data.tracks);
-  return data.tracks.map((t) => {
+  return shown(data).map((t) => {
     const c = t[locale];
     const nameId = `track-${t.id}-name`;
     // A locale may send its card elsewhere (en nephrology goes straight to the
@@ -155,7 +165,7 @@ function cards(data, locale) {
 
 function chips(data, locale) {
   const ui = data.ui[locale];
-  return data.tracks.map((t) => {
+  return shown(data).map((t) => {
     // Coming soon is never colour alone: the words on wide screens, a clock
     // where the row is too narrow for them (CSS swaps the two at 600px).
     const soon = t.status === 'soon' ? `${CLOCK}<span class="hero-track-soon">${esc(ui.chipSoon)}</span>` : '';
@@ -166,7 +176,7 @@ function chips(data, locale) {
   }).join('\n');
 }
 
-const soonTracks = (data) => data.tracks.filter((t) => t.status === 'soon');
+const soonTracks = (data) => shown(data).filter((t) => t.status === 'soon');
 const fill = (tpl, name) => tpl.replace('{name}', esc(name));
 
 function closing(data, locale) {

@@ -135,7 +135,7 @@
 
   /* /prices: a short hero, one price table per specialty, what each plan holds,
      then the facts. The table names the regular price beside the launch price. */
-  .hero { background: linear-gradient(165deg, var(--ink) 0%, var(--deep) 82%, var(--navy2) 100%); padding: 72px 0 56px; }
+  .hero { background: linear-gradient(165deg, var(--ink) 0%, var(--deep) 82%, var(--navy2) 100%); padding: 48px 0 40px; }
   h1 { margin: 0; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; color: var(--mx-ink-text-3); }
   .lead { margin: 18px 0 0; font-size: 20px; line-height: 1.65; color: var(--t2); max-width: 56ch; }
   .crumbs { margin: -14px 0 4px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 14px; color: var(--t3); }
@@ -148,7 +148,7 @@
   .launch strong { color: var(--mx-ink-text-3); }
   .hero-cta { padding: 17px 30px; font-size: 18px; }
 
-  .sec { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec { padding: 56px 0 72px; border-top: 1px solid var(--line); }
   .sec--deep { background: var(--deep); }
   .sec-head { max-width: 720px; margin-bottom: 28px; }
   .sec-head h2 { margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; line-height: 1.2; color: var(--mx-ink-text-3); letter-spacing: -0.01em; }
@@ -161,7 +161,8 @@
              color: var(--t1); background: var(--card); font-size: 15px; font-weight: 600; }
   .picks a:hover { border-color: var(--cyan); text-decoration: none; }
   .pick-on .picks a.is-on { border-color: var(--cyan); background: var(--mx-ink-tint-11); color: var(--mx-ink-text-3); box-shadow: inset 0 0 0 1px var(--cyan); }
-  .price-panel { max-width: 760px; scroll-margin-top: 92px; }
+  .price-panel { scroll-margin-top: 92px; }
+  .price-table { max-width: 760px; }
   .price-panel + .price-panel { margin-top: 48px; }
   .price-panel h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.35; color: var(--mx-ink-text-3); }
   .price-panel h3 .stage { font-size: 15px; font-weight: 600; color: var(--t3); margin-inline-start: 6px; }
@@ -178,7 +179,6 @@
   .rec-pill { display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1.5; border-radius: var(--pill); padding: 1px 10px; color: var(--cyan-soft); border: 1px solid var(--mx-ink-tint-37); background: var(--mx-ink-tint-22); vertical-align: middle; }
   .today { display: block; width: fit-content; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--teal); }
   .today[hidden] { display: none; }
-  .price-panel .btn { margin-top: 22px; }
   .under { margin: 22px 0 0; max-width: 760px; font-size: 15px; line-height: 1.7; color: var(--t3); }
 
   /* The served page is the launch-price page; the script adds html.launch-over
@@ -187,14 +187,37 @@
   .launch-over .on-launch, .launch-over .price-table .on-launch { display: none; }
   .launch-over .price-table .after-launch { display: block; }
 
-  .plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 16px; align-items: center; margin: 0; padding: 0; list-style: none; }
-  .plan { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 26px; }
-  .plan--rec { padding-block: 38px; border-color: var(--cyan); box-shadow: inset 0 3px 0 var(--cyan); }
-  .plan h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; color: var(--mx-ink-text-3); }
-  .plan-tag { margin: 6px 0 18px; font-size: 15.5px; color: var(--t2); }
-  .plan ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.55; color: var(--t1); }
-  .plan .ph { flex: none; margin-top: 2px; font-size: 20px; color: var(--teal); }
+  /* The cards, as the app draws them (src/payments/ExamPlans.jsx there): a colour for each plan, its mosaic rising from
+     the bottom edge, Experts in the middle, wider and taller, with the one filled button. */
+  .plans { display: grid; grid-template-columns: 1fr 1.22fr 1fr; gap: 16px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+  .plan { --tone: var(--mx-ink-accent-text-5); display: flex; flex-direction: column; margin-block: 24px; padding: 24px; border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent); border-radius: var(--r-lg); background: var(--card) bottom / 100% 34% no-repeat; }
+  .plan--free { --tone: var(--mx-ink-ok-text-7); background-image: linear-gradient(color-mix(in srgb, var(--card) 45%, transparent), color-mix(in srgb, var(--card) 45%, transparent)), url(/plans/free.svg); }
+  .plan--premium { --tone: var(--mx-ink-ai-text-6); background-image: linear-gradient(color-mix(in srgb, var(--card) 45%, transparent), color-mix(in srgb, var(--card) 45%, transparent)), url(/plans/premium.svg); }
+  .plan--rec { margin-block: 0; padding: 24px 26px; border: 2px solid var(--tone); background-image: url(/plans/basic.svg); background-size: 100% 52%; box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--tone) 35%, transparent); }
+  .plan h4 { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--tone); }
+  .plan .rec-pill { margin: 0; padding: 2px 13px; border: 0; border-radius: var(--pill); background: var(--mx-fixed-accent-fill-16); color: var(--mx-fixed-on-accent-1); font-size: 14px; font-weight: 700; }
+  .price { min-height: 158px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .price p { margin: 0; }
+  .price-big { font-size: 15.5px; color: var(--t2); }
+  .price-big b { font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--mx-ink-text-3); font-variant-numeric: tabular-nums; }
+  .plan--rec .price-big b { font-size: 50px; }
+  .price-total { font-size: 16px; color: var(--t1); }
+  .price-total b { font-size: 19px; color: var(--mx-ink-text-3); font-variant-numeric: tabular-nums; }
+  .price-big[hidden] { display: none; }
+  .price-big[hidden] + .price-total b { font-size: 36px; line-height: 1.2; }
+  .price-sub { font-size: 14.5px; line-height: 1.6; color: var(--t2); }
+  .price-tag { font-size: 14.5px; font-weight: 700; line-height: 1.7; color: var(--tone); }
+  .is-past .price, .is-past .table-h, .is-past .price-table { display: none; }
+  .plan-tag { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: var(--t2); }
+  .plan-cta { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; margin-top: auto; padding: 10px 24px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--card); color: var(--t1); font-size: 16px; font-weight: 700; transition: transform var(--press), border-color .15s; }
+  .plan-cta:hover { border-color: var(--tone); color: var(--t1); text-decoration: none; }
+  .plan-cta:active { transform: scale(.97); }
+  .plan--rec .plan-cta { border-color: transparent; background: var(--mx-fixed-accent-fill-16); color: var(--mx-fixed-on-accent-1); }
+  .plan--rec .plan-cta:hover { color: var(--mx-fixed-on-accent-1); filter: brightness(1.08); }
+  .plan ul { display: grid; gap: 7px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; color: var(--t1); }
+  .plan .ph { flex: none; margin-top: 3px; font-size: 17px; color: var(--tone); }
+  .table-h { margin: 52px 0 16px; font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--mx-ink-text-3); }
 
   .facts { display: grid; gap: 16px; max-width: 760px; }
   .facts p { margin: 0; font-size: 17px; line-height: 1.75; color: var(--t2); }
@@ -215,7 +238,7 @@
   .foot-link::after { content: ''; position: absolute; inset: -13px -8px; }
   .foot small { font-size: 14px; color: var(--mx-ink-text-faint-6); }
 
-  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 560px; } .plan--rec { padding-block: 30px; } }
+  @media (max-width: 980px) { .plans { grid-template-columns: 1fr; max-width: 560px; } .plan { margin-block: 0; } .price { min-height: 0; } .plan-cta { align-self: stretch; } }
   @media (max-width: 767px) {
     .wrap { padding: 0 16px; }
     .nav-in { height: 60px; }
@@ -231,7 +254,7 @@
     .price-table thead th { font-size: 16px; line-height: 1.6; }
     .price-table b { font-size: 22px; }
     .price-table .was { font-size: 13px; }
-    .price-panel .btn, .start .btn { width: 100%; }
+    .start .btn { width: 100%; }
     .foot { flex-direction: column; text-align: center; }
     .foot-links { justify-content: center; }
   }
@@ -273,7 +296,7 @@
   </div>
 </nav>
 
-<main id="main" data-launch-last="2027-01-31">
+<main id="main" data-launch-last="2027-01-31" data-launch-percent="20" data-access-days="14">
 
   <header class="hero">
     <div class="wrap">
@@ -309,6 +332,61 @@
       <section class="price-panel is-on" id="psychiatry" data-price-date="2027-06-14" aria-labelledby="h-psychiatry">
         <h3 id="h-psychiatry">פסיכיאטריה <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-14.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=psychiatry" data-pr-cta="card_free" data-track="psychiatry">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=psychiatry" data-pr-cta="card_basic" data-track="psychiatry">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="850,550,200">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>680 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>850 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=psychiatry" data-pr-cta="card_premium" data-track="psychiatry">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בפסיכיאטריה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -318,11 +396,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>150 ₪</b></td><td><b>200 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=psychiatry" data-pr-cta="panel" data-track="psychiatry">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="obgyn" data-price-date="2027-06-02" aria-labelledby="h-obgyn">
         <h3 id="h-obgyn">מיילדות וגינקולוגיה <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-2.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=obgyn" data-pr-cta="card_free" data-track="obgyn">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 16.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=obgyn" data-pr-cta="card_basic" data-track="obgyn">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="850,550,200">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>680 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>850 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 16.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=obgyn" data-pr-cta="card_premium" data-track="obgyn">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים במיילדות וגינקולוגיה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -332,11 +464,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>150 ₪</b></td><td><b>200 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=obgyn" data-pr-cta="panel" data-track="obgyn">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="geriatrics" data-price-date="2027-06-14" aria-labelledby="h-geriatrics">
         <h3 id="h-geriatrics">גריאטריה <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-14.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=geriatrics" data-pr-cta="card_free" data-track="geriatrics">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=geriatrics" data-pr-cta="card_basic" data-track="geriatrics">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="850,550,200">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>680 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>850 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=geriatrics" data-pr-cta="card_premium" data-track="geriatrics">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בגריאטריה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -346,11 +532,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>150 ₪</b></td><td><b>200 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=geriatrics" data-pr-cta="panel" data-track="geriatrics">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="anesthesia" data-price-date="2027-06-22" aria-labelledby="h-anesthesia">
         <h3 id="h-anesthesia">הרדמה <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-22.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=anesthesia" data-pr-cta="card_free" data-track="anesthesia">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="600,400,100">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>480 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>600 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 6.7.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=anesthesia" data-pr-cta="card_basic" data-track="anesthesia">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 6.7.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=anesthesia" data-pr-cta="card_premium" data-track="anesthesia">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בהרדמה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -360,11 +600,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>100 ₪</b></td><td><b>150 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=anesthesia" data-pr-cta="panel" data-track="anesthesia">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="pediatrics" data-price-date="2027-06-14" aria-labelledby="h-pediatrics">
         <h3 id="h-pediatrics">רפואת ילדים <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-14.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=peds" data-pr-cta="card_free" data-track="pediatrics">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="250,150,50">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>200 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>250 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=peds" data-pr-cta="card_basic" data-track="pediatrics">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="300,200,75">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>240 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>300 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=peds" data-pr-cta="card_premium" data-track="pediatrics">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים ברפואת ילדים לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -374,11 +668,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>50 ₪</b></td><td><b>75 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=peds" data-pr-cta="panel" data-track="pediatrics">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="family-medicine" data-price-date="2027-06-14" aria-labelledby="h-family-medicine">
         <h3 id="h-family-medicine">רפואת משפחה <span class="stage">שלב א׳</span></h3>
         <p class="sitting">המחירים כאן הם לבחינה ב-14.6.2027, לפי לוח הר״י.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=family" data-pr-cta="card_free" data-track="family-medicine">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="250,150,50">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>200 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>250 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=family" data-pr-cta="card_basic" data-track="family-medicine">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="300,200,75">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>240 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>300 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.6.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=family" data-pr-cta="card_premium" data-track="family-medicine">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים ברפואת משפחה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -388,11 +736,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>50 ₪</b></td><td><b>75 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=family" data-pr-cta="panel" data-track="family-medicine">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="nephrology" data-price-date="2028-01-14" aria-labelledby="h-nephrology">
         <h3 id="h-nephrology">נפרולוגיה <span class="stage">מקצוע-על, חלק א׳</span></h3>
         <p class="sitting">המחירים כאן הם למועד 2028. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 14.1.2028. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=nephrology" data-pr-cta="card_free" data-track="nephrology">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="600,400,100">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>480 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>600 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.1.2028</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=nephrology" data-pr-cta="card_basic" data-track="nephrology">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 28.1.2028</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=nephrology" data-pr-cta="card_premium" data-track="nephrology">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בנפרולוגיה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -402,11 +804,65 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>100 ₪</b></td><td><b>150 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=nephrology" data-pr-cta="panel" data-track="nephrology">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
       <section class="price-panel" id="cardiology" data-price-date="2027-12-16" aria-labelledby="h-cardiology">
         <h3 id="h-cardiology">קרדיולוגיה <span class="stage">מקצוע-על, חלקים א׳ וב׳</span></h3>
         <p class="sitting">המחירים כאן הם למועד הבא. התאריך הרשמי עוד לא פורסם, והחישוב הוא לפי תאריך משוער: 16.12.2027. מה קורה אם התאריך ישתנה, כתוב בתקנון הרכישה.</p>
+        <ul class="plans">
+          <li class="plan plan--free">
+            <h4>מתחילים</h4>
+            <div class="price">
+              <p class="price-big"><b>0 ₪</b></p>
+              <p class="price-sub">בלי כרטיס אשראי</p>
+            </div>
+            <p class="plan-tag">כולל</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=cardio" data-pr-cta="card_free" data-track="cardiology">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--basic plan--rec">
+            <h4>מומחים <span class="rec-pill">מומלץ</span></h4>
+            <div class="price" data-list="600,400,100">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>480 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>600 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 30.12.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כל הספרייה</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=cardio" data-pr-cta="card_basic" data-track="cardiology">התחילו ללמוד</a>
+          </li>
+          <li class="plan plan--premium">
+            <h4>מצטיינים</h4>
+            <div class="price" data-list="700,450,150">
+              <p class="price-tag on-launch">מחיר השקה: 20% פחות</p>
+              <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>
+              <p class="price-total"><b data-total>560 ₪</b> בתשלום אחד</p>
+              <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>700 ₪</span></p>
+              <p class="price-sub">הגישה פתוחה עד 30.12.2027</p>
+            </div>
+            <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
+            <ul>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
+              <li><i class="ph ph-check" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
+            </ul>
+            <a class="plan-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=cardio" data-pr-cta="card_premium" data-track="cardiology">התחילו ללמוד</a>
+          </li>
+        </ul>
+        <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
+        <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>
         <table class="price-table">
           <caption class="sr">מחירי המסלולים בקרדיולוגיה לפי הזמן שנשאר עד הבחינה</caption>
           <thead><tr><th scope="col">מתי קונים</th><th scope="col" class="rec">מומחים <span class="rec-pill">מומלץ</span></th><th scope="col">מצטיינים</th></tr></thead>
@@ -416,8 +872,79 @@
             <tr data-band="late"><th scope="row">פחות מ-30 ימים לפני הבחינה <span class="today" data-today hidden>המחיר היום</span></th><td class="rec"><b>100 ₪</b></td><td><b>150 ₪</b></td></tr>
           </tbody>
         </table>
-        <a class="btn hero-cta" href="https://app.meduxa.ai/?signup=1&amp;src=landing&amp;pl=hero&amp;bundle=cardio" data-pr-cta="panel" data-track="cardiology">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>
       </section>
+      <script>
+        // Dates, in Israel calendar days (daysUntil from scripts/countdown.mjs; bandFor and monthlyPrice from
+        // scripts/render-prices.mjs, inlined). Right after the cards, before they are painted: the cards take the price of
+        // today's time band and its monthly average, the table marks today's row, and after the last launch day only the
+        // regular prices stay. If the day math fails, the page stays as served.
+        (function () {
+function daysUntil(examDate, now) {
+  var parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  var ymd = {};
+  for (var i = 0; i < parts.length; i++) ymd[parts[i].type] = Number(parts[i].value);
+  var todayMs = Date.UTC(ymd.year, ymd.month - 1, ymd.day);
+  var exam = examDate.split('-');
+  var examMs = Date.UTC(Number(exam[0]), Number(exam[1]) - 1, Number(exam[2]));
+  return Math.round((examMs - todayMs) / 86400000);
+}
+function bandFor(days) {
+  if (days <= 0) return null;
+  if (days > 90) return 'full';
+  if (days >= 30) return 'mid';
+  return 'late';
+}
+function monthlyPrice(total, daysToExam, accessDays) {
+  var days = daysToExam + accessDays;
+  if (!(days >= 60)) return null;
+  return Math.ceil((total * 365) / 12 / days / 5) * 5;
+}
+          var main = document.getElementById('main'), now = new Date(), over = false;
+          var percent = Number(main.getAttribute('data-launch-percent')), access = Number(main.getAttribute('data-access-days'));
+          try {
+            over = daysUntil(main.getAttribute('data-launch-last'), now) < 0;
+            if (over) document.documentElement.classList.add('launch-over');
+          } catch (e) { /* as served */ }
+          // One column: the paid plans come first. The document order changes, not only the look, so the keyboard follows it.
+          var narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 980px)');
+          function order() {
+            Array.prototype.forEach.call(document.querySelectorAll('.plans'), function (list) {
+              var free = list.querySelector('.plan--free');
+              list.insertBefore(free, narrow.matches ? null : list.firstElementChild);
+            });
+          }
+          if (narrow) { order(); if (narrow.addEventListener) narrow.addEventListener('change', order); }
+          Array.prototype.forEach.call(document.querySelectorAll('[data-price-date]'), function (panel) {
+            var days;
+            try { days = daysUntil(panel.getAttribute('data-price-date'), now); } catch (e) { return; }
+            if (typeof days !== 'number' || !isFinite(days)) return;
+            var band = bandFor(days);
+            if (!band) {
+              panel.classList.add('is-past');
+              panel.querySelector('.sitting').textContent = 'למועד הזה כבר אי אפשר לקנות מסלול. המועד הבא יפורסם בקרוב.';
+              return;
+            }
+            var today = panel.querySelector('[data-band="' + band + '"] [data-today]');
+            if (today) today.hidden = false; // no mark while the course is not sold yet
+            Array.prototype.forEach.call(panel.querySelectorAll('[data-list]'), function (box) {
+              var list = Number(box.getAttribute('data-list').split(',')[{ full: 0, mid: 1, late: 2 }[band]]);
+              var total = over ? list : list - Math.floor((list * percent) / 100), month = monthlyPrice(total, days, access);
+              var regular = box.querySelector('[data-regular]');
+              box.querySelector('[data-total]').textContent = total + '\u00a0₪';
+              if (regular) regular.textContent = list + '\u00a0₪';
+              if (month === null) return;
+              var big = box.querySelector('[data-monthly]');
+              big.querySelector('b').textContent = month + '\u00a0₪';
+              big.hidden = false;
+            });
+          });
+        })();
+      </script>
       <script>
         // Right after the tables, so one specialty is chosen before the rest is
         // painted. Without this script every table stays on the page and the
@@ -453,52 +980,11 @@
         })();
       </script>
       <p class="sr" id="pick-status" aria-live="polite"></p>
-      <p class="under"><span class="on-launch">״רגיל״ הוא המחיר שייגבה אחרי ההשקה. </span>נרשמים בחינם, והרכישה נעשית בתוך האפליקציה.</p>
+      <p class="under">״לחודש בממוצע״ הוא חישוב לשם השוואה בלבד. משלמים את כל הסכום בתשלום אחד. <span class="on-launch">״רגיל״ הוא המחיר שייגבה אחרי ההשקה. </span>נרשמים בחינם, והרכישה נעשית בתוך האפליקציה.</p>
     </div>
   </section>
 
-  <section class="sec sec--deep" aria-labelledby="t-plans">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="t-plans">מה כלול בכל מסלול</h2>
-      </div>
-      <ul class="plans">
-        <li class="plan">
-          <h3>מתחילים</h3>
-          <p class="plan-tag">חינם</p>
-          <ul>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>30 שאלות בחודש, עד 5 ביום</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>5 הודעות לסוקרטס ביום</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>6 ערכים בספרייה בחודש, עד 2 ביום</span></li>
-          </ul>
-        </li>
-        <li class="plan plan--rec">
-          <h3>מומחים <span class="rec-pill">מומלץ</span></h3>
-          <p class="plan-tag">כל מה שבמסלול מתחילים, ועוד</p>
-          <ul>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>שאלות ללא מכסה יומית *</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>50 הודעות לסוקרטס ביום</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>כל הספרייה</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>לוח זמנים חכם ללימוד</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 30 שאלות ביום</span></li>
-          </ul>
-        </li>
-        <li class="plan">
-          <h3>מצטיינים</h3>
-          <p class="plan-tag">כל מה שבמסלול מומחים, ועוד</p>
-          <ul>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>הערכת מוכנות למבחן</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>100 הודעות לסוקרטס ביום</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>חיבור ל-<span class="ltr-iso">Claude</span> ול-<span class="ltr-iso">ChatGPT</span>, עד 150 שאלות ביום</span></li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>כולל הבטחת הצלחה</span></li>
-          </ul>
-        </li>
-      </ul>
-      <p class="under">* שימוש הוגן: עד 1,000 שאלות ביום.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="t-facts">
+  <section class="sec sec--deep" aria-labelledby="t-facts">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="t-facts">מה חשוב לדעת</h2>
@@ -514,7 +1000,7 @@
     </div>
   </section>
 
-  <section class="sec sec--deep start" aria-labelledby="t-start">
+  <section class="sec start" aria-labelledby="t-start">
     <div class="wrap">
       <div class="sec-head"><h2 id="t-start">מתחילים בחינם</h2></div>
       <p>5 שאלות ביום (עד 30 בחודש), 2 ערכים בספרייה ביום (עד 6 בחודש) ו-5 הודעות ביום לסוקרטס, מורה ה-<span class="ltr-iso">AI</span>. בלי כרטיס אשראי.</p>
@@ -530,48 +1016,5 @@
     <small>© 2026 MeduXa · מדוקסה. ללמוד חכם יותר לבחינות ההתמחות. כל הזכויות שמורות. נובד איי בע״מ, ח.פ. 515348134.</small>
   </div>
 </footer>
-
-<script>
-  // Dates, in Israel calendar days (scripts/countdown.mjs and bandFor from
-  // scripts/render-prices.mjs, inlined). Two jobs: after the last launch day
-  // only the regular prices stay, and each table marks the row that applies
-  // today. If the day math fails, the page stays as served: the launch price
-  // with the date it ends.
-  (function () {
-function daysUntil(examDate, now) {
-  var parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Jerusalem',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(now);
-  var ymd = {};
-  for (var i = 0; i < parts.length; i++) ymd[parts[i].type] = Number(parts[i].value);
-  var todayMs = Date.UTC(ymd.year, ymd.month - 1, ymd.day);
-  var exam = examDate.split('-');
-  var examMs = Date.UTC(Number(exam[0]), Number(exam[1]) - 1, Number(exam[2]));
-  return Math.round((examMs - todayMs) / 86400000);
-}
-function bandFor(days) {
-  if (days <= 0) return null;
-  if (days > 90) return 'full';
-  if (days >= 30) return 'mid';
-  return 'late';
-}
-    var now = new Date();
-    try {
-      if (daysUntil(document.getElementById('main').getAttribute('data-launch-last'), now) < 0) document.documentElement.classList.add('launch-over');
-    } catch (e) { /* as served */ }
-    Array.prototype.forEach.call(document.querySelectorAll('[data-price-date]'), function (panel) {
-      var days;
-      try { days = daysUntil(panel.getAttribute('data-price-date'), now); } catch (e) { return; }
-      if (typeof days !== 'number' || !isFinite(days)) return;
-      var band = bandFor(days);
-      if (!band) { panel.querySelector('.sitting').textContent = 'למועד הזה כבר אי אפשר לקנות מסלול. המועד הבא יפורסם בקרוב.'; return; }
-      var today = panel.querySelector('[data-band="' + band + '"] [data-today]');
-      if (today) today.hidden = false; // no mark while the course is not sold yet
-    });
-  })();
-</script>
 </body>
 </html>

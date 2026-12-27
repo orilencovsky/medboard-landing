@@ -29,6 +29,7 @@ const PAID = ['basic', 'premium'];
 // 31.1.2027: day and month without leading zeros.
 const dateText = (iso) => iso.split('-').reverse().map(Number).join('.');
 const rich = (s) => esc(s).replace(/\{\{(.+?)\}\}/g, '<span class="ltr-iso">$1</span>');
+const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 // The space before the shekel sign never breaks.
 const ils = (n) => `${n}\u00a0₪`;
 
@@ -44,6 +45,15 @@ export function bandFor(days) {
 
 // The app takes the discount in whole shekels, rounded down.
 export const launchPrice = (list, percent) => list - Math.floor((list * percent) / 100);
+
+// "לחודש בממוצע", as the app's cards show it (src/payments/examMonthly.js there): the one payment over the days of access
+// (until `accessDays` days after the exam), an average month of 365/12 days, rounded UP to 5 shekels so it is never below
+// the true average. Under 60 days of access: null, the card shows the one payment only. ES5, inlined with String(fn).
+export function monthlyPrice(total, daysToExam, accessDays) {
+  var days = daysToExam + accessDays;
+  if (!(days >= 60)) return null;
+  return Math.ceil((total * 365) / 12 / days / 5) * 5;
+}
 
 // Can anyone buy in this band while the launch price holds? "full" is open from today; the others open 90 and 29 days
 // before the exam. A band that opens after the launch price ends is shown at the regular price only.
@@ -108,10 +118,45 @@ function panel(spec, track, data, index) {
       `<b class="after-launch" hidden>${ils(list)}</b></td>`;
   };
   const head = (tier) => `<th scope="col"${names[tier].recommended ? ' class="rec"' : ''}>${esc(names[tier].name)}${names[tier].recommended ? ' <span class="rec-pill">מומלץ</span>' : ''}</th>`;
+  // Cards first. Served: the one payment for buying early, at the launch price. The page script puts in the price of
+  // today's band and the monthly average, and takes the launch lines away once the launch is over.
+  const card = (plan) => {
+    const rec = plan.recommended ? ' plan--rec' : '';
+    const list = level[plan.id]?.[0];
+    const launch = onSale && list !== undefined && launchReaches('full', s.date, data.launch.lastDate);
+    const price = plan.id === 'free'
+      ? ['  <div class="price">', `    <p class="price-big"><b>${ils(0)}</b></p>`, '    <p class="price-sub">בלי כרטיס אשראי</p>', '  </div>']
+      : [
+        `  <div class="price"${onSale ? ` data-list="${level[plan.id].join()}"` : ''}>`,
+        ...(launch ? [`    <p class="price-tag on-launch">מחיר השקה: ${data.launch.percent}% פחות</p>`] : []),
+        '    <p class="price-big" data-monthly hidden><b></b> לחודש בממוצע</p>',
+        `    <p class="price-total"><b data-total>${ils(launch ? launchPrice(list, data.launch.percent) : list)}</b> בתשלום אחד</p>`,
+        ...(launch ? [`    <p class="price-sub on-launch">המחיר הרגיל אחרי ההשקה: <span data-regular>${ils(list)}</span></p>`] : []),
+        `    <p class="price-sub">הגישה פתוחה עד ${dateText(addDays(s.date, data.accessDaysAfterExam))}</p>`,
+        '  </div>',
+      ];
+    return [
+      `<li class="plan plan--${plan.id}${rec}">`,
+      `  <h4>${esc(plan.name)}${plan.recommended ? ' <span class="rec-pill">מומלץ</span>' : ''}</h4>`,
+      ...price,
+      `  <p class="plan-tag">${esc(plan.id === 'free' ? 'כולל' : plan.tagline)}</p>`,
+      '  <ul>',
+      ...plan.features.map((f) => `    <li><i class="ph ph-check" aria-hidden="true"></i><span>${rich(f)}</span></li>`),
+      '  </ul>',
+      `  <a class="plan-cta" href="${appLink('hero', track.bundle)}" data-pr-cta="card_${plan.id}" data-track="${esc(spec.id)}">התחילו ללמוד</a>`,
+      '</li>',
+    ].map((l) => '    ' + l).join('\n');
+  };
   return [
     `<section class="price-panel${index === 0 ? ' is-on' : ''}" id="${esc(spec.id)}" data-price-date="${s.date}" aria-labelledby="h-${esc(spec.id)}">`,
     `  <h3 id="h-${esc(spec.id)}">${esc(track.he.name)} <span class="stage">${esc(track.he.stage)}</span></h3>`,
     `  <p class="sitting">${esc(s.text)}</p>`,
+    '  <ul class="plans">',
+    // The app's order: free, Experts in the middle, Excellent. On a phone the page script moves free to the end.
+    ...['free', ...PAID].map((id) => card(names[id])),
+    '  </ul>',
+    `  <p class="under">${esc(data.footnote)}</p>`,
+    '  <h4 class="table-h">המחיר לפי הזמן שנשאר עד הבחינה</h4>',
     '  <table class="price-table">',
     `    <caption class="sr">מחירי המסלולים ב${esc(track.he.inline)} לפי הזמן שנשאר עד הבחינה</caption>`,
     `    <thead><tr><th scope="col">מתי קונים</th>${PAID.map(head).join('')}</tr></thead>`,
@@ -119,20 +164,7 @@ function panel(spec, track, data, index) {
     ...data.bands.map((b, i) => `      <tr data-band="${b.id}"><th scope="row">${esc(b.label)}${onSale ? ' <span class="today" data-today hidden>המחיר היום</span>' : ''}</th>${PAID.map((t) => cell(t, i)).join('')}</tr>`),
     '    </tbody>',
     '  </table>',
-    `  <a class="btn hero-cta" href="${appLink('hero', track.bundle)}" data-pr-cta="panel" data-track="${esc(spec.id)}">התחילו ללמוד — חינם<i class="ph ph-arrow-left" aria-hidden="true"></i></a>`,
     '</section>',
-  ].join('\n');
-}
-
-function planCard(plan) {
-  return [
-    `<li class="plan${plan.recommended ? ' plan--rec' : ''}">`,
-    `  <h3>${esc(plan.name)}${plan.recommended ? ' <span class="rec-pill">מומלץ</span>' : ''}</h3>`,
-    `  <p class="plan-tag">${esc(plan.tagline)}</p>`,
-    '  <ul>',
-    ...plan.features.map((f) => `    <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>${rich(f)}</span></li>`),
-    '  </ul>',
-    '</li>',
   ].join('\n');
 }
 
@@ -175,10 +207,9 @@ export function renderPrices(template, data, tracks) {
     launchLastText: dateText(data.launch.lastDate),
     cutoff: data.upgradeCutoffDays,
     accessDays: data.accessDaysAfterExam,
-    footnote: data.footnote,
     chips: rows.map(([s, t], i) => `<li><a href="#${esc(s.id)}" data-pick="${esc(s.id)}"${i === 0 ? ' class="is-on"' : ''}>${esc(t.he.name)}</a></li>`).join('\n'),
     panels: rows.map(([s, t], i) => panel(s, t, data, i)).join('\n'),
-    plans: data.plans.map(planCard).join('\n'),
+    monthlyFn: String(monthlyPrice),
     daysUntilFn: String(daysUntil),
     bandForFn: String(bandFor),
   };

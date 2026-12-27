@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { renderPrices, validate, bandFor, launchPrice, launchReaches, sitting } from './render-prices.mjs';
+import { renderPrices, validate, bandFor, launchPrice, launchReaches, sitting, monthlyPrice } from './render-prices.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const data = JSON.parse(read('prices.json'));
@@ -112,13 +112,18 @@ function run(now) {
   const cls = new Set();
   const panels = [...html.matchAll(/data-price-date="([^"]+)"/g)].map(([, date]) => {
     const line = { textContent: '' }, today = {};
-    return { date, line, today, getAttribute: () => date,
+    // One paid card, psychiatry's basic prices: enough to see what the script writes into it.
+    const mk = () => ({ textContent: '', hidden: true });
+    const card = { total: mk(), regular: mk(), month: { hidden: true, b: mk() } };
+    card.month.querySelector = () => card.month.b;
+    const box = { getAttribute: () => '700,450,150', querySelector: (q) => (q === '[data-total]' ? card.total : q === '[data-regular]' ? card.regular : card.month) };
+    return { date, line, today, card, past: false, getAttribute: () => date, classList: { add() { } }, querySelectorAll: () => [box],
       querySelector: (q) => (q === '.sitting' ? line : (today[q.match(/data-band="(\w+)"/)[1]] = { hidden: true })) };
   });
   const RealDate = Date;
   class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } }
   vm.runInNewContext(src, { Intl, Math, Number, isFinite, Date: FakeDate, document: {
-    getElementById: () => ({ getAttribute: () => data.launch.lastDate }),
+    getElementById: () => ({ getAttribute: (a) => ({ 'data-launch-last': data.launch.lastDate, 'data-launch-percent': '20', 'data-access-days': '14' })[a] }),
     documentElement: { classList: { add: (c) => cls.add(c) } },
     querySelectorAll: () => panels,
   } });
@@ -152,4 +157,58 @@ test('an estimated date is sold only when marked onSale, and the page says the d
   off.specialties.find((s) => s.id === 'nephrology').estimate.onSale = false;
   const closed = panelIn(renderPrices(template, off, tracks), 'nephrology');
   assert.ok(!/data-today|on-launch/.test(closed), 'no launch price and no price of today while the sale is closed');
+});
+
+test('monthly average: the one payment over the days of access, rounded up to 5 shekels, none under 60 days', () => {
+  // 27.12.2026 to 14.6.2027 is 169 days, plus 14 of access: 560 * 365 / 12 / 183 = 93.1
+  assert.equal(monthlyPrice(560, 169, 14), 95);
+  assert.equal(monthlyPrice(680, 169, 14), 115);
+  assert.equal(monthlyPrice(360, 46, 14), 185, '60 days of access is enough');
+  assert.equal(monthlyPrice(360, 45, 14), null);
+  for (const [total, days] of [[200, 169], [480, 383], [560, 400]]) assert.ok(monthlyPrice(total, days, 14) >= (total * 365) / 12 / (days + 14));
+});
+
+test('cards come before the table in every specialty, with the total beside the monthly average', () => {
+  for (const s of data.specialties) {
+    const p = panelOf(s.id);
+    assert.ok(p.indexOf('class="plans"') > 0 && p.indexOf('class="plans"') < p.indexOf('class="price-table"'), s.id);
+    assert.deepEqual([...p.matchAll(/data-pr-cta="card_(\w+)"/g)].map((m) => m[1]), ['free', 'basic', 'premium'], s.id);
+    assert.deepEqual([...p.matchAll(/data-list="([\d,]+)"/g)].map((m) => m[1]), ['basic', 'premium'].map((t) => data.levels[s.level][t].join()), s.id);
+    assert.deepEqual([...p.matchAll(/<b data-total>(\d+)/g)].map((m) => Number(m[1])), ['basic', 'premium'].map((t) => WANT[s.id][t][0][1]), s.id);
+    assert.deepEqual([...p.matchAll(/המחיר הרגיל אחרי ההשקה: <span data-regular>(\d+)/g)].map((m) => Number(m[1])), ['basic', 'premium'].map((t) => WANT[s.id][t][0][0]), s.id);
+  }
+  assert.ok(served.includes('״לחודש בממוצע״ הוא חישוב לשם השוואה בלבד. משלמים את כל הסכום בתשלום אחד.'));
+  assert.ok(!/<(s|del)\b|line-through/.test(html), 'the regular price is never struck through as a former price');
+});
+
+test('the script fills the cards with the price of today: band, launch and monthly average', () => {
+  const exam = new Date(html.match(/data-price-date="([^"]+)"/)[1] + 'T09:00:00Z').getTime();
+  const at = (now) => { const { card } = run(now).panels[0]; return [card.total.textContent, card.regular.textContent, card.month.hidden ? null : card.month.b.textContent].map((v) => v && v.replace('\u00a0', ' ')); };
+  const before = (d) => at(new Date(exam - d * 864e5).toISOString());
+  assert.deepEqual(before(169), ['560 ₪', '700 ₪', '95 ₪']);
+  assert.deepEqual(before(100), ['700 ₪', '700 ₪', '190 ₪'], 'after the launch: the regular price');
+  assert.deepEqual(before(90), ['450 ₪', '450 ₪', '135 ₪']);
+  assert.deepEqual(before(20), ['150 ₪', '150 ₪', null], 'short access: the one payment only');
+});
+
+test('the homepage strip names the launch price and its last day, and leads to the prices', () => {
+  const home = read('index.html');
+  const strip = home.match(/<a class="promo"[\s\S]*?<\/a>/)[0];
+  const day = data.launch.lastDate.split('-').reverse().map(Number).join('.');
+  assert.ok(strip.includes(`href="/prices"`) && strip.includes(`data-launch-last="${data.launch.lastDate}"`));
+  assert.ok(strip.includes(`עד ${day}`) && strip.includes(`${data.launch.percent}% פחות`));
+  const src = home.slice(home.indexOf('data-launch-last')).match(/<script>([\s\S]*?)<\/script>/)[1];
+  const gone = (now) => {
+    let removed = false; const RealDate = Date;
+    class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [now])); } }
+    vm.runInNewContext(src, { Intl, Date: FakeDate, document: { getElementById: () => ({ getAttribute: () => data.launch.lastDate, remove() { removed = true; } }) } });
+    return removed;
+  };
+  assert.equal(gone('2027-01-31T21:59:00Z'), false);
+  assert.equal(gone('2027-01-31T22:01:00Z'), true);
+  assert.match(home, /<a class="nav-link" href="\/prices"/);
+  assert.match(home, /<a class="m-link" href="\/prices"/);
+  // The strip and the menu both stay in view: the menu sits right under the strip.
+  assert.match(home, /\.promo \{ position: sticky; top: 0;/);
+  assert.match(home, /\.promo ~ nav \{ top: var\(--promo-h\) !important; \}/);
 });

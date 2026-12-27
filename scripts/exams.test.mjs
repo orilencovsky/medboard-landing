@@ -235,8 +235,8 @@ test('row() escapes what it prints', () => {
 });
 
 test('pages inside the site link to /exams, not only footers', () => {
-  // Home: the line under the study tracks.
-  assert.match(read('index.html'), /<p class="tracks-more">[^\n]*<a href="\/exams">/);
+  // Home: the last cell of the study tracks grid.
+  assert.match(read('index.html'), /<div class="track-rest"><p>[^\n]*<a href="\/exams">/);
   // Every dated countdown, on the specialty pages and the sources pages.
   const files = [...data.tracks.filter((t) => t.exam.date).map((t) => t.href.slice(1) + '.html'), ...sourcesPages];
   for (const f of files) assert.match(read(f), /<p class="cd-note">[^\n]*<a href="\/exams">כל מועדי הבחינות<\/a><\/p>/, f);

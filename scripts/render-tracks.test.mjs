@@ -95,11 +95,11 @@ test('announce and closing name every soon track, with Hebrew prefixes', () => {
   const out = render(real, page(ALL), 'he', 'x');
   // family medicine is live now: no soon track carries the launch offer, so the bar is empty
   assert.doesNotMatch(out, /class="announce"/);
-  assert.match(out, /מתכוננים לבחינה באורתופדיה\?/);
+  assert.match(out, /מתכוננים לבחינה באורתופדיה, ברפואה פנימית או בכירורגיה כללית\?/);
 });
 
 test('a new soon entry is one list item: it reaches cards, chips, announce and closing', () => {
-  const d = clone();
+  const d = clone(); delete d.planned;
   d.tracks.push({ id: 'internal', status: 'soon', icon: 'family-medicine', launchOffer: true, href: '/internal-medicine',
     he: { name: 'פנימית', inline: 'פנימית', stage: 'שלב א', blurb: 'x', action: 'להרשמה מוקדמת' },
     en: { name: 'Internal medicine', inline: 'internal medicine', stage: 'Stage A', blurb: 'x', action: 'Join' } });
@@ -114,7 +114,7 @@ test('a new soon entry is one list item: it reaches cards, chips, announce and c
 });
 
 test('no soon tracks: announce and closing render empty, markers kept', () => {
-  const d = clone(); d.tracks = d.tracks.filter((t) => t.status === 'live');
+  const d = clone(); delete d.planned; d.tracks = d.tracks.filter((t) => t.status === 'live');
   const out = render(d, page(ALL), 'he', 'x');
   assert.match(out, /  <!-- tracks:announce -->\n  <!-- \/tracks:announce -->/);
   assert.doesNotMatch(out, /class="announce"/);
@@ -212,7 +212,7 @@ test('cardiology is live: a live card, out of the launch-price bar and the closi
   // no soon track carries the launch offer any more (FM is live): no bar
   assert.doesNotMatch(html, /class="announce"/);
   // the closing line names soon tracks only
-  assert.match(html, /מתכוננים לבחינה באורתופדיה\?/);
+  assert.match(html, /מתכוננים לבחינה באורתופדיה, ברפואה פנימית או בכירורגיה כללית\?/);
   assert.doesNotMatch(html, /בקרדיולוגיה\? <a href="#tracks">/);
 });
 
@@ -256,4 +256,19 @@ test('the pack label names the pack and its stage, on the card icon and the chip
   assert.match(he, /data-pack="חבילת קרדיולוגיה · מקצוע-על, חלקים א׳ וב׳"/);
   const en = render(real, page(ALL), 'en', 'x');
   assert.match(en, /data-pack="Geriatrics pack · Stage A"/);
+});
+
+test('planned specialties are coming-soon cards and chips that lead to their existing catalog page', () => {
+  assert.deepEqual(real.planned.map((t) => t.id), ['internal-medicine', 'general-surgery']);
+  const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8')).specialties.map((s) => s.id);
+  const he = render(real, page(ALL), 'he', 'x');
+  for (const t of real.planned) {
+    assert.ok(catalog.includes(t.id), t.id);
+    assert.match(he, new RegExp(`<article class="track track--soon" id="track-${t.id}">`));
+    assert.match(he, new RegExp(`class="hero-track hero-track--soon" href="/${t.id}"`));
+  }
+  const dup = clone(); dup.planned[0].id = 'nephrology';
+  assert.throws(() => validate(dup), /duplicate id/);
+  const live = clone(); live.planned[0].status = 'live';
+  assert.throws(() => validate(live), /must be "soon"/);
 });
