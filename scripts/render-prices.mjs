@@ -45,6 +45,12 @@ export function bandFor(days) {
 // The app takes the discount in whole shekels, rounded down.
 export const launchPrice = (list, percent) => list - Math.floor((list * percent) / 100);
 
+// Can anyone buy in this band while the launch price holds? "full" is open from today; the others open 90 and 29 days
+// before the exam. A band that opens after the launch price ends is shown at the regular price only.
+const BAND_OPENS = { full: Infinity, mid: 90, late: 29 };
+export const launchReaches = (band, examDate, lastDate) =>
+  (Date.parse(examDate) - Date.parse(lastDate)) / 864e5 <= BAND_OPENS[band];
+
 export function validate(data, tracks) {
   const fail = (msg) => { throw new Error('prices.json: ' + msg); };
   if (!ISO.test(data.launch?.lastDate || '')) fail('launch.lastDate must be YYYY-MM-DD');
@@ -96,7 +102,7 @@ function panel(spec, track, data, index) {
   const onSale = !(spec.estimate && s.date === spec.estimate.date) || spec.estimate.onSale === true;
   const cell = (tier, i) => {
     const list = level[tier][i];
-    if (!onSale) return `<td${names[tier].recommended ? ' class="rec"' : ''}><b>${ils(list)}</b></td>`;
+    if (!onSale || !launchReaches(data.bands[i].id, s.date, data.launch.lastDate)) return `<td${names[tier].recommended ? ' class="rec"' : ''}><b>${ils(list)}</b></td>`;
     return `<td${names[tier].recommended ? ' class="rec"' : ''}>` +
       `<b class="on-launch">${ils(launchPrice(list, data.launch.percent))}</b> <span class="was on-launch">רגיל: ${ils(list)}</span> ` +
       `<b class="after-launch" hidden>${ils(list)}</b></td>`;

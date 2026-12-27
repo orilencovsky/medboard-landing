@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { renderPrices, validate, bandFor, launchPrice, sitting } from './render-prices.mjs';
+import { renderPrices, validate, bandFor, launchPrice, launchReaches, sitting } from './render-prices.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const data = JSON.parse(read('prices.json'));
@@ -25,7 +25,7 @@ test('prices.html is what the renderer makes', () => {
   assert.equal(renderPrices(template, data, tracks), html);
 });
 
-test('every specialty shows the approved prices, regular and launch, in band order', () => {
+test('every specialty shows the approved prices in band order, the launch price only where it can be bought', () => {
   assert.deepEqual(data.specialties.map((s) => s.id).sort(), Object.keys(WANT).sort());
   for (const [id, want] of Object.entries(WANT)) {
     const rows = [...panelOf(id).matchAll(/<tr data-band="(\w+)">([\s\S]*?)<\/tr>/g)];
@@ -33,10 +33,23 @@ test('every specialty shows the approved prices, regular and launch, in band ord
     rows.forEach((r, i) => {
       const cells = [...r[2].matchAll(/<td[^>]*><b class="on-launch">(\d+)\u00a0₪<\/b> <span class="was on-launch">רגיל: (\d+)\u00a0₪<\/span> <b class="after-launch" hidden>(\d+)\u00a0₪<\/b><\/td>/g)]
         .map((c) => c.slice(1).map(Number));
-      assert.deepEqual(cells, ['basic', 'premium'].map((t) => [want[t][i][1], want[t][i][0], want[t][i][0]]), `${id} ${r[1]}`);
+      const regular = [...r[2].matchAll(/<td[^>]*><b>(\d+)\u00a0₪<\/b><\/td>/g)].map((c) => Number(c[1]));
+      // The launch price ends 31.1.2027, before the later bands of every exam on sale open.
+      const launch = r[1] === 'full';
+      assert.deepEqual(cells, launch ? ['basic', 'premium'].map((t) => [want[t][i][1], want[t][i][0], want[t][i][0]]) : [], `${id} ${r[1]}`);
+      assert.deepEqual(regular, launch ? [] : ['basic', 'premium'].map((t) => want[t][i][0]), `${id} ${r[1]}`);
     });
   }
   assert.ok(!/id="orthopedics"/.test(html), 'only open courses have prices');
+});
+
+test('launchReaches: a band counts only when it opens on or before the last launch day', () => {
+  const last = '2027-01-31';
+  assert.equal(launchReaches('full', '2028-01-14', last), true);
+  assert.equal(launchReaches('mid', '2027-05-01', last), true, '90 days before is the last launch day itself');
+  assert.equal(launchReaches('mid', '2027-05-02', last), false);
+  assert.equal(launchReaches('late', '2027-03-01', last), true);
+  assert.equal(launchReaches('late', '2027-03-02', last), false);
 });
 
 test('bands: more than 90, 30 to 90 inclusive, fewer than 30, none from exam day on', () => {
