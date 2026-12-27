@@ -111,6 +111,11 @@
   .shot { overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
   .shot img { display: block; width: 100%; height: auto; }
   .step .shot { width: 260px; margin: 24px 0 0; }
+  /* Socrates himself stands on his reply. The crop runs from a whole line to the question he ends with. */
+  .shot.shot--soc { height: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shot.shot--soc img.soc { position: relative; z-index: 1; width: auto; height: 228px; aspect-ratio: 440 / 629; margin: 0 auto -4px; }
+  .soc-reply { display: block; overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
+  .shot.shot--soc .soc-reply img { width: 100%; height: auto; aspect-ratio: 640 / 760; object-fit: cover; object-position: 50% 42.5%; }
   .step { padding-bottom: 56px; }
   .step:last-child { padding-bottom: 0; }
   .stage { display: none; }
@@ -162,7 +167,7 @@
     /* full column width and only the top of the screen, so the app's own text stays readable */
     .step .shot { width: calc(100% + 60px); max-width: 400px; margin-inline-start: -60px; position: relative; z-index: 1; }
     .step .shot img { aspect-ratio: 640 / 900; object-fit: cover; object-position: top; }
-    .shot[data-shot="deepen"] img { object-position: 50% 80%; }
+    .shot.shot--soc img.soc { height: 190px; }
     .proof thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .proof table, .proof tbody, .proof tr, .proof tbody th, .proof td { display: block; width: auto !important; padding: 0; }
     .proof tbody tr { padding-block: 22px; }
@@ -263,7 +268,7 @@
             <p class="step-l">מבינים את הטעות עם סוקרטס, המורה ה-<span class="ltr-iso">AI</span> שלנו.</p>
             <p>סוקרטס מסביר מה הטעה אתכם, מפנה למקור ושואל שאלה שמחדדת את ההבנה. הוא זמין ליד כל שאלה, ועונה גם על מה שתשאלו.</p>
           </div>
-          <figure class="shot" data-shot="deepen"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></figure>
+          <figure class="shot shot--soc" data-shot="deepen"><img class="soc" src="/method/socrates.webp" width="440" height="629" alt="סוקרטס, מורה ה-AI של מדוקסה: דמות מצוירת של פילוסוף יווני קירח עם זקן לבן, גלימה ומגילה ביד" loading="lazy" decoding="async"><span class="soc-reply"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></span></figure>
         </li>
         <li class="step" id="step-review" data-step="review">
           <div class="step-t">
@@ -373,7 +378,7 @@
   function pick(i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); shots[k].classList.toggle('on', k === i); }); }
   function lay() {
     root.classList.toggle('js', wide.matches);
-    shots.forEach(function (f, i) { (wide.matches ? stage : steps[i]).appendChild(f); var im = f.querySelector('img'); if (wide.matches && im) im.loading = 'eager'; });
+    shots.forEach(function (f, i) { (wide.matches ? stage : steps[i]).appendChild(f); if (wide.matches) f.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; }); });
   }
   lay(); pick(0);
   if (wide.addEventListener) wide.addEventListener('change', lay);

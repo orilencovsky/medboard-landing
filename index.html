@@ -443,6 +443,11 @@
   .mm-js .mm-step:not(.on) .mm-text { display: none; }
   .mm-shot { position: absolute; inset-inline-end: 40px; top: 0; width: 310px; height: 583px; margin: 0; box-sizing: border-box; overflow: hidden; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s linear .25s; }
   .mm-shot img { display: block; width: 100%; height: auto; }
+  /* Socrates himself stands on his reply. The crop runs from a whole line to the question he ends with. */
+  .mm-shot.mm-shot--soc { height: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .mm-shot.mm-shot--soc img.soc { position: relative; z-index: 1; width: auto; height: 220px; aspect-ratio: 440 / 629; margin: 0 auto -4px; }
+  .soc-reply { display: block; overflow: hidden; box-sizing: border-box; border: 7px solid var(--mx-ink-border-1); border-radius: 36px; background: var(--mx-ink-surface-14); box-shadow: 0 24px 60px var(--mx-ink-shadow-1); }
+  .mm-shot.mm-shot--soc .soc-reply img { width: 100%; height: auto; aspect-ratio: 640 / 760; object-fit: cover; object-position: 50% 42.5%; }
   .mm-step.on .mm-shot { opacity: 1; visibility: visible; transition: opacity .25s ease-out; }
   /* What the method decides, and where: one ruled list, not three cards. */
   .built { margin-top: 64px; }
@@ -468,8 +473,7 @@
     .mm-text { font-size: 17px; }
     .mm-shot { position: static; width: min(330px, 100%); height: 420px; margin: 0 auto 24px; display: none; }
     .mm-step.on .mm-shot { display: block; }
-    /* Socrates: the end of the reply, with the question it asks. */
-    #mm-deepen img { height: 100%; object-fit: cover; object-position: 50% 80%; }
+    .mm-shot.mm-shot--soc img.soc { height: 190px; }
     .mm-more { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) { .mm-btn::before, .mm-caret, .mm-shot, .mm-step.on .mm-shot { transition: none; } }
@@ -1144,7 +1148,7 @@
             <h3><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mm-deepen">מעמיקים<svg class="mm-caret" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
             <div id="mm-deepen">
               <p class="mm-text">טעיתם? סוקרטס, מורה ה-<span class="ltr-iso">AI</span> שלנו, מסביר מה הטעה אתכם, מפנה למקור ושואל שאלה שמחדדת את ההבנה. הוא זמין ליד כל שאלה.</p>
-              <figure class="mm-shot"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></figure>
+              <figure class="mm-shot mm-shot--soc"><img class="soc" src="/method/socrates.webp" width="440" height="629" alt="סוקרטס, מורה ה-AI של מדוקסה: דמות מצוירת של פילוסוף יווני קירח עם זקן לבן, גלימה ומגילה ביד" loading="lazy" decoding="async"><span class="soc-reply"><img src="/method/deepen.webp" width="640" height="1231" alt="סוקרטס מסביר למה תשובה שגויה על פרה-אקלמפסיה לא מתאימה, מפנה למקורות ומסיים בשאלה מנחה" loading="lazy" decoding="async"></span></figure>
             </div>
           </li>
           <li class="mm-step">

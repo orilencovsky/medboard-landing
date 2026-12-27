@@ -48,3 +48,11 @@ test('the page says the schedule is part of the paid plans', () => {
 test('the homepage and every course page link to the method', () => {
   for (const f of ['index.html', 'nephrology.html', 'anesthesia.html', 'orthopedics.html']) assert.match(read(f), /href="\/method"/, f);
 });
+
+test('step 4 shows Socrates himself above his real reply, on both pages', () => {
+  for (const [f, cls] of [['method.html', 'shot'], ['index.html', 'mm-shot']]) {
+    const fig = read(f).match(new RegExp(`<figure class="${cls} ${cls}--soc"[^>]*>([\\s\\S]*?)</figure>`))?.[1] ?? '';
+    assert.match(fig, /<img class="soc" src="\/method\/socrates\.webp" width="440" height="629" alt="סוקרטס[^"]+"/, f);
+    assert.match(fig, /<span class="soc-reply"><img src="\/method\/deepen\.webp" width="640" height="1231" alt="סוקרטס מסביר[^"]+"/, f);
+  }
+});
