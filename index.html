@@ -501,7 +501,11 @@
   @media (prefers-reduced-motion: reduce) { .mm-btn::before, .mm-caret, .mm-shot, .mm-step.on .mm-shot { transition: none; } }
 
   /* ===== Launch-price strip above the menu ===== */
-  .promo { display: flex; align-items: center; justify-content: center; gap: 10px 24px; padding: 13px 32px; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-16), var(--mx-fixed-accent-fill-17)); color: var(--mx-fixed-on-accent-5); font-size: 16px; line-height: 1.45; }
+  /* Both the strip and the menu stay in view while scrolling. The strip has a fixed height, so the menu can sit under it;
+     without the strip (after the launch) the menu goes back to the top by itself. */
+  html:has(.promo) { --promo-h: 50px; scroll-padding-top: var(--promo-h); }
+  .promo ~ nav { top: var(--promo-h) !important; }
+  .promo { position: sticky; top: 0; z-index: 51; box-sizing: border-box; height: var(--promo-h); display: flex; align-items: center; justify-content: center; gap: 10px 24px; padding: 0 32px; background: linear-gradient(90deg, var(--mx-fixed-accent-fill-16), var(--mx-fixed-accent-fill-17)); color: var(--mx-fixed-on-accent-5); font-size: 16px; line-height: 1.45; }
   .promo:hover { color: var(--mx-fixed-on-accent-5); }
   .promo-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
   .promo strong { font-size: 18px; font-weight: 700; }
@@ -509,7 +513,7 @@
   .promo-go svg { transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
   @media (hover: hover) { .promo:hover .promo-go svg { translate: -3px 0; } }
   .promo:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
-  @media (max-width: 600px) { .promo { justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: 14px; } .promo strong { font-size: 14.5px; } .promo-go { gap: 6px; padding: 0 10px; font-size: 14px; } }
+  @media (max-width: 600px) { .promo { justify-content: space-between; gap: 10px; padding: 0 14px; font-size: 14px; } html:has(.promo) { --promo-h: 46px; } .promo-t > span { display: none; } .promo strong { font-size: 14.5px; } .promo-go { gap: 6px; padding: 0 10px; font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { .promo-go svg { transition: none; } }
 
   /* ===== Study tracks (#tracks, hero chips, announce bar, closing line) =====

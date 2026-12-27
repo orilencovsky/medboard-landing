@@ -72,7 +72,8 @@
   .skip { position: absolute; inset-inline-start: -9999px; top: 0; z-index: 100; background: var(--mx-ink-bg-19); color: var(--mx-ink-text-3); padding: 12px 20px; }
   .skip:focus { inset-inline-start: 0; }
 
-  .top { border-bottom: 1px solid var(--mx-ink-tint-36); }
+  .top { position: sticky; top: 0; z-index: 50; background: var(--mx-ink-veil-8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--mx-ink-tint-36); }
+  html { scroll-padding-top: 84px; }
   .top .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .top-r { display: flex; align-items: center; gap: 18px; }
   .top-r > a:first-child { color: var(--mx-ink-text-muted-1); font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
@@ -126,7 +127,7 @@
   @media (min-width: 960px) {
     .js .steps-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; }
     .js .stage { display: block; }
-    .js .stage-in { position: sticky; top: max(24px, calc(50vh - 316px)); display: grid; }
+    .js .stage-in { position: sticky; top: max(84px, calc(50vh - 316px)); display: grid; }
     .js .stage .shot { grid-area: 1 / 1; width: 320px; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
     .js .stage .shot.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
     .js .stage .shot--soc { margin-top: -20px; }

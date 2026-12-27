@@ -208,4 +208,7 @@ test('the homepage strip names the launch price and its last day, and leads to t
   assert.equal(gone('2027-01-31T22:01:00Z'), true);
   assert.match(home, /<a class="nav-link" href="\/prices"/);
   assert.match(home, /<a class="m-link" href="\/prices"/);
+  // The strip and the menu both stay in view: the menu sits right under the strip.
+  assert.match(home, /\.promo \{ position: sticky; top: 0;/);
+  assert.match(home, /\.promo ~ nav \{ top: var\(--promo-h\) !important; \}/);
 });
