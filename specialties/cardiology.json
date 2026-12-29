@@ -34,6 +34,10 @@
     "label": "שאלות בסגנון הבחינה",
     "full": "שאלות בפורמט הבחינה, עם הסבר מלא"
   },
+  "testimonial": {
+    "quote": "\"התכוננתי עם מדוקסה לשלב א׳ ולשלב ב׳ בקרדיולוגיה, ועברתי את שניהם. מה שהכי עזר לי הוא השילוב של הספרייה עם מאגר השאלות, שמעודכן לפי המאמרים החדשים ביותר. אני ממליץ על מדוקסה לכל מתמחה שמתכונן לבחינות.\"",
+    "by": "ד״ר דביר שלם, קרדיולוג"
+  },
   "app": {
     "hrefHero": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_hero&bundle=cardio",
     "hrefNav": "https://app.meduxa.ai/?signup=1&src=landing&pl=cardio_nav&bundle=cardio",
