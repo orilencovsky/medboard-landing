@@ -15,7 +15,9 @@
 //                 the value gets that line's indentation.
 //   <!-- if:flag --> … <!-- /if:flag -->   kept only when the flag is on.
 //                 Flags: soon, live (from mode), questions (any questions),
-//                 review (page has cmpReview, the expert-review comparison row).
+//                 review (page has cmpReview, the expert-review comparison row),
+//                 testimonial (page has testimonial: { quote, by }, a real person's
+//                 approved words, shown verbatim).
 // The countdown, sources, questions, status states and perks are built here
 // and inserted with {{{countdown}}}, {{{sources}}}, {{{questions}}},
 // {{{states}}} and {{{perks}}}.
@@ -71,6 +73,7 @@ export function validatePage(page, track) {
   // The comparison row on expert review is optional: a page whose questions are
   // not (yet) reviewed leaves cmpReview out and the row is not rendered.
   if (page.cmpReview !== undefined) for (const k of ['cmpReview.label', 'cmpReview.full']) if (!lookup(page, k)) fail(`${k} is required when cmpReview is present`);
+  if (page.testimonial !== undefined) for (const k of ['testimonial.quote', 'testimonial.by']) if (!lookup(page, k)) fail(`${k} is required when testimonial is present`);
   if (!Array.isArray(page.states) || !page.states.length) fail('states must be a non-empty list');
   for (const s of page.states) {
     if (s.kind !== 'done' && s.kind !== 'build') fail('state kind must be "done" or "build"');
@@ -475,7 +478,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
   };
-  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
+  const flags = { learningSections: !page.examInfoOnly, soon: page.mode === 'soon', live: page.mode === 'live', questions: page.questions.length > 0, review: page.cmpReview !== undefined, testimonial: page.testimonial !== undefined, examChoice: page.examChoice === true, noExamChoice: page.examChoice !== true, dualExamChoice: page.dualExamChoice === true, notDualExamChoice: page.dualExamChoice !== true, singleExamChoice: page.examChoice === true && page.dualExamChoice !== true };
   return fill(keepBlocks(template, flags), view);
 }
 

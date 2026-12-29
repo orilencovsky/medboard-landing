@@ -381,7 +381,8 @@ test('cardiology is a live page: app links, no waitlist, parts A and B, no exper
   assert.ok(s.includes('Braunwald'));
   assert.ok(!out.includes('מחיר השקה'));
   assert.ok(!out.includes('הנחה קבוצתית'));
-  assert.ok(!out.includes('שלב א׳'), 'IMA name for cardiology is the sub-specialty part, never stage A');
+  // The testimonial is a person's approved wording, so only it may say "stage A".
+  assert.ok(!out.replace(/<section class="sec testimonial"[\s\S]*?<\/section>/, '').includes('שלב א׳'), 'IMA name for cardiology is the sub-specialty part, never stage A');
   assert.ok(!out.includes('landing_fm') && !out.includes('landing_peds'));
   assert.ok((out.match(/data-k="[a-d]"/g) || []).length === 4, 'one sample question with four options');
   assert.ok(!out.includes('ביקורת מומחה'), 'no expert-review claim for cardiology');

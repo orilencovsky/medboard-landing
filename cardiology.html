@@ -385,6 +385,11 @@
   .cmp .short { display: none; }
   .cmp-note { margin: 14px 0 0; font-size: 13.5px; color: var(--t4); }
 
+  .testimonial { background: var(--ink); border-top: 1px solid var(--line); }
+  .testimonial figure { max-width: 820px; margin: 0 auto; padding-inline-start: 28px; border-inline-start: 3px solid var(--cyan); }
+  .testimonial blockquote { margin: 0; font-size: clamp(20px, 2.2vw, 27px); font-weight: 500; line-height: 1.6; color: var(--mx-ink-text-3); text-wrap: pretty; }
+  .testimonial blockquote p { margin: 0; }
+  .testimonial figcaption { margin-top: 20px; font-size: 17px; font-weight: 600; color: var(--t2); }
   /* SIGN-UP: offer on the start side, the form on the end side. */
   .signup-band { position: relative; overflow: hidden; background: linear-gradient(165deg, var(--deep) 0%, var(--navy2) 100%); border-top: 1px solid var(--line); }
   .signup-band::before { content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -863,6 +868,15 @@
         </table>
       </div>
       <p class="cmp-note">ההשוואה מתייחסת לקטגוריות כלליות של פתרונות נפוצים, לא למוצר מסחרי מסוים.</p>
+    </div>
+  </section>
+
+  <section class="sec testimonial" aria-label="עדות">
+    <div class="wrap">
+      <figure data-reveal>
+        <blockquote><p>&quot;התכוננתי עם מדוקסה לשלב א׳ ולשלב ב׳ בקרדיולוגיה, ועברתי את שניהם. מה שהכי עזר לי הוא השילוב של הספרייה עם מאגר השאלות, שמעודכן לפי המאמרים החדשים ביותר. אני ממליץ על מדוקסה לכל מתמחה שמתכונן לבחינות.&quot;</p></blockquote>
+        <figcaption>ד״ר דביר שלם, קרדיולוג</figcaption>
+      </figure>
     </div>
   </section>
 
