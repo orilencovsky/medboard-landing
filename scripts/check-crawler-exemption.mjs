@@ -32,8 +32,8 @@
 // nothing in the UA tells them apart from a browser. To audit the Hebrew page,
 // point them at https://meduxa.ai/?lang=he — a `lang` query is never redirected.
 //
-// The simulator below models only redirects whose `source` is exactly `/` or
-// `/he`, and fails loudly on any other source (a later `/(.*)` or `/:path*`
+// The simulator below models the exact sources `/`, `/he` and `/shlav-a`.
+// It fails loudly on any other source (a later `/(.*)` or `/:path*`
 // rule would otherwise be ignored here while still applying on Vercel).
 
 import { readFileSync } from 'node:fs';
@@ -152,21 +152,22 @@ function conditionHolds(cond, req) {
   return cond.value === undefined ? true : new RegExp('^(?:' + cond.value + ')$').test(actual);
 }
 
-const SIMULATED_SOURCES = new Set(['/', '/he']);
+const SIMULATED_SOURCES = new Set(['/', '/he', '/shlav-a']);
 for (const r of config.redirects ?? []) {
   if (!SIMULATED_SOURCES.has(r.source)) {
-    failures.push(`Redirect with source ${JSON.stringify(r.source)} is not simulated (only "/" and "/he" are) — it may apply to "/" on Vercel; extend this check before adding it.`);
+    failures.push(`Redirect with source ${JSON.stringify(r.source)} is not simulated (known exact sources: ${[...SIMULATED_SOURCES].join(", ")}) — it may apply to "/" on Vercel; extend this check before adding it.`);
   }
 }
 
 function route(cfg, req) {
+  const path = req.path ?? '/';
   for (const r of cfg.redirects ?? []) {
-    if (r.source !== '/') continue;
+    if (r.source !== path) continue;
     if (!(r.has ?? []).every((c) => conditionHolds(c, req))) continue;
     if ((r.missing ?? []).some((c) => conditionHolds(c, req))) continue;
-    return r.destination;
+    return r;
   }
-  return '/';
+  return null;
 }
 
 const BROWSER = VISITORS[2];
@@ -192,16 +193,26 @@ const ROUTER_CASES = [
   { name: "'en-he', abroad", headers: { 'accept-language': 'en-he' }, expect: '/en' },
   { name: "'x-he', abroad", headers: { 'accept-language': 'x-he' }, expect: '/en' },
   { name: 'browser with no Accept-Language, abroad', headers: { 'accept-language': undefined }, expect: '/en' },
+  { name: 'Hebrew shortcut', path: '/he', expect: '/?lang=he', expectStatus: 308 },
+  { name: 'Legacy Stage A URL, visitor abroad', path: '/shlav-a', headers: { 'accept-language': 'en-US' }, expect: '/exams', expectStatus: 308 },
+  { name: 'Legacy Stage A URL, Googlebot', path: '/shlav-a', headers: { 'user-agent': CRAWLERS[0] }, expect: '/exams', expectStatus: 308 },
+  { name: 'Exam page is served directly', path: '/exams', headers: { 'accept-language': 'en-US' }, expect: '/exams', expectStatus: 200 },
 ];
 for (const c of ROUTER_CASES) {
   c.headers = { 'user-agent': BROWSER, ...c.headers };
   for (const k of Object.keys(c.headers)) if (c.headers[k] === undefined) delete c.headers[k];
-  c.got = route(config, c);
-  if (c.got !== c.expect) failures.push(`Router: ${c.name} -> ${c.got}, expected ${c.expect}`);
+  const redirect = route(config, c);
+  c.got = redirect?.destination ?? c.path ?? '/';
+  const status = redirect ? redirect.statusCode ?? (redirect.permanent === false ? 307 : 308) : 200;
+  c.ok = c.got === c.expect && (c.expectStatus === undefined || status === c.expectStatus);
+  if (!c.ok) {
+    const expected = c.expectStatus === undefined ? c.expect : `${c.expectStatus} ${c.expect}`;
+    failures.push(`Router: ${c.name} -> ${status} ${c.got}, expected ${expected}`);
+  }
 }
 
 if (process.argv.includes('--table')) {
-  for (const c of ROUTER_CASES) console.log(`  ${c.got === c.expect ? 'ok  ' : 'FAIL'} ${c.name.padEnd(56)} -> ${c.got}`);
+  for (const c of ROUTER_CASES) console.log(`  ${c.ok ? 'ok  ' : 'FAIL'} ${c.name.padEnd(56)} -> ${c.got}`);
 }
 
 if (failures.length) {

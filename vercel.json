@@ -41,6 +41,11 @@
   ],
   "redirects": [
     {
+      "source": "/shlav-a",
+      "destination": "/exams",
+      "permanent": true
+    },
+    {
       "source": "/he",
       "destination": "/?lang=he",
       "permanent": true
