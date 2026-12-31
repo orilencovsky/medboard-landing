@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, validate } from './render-tracks.mjs';
+import { esc, FOCUS_TRACKS, validate } from './render-tracks.mjs';
 import { daysUntil, countdownState } from './countdown.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -134,6 +134,27 @@ export function snippetDates(sorted) {
     .filter(Boolean).join(' ');
 }
 
+function focusTable(sorted) {
+  const focus = sorted.filter((t) => t.status === 'live' && t.exam !== t.partB && FOCUS_TRACKS.includes(t.id));
+  if (!focus.length) return '';
+  const period = focus.some((t) => t.exam.date) ? ` <span class="ltr-iso">${years(focus)}</span>` : '';
+  const rows = focus.map((t) => {
+    const date = t.exam.date
+      ? `<time class="ltr-iso" datetime="${esc(t.exam.date)}">${dateText(t.exam.date)}</time>`
+      : 'טרם פורסם';
+    return `      <tr><th scope="row">${esc(t.he.name)}</th><td>${esc(t.he.stage)}</td><td>${date}</td><td><a href="${esc(t.exam.url)}">לוח הר״י</a></td><td><a href="${esc(t.href)}">הכנה לשלב א׳ ב${esc(t.he.inline)}</a></td></tr>`;
+  });
+  return `<div class="focus-dates" role="region" aria-labelledby="focus-caption" tabindex="0">
+  <table>
+    <caption id="focus-caption">מועדי בחינות שלב א׳${period} במקצועות המיקוד</caption>
+    <thead><tr><th scope="col">מקצוע</th><th scope="col">שלב</th><th scope="col">מועד</th><th scope="col">הרשמה</th><th scope="col">הכנה</th></tr></thead>
+    <tbody>
+${rows.join('\n')}
+    </tbody>
+  </table>
+</div>`;
+}
+
 export function renderExams(template, data, srcOf = sourcesHref) {
   const tracks = data.tracks;
   const sorted = ordered(tracks);
@@ -156,6 +177,7 @@ export function renderExams(template, data, srcOf = sourcesHref) {
     nextExamName: next.exam.nameHe,
     nextDate: dateText(next.exam.date),
     lead: `מועדי שלב א׳ ובחינות מקצועות־על לפי תאריך, עם קישורים ל-${tracks.length} דפי המקצוע של מדוקסה. למועדי שלב ב׳ ברפואה פנימית ובמקצועות נוספים, ראו את לוח הר״י.`,
+    focusTable: focusTable(sorted),
     list: sorted.map((t) => row(t, data.ui.he, srcOf(t))).join('\n'),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),

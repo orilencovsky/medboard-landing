@@ -33,6 +33,9 @@ export function icon(name, cls) {
     .replace('<svg', `<svg class="${cls}" aria-hidden="true" focusable="false"`)
     .replace(/>\s+</g, '><');
 }
+// Stage A packages featured on /exams, specialty pages and in both llms files.
+export const FOCUS_TRACKS = ['obgyn', 'pediatrics', 'family-medicine', 'geriatrics', 'psychiatry', 'anesthesia'];
+
 const PAGES = [
   { file: 'index.html', locale: 'he' },
   { file: 'en/index.html', locale: 'en' },

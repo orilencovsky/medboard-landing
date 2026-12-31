@@ -594,6 +594,12 @@
 
   /* /exams: a reading page. A short hero without the video, one row per
      specialty in date order, then the facts. */
+  .focus-dates { overflow-x: auto; margin-bottom: 32px; }
+  .focus-dates table { width: 100%; border-collapse: collapse; text-align: start; }
+  .focus-dates caption { font-size: 20px; font-weight: 700; padding-bottom: 12px; text-align: start; }
+  .focus-dates th, .focus-dates td { text-align: start; padding: 12px; border-bottom: 1px solid var(--border); }
+  .focus-dates thead { background: var(--card); }
+  .focus-dates a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
   .exam-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .exam-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 24px;
               background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px 24px; }
@@ -756,18 +762,20 @@
         <h2 id="t-exams">לפי תאריך</h2>
         <p>הבחינה הקרובה ראשונה. לכל מקצוע יש קישור לעמוד ההכנה שלו.</p>
       </div>
-      <table>
-        <caption>מועדי בחינות שלב א׳ 2027 במקצועות המיקוד</caption>
-        <thead><tr><th scope="col">מקצוע</th><th scope="col">שלב</th><th scope="col">מועד</th><th scope="col">הרשמה</th><th scope="col">הכנה</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">מיילדות וגינקולוגיה</th><td>שלב א׳</td><td>02.06.2027</td><td>לפי לוח הר״י</td><td><a href="/obgyn">הכנה לשלב א׳ במיילדות וגינקולוגיה</a></td></tr>
-          <tr><th scope="row">רפואת ילדים</th><td>שלב א׳</td><td>14.06.2027</td><td>לפי לוח הר״י</td><td><a href="/pediatrics">הכנה לשלב א׳ ברפואת ילדים</a></td></tr>
-          <tr><th scope="row">רפואת משפחה</th><td>שלב א׳</td><td>14.06.2027</td><td>לפי לוח הר״י</td><td><a href="/family-medicine">הכנה לשלב א׳ ברפואת משפחה</a></td></tr>
-          <tr><th scope="row">גריאטריה</th><td>שלב א׳</td><td>14.06.2027</td><td>לפי לוח הר״י</td><td><a href="/geriatrics">הכנה לשלב א׳ בגריאטריה</a></td></tr>
-          <tr><th scope="row">פסיכיאטריה</th><td>שלב א׳</td><td>14.06.2027</td><td>לפי לוח הר״י</td><td><a href="/psychiatry">הכנה לשלב א׳ בפסיכיאטריה</a></td></tr>
-          <tr><th scope="row">הרדמה</th><td>שלב א׳</td><td>22.06.2027</td><td>לפי לוח הר״י</td><td><a href="/anesthesia">הכנה לשלב א׳ בהרדמה</a></td></tr>
-        </tbody>
-      </table>
+      <div class="focus-dates" role="region" aria-labelledby="focus-caption" tabindex="0">
+        <table>
+          <caption id="focus-caption">מועדי בחינות שלב א׳ <span class="ltr-iso">2027</span> במקצועות המיקוד</caption>
+          <thead><tr><th scope="col">מקצוע</th><th scope="col">שלב</th><th scope="col">מועד</th><th scope="col">הרשמה</th><th scope="col">הכנה</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">מיילדות וגינקולוגיה</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-02">02.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/obgyn">הכנה לשלב א׳ במיילדות וגינקולוגיה</a></td></tr>
+            <tr><th scope="row">רפואת ילדים</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-14">14.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/pediatrics">הכנה לשלב א׳ ברפואת ילדים</a></td></tr>
+            <tr><th scope="row">רפואת משפחה</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-14">14.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/family-medicine">הכנה לשלב א׳ ברפואת משפחה</a></td></tr>
+            <tr><th scope="row">גריאטריה</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-14">14.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/geriatrics">הכנה לשלב א׳ בגריאטריה</a></td></tr>
+            <tr><th scope="row">פסיכיאטריה</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-14">14.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/psychiatry">הכנה לשלב א׳ בפסיכיאטריה</a></td></tr>
+            <tr><th scope="row">הרדמה</th><td>שלב א׳</td><td><time class="ltr-iso" datetime="2027-06-22">22.06.2027</time></td><td><a href="https://www.ima.org.il/Internship/Events.aspx">לוח הר״י</a></td><td><a href="/anesthesia">הכנה לשלב א׳ בהרדמה</a></td></tr>
+          </tbody>
+        </table>
+      </div>
       <ol class="exam-list" data-reveal style="--i:1">
         <li class="exam-row" data-exam-date="2026-12-15">
           <div>

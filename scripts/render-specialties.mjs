@@ -32,14 +32,16 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, rich, validate as validateTracks } from './render-tracks.mjs';
+import { esc, rich, FOCUS_TRACKS, validate as validateTracks } from './render-tracks.mjs';
+import { launchPrice } from './render-prices.mjs';
 import { daysUntil, countdownState } from './countdown.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://meduxa.ai';
 const DEFAULT_TRACKS = JSON.parse(readFileSync(join(root, 'tracks.json'), 'utf8')).tracks;
 // Track id -> the estimated sitting its plans are sold for (prices.json), so this page and /prices name one date.
-const SOLD_ESTIMATE = Object.fromEntries(JSON.parse(readFileSync(join(root, 'prices.json'), 'utf8')).specialties
+const PRICES = JSON.parse(readFileSync(join(root, 'prices.json'), 'utf8'));
+const SOLD_ESTIMATE = Object.fromEntries(PRICES.specialties
   .filter((t) => t.estimate?.onSale).map((t) => [t.id, t.estimate.date]));
 const KEYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
 const MAX_QUESTIONS = 5;
@@ -113,7 +115,6 @@ export function validatePage(page, track) {
   });
   // examBased: the questions are edited from past-exam topics, and the page says so.
   if (page.examBased !== undefined && page.examBased !== true) fail('examBased must be true or absent');
-  if (page.seoFacts !== undefined && (page.seoFacts !== true || page.mode !== 'live')) fail('seoFacts must be true on a live page or absent');
   if (page.examBased && !page.questions.length) fail('examBased needs questions');
 }
 
@@ -299,65 +300,68 @@ function fill(tpl, view) {
 // Plain text for JSON-LD: drops the {{…}} Latin-run marker used in copy fields.
 const plain = (s) => String(s).replace(/\{\{|\}\}/g, '');
 
-
-const PRICES = JSON.parse(readFileSync(join(root, 'prices.json'), 'utf8'));
-function launchPrices(track) {
+// The same dates, prices and answers feed the visible facts and the FAQ schema.
+function focusFacts(page, track) {
+  if (page.mode !== 'live' || track.status !== 'live' || !FOCUS_TRACKS.includes(track.id)) return null;
   const spec = PRICES.specialties.find((t) => t.id === track.id);
-  if (!spec) return null;
-  const level = PRICES.levels[spec.level];
-  const disc = (n) => Math.round(n * (100 - PRICES.launch.percent) / 100);
-  return { basic: disc(level.basic[0]), premium: disc(level.premium[0]), until: dateText(PRICES.launch.lastDate) };
+  const level = PRICES.levels[spec?.level];
+  if (!level || !page.sourcesHref) throw new Error(`${track.id}: focus tracks need prices and a sources page`);
+  const { percent, lastDate } = PRICES.launch;
+  const basic = launchPrice(level.basic[0], percent);
+  const premium = launchPrice(level.premium[0], percent);
+  const price = `ברכישה עד ${dateText(lastDate)}, יותר מ־90 יום לפני הבחינה, מחיר ההשקה הוא ${basic} ש״ח למסלול מומחים ו־${premium} ש״ח למסלול מצטיינים.`;
+  const date = track.exam.date ? dateText(track.exam.date) : '';
+  const when = date ? `בחינת שלב א׳ ב${track.he.name} מתקיימת ב-${date}, לפי לוח הבחינות של הר״י.` : 'מועד הבחינה טרם פורסם.';
+  const year = track.exam.date?.slice(0, 4);
+  const sources = track.sources.map((x) => plain(x.title)).join(', ');
+  return { date, when, year, price, sources };
 }
-// P0 (31.12.2026): fact block + FAQ for the six focus packages, built only
-// from tracks.json (exam date, sources) and prices.json (launch prices).
-// No question counts (not in this repo), no registration dates (IMA is the
-// source), no sample questions beyond the page's existing ones.
-export function seoFaq(page, track) {
-  if (!page.seoFacts) return [];
+
+export function seoFaq(page, track, facts = focusFacts(page, track)) {
+  if (!facts) return [];
   const name = track.he.name;
-  const date = dateText(track.exam.date);
-  const prices = launchPrices(track);
-  const sources = track.sources.map((x) => x.title).join(', ');
+  const { when, year, price, sources } = facts;
+  const inYear = year ? ` ב-${year}` : '';
   return [
-    { q: `מתי בחינת שלב א׳ ב${name} ב-2027?`, a: `בחינת שלב א׳ ב${name} מתקיימת ב-${date}, לפי לוח הבחינות של הר״י. מועדי ההרשמה והזכאות מתפרסמים באתר הר״י, וכדאי לבדוק אותם שם לפני ההרשמה.` },
+    { q: `מתי בחינת שלב א׳ ב${name}${inYear}?`, a: `${when} מועדי ההרשמה והזכאות מתפרסמים באתר הר״י, וכדאי לבדוק אותם שם לפני ההרשמה.` },
     { q: `איך מתכוננים לשלב א׳ ב${name}?`, a: `במדוקסה מתכוננים עם שאלות בסגנון הבחינה, הסבר עם ציטוט מהמקור לכל תשובה, מורה AI סוקרטי וחזרה מרווחת. אפשר להתחיל חינם במסלול מתחילים: 30 שאלות בחודש, עד 5 ביום, בלי כרטיס אשראי.` },
-    { q: `כמה עולה הכנה לשלב א׳ ב${name}?`, a: `אפשר להתחיל חינם. מחירי ההשקה עד ${prices.until}: מסלול מומחים ${prices.basic} ש״ח ומסלול מצטיינים ${prices.premium} ש״ח, בתשלום אחד, עם גישה עד 14 ימים אחרי הבחינה. המחיר המדויק לפי הזמן שנותר לבחינה מופיע בעמוד המחירים.` },
+    { q: `כמה עולה הכנה לשלב א׳ ב${name}?`, a: `אפשר להתחיל חינם. ${price} התשלום חד־פעמי והגישה פתוחה עד ${PRICES.accessDaysAfterExam} ימים אחרי הבחינה. המחיר לפי הזמן שנותר לבחינה מופיע בעמוד המחירים.` },
     { q: `מה המקורות להסברים בהכנה לשלב א׳ ב${name}?`, a: `ההסברים במדוקסה מצוטטים מהספרות המקצועית, ובה: ${sources}. רשימת המקורות המלאה מופיעה בעמוד המקורות של החבילה.` },
     { q: `האם יש שאלות לדוגמה לשלב א׳ ב${name}?`, a: page.questions.length ? `כן, בעמוד זה יש שאלת דוגמה בסגנון הבחינה עם הסבר וציטוט מהמקור, בלי הרשמה.` : `אפשר להתחיל לתרגל חינם באפליקציה, עם שאלות בסגנון הבחינה והסבר לכל תשובה.` },
-    { q: `איפה רואים את כל מועדי בחינות שלב א׳ 2027?`, a: `בעמוד מועדי הבחינות של מדוקסה מרוכזים מועדי שלב א׳ לפי מקצוע, עם קישור ללוח הבחינות הרשמי של הר״י.` },
+    { q: `איפה רואים את כל מועדי בחינות שלב א׳${inYear}?`, a: `בעמוד מועדי הבחינות של מדוקסה מרוכזים מועדי שלב א׳ לפי מקצוע, עם קישור ללוח הבחינות הרשמי של הר״י.` },
   ];
 }
-function seoFacts(page, track) {
-  if (!page.seoFacts) return '';
-  const name = track.he.name;
-  const date = dateText(track.exam.date);
-  const prices = launchPrices(track);
-  const faq = seoFaq(page, track).map((f) => `        <div><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n');
+
+function seoFacts(page, track, facts, faq) {
+  if (!facts) return '';
+  const { date, when, year, price, sources } = facts;
+  const yearLabel = year ? ` ${year}` : '';
+  const answers = faq.map((f) => `    <div><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join('\n');
   return `<section class="sec" aria-labelledby="t-facts-${esc(page.prefix)}">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <h2 id="t-facts-${esc(page.prefix)}">הכנה לשלב א׳ ב${esc(name)} 2027 — בקצרה</h2>
-        <p>בקצרה: בחינת שלב א׳ ב${esc(name)} מתקיימת ב-${date}. ההכנה במדוקסה פתוחה עכשיו, אפשר להתחיל חינם, ומחירי ההשקה עד ${prices.until} הם ${prices.basic} ש״ח למומחים ו-${prices.premium} ש״ח למצטיינים, בתשלום אחד.</p>
-      </div>
-      <ul>
-        <li><strong>מועד הבחינה:</strong> ${date} (לפי לוח הר״י; מועדי הרשמה וזכאות באתר הר״י)</li>
-        <li><strong>מחיר:</strong> התחלה חינם; מומחים ${prices.basic} ש״ח, מצטיינים ${prices.premium} ש״ח במחיר השקה עד ${prices.until}. <a href="/prices#${esc(track.id)}">לכל המחירים</a></li>
-        <li><strong>מקורות:</strong> ${esc(track.sources.map((x) => x.title).join(', '))}. <a href="${esc(page.sourcesHref)}">לרשימת המקורות</a></li>
-        <li><strong>קישורים:</strong> <a href="/exams">מועדי בחינות שלב א׳ 2027</a> · <a href="/academy/study-plan">תוכנית לימודים לבחינת התמחות</a> · <a href="/prices">מחירי הכנה לשלב א׳</a></li>
-      </ul>
-      <h2>שאלות נפוצות על שלב א׳ ב${esc(name)}</h2>
-${faq}
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="t-facts-${esc(page.prefix)}">${esc(page.heroStage)}${yearLabel} — בקצרה</h2>
+      <p>${esc(when)} ההכנה במדוקסה פתוחה עכשיו ואפשר להתחיל חינם.</p>
     </div>
-  </section>`;
+    <ul>
+      <li><strong>מועד הבחינה:</strong> ${date || 'טרם פורסם'}. <a href="${esc(track.exam.url)}">מועדי הרשמה וזכאות באתר הר״י</a></li>
+      <li><strong>מחיר:</strong> ${esc(price)} <a href="/prices#${esc(track.id)}">לכל המחירים</a></li>
+      <li><strong>מקורות:</strong> ${esc(sources)}. <a href="${esc(page.sourcesHref)}">לרשימת המקורות</a></li>
+      <li><strong>קישורים:</strong> <a href="/exams">מועדי בחינות שלב א׳${yearLabel}</a> · <a href="/academy/study-plan">תוכנית לימודים לבחינת התמחות</a> · <a href="/prices">מחירי הכנה לשלב א׳</a></li>
+    </ul>
+    <h2>שאלות נפוצות על שלב א׳ ב${esc(track.he.name)}</h2>
+${answers}
+  </div>
+</section>
+`;
 }
 
 // schema.org blocks for a specialty page: a WebPage (what the page is), a
 // BreadcrumbList (Home › specialty) so search results can show the path, and a
 // Course (provider, online instance, and free offer on live tracks). Built
-// only from fields the page already publishes: no new claims. Output is three
-// <script type="application/ld+json"> tags. `<` is escaped so a value can
-// never close the script element.
-export function jsonLd(page, track) {
+// only from fields the page publishes, including FAQPage where present.
+// Escape `<` so a value can never close the script element.
+export function jsonLd(page, track, faq = seoFaq(page, track)) {
   const url = SITE + track.href;
   const course = {
     '@context': 'https://schema.org',
@@ -392,8 +396,18 @@ export function jsonLd(page, track) {
       ],
     },
     ...(page.examInfoOnly ? [] : [course]),
-    ...(seoFaq(page, track).length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seoFaq(page, track).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ];
+  if (faq.length) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
   return blocks
     .map((b) => `<script type="application/ld+json">\n${JSON.stringify(b).replace(/</g, '\\u003c')}\n</script>`)
     .join('\n');
@@ -509,7 +523,15 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   const latestYear = allTracks.map((t) => t.exam.date?.slice(0, 4) || '').sort().at(-1);
   // Keep older sittings in the published guide; do not imply a future sitting.
   const label = examYear && examYear === latestYear ? `${page.heroStage} ${examYear}` : page.heroStage;
-  const title = page.seoFacts ? page.title : (label === page.heroStage ? page.title : `${label}${page.mode === 'soon' ? ', בקרוב' : ': שאלות ומועדים'} | מדוקסה`);
+  const facts = focusFacts(page, track);
+  const faq = seoFaq(page, track, facts);
+  let title = page.title;
+  if (facts) {
+    const subject = examYear ? `${page.heroStage} ${examYear}` : page.heroStage;
+    title = `${subject}: שאלות, מועד ומחיר | מדוקסה`;
+  } else if (label !== page.heroStage) {
+    title = `${label}${page.mode === 'soon' ? ', בקרוב' : ': שאלות ומועדים'} | מדוקסה`;
+  }
   const examDateClause = track.exam.date ? ` לבחינת ${dateText(track.exam.date)}` : '';
   const description = page.description.replaceAll('{{examDateClause}}', examDateClause);
   const ogDescription = page.ogDescription.replaceAll('{{examDateClause}}', examDateClause);
@@ -520,7 +542,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     title,
     name: track.he.name,
     url: SITE + track.href,
-    jsonld: jsonLd({ ...page, title, description, heroStage: label }, track),
+    jsonld: jsonLd({ ...page, title, description, heroStage: label }, track, faq),
     leadHtml: rich(page.mode === 'soon'
       ? `החבילה עדיין לא פתוחה לתרגול. ${page.lead}`
       : page.lead),
@@ -534,7 +556,7 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
     perks: signup.perks ? perks(signup.perks) : '',
     paidLine: page.paidLine || 'למי שרוצה יותר יש מסלולים בתשלום.',
     successJs: signup.successText ? jsStr(signup.successText) : '',
-    seoFacts: seoFacts(page, track),
+    seoFacts: seoFacts(page, track, facts, faq),
     otherLive: otherLive(track, page.prefix, allTracks),
     daysUntilFn: String(daysUntil),
     countdownStateFn: String(countdownState),
