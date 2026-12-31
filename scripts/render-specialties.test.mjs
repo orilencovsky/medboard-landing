@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { renderPage, validatePage } from './render-specialties.mjs';
+import { launchPrice } from './render-prices.mjs';
+import { esc } from './render-tracks.mjs';
 import { daysUntil, countdownState } from './countdown.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -19,6 +21,7 @@ const page = (id) => JSON.parse(read(`specialties/${id}.json`));
 const PAGES = readdirSync(new URL('../specialties/', import.meta.url))
   .filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 const SOON = ['orthopedics'];
+const FOCUS = ['obgyn', 'anesthesia', 'geriatrics', 'pediatrics', 'family-medicine', 'psychiatry'];
 const render = (id, edit = (p, t) => {}) => {
   const p = page(id), t = track(id);
   edit(p, t);
@@ -62,6 +65,22 @@ test('specialty metadata uses the same exam date as the countdown', () => {
   const undated = render('obgyn', (_, t) => { delete t.exam.date; });
   assert.match(undated, /<meta name="description" content="MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה[.]/);
   assert.doesNotMatch(undated, /\{\{examDateClause\}\}|לבחינת [0-9]/);
+});
+
+test('focus titles, facts and FAQ schema follow the official year, including a pending date', () => {
+  const rescheduled = render('obgyn', (_, t) => { t.exam.date = '2030-06-09'; });
+  assert.match(rescheduled, /<title>הכנה לשלב א׳ במיילדות וגינקולוגיה 2030: שאלות, מועד ומחיר/);
+  assert.match(rescheduled, /<h2[^>]*>הכנה לשלב א׳ במיילדות וגינקולוגיה 2030 — בקצרה/);
+  assert.match(rescheduled, /<h3>מתי בחינת שלב א׳ במיילדות וגינקולוגיה ב-2030\?<\/h3>/);
+  const faq = (html) => [...html.matchAll(/<script type="application\/ld\+json">\n(.*)\n<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).find((block) => block['@type'] === 'FAQPage');
+  assert.match(faq(rescheduled).mainEntity[0].acceptedAnswer.text, /09\.06\.2030/);
+
+  const pending = render('obgyn', (_, t) => { delete t.exam.date; });
+  assert.doesNotMatch(pending, /<title>[^<]*\d{4}/);
+  assert.match(pending, /<strong>מועד הבחינה:<\/strong> טרם פורסם/);
+  assert.doesNotMatch(faq(pending).mainEntity[0].name, /\d{4}/);
+  assert.match(faq(pending).mainEntity[0].acceptedAnswer.text, /מועד הבחינה טרם פורסם/);
 });
 
 test('a track with no published exam date says so and draws no countdown', () => {
@@ -294,9 +313,17 @@ test('validatePage rejects a soon page without signup and a live page without ap
   assert.throws(() => validatePage(live, track('orthopedics')), /hrefClosing/);
 });
 
-test('FM is live: no launch-price copy and no waitlist form', () => {
+test('FM is live and quotes the full-band launch prices with their validity and no waitlist', () => {
   const fm = render('family-medicine');
-  assert.ok(!fm.includes('מחיר השקה'));
+  const prices = JSON.parse(read('prices.json'));
+  const spec = prices.specialties.find((s) => s.id === 'family-medicine');
+  const level = prices.levels[spec.level];
+  const until = prices.launch.lastDate.split('-').reverse().join('.');
+  assert.ok(fm.includes(`ברכישה עד ${until}, יותר מ־90 יום לפני הבחינה`));
+  for (const tier of ['basic', 'premium']) {
+    assert.ok(fm.includes(`${launchPrice(level[tier][0], prices.launch.percent)} ש״ח`));
+  }
+  assert.ok(fm.includes('href="/prices#family-medicine"'));
   assert.ok(!fm.includes('p_interest'));
   assert.ok(fm.includes('פתוח עכשיו'));
 });
@@ -439,7 +466,18 @@ test('every specialty page carries valid WebPage + BreadcrumbList + Course JSON-
   for (const id of PAGES) {
     const html = render(id);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">\r?\n([\s\S]*?)\r?\n<\/script>/g)].map((m) => JSON.parse(m[1]));
-    assert.equal(blocks.length, 3, id);
+    const types = ['WebPage', 'BreadcrumbList', 'Course'];
+    if (FOCUS.includes(id)) {
+      types.push('FAQPage');
+      const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+      assert.equal(faq.mainEntity.length, 6, id);
+      for (const question of faq.mainEntity) {
+        assert.equal(question['@type'], 'Question');
+        assert.equal(question.acceptedAnswer['@type'], 'Answer');
+        assert.ok(served(html).includes(`<h3>${esc(question.name)}</h3><p>${esc(question.acceptedAnswer.text)}</p>`), id);
+      }
+    }
+    assert.deepEqual(blocks.map((b) => b['@type']), types, id);
     const url = 'https://meduxa.ai' + track(id).href;
     const web = blocks.find((b) => b['@type'] === 'WebPage');
     const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList');
@@ -486,8 +524,16 @@ test('the h1 is the page subject (heroStage); the campaign line is a <p>, and th
     const currentYear = tracks.map((t) => t.exam.date?.slice(0, 4) || '').sort().at(-1);
     const expectedYear = track(id).exam.date?.startsWith(currentYear + '-') ? ' ' + currentYear : '';
     assert.equal(h1s[0][1].replace(/<[^>]+>/g, ''), page(id).heroStage + expectedYear, id);
-    if (expectedYear) assert.ok(html.match(/<title>(.*?)<\/title>/)?.[1].includes(currentYear), id);
-    else assert.equal(html.match(/<title>(.*?)<\/title>/)?.[1], page(id).title, id);
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+    if (FOCUS.includes(id)) {
+      const year = track(id).exam.date?.slice(0, 4);
+      const subject = year ? `${page(id).heroStage} ${year}` : page(id).heroStage;
+      assert.equal(title, `${subject}: שאלות, מועד ומחיר | מדוקסה`, id);
+    } else if (expectedYear) {
+      assert.ok(title.includes(currentYear), id);
+    } else {
+      assert.equal(title, page(id).title, id);
+    }
     assert.match(html, /<p class="slogan[^"]*"[^>]*>הבחינה לא השתנתה\.<br><span class="grad">הדרך להתכונן אליה, כן\.<\/span><\/p>/, id);
     assert.ok(!/<h[2-6][^>]*class="q-title"/.test(html), id);
   }

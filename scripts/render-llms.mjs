@@ -4,8 +4,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { launchPrice } from './render-prices.mjs';
+import { FOCUS_TRACKS } from './render-tracks.mjs';
 
-const FOCUS_TRACKS = ['obgyn', 'pediatrics', 'family-medicine', 'geriatrics', 'psychiatry', 'anesthesia'];
 const FILES = ['llms.txt', 'llms-full.txt'];
 const HEADING = '### חבילות מיקוד פתוחות ומועדי שלב א׳';
 const SECTION = /(^### חבילות מיקוד פתוחות ומועדי שלב א׳\n)[\s\S]*?(?=^### קישורים רשמיים$)/m;

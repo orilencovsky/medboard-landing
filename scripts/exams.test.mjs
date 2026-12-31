@@ -60,7 +60,32 @@ test('title, h1, og and twitter titles carry the latest year; title fits in 60 c
   assert.ok(page.includes(`<meta property="og:title" content="${title}" />`));
   assert.ok(page.includes(`<meta name="twitter:title" content="${title}" />`));
   // The year is an isolated LTR run in the Hebrew heading.
-  assert.match(page, new RegExp(`<h1[^>]*>מועדי בחינות התמחות <span class="ltr-iso">${y}</span>: שלב א׳ ושלב ב׳</h1>`));
+  assert.match(page, new RegExp(`<h1[^>]*>מועדי בחינות שלב א׳ <span class="ltr-iso">${y}</span> בהתמחויות ברפואה</h1>`));
+});
+
+test('the focus table reflects rescheduled and undated Stage A sittings in date order', () => {
+  const fixture = clone();
+  const obgyn = fixture.tracks.find((t) => t.id === 'obgyn');
+  obgyn.exam.date = '2030-06-09';
+  delete fixture.tracks.find((t) => t.id === 'anesthesia').exam.date;
+  const html = renderExams(template, fixture);
+  const table = html.match(/<table>[\s\S]*?<\/table>/)[0];
+  const rows = [...table.matchAll(/<tr><th scope="row">.*?<\/tr>/g)].map(([row]) => row);
+  assert.equal(rows.length, 6);
+  const expected = ordered(fixture.tracks).filter((t) => ['pediatrics', 'family-medicine', 'geriatrics', 'psychiatry', 'obgyn', 'anesthesia'].includes(t.id));
+  for (const [index, track] of expected.entries()) {
+    const row = rows[index];
+    assert.ok(row.includes(`href="${track.href}"`));
+    assert.ok(row.includes(`href="${track.exam.url}"`));
+    if (track.exam.date) {
+      assert.ok(row.includes(`datetime="${track.exam.date}">${dotted(track.exam.date)}</time>`));
+    } else {
+      assert.ok(row.includes('טרם פורסם'));
+      assert.ok(!row.includes('<time'));
+    }
+  }
+  assert.match(table, /<caption[^>]*>.*2030/);
+  assert.ok(html.includes(`data-exam-date="${obgyn.exam.date}"`));
 });
 
 test('canonical, JSON-LD, OG dimensions, share link and sitemap point at /exams', () => {

@@ -586,6 +586,12 @@
 
   /* /exams: a reading page. A short hero without the video, one row per
      specialty in date order, then the facts. */
+  .focus-dates { overflow-x: auto; margin-bottom: 32px; }
+  .focus-dates table { width: 100%; border-collapse: collapse; text-align: start; }
+  .focus-dates caption { font-size: 20px; font-weight: 700; padding-bottom: 12px; text-align: start; }
+  .focus-dates th, .focus-dates td { text-align: start; padding: 12px; border-bottom: 1px solid var(--border); }
+  .focus-dates thead { background: var(--card); }
+  .focus-dates a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
   .exam-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .exam-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 24px;
               background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px 24px; }
@@ -705,7 +711,7 @@
             <li aria-current="page">מועדי בחינות</li>
           </ol>
         </div>
-        <h1 class="enter" style="--i:1">מועדי בחינות התמחות <span class="ltr-iso">{{year}}</span>: שלב א׳ ושלב ב׳</h1>
+        <h1 class="enter" style="--i:1">מועדי בחינות שלב א׳ <span class="ltr-iso">{{year}}</span> בהתמחויות ברפואה</h1>
         <p class="lead enter" style="--i:2">{{lead}}</p>
         <!-- The nearest sitting, filled from the first dated row; the page script moves it on once that date passes. -->
         <div class="next-exam enter" style="--i:3" data-next-exam>
@@ -740,6 +746,7 @@
         <h2 id="t-exams">לפי תאריך</h2>
         <p>הבחינה הקרובה ראשונה. לכל מקצוע יש קישור לעמוד ההכנה שלו.</p>
       </div>
+      {{{focusTable}}}
       <ol class="exam-list" data-reveal style="--i:1">
         {{{list}}}
       </ol>
