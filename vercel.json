@@ -42,7 +42,7 @@
   "redirects": [
     {
       "source": "/shlav-a",
-      "destination": "/",
+      "destination": "/exams",
       "permanent": true
     },
     {
