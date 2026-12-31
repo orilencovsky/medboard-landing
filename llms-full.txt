@@ -12,6 +12,33 @@ Traditional medical board question banks provide static questions and short expl
 4. **Spaced Repetition & Topic Heatmaps (חזרה מרווחת ומפת חום):** Tracks accuracy by sub-topic and schedules weak areas for targeted review.
 5. **MeduXa Connect (Claude & ChatGPT Integration):** Residents on a paid plan can connect their MeduXa account to Claude or ChatGPT (https://meduxa.ai/connect) to practice questions, check answers, and track progress in conversation.
 
+## מדוקסה בעברית — עובדות מרכזיות
+
+מדוקסה (MeduXa) היא פלטפורמה ישראלית להכנה לבחינות ההתמחות ברפואה, שלב א׳ ושלב ב׳:
+שאלות בסגנון הבחינה, הסבר לכל תשובה עם ציטוט מהמקור, מורה AI סוקרטי וחזרה מרווחת.
+חבילות המיקוד הפתוחות לתרגול מפורטות בהמשך. מסלול "מתחילים" חינם (30 שאלות בחודש), בלי כרטיס אשראי.
+במסלולים בתשלום משלמים פעם אחת, והגישה פתוחה עד 14 ימים אחרי הבחינה.
+המחיר המדויק לפי מקצוע וזמן שנותר לבחינה: https://meduxa.ai/prices
+
+### חבילות מיקוד פתוחות ומועדי שלב א׳
+
+מחירי השקה עד 31.01.2027 (20% פחות מהמחיר הרגיל) לקנייה יותר מ־90 יום לפני הבחינה (מומחים / מצטיינים).
+- מיילדות וגינקולוגיה — בחינה 02.06.2027 — 560₪ / 680₪: https://meduxa.ai/obgyn
+- רפואת ילדים — בחינה 14.06.2027 — 200₪ / 240₪: https://meduxa.ai/pediatrics
+- רפואת משפחה — בחינה 14.06.2027 — 200₪ / 240₪: https://meduxa.ai/family-medicine
+- גריאטריה — בחינה 14.06.2027 — 560₪ / 680₪: https://meduxa.ai/geriatrics
+- פסיכיאטריה — בחינה 14.06.2027 — 560₪ / 680₪: https://meduxa.ai/psychiatry
+- הרדמה — בחינה 22.06.2027 — 480₪ / 560₪: https://meduxa.ai/anesthesia
+
+### קישורים רשמיים
+- אתר: https://meduxa.ai
+- מחירים: https://meduxa.ai/prices
+- מדריך תוכנית לימודים חינם: https://meduxa.ai/academy/study-plan
+- מועדי בחינות: https://meduxa.ai/exams
+- פייסבוק: https://www.facebook.com/profile.php?id=61596874968012
+- אינסטגרם: https://www.instagram.com/meduxaai
+- מייל: hello@meduxa.ai
+
 ## Study Tracks & Sources
 
 ### Live Tracks (Open Now)

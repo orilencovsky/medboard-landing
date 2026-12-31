@@ -24,3 +24,10 @@ for (const [path, label] of [
     }
   });
 }
+
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  test(`${file} uses the official Facebook link from the site footer`, () => {
+    const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.ok(text.split('\n').includes(`- פייסבוק: ${profiles.Facebook}`));
+  });
+}

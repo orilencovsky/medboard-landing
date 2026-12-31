@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderFocusTracks } from './render-llms.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, '\n');
@@ -52,6 +53,24 @@ test('llms.txt and llms-full.txt list every track under its current live/soon se
     for (const c of catalog) {
       assert.ok(doc.includes(`https://meduxa.ai/${c.id}`), `${file}: missing catalog URL /${c.id}`);
     }
+  }
+});
+
+test('the Hebrew focus section follows changes to exam dates and availability', () => {
+  const prices = JSON.parse(read('prices.json'));
+  const updated = structuredClone(tracks);
+  updated.find((t) => t.id === 'obgyn').exam.date = '2027-06-09';
+  updated.find((t) => t.id === 'pediatrics').status = 'soon';
+  delete updated.find((t) => t.id === 'anesthesia').exam.date;
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    const text = read(file);
+    assert.equal(renderFocusTracks(text, tracks, prices), text, file);
+    const rendered = renderFocusTracks(text, updated, prices);
+    const section = rendered.split('### חבילות מיקוד פתוחות ומועדי שלב א׳')[1].split('### קישורים רשמיים')[0];
+    assert.match(section, /בחינה 09\.06\.2027[^\n]*\/obgyn/);
+    assert.match(section, /מועד הבחינה טרם פורסם[^\n]*\/anesthesia/);
+    assert.doesNotMatch(section, /\/pediatrics|\/orthopedics/);
+    assert.doesNotMatch(rendered, /כל ההכנות פתוחות/);
   }
 });
 

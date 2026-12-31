@@ -46,6 +46,24 @@ test('FM and peds regenerate with their own app links and events', () => {
   assert.ok(!peds.includes('landing_fm'));
 });
 
+test('specialty metadata uses the same exam date as the countdown', () => {
+  const date = '2027-06-09';
+  const html = render('obgyn', (_, t) => { t.exam.date = date; });
+  assert.ok(html.includes(`data-exam-date="${date}"`));
+  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    assert.match(html, new RegExp(`<meta ${tag} content="[^"]*לבחינת 09\\.06\\.2027`));
+  }
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">\n([^\n]+)/g)]
+    .map(([, json]) => JSON.parse(json));
+  for (const type of ['WebPage', 'Course']) {
+    assert.ok(schema.find((block) => block['@type'] === type).description.includes('לבחינת 09.06.2027'));
+  }
+
+  const undated = render('obgyn', (_, t) => { delete t.exam.date; });
+  assert.match(undated, /<meta name="description" content="MeduXa: הכנה לשלב א׳ במיילדות וגינקולוגיה[.]/);
+  assert.doesNotMatch(undated, /\{\{examDateClause\}\}|לבחינת [0-9]/);
+});
+
 test('a track with no published exam date says so and draws no countdown', () => {
   // Every track has a date today, so the undated case is a fixture.
   const html = render('anesthesia', (p, t) => { delete t.exam.date; });

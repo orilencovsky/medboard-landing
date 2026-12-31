@@ -251,7 +251,8 @@ By hand:
    part A / Stage A.
 3. Update `exam.date` for each track in `tracks.json`.
 4. Re-check each date a month before it, when the IMA finalises it.
-5. Run `node scripts/render-specialties.mjs` and `node scripts/render-exams.mjs`, and commit `tracks.json` with the regenerated pages. The
+5. Run `node scripts/render-specialties.mjs`, `node scripts/render-exams.mjs` and `node scripts/render-llms.mjs`,
+   and commit `tracks.json` with the regenerated pages and crawler files. The
    footnote on the pages says the date may change (`לפי לוח הבחינות של הר״י · המועד עשוי להשתנות`),
    so a late move is a data fix, not a redesign.
 
@@ -565,7 +566,7 @@ since it used to come out at 4.5 MB against a 0.3 MB webm. It needs `ffmpeg` (`b
 token, no secrets and no network beyond checkout. It runs the same commands as before a commit:
 
 - every `scripts/*.test.mjs` with `node --test`;
-- the drift guards: `render-specialties.mjs`, `render-exams.mjs`, `render-prices.mjs` and `render-tracks.mjs` with
+- the drift guards: `render-specialties.mjs`, `render-exams.mjs`, `render-llms.mjs`, `render-prices.mjs` and `render-tracks.mjs` with
   `--check`, and `build-sources-page.mjs <id> --check` for obgyn, pediatrics, psychiatry, anesthesia and orthopedics;
 - `node scripts/theme-build.mjs --check` (theme.css matches `theme-tokens.json`); the color ratchet and the
   token invariants run with the unit tests (`theme.test.mjs`, see "Colors and themes");
