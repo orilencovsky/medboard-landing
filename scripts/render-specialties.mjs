@@ -22,7 +22,8 @@
 // and inserted with {{{countdown}}}, {{{sources}}}, {{{questions}}},
 // {{{states}}} and {{{perks}}}.
 //
-// Page data: plain-text fields are escaped. In lead, state titles and text,
+// Page data: plain-text fields are escaped. In description and ogDescription,
+// {{examDateClause}} inserts the official date when published. In lead, state titles and text,
 // question topic, stem, option text, why, quote and citation, {{…}} marks a
 // Latin run inside Hebrew (as in tracks.json). Fields ending in Html, a perk's
 // html and an option's tutor line are trusted HTML, written by hand.
@@ -455,12 +456,17 @@ export function renderPage(template, page, track, allTracks = DEFAULT_TRACKS) {
   // Keep older sittings in the published guide; do not imply a future sitting.
   const label = examYear && examYear === latestYear ? `${page.heroStage} ${examYear}` : page.heroStage;
   const title = label === page.heroStage ? page.title : `${label}${page.mode === 'soon' ? ', בקרוב' : ': שאלות ומועדים'} | מדוקסה`;
+  const examDateClause = track.exam.date ? ` לבחינת ${dateText(track.exam.date)}` : '';
+  const description = page.description.replaceAll('{{examDateClause}}', examDateClause);
+  const ogDescription = page.ogDescription.replaceAll('{{examDateClause}}', examDateClause);
   const view = {
     ...page,
+    description,
+    ogDescription,
     title,
     name: track.he.name,
     url: SITE + track.href,
-    jsonld: jsonLd({ ...page, title, heroStage: label }, track),
+    jsonld: jsonLd({ ...page, title, description, heroStage: label }, track),
     leadHtml: rich(page.mode === 'soon'
       ? `החבילה עדיין לא פתוחה לתרגול. ${page.lead}`
       : page.lead),
