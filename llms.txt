@@ -8,6 +8,31 @@
 - **Cognitive Science:** Built around active recall, spaced repetition, interleaving, and topic-level mastery heatmaps.
 - **AI Assistant Integration:** Registered residents on a paid plan can connect MeduXa to Claude or ChatGPT via [MeduXa Connect](https://meduxa.ai/connect).
 
+## מדוקסה בעברית — עובדות מרכזיות
+
+מדוקסה (MeduXa) היא פלטפורמה ישראלית להכנה לבחינות ההתמחות ברפואה, שלב א׳ ושלב ב׳:
+שאלות בסגנון הבחינה, הסבר לכל תשובה עם ציטוט מהמקור, מורה AI סוקרטי וחזרה מרווחת.
+כל ההכנות פתוחות עכשיו. מסלול "מתחילים" חינם (30 שאלות בחודש), בלי כרטיס אשראי.
+מחירי השקה עד 31.01.2027 (20% פחות מהמחיר הרגיל), תשלום אחד, גישה עד 14 ימים אחרי הבחינה.
+המחיר המדויק לפי מקצוע וזמן שנותר לבחינה: https://meduxa.ai/prices
+
+### חבילות מיקוד, מועדי שלב א׳ 2027 ומחירי השקה (מומחים / מצטיינים)
+- מיילדות וגינקולוגיה (נשים) — בחינה 02.06.2027 — 560₪ / 680₪: https://meduxa.ai/obgyn
+- רפואת ילדים — בחינה 14.06.2027 — 200₪ / 240₪: https://meduxa.ai/pediatrics
+- רפואת משפחה — בחינה 14.06.2027 — 200₪ / 240₪: https://meduxa.ai/family-medicine
+- גריאטריה — בחינה 14.06.2027 — 560₪ / 680₪: https://meduxa.ai/geriatrics
+- פסיכיאטריה — בחינה 14.06.2027 — 560₪ / 680₪: https://meduxa.ai/psychiatry
+- הרדמה — בחינה 22.06.2027 — 480₪ / 560₪: https://meduxa.ai/anesthesia
+
+### קישורים רשמיים
+- אתר: https://meduxa.ai
+- מחירים: https://meduxa.ai/prices
+- מדריך תוכנית לימודים חינם: https://meduxa.ai/academy/study-plan
+- מועדי בחינות: https://meduxa.ai/exams
+- פייסבוק: https://www.facebook.com/meduxaai
+- אינסטגרם: https://www.instagram.com/meduxaai
+- מייל: hello@meduxa.ai
+
 ## Live Study Tracks (Open Now)
 - [Nephrology (Sub-specialty, Part A)](https://meduxa.ai/nephrology) · [Sources](https://meduxa.ai/nephrology/sources)
 - [Pediatrics (Stage A)](https://meduxa.ai/pediatrics) · [Sources](https://meduxa.ai/pediatrics/sources)
